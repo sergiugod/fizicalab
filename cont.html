@@ -134,7 +134,7 @@ ro:{tries:'Verificări',det:'Detalii',detH:'Primul rezultat, pe fiecare punct',d
  h:{n:'Nr.',st:'Elev',user:'Utilizator',pin:'PIN',code:'Codul variantei',status:'Starea',auto:'Automat /29',concl:'Concluzii /5',total:'Total /34',grade:'Nota',when:'Predat'},
  done:'Predată',notyet:'Nepredată',copyRes:'Copiază rezultatele',delCls:'Șterge clasa',confirmDel:'Ștergeți clasa și toate datele ei?',
  myLabs:'Lucrările mele',open:'Deschide lucrarea ↗',noLabs:'Profesorul nu v-a atribuit încă nicio lucrare.',yourCode:'Codul variantei',sent:'Raport trimis',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
- labs:{VI1:'Clasa a VI-a · Nr. 1. Măsurarea volumului lichidelor și a corpurilor neregulate',VI2:'Clasa a VI-a · Nr. 2. Determinarea densității unei substanțe',VI3:'Clasa a VI-a · Nr. 3. Determinarea vitezei medii a unui corp'}},
+ labs:{VI1:'Clasa a VI-a · Nr. 1. Măsurarea volumului lichidelor și a corpurilor neregulate',VI2:'Clasa a VI-a · Nr. 2. Determinarea densității unei substanțe',VI3:'Clasa a VI-a · Nr. 3. Determinarea vitezei medii a unui corp',A64:'Curriculumul actual · Clasa a VI-a · Nr. 4. Măsurarea temperaturii unui corp care se răcește'}},
 ru:{tries:'Проверок',det:'Подробно',detH:'Первый результат по каждому пункту',dc:['Пункт','Ответ ученика','Верно','','Баллы'],firstN:'Оценка ставится по первой проверке; последующие исправления не меняют автоматические баллы.',title:'Версия с <span class="gtext">аккаунтами</span>',lead:'Учитель создаёт классы, добавляет учеников, назначает работы со случайно распределёнными вариантами и видит автоматически собранные результаты. Ученик входит с логином и PIN-кодом, полученными от учителя.',
  demo:'<b>Демонстрационный режим.</b> Аккаунты и результаты пока хранятся только в этом браузере. После подключения базы данных (Firebase) эти же страницы будут работать на любом устройстве.',
  teacher:'Учитель',student:'Ученик',email:'E-mail',pass:'Пароль',name:'Фамилия и имя',login:'Войти',register:'Создать аккаунт учителя',user:'Логин',pin:'PIN',stNote:'Ученик получает логин и PIN-код от учителя; e-mail не нужен.',
@@ -145,7 +145,7 @@ ru:{tries:'Проверок',det:'Подробно',detH:'Первый резу�
  h:{n:'№',st:'Ученик',user:'Логин',pin:'PIN',code:'Код варианта',status:'Статус',auto:'Авто /29',concl:'Выводы /5',total:'Итого /34',grade:'Оценка',when:'Сдано'},
  done:'Сдана',notyet:'Не сдана',copyRes:'Копировать результаты',delCls:'Удалить класс',confirmDel:'Удалить класс и все его данные?',
  myLabs:'Мои работы',open:'Открыть работу ↗',noLabs:'Учитель ещё не назначил вам ни одной работы.',yourCode:'Код варианта',sent:'Отчёт отправлен',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
- labs:{VI1:'6 класс · № 1. Измерение объёма жидкостей и тел неправильной формы',VI2:'6 класс · № 2. Определение плотности вещества',VI3:'6 класс · № 3. Определение средней скорости тела'}},
+ labs:{VI1:'6 класс · № 1. Измерение объёма жидкостей и тел неправильной формы',VI2:'6 класс · № 2. Определение плотности вещества',VI3:'6 класс · № 3. Определение средней скорости тела',A64:'Действующий куррикулум · 6 класс · № 4. Измерение температуры остывающего тела'}},
 en:{tries:'Checks',det:'Details',detH:'First result, item by item',dc:['Item','Student’s answer','Correct','','Points'],firstN:'The mark is based on the first check; later corrections do not change the automatic points.',title:'The version with <span class="gtext">accounts</span>',lead:'The teacher creates classes, adds students, assigns labs with randomly distributed variants and sees the results collected automatically. Students sign in with the username and PIN they get from the teacher.',
  demo:'<b>Demo mode.</b> Accounts and results are kept only in this browser for now. Once the database (Firebase) is connected, the same pages will work on any device.',
  teacher:'Teacher',student:'Student',email:'E-mail',pass:'Password',name:'Full name',login:'Sign in',register:'Create a teacher account',user:'Username',pin:'PIN',stNote:'Students get their username and PIN from the teacher; they need no e-mail.',
@@ -156,7 +156,7 @@ en:{tries:'Checks',det:'Details',detH:'First result, item by item',dc:['Item','S
  h:{n:'No.',st:'Student',user:'Username',pin:'PIN',code:'Variant code',status:'Status',auto:'Automatic /29',concl:'Conclusions /5',total:'Total /34',grade:'Mark',when:'Submitted'},
  done:'Submitted',notyet:'Not submitted',copyRes:'Copy the results',delCls:'Delete the class',confirmDel:'Delete the class and all its data?',
  myLabs:'My labs',open:'Open the lab ↗',noLabs:'Your teacher has not assigned any lab yet.',yourCode:'Variant code',sent:'Report sent',copied:'Copied.',noCopy:'Copying is not allowed here.',
- labs:{VI1:'Grade 6 · No. 1. Measuring the volume of liquids and irregular bodies',VI2:'Grade 6 · No. 2. Determining the density of a substance',VI3:'Grade 6 · No. 3. Determining the average speed of a body'}}};
+ labs:{VI1:'Grade 6 · No. 1. Measuring the volume of liquids and irregular bodies',VI2:'Grade 6 · No. 2. Determining the density of a substance',VI3:'Grade 6 · No. 3. Determining the average speed of a body',A64:'Current curriculum · Grade 6 · No. 4. Measuring the temperature of a cooling body'}}};
 const T=k=>k.split('.').reduce((a,p)=>a==null?a:a[p],CT[FL.lang]);
 const NOTA_LO=[[0,1],[2,2],[4,3],[7,4],[11,5],[16,6],[21,7],[27,8],[30,9],[33,10]];
 const notaFor=p=>{let n=1;for(const[lo,nn]of NOTA_LO)if(p>=lo)n=nn;return n};
@@ -164,7 +164,7 @@ function hsh(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.i
 function h8(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')}
 /* registrul lucrărilor disponibile: codurile se calculează la fel ca în pagina lucrării */
 const mkCodes=(L,s)=>{const C=[],B={};for(let v=1;v<=50;v++){let k=0,c;do{c=`${L}-${hsh(s+v+'-'+k)}`;k++}while(B[c]);C.push(c);B[c]=1}return C};
-const LABREG={VI1:{url:'lucrari/cl6-ll1.html',codes:mkCodes('VI1','fl-vi1-')},VI2:{url:'lucrari/cl6-ll2.html',codes:mkCodes('VI2','fl-vi2-')},VI3:{url:'lucrari/cl6-ll3.html',codes:mkCodes('VI3','fl-vi3-')}};
+const LABREG={VI1:{url:'lucrari/cl6-ll1.html',codes:mkCodes('VI1','fl-vi1-')},VI2:{url:'lucrari/cl6-ll2.html',codes:mkCodes('VI2','fl-vi2-')},VI3:{url:'lucrari/cl6-ll3.html',codes:mkCodes('VI3','fl-vi3-')},A64:{url:'lucrari/cv6-ll4.html',codes:mkCodes('A64','fl-a64-')}};
 
 /* ---------- stratul de date ---------- */
 const DB={

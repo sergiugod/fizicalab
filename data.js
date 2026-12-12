@@ -131,12 +131,12 @@ const NRO={
  R3:'<i>x</i> – comprimarea resortului, 𝓋 – viteza căruciorului',U4:'<i>h</i> – înălțimea coborâtă, 𝓋 – viteza la bază'};
 function nfix(s){return String(s).replace(/ · /g,'·').replace(/ \/ (?=[\w(ρλμ])/g,'/').replace(/([A-Za-zρσλμΔ])_([A-Za-zа-яё0-9]+)/g,'$1<sub>$2</sub>').replace(/\bv\b/g,'𝓋').replace(/ν/g,'𝜈')}
 /* ===== Curriculumul actual (MECC): toate lucrările; rep – lucrarea identică din curriculumul nou ===== */
-const O=(g,c,n,t,rep,art,note)=>({g,c,n,t,rep,art,note,old:true});
+const O=(g,c,n,t,rep,art,note,href)=>({g,c,n,t,rep,art,note,href,old:true});
 const OLD=[
  O('VI','VI',1,'Determinarea volumului unui paralelipiped dreptunghic','VI2','dens','A'),
  O('VI','VI',2,'Măsurarea volumului unui corp de formă neregulată','VI1','cyl'),
  O('VI','VI',3,'Determinarea densității substanței','VI2','dens'),
- O('VI','VI',4,'Măsurarea temperaturii corpurilor solide, lichide și gazoase',null,'heat'),
+ O('VI','VI',4,'Măsurarea temperaturii corpurilor solide, lichide și gazoase',null,'heat',null,'lucrari/cv6-ll4.html'),
  O('VII','VII',1,'Determinarea vitezei medii a unui mobil','VI3','speed'),
  O('VII','VII',2,'Gradarea dinamometrului',null,'spring'),
  O('VII','VII',3,'Determinarea constantei elastice a resortului','VII1','spring'),

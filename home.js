@@ -37,7 +37,7 @@ function gsel(){
 $$('#prof button').forEach(b=>b.onclick=()=>{prof=b.dataset.p;gsel();cards()});
 /* lucrările din curriculumul actual: titlul tradus, ținta din curriculumul nou */
 const olT=l=>L()==='ro'?l.t:OLDT[L()][OLD.indexOf(l)];
-function oldCard(l){const t=l.rep?LABK[l.rep]:null,tt=t?tl(t):null;return{...l,t:olT(l),f:H('oldM'),d:t?H('rep')(gname(t.g)+(t.g==='R'||t.g==='U'?' · '+clsOf(t):''),dnum(t)):H('oldP'),ready:!!(t&&t.ready),href:t&&t.href&&(t.href+(l.note?'?corp='+l.note:'')),tgt:t}}
+function oldCard(l){const t=l.rep?LABK[l.rep]:null,tt=t?tl(t):null;return{...l,t:olT(l),f:H('oldM'),d:t?H('rep')(gname(t.g)+(t.g==='R'||t.g==='U'?' · '+clsOf(t):''),dnum(t)):H('oldP'),ready:t?!!t.ready:!!l.href,href:t?t.href&&(t.href+(l.note?'?corp='+l.note:'')):l.href,tgt:t}}
 function stats(){const A=ALLL();$('#sn0').textContent=A.filter(l=>['VI','VII','VIII','IX'].includes(l.g)).length;$('#sn1').textContent=A.filter(l=>l.g==='R').length;$('#sn2').textContent=A.filter(l=>l.g==='U').length;$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))}
 $$('#curs button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('lab-cur',cur)}catch(e){}grade='all';prof='all';stats();gsel();cards()});
 function cards(){if(cur==='old')return cardsOld();
@@ -67,9 +67,9 @@ function cardsOld(){
   vis.forEach(l0=>{const l=oldCard(l0),K=CC[l.c];
     const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
     a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):H('prep')}</span></div>
-      <div class="cb"><div class="meta"></div><h3></h3>${l.tgt?'<div class="rep"></div>':'<p></p>'}<div class="fx"></div></div>`;
-    a.querySelector('.meta').textContent=`${gname(l.g)}${l.g==='R'||l.g==='U'?' · '+l.c:''} · ${l.f}`;a.querySelector('h3').textContent=l.t;(a.querySelector('.rep')||a.querySelector('p')).textContent=l.d;
-    if(l.tgt)tex(a.querySelector('.fx'),texOf(l.rep,L()));else a.querySelector('.fx').remove();
+      <div class="cb"><div class="meta"></div><h3></h3>${l.tgt||l.ready?'':'<p></p>'}<div class="fx"></div></div>`;
+    a.querySelector('.meta').textContent=`${gname(l.g)}${l.g==='R'||l.g==='U'?' · '+l.c:''} · ${l.f}`;a.querySelector('h3').textContent=l.t;if(a.querySelector('p'))a.querySelector('p').textContent=l.d;
+    if(l.tgt)tex(a.querySelector('.fx'),texOf(l.rep,L()));else if(l.href)tex(a.querySelector('.fx'),'T = t + 273');else a.querySelector('.fx').remove();
     CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
     if(l.ready){a.classList.add('go');a.tabIndex=0;a.setAttribute('role','link');a.title=H('go').replace('▶ ','');a.onclick=()=>location.href=l.href;a.onkeydown=e=>{if(e.key==='Enter')location.href=l.href}}
     box.append(a)});
