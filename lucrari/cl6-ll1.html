@@ -535,7 +535,8 @@ const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
 const fmt=(x,d=1)=>FL.fmt(x,d), fmtA=x=>FL.fmt(Math.round(x*1000)/1000);
 const UN={ro:{mL:'mL',cm3:'cm³'},en:{mL:'mL',cm3:'cm³'},ru:{mL:'мл',cm3:'см³'}},U=k=>UN[FL.lang][k];
 /* în versiunea rusă se folosesc simbolurile rusești ale unităților (Anexa 1, regula 10) */
-const uconv=h=>FL.lang!=='ru'?h:h.replace(/(?<=[\d\s>(;,_])mL\b/g,'мл').replace(/cm³/g,'см³').replace(/dm³/g,'дм³').replace(/(?<=[\d\s>,_])m³/g,'м³').replace(/(?<=\d\s?)L\b/g,'л');
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((part,i)=>i%2?part:uconv0(part)).join('');
+const uconv0=h=>h.replace(/(?<=[\d\s>(;,_])mL\b/g,'мл').replace(/cm³/g,'см³').replace(/dm³/g,'дм³').replace(/(?<=[\d\s>,_])m³/g,'м³').replace(/(?<=\d\s?)L\b/g,'л');
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html#acasa'}});
 
 /* ================= date: cilindri, corpuri, variante ================= */
