@@ -124,7 +124,7 @@ body.board .bd{filter:blur(7px);user-select:none}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=FL.esc;
 const busy=(b,on)=>{if(b){b.disabled=on;b.style.opacity=on?.6:''}};
-const errT=e=>{const c=String(e&&e.code||''),M={'auth/admin-restricted-operation':'anon','auth/operation-not-allowed':'anon','permission-denied':'rules','auth/unauthorized-domain':'domain','not-found':'nodb','failed-precondition':'nodb','auth/popup-closed-by-user':'popup','auth/popup-blocked':'popup'};
+const errT=e=>{const c=String(e&&e.code||''),M={'auth/admin-restricted-operation':'anon','auth/operation-not-allowed':'anon','auth/configuration-not-found':'authcfg','permission-denied':'rules','auth/unauthorized-domain':'domain','not-found':'nodb','failed-precondition':'nodb','auth/popup-closed-by-user':'popup','auth/popup-blocked':'popup'};
   const m=T('err.'+(M[c]||c));try{console.error('FizicaLab',e)}catch(x){}return m||T('err.net')+' ['+(c||String(e&&e.message||e).slice(0,120))+']'};
 const fmtD=t=>t?new Date(t).toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang):'';
 const tmax=lab=>34-(FLC.LABS[lab]?FLC.LABS[lab].max:29);
