@@ -127,10 +127,10 @@ const FLC=(()=>{
         const sub=await B.getSub(st.cid,st.key+'_'+a.lab).catch(()=>null);out.push({...a,code,sub})}
       return out.sort((x,y)=>(x.created||0)-(y.created||0))},
     async hand(lab,d,acc){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])throw E('noStudent');await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now(),snap=d.snap?JSON.stringify(d.snap):null;
-      if(s&&s.handed)return s;if(!s)s={key:st.key,name:st.name,lab,vcode:d.vcode||'',first:{rep:d.code,P:d.P,D:d.D,t:now,snap},n:1};s.handed={rep:d.code,P:d.P,D:d.D,t:now,snap};await B.putSub(st.cid,id,s);return s},
+      if(s&&s.handed)return s;const Dj=JSON.stringify(d.D||[]);if(!s)s={key:st.key,name:st.name,lab,vcode:d.vcode||'',first:{rep:d.code,P:d.P,D:Dj,t:now,snap},n:1};s.handed={rep:d.code,P:d.P,D:Dj,t:now,snap};await B.putSub(st.cid,id,s);return s},
     async mySub(lab,acc){const st=getSt();if(!st||(acc&&acc!==st.key))return null;await api.ready();return B.getSub(st.cid,st.key+'_'+lab).catch(()=>null)},
     async submit(lab,rep,P,D,acc,snap,vcode){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);if(s&&s.handed)return;const now=Date.now();
-      snap=snap?JSON.stringify(snap):null;if(!s)s={key:st.key,name:st.name,lab,vcode:vcode||'',first:{rep,P,D,t:now,snap},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now,snap};await B.putSub(st.cid,id,s)},
+      snap=snap?JSON.stringify(snap):null;if(!s)s={key:st.key,name:st.name,lab,vcode:vcode||'',first:{rep,P,D:JSON.stringify(D||[]),t:now,snap},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now,snap};await B.putSub(st.cid,id,s)},
     /* ---- profesorul ---- */
     async createClass(name){const u=B.user();return B.createClass({name,teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
     async assign(cid,lab,due){const S=await B.students(cid),pool=shuffle(codesOf(lab)),codes={};S.forEach((s,i)=>codes[s.key]=pool[i%50]);await B.setAssign(cid,{lab,due:due||'',created:Date.now(),codes})}};
@@ -158,7 +158,7 @@ const FLC=(()=>{
     const draw=()=>{const X=HX[FL.lang]||HX.ro,h=sub&&sub.handed;
       box.innerHTML=`<h4>${X.h}</h4>`+(h?`<p class="okt">${X.ok(new Date(h.t).toLocaleString(FL.lang==='en'?'en-GB':FL.lang))}</p><p>${sub.gr?X.g(sub.gr.nota,sub.gr.total):X.w}</p><p class="note2">${X.after}</p>`:`<p class="note2">${X.p}</p><button class="btn warm" id="handB" ${busy?'disabled':''}>${X.b}</button><span class="pmsg" id="handM"></span>`)+`<p style="margin:8px 0 0"><a href="../cont.html">${X.my}</a></p>`;
       const b=document.getElementById('handB');if(b)b.onclick=async()=>{const X=HX[FL.lang]||HX.ro,m=window.flLab.miss();if(!confirm(m>0?X.m(m):X.q))return;busy=true;draw();
-        try{sub=await FLC.hand(window.flLab.lab,window.flLab.get(),el)}catch(e){busy=false;draw();document.getElementById('handM').textContent=X.err;return}busy=false;draw()}};
+        try{sub=await FLC.hand(window.flLab.lab,window.flLab.get(),el)}catch(e){busy=false;draw();try{console.error('FizicaLab',e)}catch(x){}document.getElementById('handM').textContent=X.err+' ['+(e&&(e.code||e.message)||e)+']';return}busy=false;draw()}};
     draw();addEventListener('lab-lang',draw);FLC.mySub(window.flLab.lab,el).then(s=>{sub=s;draw()}).catch(()=>{})});
   let flag=null;try{flag=localStorage.getItem('fl-acc-t')}catch(e){}
   if(flag==='1')addEventListener('load',()=>FLC.ready().then(r=>{const ok=r.role==='teacher'||r.role==='admin';
