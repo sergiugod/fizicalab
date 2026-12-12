@@ -7,7 +7,7 @@ const LABS=[
  L('VII',1,'Interacțiuni','Determinarea constantei elastice a unui resort','Încarcă resortul cu mase diferite, măsoară alungirea și află constanta elastică.','spring',true,'lucrari/cl7-ll1.html'),
  L('VII',2,'Presiuni. Statica fluidelor','Densitatea unei substanțe necunoscute prin legea lui Arhimede','Cântărește corpul în aer și în apă și află densitatea substanței.','arch',true,'lucrari/cl7-ll2.html'),
  L('VII',3,'Lucrul, puterea, energia','Lucrul mecanic: ridicare verticală și pe plan înclinat','Ridică același corp în două moduri și compară lucrul mecanic efectuat.','incline',true,'lucrari/cl7-ll3.html'),
- L('VII',4,'Oscilații și unde mecanice','Perioada și frecvența oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend'),
+ L('VII',4,'Oscilații și unde mecanice','Perioada și frecvența oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend',true,'lucrari/cl7-ll4.html'),
  L('VIII',1,'Fenomene termice','Compararea cantităților de căldură la încălzire și răcire','Încălzește și răcește apa, măsoară temperaturile și compară cantitățile de căldură.','heat'),
  L('VIII',2,'Câmpul gravitațional','Intensitatea câmpului gravitațional cu pendulul','Determină intensitatea câmpului gravitațional din perioada pendulului.','pend'),
  L('VIII',3,'Electrocinetică','Influența rezistenței asupra intensității curentului','Schimbă rezistența din circuit și urmărește cum variază intensitatea curentului.','circuit'),

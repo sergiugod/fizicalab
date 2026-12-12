@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Perioada și frecvența pendulului · Clasa a VII-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="../cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{height:clamp(540px,78vh,680px)}
+.tC input{width:100%;min-width:60px;text-align:center}
+.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.figx svg{max-height:250px}
+.qsel{min-height:40px;max-width:100%}
+
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>4</strong><em data-tx="tileS">PENDULUL</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p>
+      <div class="formula"><div data-tex="T = 2\pi\sqrt{\dfrac{l}{g}}\quad(1)" data-tex-ru="T = 2\pi\sqrt{\dfrac{l}{g}}\quad(1)"></div></div>
+      <p data-tx="teor.1"></p>
+      <div class="formula"><div data-tex="T = \dfrac{t}{n}\quad(2),\qquad \nu = \dfrac{1}{T}\quad(3)" data-tex-ru="T = \dfrac{t}{n}\quad(2),\qquad \nu = \dfrac{1}{T}\quad(3)"></div></div>
+      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">T</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">ν</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><path d="M60 20 H260" stroke="#475569" stroke-width="6"/><path d="M160 20 L160 170" stroke="#94a3b8" stroke-dasharray="4 4"/><path d="M160 20 L215 160" stroke="#111" stroke-width="2"/><circle cx="215" cy="160" r="12" fill="#c2410c"/><circle cx="105" cy="160" r="12" fill="none" stroke="#c2410c" stroke-dasharray="3 3"/><path d="M105 182 Q160 196 215 182" fill="none" stroke="#1d4ed8" stroke-width="2"/><path d="M215 182 l-10 -5 2 9z" fill="#1d4ed8"/><text x="150" y="110" font-size="15" font-style="italic">l</text><text x="168" y="62" font-size="13">α</text><text x="120" y="198" font-size="12" fill="#1d4ed8">T</text></svg></div></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim"><canvas id="cvL" aria-label="Pendul gravitațional"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card" style="display:grid;gap:10px">
+          <h3 style="margin:0" data-tx="ctlH"></h3>
+          <label class="pr"><span><span data-tx="angL"></span> <output id="oAng"></output></span><input type="range" id="ang" min="3" max="10" value="6"></label>
+          <div class="figbar" style="margin:0"><button class="btn warm" id="relB" data-tx="relB"></button><button class="btn alt" id="stopB" data-tx="stopB"></button></div>
+          <h3 style="margin:6px 0 0" data-tx="swH"></h3>
+          <div class="clkd" id="sw">0,00</div>
+          <div class="figbar" style="margin:0"><button class="btn primary" id="swS" data-tx="swS"></button><button class="btn alt" id="swR" data-tx="swR"></button></div>
+          <div class="th" style="font-size:13px;color:var(--mut)"><span data-tx="cntL"></span>: <b id="cnt" style="font-size:18px;color:var(--teal)">0</b></div>
+        </div>
+        <div class="glass card" id="kitId"></div>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="glass card full">
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="tn"></th><th data-tx="tl"></th><th data-tx="tt"></th><th data-tx="tT"></th><th data-tx="tdT"></th><th data-tx="teT"></th><th data-tx="tnu"></th><th data-tx="tdnu"></th><th data-tx="tenu"></th></tr><tr><td>1</td><td><input id="n1" inputmode="decimal"></td><td><input id="l1" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="T1" inputmode="decimal"></td><td><input id="dT1" inputmode="decimal"></td><td><input id="eT1" inputmode="decimal"></td><td><input id="nu1" inputmode="decimal"></td><td><input id="dnu1" inputmode="decimal"></td><td><input id="enu1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="n2" inputmode="decimal"></td><td><input id="l2" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="T2" inputmode="decimal"></td><td><input id="dT2" inputmode="decimal"></td><td><input id="eT2" inputmode="decimal"></td><td><input id="nu2" inputmode="decimal"></td><td><input id="dnu2" inputmode="decimal"></td><td><input id="enu2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="n3" inputmode="decimal"></td><td><input id="l3" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="T3" inputmode="decimal"></td><td><input id="dT3" inputmode="decimal"></td><td><input id="eT3" inputmode="decimal"></td><td><input id="nu3" inputmode="decimal"></td><td><input id="dnu3" inputmode="decimal"></td><td><input id="enu3" inputmode="decimal"></td></tr><tr><td colspan="4" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="Tm" inputmode="decimal"></td><td><input id="dTm" inputmode="decimal"></td><td><input id="eTm" inputmode="decimal"></td><td><input id="num" inputmode="decimal"></td><td><input id="dnum" inputmode="decimal"></td><td><input id="enum" inputmode="decimal"></td></tr></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">2</span><h3 data-tx="finH"></h3></div><p class="hint" data-tx="finP"></p>
+        <div class="exr"><label><span data-tx="finT"></span><input id="Tf" inputmode="decimal"></label><label><span data-tx="findT"></span><input id="dTf" inputmode="decimal"></label><label><span data-tx="fineT"></span><input id="eTf" inputmode="decimal"></label><label><span data-tx="finnu"></span><input id="nuf" inputmode="decimal"></label><label><span data-tx="findnu"></span><input id="dnuf" inputmode="decimal"></label><label><span data-tx="finenu"></span><input id="enuf" inputmode="decimal"></label></div>
+
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <label class="cq"><textarea id="cc0" rows="3"></textarea></label>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
+        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
+        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
+
+      </div>
+      <div class="glass card full dark2" id="kitFin"></div>
+    </div>
+  </div></div>
+
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+    <div class="sim"><canvas id="cvD"></canvas></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="glass card ctl">
+        <label class="pr"><span><span data-tx="dL"></span> <output id="oL"></output></span><input type="range" id="dL" min="20" max="100" value="60"></label>
+        <label class="pr"><span><span data-tx="dA"></span> <output id="oA"></output></span><input type="range" id="dA" min="3" max="40" value="8"></label>
+        <button class="btn warm" id="dRel" data-tx="relB"></button>
+      </div>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+    </div>
+  </template>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
+<script>
+/* ===== Clasa a VII-a · LL nr. 4 (curriculumul actual: cl. VIII nr. 1): pendulul gravitațional ===== */
+const TX74={"ro": {"doc": "Perioada și frecvența oscilațiilor unui pendul · Clasa a VII-a", "tileS": "PENDULUL", "crumb": "<a href=\"../index.html\">Acasă</a> › Gimnaziu › Clasa a VII-a › Oscilații și unde mecanice", "h1": "Lucrarea de laborator nr. 4. <span class=\"gtext\">Perioada și frecvența</span> oscilațiilor unui pendul gravitațional", "chips": ["Clasa a VII-a", "Curriculumul actual: cl. a VIII-a, LL nr. 1", "50 de variante", "Barem: 33 de puncte"], "scop": "Studiul pendulului gravitațional și determinarea perioadei și a frecvenței oscilațiilor lui.", "mat": "Corp mic și greu (bilă), fir, riglă, stativ, cronometru.", "teor": ["Pendulul gravitațional este un corp suspendat de un fir, care oscilează sub acțiunea forței de greutate. Perioada oscilațiilor lui (pentru unghiuri mici) este:", "Pe de altă parte, perioada poate fi determinată raportând durata <i>t</i> a oscilațiilor la numărul <i>n</i> al acestora, iar frecvența este mărimea inversă perioadei:", "Erorile: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>med</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; la fel pentru frecvență."], "teorS": "Perioada: <i>T</i> = <i>t</i>/<i>n</i> (2); frecvența: <i>ν</i> = 1/<i>T</i> (3); teoretic <i>T</i> = 2π√(<i>l</i>/<i>g</i>) (1). Erori: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>med</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; la fel pentru <i>ν</i>.", "mers": ["Fixați un capăt al firului în stativ și suspendați de celălalt capăt corpul.", "Măsurați lungimea pendulului – de la punctul de suspensie până la mijlocul corpului.", "Abateți corpul de la poziția de echilibru (cu un unghi mic) și lăsați-l să oscileze.", "Cronometrați durata a 10–30 oscilații complete și înscrieți datele în tabel.", "Repetați măsurarea de încă două ori, cu un alt număr de oscilații.", "Completați tabelul, scrieți exemplele de calcul și formulați concluziile de rigoare."], "barem": [["Măsurări și tabelul (n, l, t, T, ν, valori medii)", 15], ["Exemple de calcul (erori)", 8], ["Rezultatul final", 4], ["Concluzii", 2], ["Întrebarea 1", 2], ["Întrebarea 2", 2]], "tparts": [["Concluzii", 2], ["Întrebarea 1", 2], ["Întrebarea 2", 2]], "hd": {"tab": "Măsurări", "err": "Erori", "fin": "Rezultat final"}, "tN": "Nr.", "tn": "<i>n</i>", "tl": "<i>l</i>, m", "tt": "<i>t</i>, s", "tT": "<i>T</i>, s", "tdT": "Δ<i>T</i>, s", "teT": "<i>ε</i><sub>T</sub>, %", "tnu": "<i>ν</i>, Hz", "tdnu": "Δ<i>ν</i>, Hz", "tenu": "<i>ε</i><sub>ν</sub>, %", "tMed": "Valori medii", "finT": "<i>T</i><sub>med</sub>, s", "findT": "Δ<i>T</i><sub>med</sub>, s", "fineT": "<i>ε</i><sub>T med</sub>, %", "finnu": "<i>ν</i><sub>med</sub>, Hz", "findnu": "Δ<i>ν</i><sub>med</sub>, Hz", "finenu": "<i>ε</i><sub>ν med</sub>, %", "fc": [["Pendulul", "Lungimea – până la centrul bilei"], ["O oscilație completă", "Bila revine în aceeași poziție, mișcându-se în același sens"]], "retL": ["Unghiul de abatere trebuie să fie mic (cel mult 10°).", "O oscilație completă: dus și întors.", "Cu cât numărăm mai multe oscilații, cu atât eroarea relativă este mai mică.", "T se măsoară în secunde, ν – în herți (1 Hz = 1/s)."], "ctlH": "Experimentul", "angL": "Unghiul de abatere", "relB": "↗ Abate și lasă bila", "stopB": "■ Oprește pendulul", "swH": "Cronometrul", "swS": "▶ Start / ⏸ Stop", "swR": "↺ 0", "cntL": "Oscilații numărate de la pornirea cronometrului", "lupa": "Lupă: rigla la centrul bilei", "simHint": "Măsurați lungimea pendulului pe riglă (până la centrul bilei). Lăsați bila să oscileze, porniți cronometrul când bila trece printr-o poziție extremă și opriți-l după n oscilații complete. Tasta Spațiu pornește/oprește cronometrul.", "needL": "Cronometrați cel puțin trei serii de oscilații (cronometrul trebuie oprit de trei ori).", "measH": "1. Tabelul măsurărilor și determinărilor", "measP": "Trei serii cu numere diferite de oscilații (10–30): n, l, t, apoi T = t/n, ν = 1/T, erorile și valorile medii.", "finH": "2. Rezultatul final", "finP": "T = (T<sub>med</sub> ± ΔT<sub>med</sub>) s, ε<sub>T med</sub>; ν = (ν<sub>med</sub> ± Δν<sub>med</sub>) Hz, ε<sub>ν med</sub>.", "conclH": "3. Concluzii", "conclP": "Ce valori au perioada și frecvența pendulului? Coincide T măsurat cu cel calculat după formula (1)?", "qH": "4. Întrebări și exerciții", "q": ["Cum influențează numărul oscilațiilor asupra preciziei determinării perioadei (frecvenței) oscilațiilor?", "De ce corpul suspendat trebuie să fie mic?"], "hMeas": "Cronometrul afișează sutimi de secundă, dar eroarea de reacție este de circa 0,2 s. T – cu 3 zecimale, ν – cu 3 zecimale, ε – cu o zecimală.", "hConcl": "Folosiți termenii: perioadă, frecvență, număr de oscilații, eroare.", "it": {"n": "Numărul de oscilații n", "l": "Lungimea l", "t": "Durata t", "T": "Perioada T", "nu": "Frecvența ν", "Tm": "T<sub>med</sub>", "num": "ν<sub>med</sub>", "dT": "ΔT", "dnu": "Δν", "eT": "ε<sub>T</sub>", "enu": "ε<sub>ν</sub>", "fT": "T = T<sub>med</sub> ± ΔT<sub>med</sub>", "feT": "ε<sub>T med</sub>", "fnu": "ν = ν<sub>med</sub> ± Δν<sub>med</sub>", "fenu": "ε<sub>ν med</sub>", "row": "seria"}, "keyNote": "Durata t depinde de n ales de elev; la verificare se acceptă t = n·T ± (0,35 s + 1 %).", "kh": {"l": "l, m", "T": "T, s", "nu": "ν, Hz", "ex": "t pentru n = 10 / 20 / 30, s"}, "dL": "Lungimea firului", "dA": "Unghiul de abatere", "dIdeas": "Idei: arătați că perioada nu depinde de masa bilei și (pentru unghiuri mici) de amplitudine, dar crește cu lungimea; T ~ √l.", "pdfTitle": "Lucrarea de laborator nr. 4", "pdfSub": "Determinarea perioadei și frecvenței oscilațiilor unui pendul gravitațional", "xs": [["A. Calculați", "<table><tr><td>n = 20; t = 30 s; T = ______ s</td><td>T = 0,5 s; ν = ______ Hz</td><td>ν = 4 Hz; T = ______ s</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. Un pendul efectuează 30 de oscilații în 45 s. Aflați perioada și frecvența oscilațiilor.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Ce lungime are un pendul cu perioada 2 s? (g = 9,8 N/kg)</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["C. Gândește", "<p class=\"q\">1. Cum se schimbă perioada dacă lungimea pendulului crește de 4 ori?</p><div class=\"ln\"></div><p class=\"q\">2. Depinde perioada pendulului de masa bilei?</p><div class=\"ln\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. Frecvența se măsoară în secunde. ____ &nbsp; 2. T = 1/ν. ____ &nbsp; 3. Pendulul mai lung oscilează mai repede. ____</p>"]]}, "ru": {"doc": "Период и частота колебаний маятника · 7 класс", "tileS": "МАЯТНИК", "crumb": "<a href=\"../index.html\">Главная</a> › Гимназия › 7 класс › Механические колебания и волны", "h1": "Лабораторная работа № 4. <span class=\"gtext\">Период и частота</span> колебаний математического маятника", "chips": ["7 класс", "Действующий куррикулум: 8 кл., ЛР № 1", "50 вариантов", "Баллы: 33"], "scop": "Изучение математического маятника и определение периода и частоты его колебаний.", "mat": "Небольшое тяжёлое тело (шарик), нить, линейка, штатив, секундомер.", "teor": ["Математический маятник — тело, подвешенное на нити, которое колеблется под действием силы тяжести. Период его колебаний (при малых углах):", "С другой стороны, период можно найти, разделив время колебаний <i>t</i> на их число <i>n</i>; частота — величина, обратная периоду:", "Погрешности: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>ср</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; так же для частоты."], "teorS": "Период: <i>T</i> = <i>t</i>/<i>n</i> (2); частота: <i>ν</i> = 1/<i>T</i> (3); теоретически <i>T</i> = 2π√(<i>l</i>/<i>g</i>) (1). Погрешности: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>ср</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; так же для <i>ν</i>.", "mers": ["Закрепите один конец нити в штативе и подвесьте к другому концу тело.", "Измерьте длину маятника — от точки подвеса до центра тела.", "Отклоните тело от положения равновесия (на малый угол) и отпустите.", "Измерьте время 10–30 полных колебаний и запишите данные в таблицу.", "Повторите измерение ещё два раза с другим числом колебаний.", "Заполните таблицу, запишите примеры вычислений и сформулируйте выводы."], "barem": [["Измерения и таблица (n, l, t, T, ν, средние)", 15], ["Примеры вычислений (погрешности)", 8], ["Окончательный результат", 4], ["Выводы", 2], ["Вопрос 1", 2], ["Вопрос 2", 2]], "tparts": [["Выводы", 2], ["Вопрос 1", 2], ["Вопрос 2", 2]], "hd": {"tab": "Измерения", "err": "Погрешности", "fin": "Результат"}, "tN": "№", "tn": "<i>n</i>", "tl": "<i>l</i>, м", "tt": "<i>t</i>, с", "tT": "<i>T</i>, с", "tdT": "Δ<i>T</i>, с", "teT": "<i>ε</i><sub>T</sub>, %", "tnu": "<i>ν</i>, Гц", "tdnu": "Δ<i>ν</i>, Гц", "tenu": "<i>ε</i><sub>ν</sub>, %", "tMed": "Средние значения", "finT": "<i>T</i><sub>ср</sub>, с", "findT": "Δ<i>T</i><sub>ср</sub>, с", "fineT": "<i>ε</i><sub>T ср</sub>, %", "finnu": "<i>ν</i><sub>ср</sub>, Гц", "findnu": "Δ<i>ν</i><sub>ср</sub>, Гц", "finenu": "<i>ε</i><sub>ν ср</sub>, %", "fc": [["Маятник", "Длина — до центра шарика"], ["Полное колебание", "Шарик возвращается в то же положение, двигаясь в ту же сторону"]], "retL": ["Угол отклонения должен быть малым (не более 10°).", "Полное колебание: туда и обратно.", "Чем больше колебаний считаем, тем меньше относительная погрешность.", "T измеряется в секундах, ν — в герцах (1 Гц = 1/с)."], "ctlH": "Опыт", "angL": "Угол отклонения", "relB": "↗ Отклонить и отпустить", "stopB": "■ Остановить маятник", "swH": "Секундомер", "swS": "▶ Старт / ⏸ Стоп", "swR": "↺ 0", "cntL": "Колебаний с момента запуска секундомера", "lupa": "Лупа: линейка у центра шарика", "simHint": "Измерьте длину маятника по линейке (до центра шарика). Отпустите шарик, запустите секундомер, когда шарик проходит крайнее положение, и остановите его после n полных колебаний. Клавиша «Пробел» запускает/останавливает секундомер.", "needL": "Измерьте время не менее трёх серий колебаний (секундомер нужно остановить три раза).", "measH": "1. Таблица измерений и вычислений", "measP": "Три серии с разным числом колебаний (10–30): n, l, t, затем T = t/n, ν = 1/T, погрешности и средние значения.", "finH": "2. Окончательный результат", "finP": "T = (T<sub>ср</sub> ± ΔT<sub>ср</sub>) с, ε<sub>T ср</sub>; ν = (ν<sub>ср</sub> ± Δν<sub>ср</sub>) Гц, ε<sub>ν ср</sub>.", "conclH": "3. Выводы", "conclP": "Каковы период и частота маятника? Совпадает ли измеренный T с вычисленным по формуле (1)?", "qH": "4. Вопросы и упражнения", "q": ["Как число колебаний влияет на точность определения периода (частоты)?", "Почему подвешенное тело должно быть маленьким?"], "hMeas": "Секундомер показывает сотые доли секунды, но погрешность реакции около 0,2 с. T и ν — с 3 знаками, ε — с одним.", "hConcl": "Используйте термины: период, частота, число колебаний, погрешность.", "it": {"n": "Число колебаний n", "l": "Длина l", "t": "Время t", "T": "Период T", "nu": "Частота ν", "Tm": "T<sub>ср</sub>", "num": "ν<sub>ср</sub>", "dT": "ΔT", "dnu": "Δν", "eT": "ε<sub>T</sub>", "enu": "ε<sub>ν</sub>", "fT": "T = T<sub>ср</sub> ± ΔT<sub>ср</sub>", "feT": "ε<sub>T ср</sub>", "fnu": "ν = ν<sub>ср</sub> ± Δν<sub>ср</sub>", "fenu": "ε<sub>ν ср</sub>", "row": "серия"}, "keyNote": "Время t зависит от n, выбранного учеником; при проверке допускается t = n·T ± (0,35 с + 1 %).", "kh": {"l": "l, м", "T": "T, с", "nu": "ν, Гц", "ex": "t при n = 10 / 20 / 30, с"}, "dL": "Длина нити", "dA": "Угол отклонения", "dIdeas": "Идеи: покажите, что период не зависит от массы шарика и (при малых углах) от амплитуды, но растёт с длиной; T ~ √l.", "pdfTitle": "Лабораторная работа № 4", "pdfSub": "Определение периода и частоты колебаний математического маятника", "xs": [["А. Вычислите", "<table><tr><td>n = 20; t = 30 с; T = ______ с</td><td>T = 0,5 с; ν = ______ Гц</td><td>ν = 4 Гц; T = ______ с</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Маятник совершает 30 колебаний за 45 с. Найдите период и частоту колебаний.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Какова длина маятника с периодом 2 с? (g = 9,8 Н/кг)</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["В. Подумайте", "<p class=\"q\">1. Как изменится период, если длину маятника увеличить в 4 раза?</p><div class=\"ln\"></div><p class=\"q\">2. Зависит ли период маятника от массы шарика?</p><div class=\"ln\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. Частоту измеряют в секундах. ____ &nbsp; 2. T = 1/ν. ____ &nbsp; 3. Длинный маятник колеблется быстрее. ____</p>"]]}, "en": {"doc": "Period and frequency of a pendulum · Grade 7", "tileS": "PENDULUM", "crumb": "<a href=\"../index.html\">Home</a> › Lower secondary › Grade 7 › Oscillations and waves", "h1": "Laboratory work no. 4. <span class=\"gtext\">Period and frequency</span> of a simple pendulum", "chips": ["Grade 7", "Current curriculum: grade 8, lab no. 1", "50 variants", "Score: 33 points"], "scop": "To study the simple pendulum and determine the period and frequency of its oscillations.", "mat": "Small heavy body (bob), string, ruler, stand, stopwatch.", "teor": ["A simple pendulum is a body hanging on a string that swings under the action of gravity. Its period (for small angles) is:", "On the other hand, the period can be found by dividing the time <i>t</i> of the oscillations by their number <i>n</i>; the frequency is the inverse of the period:", "Errors: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>mean</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; the same for the frequency."], "teorS": "Period: <i>T</i> = <i>t</i>/<i>n</i> (2); frequency: <i>ν</i> = 1/<i>T</i> (3); in theory <i>T</i> = 2π√(<i>l</i>/<i>g</i>) (1). Errors: Δ<i>T</i> = |<i>T</i> − <i>T</i><sub>mean</sub>|, <i>ε</i><sub>T</sub> = Δ<i>T</i>/<i>T</i> · 100 %; the same for <i>ν</i>.", "mers": ["Fix one end of the string in the stand and hang the body from the other end.", "Measure the length of the pendulum – from the point of suspension to the centre of the body.", "Pull the body aside (by a small angle) and let it swing.", "Time 10–30 complete oscillations and write the data in the table.", "Repeat the measurement twice more with a different number of oscillations.", "Fill in the table, write the sample calculations and your conclusions."], "barem": [["Measurements and table (n, l, t, T, ν, means)", 15], ["Sample calculations (errors)", 8], ["Final result", 4], ["Conclusions", 2], ["Question 1", 2], ["Question 2", 2]], "tparts": [["Conclusions", 2], ["Question 1", 2], ["Question 2", 2]], "hd": {"tab": "Measurements", "err": "Errors", "fin": "Final result"}, "tN": "No.", "tn": "<i>n</i>", "tl": "<i>l</i>, m", "tt": "<i>t</i>, s", "tT": "<i>T</i>, s", "tdT": "Δ<i>T</i>, s", "teT": "<i>ε</i><sub>T</sub>, %", "tnu": "<i>ν</i>, Hz", "tdnu": "Δ<i>ν</i>, Hz", "tenu": "<i>ε</i><sub>ν</sub>, %", "tMed": "Mean values", "finT": "<i>T</i><sub>mean</sub>, s", "findT": "Δ<i>T</i><sub>mean</sub>, s", "fineT": "<i>ε</i><sub>T mean</sub>, %", "finnu": "<i>ν</i><sub>mean</sub>, Hz", "findnu": "Δ<i>ν</i><sub>mean</sub>, Hz", "finenu": "<i>ε</i><sub>ν mean</sub>, %", "fc": [["The pendulum", "Length – to the centre of the bob"], ["One complete oscillation", "The bob returns to the same position, moving the same way"]], "retL": ["The angle must be small (at most 10°).", "One complete oscillation: there and back.", "The more oscillations we count, the smaller the relative error.", "T is measured in seconds, ν in hertz (1 Hz = 1/s)."], "ctlH": "Experiment", "angL": "Release angle", "relB": "↗ Pull aside and release", "stopB": "■ Stop the pendulum", "swH": "Stopwatch", "swS": "▶ Start / ⏸ Stop", "swR": "↺ 0", "cntL": "Oscillations since the stopwatch started", "lupa": "Magnifier: ruler at the centre of the bob", "simHint": "Measure the length of the pendulum on the ruler (to the centre of the bob). Release the bob, start the stopwatch as the bob passes an extreme position and stop it after n complete oscillations. The Space key starts/stops the stopwatch.", "needL": "Time at least three series of oscillations (stop the stopwatch three times).", "measH": "1. Table of measurements and results", "measP": "Three series with different numbers of oscillations (10–30): n, l, t, then T = t/n, ν = 1/T, the errors and the mean values.", "finH": "2. Final result", "finP": "T = (T<sub>mean</sub> ± ΔT<sub>mean</sub>) s, ε<sub>T mean</sub>; ν = (ν<sub>mean</sub> ± Δν<sub>mean</sub>) Hz, ε<sub>ν mean</sub>.", "conclH": "3. Conclusions", "conclP": "What are the period and frequency of the pendulum? Does the measured T agree with formula (1)?", "qH": "4. Questions and exercises", "q": ["How does the number of oscillations affect the precision of the period (frequency)?", "Why must the hanging body be small?"], "hMeas": "The stopwatch shows hundredths of a second, but the reaction error is about 0.2 s. T and ν to 3 decimals, ε to one.", "hConcl": "Use the terms: period, frequency, number of oscillations, error.", "it": {"n": "Number of oscillations n", "l": "Length l", "t": "Time t", "T": "Period T", "nu": "Frequency ν", "Tm": "T<sub>mean</sub>", "num": "ν<sub>mean</sub>", "dT": "ΔT", "dnu": "Δν", "eT": "ε<sub>T</sub>", "enu": "ε<sub>ν</sub>", "fT": "T = T<sub>mean</sub> ± ΔT<sub>mean</sub>", "feT": "ε<sub>T mean</sub>", "fnu": "ν = ν<sub>mean</sub> ± Δν<sub>mean</sub>", "fenu": "ε<sub>ν mean</sub>", "row": "series"}, "keyNote": "The time t depends on the n chosen by the student; t = n·T ± (0.35 s + 1 %) is accepted.", "kh": {"l": "l, m", "T": "T, s", "nu": "ν, Hz", "ex": "t for n = 10 / 20 / 30, s"}, "dL": "String length", "dA": "Release angle", "dIdeas": "Ideas: show that the period does not depend on the mass of the bob nor (for small angles) on the amplitude, but grows with the length; T ~ √l.", "pdfTitle": "Laboratory work no. 4", "pdfSub": "Determining the period and frequency of a simple pendulum", "xs": [["A. Calculate", "<table><tr><td>n = 20; t = 30 s; T = ______ s</td><td>T = 0.5 s; ν = ______ Hz</td><td>ν = 4 Hz; T = ______ s</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. A pendulum makes 30 oscillations in 45 s. Find the period and the frequency.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. How long is a pendulum with a period of 2 s? (g = 9.8 N/kg)</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["C. Think", "<p class=\"q\">1. How does the period change if the length is made 4 times greater?</p><div class=\"ln\"></div><p class=\"q\">2. Does the period depend on the mass of the bob?</p><div class=\"ln\"></div>"], ["D. True or false?", "<p class=\"q\">1. Frequency is measured in seconds. ____ &nbsp; 2. T = 1/ν. ____ &nbsp; 3. A longer pendulum swings faster. ____</p>"]]}};
+
+</script>
+<script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+/* ===== pendul gravitațional comun: stativ, fir, bilă, riglă verticală, cronometru manual ===== */
+class Pend{
+  /* o:{T, show, onSw}; p:{l (m, până la centrul bilei), g, r (raza bilei, m)} */
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.th=0;this.w=0;this.drag=false;this.cnt=0;this.run=false;this.sw=0;this.swOn=false;this.lastW=0;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=false;this.w=0;this.run=true}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!this.p)return;this.step(dt);if(cv.offsetParent)this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(p){this.p=p;this.th=0;this.w=0;this.run=false;this.cnt=0}
+  release(deg){this.th=deg*Math.PI/180;this.w=0;this.run=true;this.cnt=0}
+  stop(){this.th=0;this.w=0;this.run=false}
+  swToggle(){this.swOn=!this.swOn;if(this.swOn)this.cnt=0;else this.o.onSw&&this.o.onSw(this.sw,this.cnt)}
+  swZero(){if(!this.swOn){this.sw=0;this.cnt=0}}
+  step(dt){if(this.swOn)this.sw+=dt;if(!this.run||this.drag)return;const p=this.p,n=Math.max(1,Math.ceil(dt/.002)),h=dt/n,a=t=>-(p.g/p.l)*Math.sin(t);
+    for(let i=0;i<n;i++){const w0=this.w;this.w+=a(this.th)*h-.004*this.w*h;this.th+=this.w*h;if(w0>0&&this.w<=0&&this.th>0&&this.swOn)this.cnt++}}
+  geo(){const W=this.W,H=this.H,k=Math.min((H-70)/1.08,W/.9),px=W*.45,py=34;return{W,H,k,px,py,yB:H-20,rx:px+(this.p?this.p.r:.015)*k+3}}
+  bob(g){return[g.px+Math.sin(this.th)*this.p.l*g.k,g.py+Math.cos(this.th)*this.p.l*g.k]}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo(),[bx,by]=this.bob(g);if(Math.hypot(x-bx,y-by)<this.p.r*g.k+16){this.drag=true;this.run=false;this.cv.setPointerCapture(e.pointerId);e.preventDefault()}}
+  pm(e){if(!this.drag)return;const [x,y]=this.xy(e),g=this.geo();let t=Math.atan2(x-g.px,y-g.py);const m=(this.o.maxDeg||12)*Math.PI/180;this.th=Math.max(-m,Math.min(m,t));this.w=0}
+  scene(c,g,zoom){const p=this.p,dk=!zoom&&FL.isDark(),k=g.k;
+    const bg=c.createLinearGradient(0,0,0,g.H);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.H*3);
+    c.fillStyle='#94a3b8';c.fillRect(g.W*.1,10,8,g.H);c.fillStyle='#64748b';c.fillRect(g.W*.1,g.py-8,g.px-g.W*.1+30,10);c.fillStyle='#1e293b';c.beginPath();c.arc(g.px,g.py,4,0,7);c.fill();
+    /* rigla verticală: 0 la punctul de suspensie */const rx=g.rx;c.fillStyle='#fde68a';c.fillRect(rx,g.py,26,1.02*k);c.strokeStyle='#92400e';c.lineWidth=zoom?.3:1;c.strokeRect(rx,g.py,26,1.02*k);
+    c.fillStyle='#111';c.strokeStyle='#111';c.font=`700 ${zoom?3:9}px Inter`;for(let mm=0;mm<=1000;mm++){const y=g.py+mm/1000*k;if(!zoom&&mm%5)continue;c.lineWidth=zoom?(mm%10?.12:.25):(mm%100?.5:1);c.beginPath();c.moveTo(rx,y);c.lineTo(rx+(mm%100===0?12:mm%50===0?9:mm%10===0?6:3),y);c.stroke();if(mm%(zoom?10:100)===0&&mm)c.fillText(String(mm/10),rx+(zoom?7:13),y+(zoom?1:3))}
+    /* linie de reper la centrul bilei în repaus (doar în lupă) */
+    const [bx,by]=this.bob(g);c.strokeStyle=dk?'#cbd5e1':'#334155';c.lineWidth=zoom?.3:1.2;c.beginPath();c.moveTo(g.px,g.py);c.lineTo(bx,by);c.stroke();
+    const R=p.r*k,gr=c.createRadialGradient(bx-R*.3,by-R*.3,R*.1,bx,by,R);gr.addColorStop(0,'#fca5a5');gr.addColorStop(1,'#991b1b');c.fillStyle=gr;c.beginPath();c.arc(bx,by,R,0,7);c.fill();
+    c.fillStyle='#111';c.beginPath();c.arc(bx,by,zoom?.5:1.6,0,7);c.fill();if(zoom){c.setLineDash([1.5,1]);c.strokeStyle='#1d4ed8';c.lineWidth=.3;c.beginPath();c.moveTo(bx,by);c.lineTo(g.rx+14,by);c.stroke();c.setLineDash([])}}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    if(!this.o.noLens){const R=Math.min(80,g.W*.16),lx=g.W-R-18,ly=g.H/2,Z=4,fx=g.rx+2,fy=g.py+this.p.l*g.k;
+      c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);const th=this.th;this.th=0;this.scene(c,g,true);this.th=th;c.restore();
+      c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+      c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lb=this.o.T('lupa'),tw=c.measureText(lb).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lb,lx-tw/2,ly+R+29)}
+    if(this.o.show){const T=2*Math.PI*Math.sqrt(this.p.l/this.p.g);c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,330,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`l=${FL.fmt(this.p.l,2)} m  T=2π√(l/g)=${FL.fmt(T,3)} s  ν=${FL.fmt(1/T,3)} Hz`,22,g.H-16)}}
+}
+/* cronometrul manual și seriile cronometrate */
+const PendUI=(S,T,save)=>{const $=s=>document.querySelector(s);let laps=[];
+  const show=()=>{$('#sw').textContent=FL.fmt(S.sw,2);$('#cnt').textContent=S.cnt;$('#oAng').textContent=$('#ang').value+'°'};setInterval(show,50);
+  S.o.onSw=(t,n)=>{if(t>1){laps.push([+t.toFixed(2),n]);save()}};
+  $('#relB').onclick=()=>S.release(+$('#ang').value);$('#stopB').onclick=()=>S.stop();$('#swS').onclick=()=>S.swToggle();$('#swR').onclick=()=>S.swZero();
+  addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement||{}).tagName||'')&&!document.querySelector('#t-virt').classList.contains('hide')){e.preventDefault();S.swToggle()}});
+  $('#ang').addEventListener('input',show);
+  return{stGet:()=>({laps}),stSet(o){laps=o.laps||[]},reset(){laps=[];S.stop();S.swOn=false;S.sw=0;S.cnt=0},need:()=>laps.length>=3?null:T('needL')}};
+
+</script>
+<script>
+{
+/* ===== Clasa a VII-a · LL nr. 4: perioada și frecvența pendulului gravitațional ===== */
+const $=s=>document.querySelector(s);
+let K;const T=k=>K.T(k);
+const fmt=(x,d)=>FL.fmt(x,d),GG=9.81;
+function variant(v,r){return{l:Math.round((.35+r()*.6)*1000)/1000,g:GG,r:.015}}
+const Tt=x=>2*Math.PI*Math.sqrt(x.l/x.g);
+const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const R3=[1,2,3],RC=['n','l','t','T','dT','eT','nu','dnu','enu'],MC=['Tm','dTm','eTm','num','dnum','enum'],FC=['Tf','dTf','eTf','nuf','dnuf','enuf'];
+const DEC={n:0,l:3,t:2,T:3,dT:3,eT:1,nu:3,dnu:3,enu:1,Tm:3,dTm:3,eTm:1,num:3,dnum:3,enum:1,Tf:3,dTf:3,eTf:1,nuf:3,dnuf:3,enuf:1};
+const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),...MC,...FC];
+const mean=a=>(a[0]+a[1]+a[2])/3;
+function score(r,x){const f=r.f,ok={},TT=Tt(x),g=k=>R3.map(i=>f[k+i]);
+  const ns=g('n');ok.n=ns.every(n=>Number.isInteger(n)&&n>=5&&n<=40)&&new Set(ns).size===3;
+  R3.forEach(i=>{const n=f['n'+i],o={};o.l=eq(f['l'+i],x.l,.005);o.t=n>0&&eq(f['t'+i],n*TT,.35+.01*n*TT);const Tq=f['t'+i]/n;o.T=eq(f['T'+i],Tq,.002+.002*Tq);const nq=1/f['T'+i];o.nu=eq(f['nu'+i],nq,.002+.005*nq);
+    o.dT=eq(f['dT'+i],Math.abs(f['T'+i]-f.Tm),.002);o.dnu=eq(f['dnu'+i],Math.abs(f['nu'+i]-f.num),.002);ok[i]=o});
+  ok.Tm=eq(f.Tm,mean(g('T')),.002);ok.num=eq(f.num,mean(g('nu')),.002);
+  ok.eT=eq(f.eT1,f.dT1/f.T1*100,.3);ok.enu=eq(f.enu1,f.dnu1/f.nu1*100,.3);
+  const dTm=mean(g('dT')),dnm=mean(g('dnu'));ok.fT=eq(f.Tf,f.Tm,.002)&&eq(f.dTf,dTm,.002);ok.feT=eq(f.eTf,f.dTf/f.Tf*100,.3);ok.fnu=eq(f.nuf,f.num,.002)&&eq(f.dnuf,dnm,.002);ok.fenu=eq(f.enuf,f.dnuf/f.nuf*100,.3);
+  const s=k=>R3.filter(i=>ok[i][k]).length;
+  return{ok,P:{tab:s('l')+s('t')+s('T')+s('nu')+(ok.Tm?1:0)+(ok.num?1:0)+(ok.n?1:0),err:s('dT')+s('dnu')+(ok.eT?1:0)+(ok.enu?1:0),fin:[ok.fT,ok.feT,ok.fnu,ok.fenu].filter(Boolean).length}}}
+function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1'),TT=Tt(x),g=k=>R3.map(i=>f[k+i]);
+  rows.push([h.tab,I.n,g('n').map(n=>v(n,0)).join(' / '),ok.n,'10–30',ok.n?1:0]);
+  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`,n=f['n'+i];rows.push([h.tab,I.l+rw,v(f['l'+i],3),o.l,v(x.l,3),o.l?1:0],[h.tab,I.t+rw,v(f['t'+i],2),o.t,v(n*TT,2)+' ± '+v(.35+.01*n*TT,2),o.t?1:0],[h.tab,I.T+rw,v(f['T'+i],3),o.T,v(f['t'+i]/n,3),o.T?1:0],[h.tab,I.nu+rw,v(f['nu'+i],3),o.nu,v(1/f['T'+i],3),o.nu?1:0])});
+  rows.push([h.tab,st(I.Tm),v(f.Tm,3),ok.Tm,v(mean(g('T')),3),ok.Tm?1:0],[h.tab,st(I.num),v(f.num,3),ok.num,v(mean(g('nu')),3),ok.num?1:0]);
+  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.err,I.dT+rw,v(f['dT'+i],3),o.dT,v(Math.abs(f['T'+i]-f.Tm),3),o.dT?1:0],[h.err,I.dnu+rw,v(f['dnu'+i],3),o.dnu,v(Math.abs(f['nu'+i]-f.num),3),o.dnu?1:0])});
+  rows.push([h.err,st(I.eT)+', 1',v(f.eT1,1),ok.eT,v(f.dT1/f.T1*100,1),ok.eT?1:0],[h.err,st(I.enu)+', 1',v(f.enu1,1),ok.enu,v(f.dnu1/f.nu1*100,1),ok.enu?1:0]);
+  rows.push([h.fin,st(I.fT),`${v(f.Tf,3)} ± ${v(f.dTf,3)}`,ok.fT,`${v(f.Tm,3)} ± ${v(mean(g('dT')),3)}`,ok.fT?1:0],[h.fin,st(I.feT),v(f.eTf,1),ok.feT,v(f.dTf/f.Tf*100,1),ok.feT?1:0],
+    [h.fin,st(I.fnu),`${v(f.nuf,3)} ± ${v(f.dnuf,3)}`,ok.fnu,`${v(f.num,3)} ± ${v(mean(g('dnu')),3)}`,ok.fnu?1:0],[h.fin,st(I.fenu),v(f.enuf,1),ok.fenu,v(f.dnuf/f.nuf*100,1),ok.fenu?1:0]);return rows}
+const rd=(x,d)=>Math.round(x*10**d)/10**d;
+function sample(x,good){const f={},TT=Tt(x);[10,20,30].forEach((n,j)=>{const i=j+1,t=rd(n*TT+[.12,-.08,.15][j]+(good||i!==2?0:1.2),2),Tq=rd(t/n,3);Object.assign(f,{['n'+i]:n,['l'+i]:x.l,['t'+i]:t,['T'+i]:Tq,['nu'+i]:rd(1/Tq,3)})});
+  f.Tm=rd(mean(R3.map(i=>f['T'+i])),3);f.num=rd(mean(R3.map(i=>f['nu'+i])),3);R3.forEach(i=>{f['dT'+i]=rd(Math.abs(f['T'+i]-f.Tm),3);f['dnu'+i]=rd(Math.abs(f['nu'+i]-f.num),3);f['eT'+i]=rd(f['dT'+i]/f['T'+i]*100,1);f['enu'+i]=rd(f['dnu'+i]/f['nu'+i]*100,1)});
+  f.dTm=rd(mean(R3.map(i=>f['dT'+i])),3);f.dnum=rd(mean(R3.map(i=>f['dnu'+i])),3);f.eTm=rd(f.dTm/f.Tm*100,1);f.enum=rd(f.dnum/f.num*100,1);
+  Object.assign(f,{Tf:f.Tm,dTf:f.dTm,eTf:f.eTm,nuf:f.num,dnuf:f.dnum,enuf:good?f.enum:f.enum+3});return{f}}
+function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',med=ru?'ср':FL.lang==='en'?'mean':'med',s=ru?'с':'s',hz=ru?'Гц':'Hz';
+  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
+  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(2);
+  return[{t:T('tabH'),pts:B[0][1],h:`<table><tr><th>${T('tN')}</th>${['tn','tl','tt','tT','tdT','teT','tnu','tdnu','tenu'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${row(1)}${row(2)}${row(3)}<tr><td colspan="4" style="text-align:right"><b>${T('tMed')}</b></td>${MC.map(k=>`<td>${g(k)}</td>`).join('')}</tr></table>`},
+   {t:T('calcEx'),pts:B[1][1],h:`<p><i>T</i><sub>1</sub> = ${SH.v(g('T1'),60)} ${s}; &nbsp; <i>T</i><sub>${med}</sub> = ${SH.v(g('Tm'),60)} ${s}; &nbsp; Δ<i>T</i><sub>1</sub> = ${SH.v(g('dT1'),60)} ${s}; &nbsp; <i>ε</i><sub>T1</sub> = ${SH.v(g('eT1'),50)} %</p><p><i>ν</i><sub>1</sub> = ${SH.v(g('nu1'),60)} ${hz}; &nbsp; <i>ν</i><sub>${med}</sub> = ${SH.v(g('num'),60)} ${hz}; &nbsp; Δ<i>ν</i><sub>1</sub> = ${SH.v(g('dnu1'),60)} ${hz}; &nbsp; <i>ε</i><sub>ν1</sub> = ${SH.v(g('enu1'),50)} %</p>`},
+   {t:T('final'),pts:B[2][1],h:`<p><i>T</i> = ( ${SH.v(g('Tf'),64)} ± ${SH.v(g('dTf'),60)} ) ${s}, &nbsp; <i>ε</i><sub>T ${med}</sub> = ${SH.v(g('eTf'),50)} %</p><p><i>ν</i> = ( ${SH.v(g('nuf'),64)} ± ${SH.v(g('dnuf'),60)} ) ${hz}, &nbsp; <i>ε</i><sub>ν ${med}</sub> = ${SH.v(g('enuf'),50)} %</p>`},
+   {t:T('concl'),pts:B[3][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[4][1],h:tx('cc1')},{t:`2. ${T('q.1')}`,pts:B[5][1],h:tx('cc2')}]}
+let S,D=null,F1,ui;
+K=KIT({LAB:'VII4',salt:'fl-vii4-',seed:7400,repP:'R74',skey:'fizlab-ll74',file:'LL4_pendulul_cl7',clsPh:'7 B',
+  TX:TX74,variant,total:33,NOTA_LO:[[0,1],[1,2],[4,3],[6,4],[9,5],[15,6],[20,7],[25,8],[30,9],[32,10]],
+  fields:IDS.map(id=>({id,d:DEC[id.replace(/\d$/,'')]})),texts:['cc0','cc1','cc2'],
+  cats:[['tab','hd.tab',15],['err','hd.err',8],['fin','hd.fin',4]],
+  phet:['pendulum-lab','Pendulum Lab'],uconv:h=>h.replace(/(?<=[\d>]\s?)Hz\b/g,'Гц').replace(/(?<=[\d>]\s?)s\b/g,'с').replace(/(?<=[\d>]\s?)m\b/g,'м'),
+  score,detRows,sample,sheet,need:()=>ui.need(),
+  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.l,h.T,h.nu,h.ex]},
+  keyRow:x=>{const TT=Tt(x);return[x.v,x.code,fmt(x.l,3),fmt(TT,3),fmt(1/TT,3),[10,20,30].map(n=>fmt(n*TT,2)).join(' / ')]},
+  setVar(V,keep){S.set(V);if(!keep)ui.reset()},stGet:()=>ui.stGet(),stSet:o=>ui.stSet(o),
+  applyTx(){demoOut()},
+  initDemo(){if(D)return;D=new Pend($('#cvD'),{T,show:true,maxDeg:40});D.set({l:.6,g:GG,r:.015});['dL','dA'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dRel').onclick=()=>{demoSet();D.release(+$('#dA').value)};demoSet()}});
+function demoSet(){if(!D)return;D.p.l=+$('#dL').value/100;demoOut()}
+function demoOut(){if(!$('#oL'))return;$('#oL').textContent=FL.fmt(+$('#dL').value/100,2)+(FL.lang==='ru'?' м':' m');$('#oA').textContent=$('#dA').value+'°'}
+S=new Pend($('#cvL'),{T});ui=PendUI(S,T,()=>K.save());
+F1=new Pend($('#cvF1'),{T,noUI:true,noLens:true});F1.set({l:.5,g:GG,r:.02});F1.release(9);
+window.FL74={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
+K.start();
+}
+
+</script>
+</body>
+</html>
