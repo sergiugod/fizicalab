@@ -72,8 +72,8 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=FL.esc;
 const fmtD=t=>t?new Date(t).toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang):'';
 let TS=[],CS=[],stCount=null;
-$('#aG').onclick=async()=>{if(FLC.mode==='local'){$('#aDemo').classList.remove('hide');return}try{await FLC.google();go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')}};
-$('#aGo').onclick=async()=>{try{await FLC.google($('#aEmail').value,'');go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')}};
+$('#aG').onclick=async()=>{if(FLC.mode==='local'){$('#aDemo').classList.remove('hide');return}try{await FLC.google();go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')+' ['+(e.code||e.message)+']'}};
+$('#aGo').onclick=async()=>{try{await FLC.google($('#aEmail').value,'');go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')+' ['+(e.code||e.message)+']'}};
 $('#aOut').onclick=async()=>{await FLC.logout();try{localStorage.removeItem('fl-acc-t')}catch(e){}go()};
 $('#aLoadSt').onclick=async()=>{stCount={};for(const c of CS)stCount[c.id]=(await FLC.B.students(c.id)).length;draw()};
 $('#aCsv').onclick=()=>{const H=T('adm.h');const rows=[H.slice(0,6)];TS.forEach(t=>rows.push([t.name,t.email,t.school,T('adm.st.'+t.status),fmtD(t.created),CS.filter(c=>c.teacher===t.uid).length]));
