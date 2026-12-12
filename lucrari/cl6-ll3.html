@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Viteza medie · Clasa a VI-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+</style>
+<style>
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+</style>
+<style>
+.mchoose{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:14px}
+.mchoose button{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:20px;padding:16px;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;color:var(--ink)}
+.mchoose button:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--blue)}
+.mchoose canvas{width:120px;height:90px;border-radius:12px;background:#dcebea}
+.mchoose b{display:block;font-size:18px;margin-bottom:4px}.mchoose small{color:var(--mut);font-weight:600}
+.mchip{display:inline-flex;gap:6px;align-items:center;border-radius:999px;padding:4px 12px;background:var(--teal);color:#fff;font-weight:800;font-size:13px;margin:6px 0}
+.fmode{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 14px;width:max-content;max-width:100%;flex-wrap:wrap}
+.fmode button{border:0;background:none;border-radius:9px;padding:7px 12px;font-weight:800;font-size:13.5px;color:var(--mut);cursor:pointer}.fmode button[aria-pressed=true]{background:var(--navy);color:#fff}
+:root[data-theme=dark] .fmode button[aria-pressed=true]{background:var(--blue)}
+</style>
+<style>
+.swc{display:grid;gap:10px}
+.swd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swl{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swl div{border-radius:12px;padding:8px 10px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.swl b{display:block;font:800 20px 'JetBrains Mono',monospace;color:var(--ink)}
+.swb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.swb .btn{min-height:46px;padding:0 6px}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:12.5px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.trt input{width:100%;min-width:56px;text-align:center}
+.swrules{margin:0;padding-left:20px;font-size:14px;line-height:1.5}.swrules li{margin:4px 0}
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>3</strong><em data-tx="tileS">VITEZA</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <!-- ================= FIȘA ================= -->
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p>
+      <div class="formula"><div data-tex="𝓋_{\text{m}} = \dfrac{d_{\text{t}}}{t_{\text{t}}}"></div><div data-tex="1\ \dfrac{\text{m}}{\text{s}} = 3{,}6\ \dfrac{\text{km}}{\text{h}}" data-tex-ru="1\ \dfrac{\text{м}}{\text{с}} = 3{,}6\ \dfrac{\text{км}}{\text{ч}}"></div></div>
+      <p data-tx="teor.1"></p><p data-tx="teor.2"></p>
+      <div class="formula"><div data-tex="𝓋_1 = \dfrac{d_1}{t_1}"></div><div data-tex="𝓋_2 = \dfrac{d_2}{t_2}"></div><div data-tex="d_{\text{t}} = d_1 + d_2"></div></div>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="glass card">
+        <h3 data-tx="trH"></h3>
+        <div class="scroll"><table class="t" id="trTpl"></table></div>
+        <h3 style="margin-top:14px" data-tx="tabH"></h3>
+        <div class="scroll"><table class="t" id="tabTpl"></table></div>
+      </div>
+      <div class="glass card">
+        <h3 data-tx="baremH"></h3>
+        <div class="scroll"><table class="t barem" id="baremT"></table></div>
+        <div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div>
+      </div>
+      <div class="glass card">
+        <h3 data-tx="realH"></h3>
+        <p class="th" style="margin:0 0 12px" data-tx="realP"></p>
+        <button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span>
+      </div>
+      <div class="glass card">
+        <h3 data-tx="onlH"></h3>
+        <a class="simlink big" id="phet" target="_blank" rel="noopener">▶ Forces and Motion: Basics (PhET) ↗</a>
+        <p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">d</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx" style="position:relative;height:230px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">t</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><ol class="swrules th" id="swRulesL"></ol></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="fc.2.0"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <!-- ================= LABORATOR VIRTUAL ================= -->
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim" id="simT"><canvas id="cvT" aria-label="Jgheab gradat cu bilă"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card swc">
+          <h3 style="margin:0" data-tx="swH"></h3>
+          <div class="swm" id="swMode"><button data-m="man" aria-pressed="true" data-tx="swMan"></button><button data-m="auto" aria-pressed="false" data-tx="swAuto"></button></div>
+          <div class="swd" id="swD">0,00</div>
+          <div class="swl"><div><span data-tx="swLap"></span><b id="swL1">–</b></div><div><span data-tx="swTot"></span><b id="swL2">–</b></div></div>
+          <div class="figbar" style="margin:0"><button class="btn primary" id="launch" data-tx="launch"></button><button class="btn alt" id="back" data-tx="back"></button><span class="pmsg" id="trN"></span></div>
+          <div class="swb" id="swBtns"><button class="btn cool" id="swStart" data-tx="start"></button><button class="btn warm" id="swLap" data-tx="lap"></button><button class="btn alt" id="swStop" data-tx="stop"></button></div>
+          <p class="note2" id="swHint" style="margin:0"></p>
+        </div>
+        <div class="glass card">
+          <h3 data-tx="idH"></h3>
+          <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="6 B"></label></div>
+          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div>
+          <div class="code" id="vCode" style="margin-top:4px">VI3-…</div>
+          <p class="note2" data-tx="codeHint"></p>
+          <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary>
+            <div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="VI3-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div>
+          </details>
+          <div class="acctag" id="accTag"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws">
+      <div class="glass card">
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="mrow"><label><span data-tx="dv"></span><input id="dv" inputmode="decimal"></label><label><span>d₁, <span data-u="m">m</span></span><input id="d1" inputmode="decimal"></label><label><span>d₂, <span data-u="m">m</span></span><input id="d2" inputmode="decimal"></label></div>
+        <div class="scroll" style="margin-top:10px"><table class="t trt" id="trV"></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card">
+        <div class="sech"><span class="num">2</span><h3 data-tx="calcH"></h3></div>
+        <div id="calcBox"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hCalc"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">3</span><h3 data-tx="tabFill"></h3></div><p class="hint" data-tx="tabP"></p>
+        <div class="scroll"><table class="t tt" id="tabV"></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hTab"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <div id="conclL" class="cgrid"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--purple)">5</span><h3 data-tx="quizH"></h3></div><p class="hint" data-tx="quizP"></p>
+        <div class="qz" id="quiz"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hQuiz"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">6</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
+        <div id="exL" class="exgrid"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--green)">7</span><h3 data-tx="finH"></h3></div>
+        <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+        <ul class="fb" id="fb"></ul>
+        <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" data-tx="conclNote"></p></div>
+        <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+        <p class="note2" data-tx="finNote"></p>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ================= REGIM PROFESOR ================= -->
+  <div class="band tab hide" id="t-prof"><div class="wrap">
+    <div id="gate" class="glass card gate">
+      <h3 data-tx="gateH"></h3>
+      <p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+      <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div>
+      <div id="pwMsg" class="th" style="color:var(--bad)"></div>
+    </div>
+    <div id="profIn" class="hide">
+      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div>
+      <div id="p-demo" class="pgrid">
+        <div class="sim" id="simD"><canvas id="cvD"></canvas></div>
+        <div style="display:grid;gap:16px;align-content:start">
+          <div class="glass card ctl">
+            <label class="pr"><span><span data-tx="dH"></span> <output id="oH"></output></span><input type="range" id="dH" min="4" max="20" value="9"></label>
+            <label class="pr"><span><span data-tx="dD1"></span> <output id="oD1"></output></span><input type="range" id="dD1" min="30" max="90" value="60"></label>
+            <label class="pr"><span><span data-tx="dD2"></span> <output id="oD2"></output></span><input type="range" id="dD2" min="40" max="130" value="90"></label>
+            <div class="figbar" style="margin:0"><button class="btn primary" id="dGo" data-tx="launch"></button><button class="btn alt" id="dBack" data-tx="back"></button></div>
+            <div class="swl"><div><span data-tx="swLap"></span><b id="dL1">–</b></div><div><span data-tx="swTot"></span><b id="dL2">–</b></div></div>
+          </div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+        </div>
+      </div>
+      <div id="p-dist" class="hide">
+        <div class="glass card">
+          <h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p>
+          <textarea id="distIn" rows="6"></textarea>
+          <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div>
+        </div>
+        <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div>
+      </div>
+      <div id="p-key" class="hide">
+        <div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+        <div class="keyt glass"><table class="t" id="keyT"></table></div>
+      </div>
+      <div id="p-ver" class="hide">
+        <div class="glass card">
+          <h3 data-tx="verH"></h3>
+          <p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p>
+          <textarea id="verIn" rows="5"></textarea>
+          <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div>
+        </div>
+        <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div>
+        <div id="detBox" class="glass card hide" style="margin-top:14px"></div>
+      </div>
+    </div>
+  </div></div>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script>
+/* ===== textele lucrării VI-3 (viteza medie) în trei limbi ===== */
+const TX={
+ro:{
+ doc:'Viteza medie · Clasa a VI-a',tileT:'LUCRAREA',tileS:'VITEZA',
+ crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a VI-a › Fenomene mecanice',
+ h1:'Lucrarea de laborator nr. 3. <span class="gtext">Determinarea vitezei medii</span> a unui corp',
+ chips:['Clasa a VI-a','Bilă pe jgheab: 2 porțiuni','50 de variante','Barem: 34 de puncte'],
+ tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
+ scopH:'Scopul lucrării',scop:'Să se determine viteza medie a unei bile pe fiecare porțiune a drumului și pe tot drumul și să se compare viteza medie pe tot drumul cu media aritmetică a vitezelor pe porțiuni.',
+ matH:'Materiale',mat:'Jgheab gradat (o porțiune înclinată și una orizontală), suport, bilă, ruletă sau riglă de 1 m, cronometru (manual sau cu porți optice).',
+ teorH:'Note teoretice',
+ teor:['<b>Viteza medie</b> este mărimea fizică egală cu raportul dintre distanța totală parcursă de corp și durata totală a mișcării.',
+  'Unitatea vitezei în SI este m/s. Se folosește și km/h: <b>1 m/s = 3,6 km/h</b>, iar 1 km/h = 1/3,6 m/s.',
+  'Pe jgheabul înclinat viteza bilei crește, iar pe porțiunea orizontală bila se mișcă aproape uniform. De aceea viteza medie pe tot drumul nu este, în general, egală cu media aritmetică a vitezelor pe porțiuni.'],
+ mersH:'Modul de lucru',
+ mers:['Determinați valoarea diviziunii scalei jgheabului.','Măsurați distanța d₁ (porțiunea înclinată) și d₂ (porțiunea orizontală).','Lansați bila de pe linia 0 și măsurați durata t₁ pe porțiunea înclinată și durata t<sub>t</sub> a întregii mișcări. Repetați de 3 ori.','Calculați valorile medii ale duratelor și durata t₂ = t<sub>t</sub> − t₁.','Calculați vitezele medii 𝓋₁ = d₁/t₁, 𝓋₂ = d₂/t₂ și 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>; exprimați 𝓋<sub>m</sub> în km/h.','Comparați 𝓋<sub>m</sub> cu media aritmetică (𝓋₁ + 𝓋₂)/2.'],
+ tabH:'Tabelul măsurărilor și determinărilor',nr:'Nr.',por:'Porțiunea',porN:['1 (înclinată)','2 (orizontală)','Tot drumul'],
+ trH:'Tabelul duratelor',tr:'Încercarea',mean:'Media',
+ baremH:'Baremul (34 de puncte)',
+ barem:[['Măsurările: valoarea diviziunii, d₁, d₂, cele 3 încercări',6],['Exemplele de calcul',6],['Transformarea în km/h și compararea vitezelor',2],['Tabelul măsurărilor și determinărilor',2],['Concluziile (5 × 1 p)',5],['Întrebările teoretice (5 × 1 p)',5],['Exercițiile de verificare (4 × 2 p)',8]],
+ nota:'Nota',puncte:'Puncte',total:'Total',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar: măsurări, calcule, tabele, concluzii, întrebări, exerciții și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași lucrare online',onlP:'Simulare a Universității Colorado: forța și mișcarea, viteza unui corp. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',
+ swH:'Cronometrul',swMan:'Manual',swAuto:'Automat (porți optice)',
+ launch:'▶ Lansează bila',back:'↺ Readu bila',start:'Start',lap:'Tur',stop:'Stop',
+ swLap:'t₁ (tur)',swTot:'t<sub>t</sub> (total)',
+ hMan:'Lansați bila, apoi porniți cronometrul (Start). Când bila trece de capătul porțiunii înclinate apăsați „Tur”, iar când se oprește la capăt apăsați „Stop”. Puteți folosi și tasta Spațiu.',
+ hAuto:'La lansare cronometrul pornește singur; poarta optică de la capătul porțiunii înclinate înregistrează t₁, iar cea de la capăt oprește cronometrul.',
+ simHint:'Citiți distanțele pe scala jgheabului (lupele arată capetele porțiunilor). Fiecare lansare este o încercare: scrieți t₁ și t<sub>t</sub> în tabel.',
+ lupa1:'Lupă: capătul porțiunii 1',lupa2:'Lupă: capătul porțiunii 2',trialN:n=>`Lansări: ${n}`,
+ measH:'1. Măsurările (scrieți pe pagină)',measP:'Scrieți distanțele citite pe scală și duratele din cele 3 încercări.',
+ dv:'Valoarea diviziunii scalei, m',
+ calcH:'2. Exemple de calcul',
+ calc:['Durata medie pe porțiunea 1','Durata medie a întregii mișcări','Durata pe porțiunea 2','Viteza medie pe porțiunea 1','Viteza medie pe porțiunea 2','Viteza medie pe tot drumul','Viteza medie în km/h','Media aritmetică a vitezelor pe porțiuni'],
+ tabFill:'3. Tabelul măsurărilor și determinărilor',tabP:'Treceți în tabel distanțele, duratele medii și vitezele.',
+ conclH:'4. Concluzii',conclP:'Răspundeți pe rând la cele 5 întrebări; împreună formează concluzia lucrării.',
+ concl:['Ce mărime fizică ați determinat? Ce ați măsurat și cu ce instrumente?','De ce ați repetat de 3 ori măsurarea duratei?','Pe care porțiune bila s-a mișcat mai repede? Cum ați stabilit aceasta?','Este viteza medie pe tot drumul egală cu media aritmetică a vitezelor pe porțiuni? Explicați.','Ce viteză medie ați obținut în m/s și în km/h? Comparați-o cu viteza unui om care merge pe jos (≈ 1,4 m/s).'],
+ quizH:'5. Întrebări teoretice',quizP:'Alegeți un singur răspuns la fiecare întrebare.',
+ exH:'6. Exerciții de verificare',exP:'Rezolvați și scrieți doar rezultatul numeric.',
+ ex:[(d,t)=>`Un cărucior parcurge ${d} m în ${t} s. Care este viteza lui medie în m/s?`,(x)=>`Un autobuz merge cu viteza de ${x} km/h. Cât este această viteză în m/s?`,(v,t)=>`Un biciclist merge cu viteza medie de ${v} m/s timp de ${t} s. Ce distanță parcurge, în metri?`,(a,b,c,d)=>`Un elev parcurge ${a} m în ${b} s, apoi încă ${c} m în ${d} s. Care este viteza lui medie pe tot drumul, în m/s?`],
+ exU:['m/s','m/s','m','m/s'],answer:'Răspuns',
+ finH:'7. Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',needRun:'Faceți mai întâi cel puțin 3 lansări ale bilei.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
+ firstRec:(a,n)=>`Primul rezultat a fost înregistrat: <b>${a} din 29 p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{meas:['Valoarea diviziunii scalei','Distanța d₁','Distanța d₂','Încercarea 1: t₁ și t<sub>t</sub>','Încercarea 2: t₁ și t<sub>t</sub>','Încercarea 3: t₁ și t<sub>t</sub>'],tr:['Transformarea în km/h','Media aritmetică a vitezelor'],tab:['Porțiunile 1 și 2','Tot drumul'],q:'Întrebarea',e:'Exercițiul',item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},
+ hintL:'Indicație',hMeas:'Valoarea diviziunii: 1 cm = 0,01 m. Distanțele se scriu în metri, cu două zecimale (62 cm = 0,62 m). Duratele se scriu în secunde, cu două zecimale, așa cum arată cronometrul.',
+ hCalc:'Media: adunați cele 3 valori și împărțiți la 3. Rotunjiți duratele și vitezele la două zecimale. 1 m/s = 3,6 km/h.',hTab:'Pe tot drumul: d<sub>t</sub> = d₁ + d₂, iar durata este t<sub>t</sub> (nu suma vitezelor!).',
+ hConcl:'Răspundeți în propoziții complete, folosind termenii: distanță, durată, viteză medie, cronometru, ruletă.',hQuiz:'La fiecare întrebare este un singur răspuns corect.',hEx:'Scrieți doar numărul, cu virgulă zecimală; unitatea de măsură este dată.',
+ fc:[['Distanța','Se citește pe scala jgheabului'],['Cronometrul','Start · Tur · Stop'],['Rețineți','']],
+ swRules:['<b>Start</b> – pornește cronometrul în momentul lansării bilei.','<b>Tur</b> – înregistrează timpul t₁ când bila trece de capătul porțiunii înclinate; cronometrul merge mai departe.','<b>Stop</b> – oprește cronometrul când bila ajunge la capăt: se citește t<sub>t</sub>.','Duratele se citesc cu două zecimale. Fiecare măsurare se repetă de 3 ori și se calculează media.'],
+ ret:['Bila se lansează mereu de pe linia 0, fără a fi împinsă.','Distanța se citește pe scală, privind perpendicular, cu precizie de 1 cm.','1 m/s = 3,6 km/h; 1 km/h = 1/3,6 m/s.','Viteza medie pe tot drumul: 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>, nu media vitezelor pe porțiuni.'],
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ dH:'Înălțimea suportului',dD1:'Lungimea porțiunii 1',dD2:'Lungimea porțiunii 2',dShow:'Arată valorile pe scenă',dIdeas:'Idei: ridicați suportul și comparați vitezele; arătați că viteza medie pe tot drumul diferă de media vitezelor; comparați cronometrul manual cu porțile optice.',
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Punctele pentru concluzii (din 5) le acordați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',d12:'d₁ / d₂, m',t1:'t₁, s',tt:'t<sub>t</sub>, s',v1:'𝓋₁, m/s',v2:'𝓋₂, m/s',vm:'𝓋<sub>m</sub>, m/s',vk:'𝓋<sub>m</sub>, km/h',quiz:'Răspunsuri teoretice',ex:'Exerciții',student:'Elev',meas:'Măsurări /6',calc:'Calcule /6',tr:'km/h și comparare /2',tab:'Tabel /2',q:'Întrebări /5',e:'Exerciții /8',auto:'Automat /29',first:'Prima verificare /29',tries:'Verificări',det:'Detalii',concl:'Concluzii /5',total:'Total /34'},
+ invalid:'Cod invalid sau modificat',
+ pdfTitle:'Lucrarea de laborator nr. 3',pdfSub:'Determinarea vitezei medii a unui corp',pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',xA:'A. Completați tabelul',xAp:'Calculați viteza medie în m/s și în km/h.',xB:'B. Transformați',xC:'C. Probleme',xD:'D. Gândește',
+ xCp:['Un tren parcurge 120 km în 2 h. Care este viteza lui medie în km/h și în m/s?','Un melc se târăște cu viteza de 1,5 mm/s. Ce distanță parcurge în 1 min?','Un elev merge la școală 600 m cu viteza de 1,5 m/s. Cât timp îi trebuie?','Un automobil merge 30 min cu 60 km/h, apoi 30 min cu 90 km/h. Care este viteza lui medie pe tot drumul?'],
+ xDp:['De ce viteza medie pe tot drumul nu este egală, de obicei, cu media aritmetică a vitezelor?','Ce instrument măsoară timpul mai precis: cronometrul manual sau poarta optică? De ce?','Cum s-ar schimba durata t₁ dacă suportul jgheabului ar fi mai înalt?'],
+ quiz:[['Ce este viteza medie?',['Raportul dintre distanța totală și durata totală a mișcării','Media aritmetică a vitezelor','Distanța parcursă într-o oră','Viteza de la sfârșitul mișcării'],0],
+  ['Care este unitatea vitezei în SI?',['m/s','km/h','cm/s','m'],0],
+  ['Cât este 1 m/s în km/h?',['3,6 km/h','36 km/h','1 km/h','0,36 km/h'],0],
+  ['Cât este 36 km/h în m/s?',['10 m/s','36 m/s','3,6 m/s','100 m/s'],0],
+  ['Cu ce instrument se măsoară durata mișcării?',['Cu cronometrul','Cu ruleta','Cu balanța','Cu termometrul'],0],
+  ['De ce se repetă de mai multe ori măsurarea duratei?',['Ca să se micșoreze influența erorilor întâmplătoare','Ca bila să se miște mai repede','Ca distanța să fie mai mare','Nu are niciun rost'],0],
+  ['Cum se mișcă bila pe jgheabul înclinat?',['Din ce în ce mai repede','Cu viteză constantă','Din ce în ce mai încet','Stă pe loc'],0],
+  ['Cum se calculează viteza medie pe tot drumul?',['𝓋ₘ = dₜ/tₜ','𝓋ₘ = (𝓋₁ + 𝓋₂)/2','𝓋ₘ = d₁·t₁','𝓋ₘ = dₜ·tₜ'],0],
+  ['Mișcarea uniformă este mișcarea în care…',['viteza rămâne constantă','viteza crește','corpul stă pe loc','corpul se mișcă pe un cerc'],0],
+  ['Un corp parcurge 100 m în 20 s. Care este viteza lui medie?',['5 m/s','2000 m/s','0,2 m/s','120 m/s'],0]]},
+ru:{
+ doc:'Средняя скорость · 6 класс',tileT:'РАБОТА',tileS:'СКОРОСТЬ',
+ crumb:'<a href="../index.html">Главная</a> › Гимназия › 6 класс › Механические явления',
+ h1:'Лабораторная работа № 3. <span class="gtext">Определение средней скорости</span> тела',
+ chips:['6 класс','Шарик на желобе: 2 участка','50 вариантов','Баллы: 34'],
+ tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
+ scopH:'Цель работы',scop:'Определить среднюю скорость шарика на каждом участке пути и на всём пути и сравнить среднюю скорость на всём пути со средним арифметическим скоростей на участках.',
+ matH:'Оборудование',mat:'Желоб со шкалой (наклонный и горизонтальный участки), подставка, шарик, рулетка или метровая линейка, секундомер (ручной или с оптическими датчиками).',
+ teorH:'Теоретические сведения',
+ teor:['<b>Средняя скорость</b> — физическая величина, равная отношению всего пройденного телом пути ко всему времени движения.',
+  'Единица скорости в СИ — м/с. Используют также км/ч: <b>1 м/с = 3,6 км/ч</b>, а 1 км/ч = 1/3,6 м/с.',
+  'На наклонном желобе скорость шарика растёт, а на горизонтальном участке шарик движется почти равномерно. Поэтому средняя скорость на всём пути, как правило, не равна среднему арифметическому скоростей на участках.'],
+ mersH:'Ход работы',
+ mers:['Определите цену деления шкалы желоба.','Измерьте путь d₁ (наклонный участок) и d₂ (горизонтальный участок).','Отпустите шарик с отметки 0 и измерьте время t₁ на наклонном участке и время t<sub>t</sub> всего движения. Повторите 3 раза.','Вычислите средние значения времени и время t₂ = t<sub>t</sub> − t₁.','Вычислите средние скорости 𝓋₁ = d₁/t₁, 𝓋₂ = d₂/t₂ и 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>; выразите 𝓋<sub>m</sub> в км/ч.','Сравните 𝓋<sub>m</sub> со средним арифметическим (𝓋₁ + 𝓋₂)/2.'],
+ tabH:'Таблица измерений и вычислений',nr:'№',por:'Участок',porN:['1 (наклонный)','2 (горизонтальный)','Весь путь'],
+ trH:'Таблица времени',tr:'Опыт',mean:'Среднее',
+ baremH:'Баллы (34)',
+ barem:[['Измерения: цена деления, d₁, d₂, 3 опыта',6],['Примеры вычислений',6],['Перевод в км/ч и сравнение скоростей',2],['Таблица измерений и вычислений',2],['Выводы (5 × 1 б.)',5],['Теоретические вопросы (5 × 1 б.)',5],['Проверочные упражнения (4 × 2 б.)',8]],
+ nota:'Оценка',puncte:'Баллы',total:'Итого',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: измерения, вычисления, таблицы, выводы, вопросы, упражнения и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же работа онлайн',onlP:'Симуляция Университета Колорадо: сила и движение, скорость тела. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',
+ swH:'Секундомер',swMan:'Ручной',swAuto:'Автоматический (оптические датчики)',
+ launch:'▶ Отпустить шарик',back:'↺ Вернуть шарик',start:'Старт',lap:'Круг',stop:'Стоп',
+ swLap:'t₁ (круг)',swTot:'t<sub>t</sub> (всего)',
+ hMan:'Отпустите шарик, затем запустите секундомер (Старт). Когда шарик пройдёт конец наклонного участка, нажмите «Круг», а когда остановится в конце — «Стоп». Можно пользоваться клавишей Пробел.',
+ hAuto:'При запуске шарика секундомер включается сам; оптический датчик в конце наклонного участка записывает t₁, а датчик в конце останавливает секундомер.',
+ simHint:'Читайте расстояния по шкале желоба (лупы показывают концы участков). Каждый запуск — это опыт: запишите t₁ и t<sub>t</sub> в таблицу.',
+ lupa1:'Лупа: конец участка 1',lupa2:'Лупа: конец участка 2',trialN:n=>`Запусков: ${n}`,
+ measH:'1. Измерения (запишите на странице)',measP:'Запишите расстояния по шкале и время трёх опытов.',
+ dv:'Цена деления шкалы, м',
+ calcH:'2. Примеры вычислений',
+ calc:['Среднее время на участке 1','Среднее время всего движения','Время на участке 2','Средняя скорость на участке 1','Средняя скорость на участке 2','Средняя скорость на всём пути','Средняя скорость в км/ч','Среднее арифметическое скоростей на участках'],
+ tabFill:'3. Таблица измерений и вычислений',tabP:'Перенесите в таблицу расстояния, среднее время и скорости.',
+ conclH:'4. Выводы',conclP:'Ответьте по порядку на 5 вопросов; вместе они составляют вывод работы.',
+ concl:['Какую физическую величину вы определили? Что вы измеряли и какими приборами?','Зачем вы повторяли измерение времени 3 раза?','На каком участке шарик двигался быстрее? Как вы это установили?','Равна ли средняя скорость на всём пути среднему арифметическому скоростей на участках? Объясните.','Какую среднюю скорость вы получили в м/с и в км/ч? Сравните её со скоростью идущего человека (≈ 1,4 м/с).'],
+ quizH:'5. Теоретические вопросы',quizP:'Выберите один ответ на каждый вопрос.',
+ exH:'6. Проверочные упражнения',exP:'Решите и запишите только числовой ответ.',
+ ex:[(d,t)=>`Тележка проходит ${d} м за ${t} с. Какова её средняя скорость в м/с?`,(x)=>`Автобус едет со скоростью ${x} км/ч. Сколько это в м/с?`,(v,t)=>`Велосипедист едет со средней скоростью ${v} м/с в течение ${t} с. Какой путь он проходит, в метрах?`,(a,b,c,d)=>`Ученик проходит ${a} м за ${b} с, затем ещё ${c} м за ${d} с. Какова его средняя скорость на всём пути, в м/с?`],
+ exU:['м/с','м/с','м','м/с'],answer:'Ответ',
+ finH:'7. Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',needRun:'Сначала сделайте не менее 3 запусков шарика.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
+ firstRec:(a,n)=>`Первый результат записан: <b>${a} из 29 б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{meas:['Цена деления шкалы','Путь d₁','Путь d₂','Опыт 1: t₁ и t<sub>t</sub>','Опыт 2: t₁ и t<sub>t</sub>','Опыт 3: t₁ и t<sub>t</sub>'],tr:['Перевод в км/ч','Среднее арифметическое скоростей'],tab:['Участки 1 и 2','Весь путь'],q:'Вопрос',e:'Упражнение',item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},
+ hintL:'Подсказка',hMeas:'Цена деления: 1 см = 0,01 м. Расстояния записывают в метрах с двумя знаками после запятой (62 см = 0,62 м). Время — в секундах с двумя знаками, как показывает секундомер.',
+ hCalc:'Среднее: сложите 3 значения и разделите на 3. Округлите время и скорости до двух знаков после запятой. 1 м/с = 3,6 км/ч.',hTab:'Для всего пути: d<sub>t</sub> = d₁ + d₂, а время — t<sub>t</sub> (не сумма скоростей!).',
+ hConcl:'Отвечайте полными предложениями, используя термины: путь, время, средняя скорость, секундомер, рулетка.',hQuiz:'В каждом вопросе один правильный ответ.',hEx:'Запишите только число, с десятичной запятой; единица измерения дана.',
+ fc:[['Расстояние','Читаем по шкале желоба'],['Секундомер','Старт · Круг · Стоп'],['Запомните','']],
+ swRules:['<b>Старт</b> — включает секундомер в момент, когда отпускают шарик.','<b>Круг</b> — записывает время t₁, когда шарик проходит конец наклонного участка; секундомер продолжает идти.','<b>Стоп</b> — останавливает секундомер, когда шарик доходит до конца: читаем t<sub>t</sub>.','Время читают с двумя знаками после запятой. Каждое измерение повторяют 3 раза и вычисляют среднее.'],
+ ret:['Шарик всегда отпускают с отметки 0, не подталкивая.','Расстояние читают по шкале, глядя перпендикулярно, с точностью до 1 см.','1 м/с = 3,6 км/ч; 1 км/ч = 1/3,6 м/с.','Средняя скорость на всём пути: 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>, а не среднее скоростей на участках.'],
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ dH:'Высота подставки',dD1:'Длина участка 1',dD2:'Длина участка 2',dShow:'Показывать значения на сцене',dIdeas:'Идеи: поднимите подставку и сравните скорости; покажите, что средняя скорость на всём пути отличается от среднего скоростей; сравните ручной секундомер с оптическими датчиками.',
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Баллы за выводы (из 5) ставите вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',d12:'d₁ / d₂, м',t1:'t₁, с',tt:'t<sub>t</sub>, с',v1:'𝓋₁, м/с',v2:'𝓋₂, м/с',vm:'𝓋<sub>m</sub>, м/с',vk:'𝓋<sub>m</sub>, км/ч',quiz:'Теоретические ответы',ex:'Упражнения',student:'Ученик',meas:'Измерения /6',calc:'Вычисления /6',tr:'км/ч и сравнение /2',tab:'Таблица /2',q:'Вопросы /5',e:'Упражнения /8',auto:'Авто /29',first:'Первая проверка /29',tries:'Проверок',det:'Подробно',concl:'Выводы /5',total:'Итого /34'},
+ invalid:'Код недействителен или изменён',
+ pdfTitle:'Лабораторная работа № 3',pdfSub:'Определение средней скорости тела',pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',xA:'А. Заполните таблицу',xAp:'Вычислите среднюю скорость в м/с и в км/ч.',xB:'Б. Переведите',xC:'В. Задачи',xD:'Г. Подумайте',
+ xCp:['Поезд проходит 120 км за 2 ч. Какова его средняя скорость в км/ч и в м/с?','Улитка ползёт со скоростью 1,5 мм/с. Какой путь она проходит за 1 мин?','Ученик идёт в школу 600 м со скоростью 1,5 м/с. Сколько времени ему нужно?','Автомобиль едет 30 мин со скоростью 60 км/ч, затем 30 мин со скоростью 90 км/ч. Какова его средняя скорость на всём пути?'],
+ xDp:['Почему средняя скорость на всём пути обычно не равна среднему арифметическому скоростей?','Какой прибор измеряет время точнее: ручной секундомер или оптический датчик? Почему?','Как изменится время t₁, если подставку желоба поднять выше?'],
+ quiz:[['Что такое средняя скорость?',['Отношение всего пути ко всему времени движения','Среднее арифметическое скоростей','Путь, пройденный за час','Скорость в конце движения'],0],
+  ['Какова единица скорости в СИ?',['м/с','км/ч','см/с','м'],0],
+  ['Сколько это 1 м/с в км/ч?',['3,6 км/ч','36 км/ч','1 км/ч','0,36 км/ч'],0],
+  ['Сколько это 36 км/ч в м/с?',['10 м/с','36 м/с','3,6 м/с','100 м/с'],0],
+  ['Каким прибором измеряют время движения?',['Секундомером','Рулеткой','Весами','Термометром'],0],
+  ['Зачем измерение времени повторяют несколько раз?',['Чтобы уменьшить влияние случайных ошибок','Чтобы шарик двигался быстрее','Чтобы путь был больше','Это не имеет смысла'],0],
+  ['Как движется шарик по наклонному желобу?',['Всё быстрее и быстрее','С постоянной скоростью','Всё медленнее','Стоит на месте'],0],
+  ['Как вычисляют среднюю скорость на всём пути?',['𝓋ₘ = dₜ/tₜ','𝓋ₘ = (𝓋₁ + 𝓋₂)/2','𝓋ₘ = d₁·t₁','𝓋ₘ = dₜ·tₜ'],0],
+  ['Равномерное движение — это движение, при котором…',['скорость остаётся постоянной','скорость растёт','тело стоит на месте','тело движется по окружности'],0],
+  ['Тело проходит 100 м за 20 с. Какова его средняя скорость?',['5 м/с','2000 м/с','0,2 м/с','120 м/с'],0]]},
+en:{
+ doc:'Average speed · Grade 6',tileT:'LAB',tileS:'SPEED',
+ crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 6 › Mechanical phenomena',
+ h1:'Laboratory work no. 3. <span class="gtext">Determining the average speed</span> of a body',
+ chips:['Grade 6','Ball on a track: 2 sections','50 variants','Score: 34 points'],
+ tabs:['Lab sheet','Virtual lab','Teacher mode'],
+ scopH:'Aim',scop:'To determine the average speed of a ball on each section of its path and on the whole path, and to compare the average speed on the whole path with the arithmetic mean of the speeds on the sections.',
+ matH:'Materials',mat:'Graduated track (a sloping and a level section), support, ball, tape measure or 1 m ruler, stopwatch (manual or with light gates).',
+ teorH:'Theory',
+ teor:['<b>Average speed</b> is the physical quantity equal to the ratio of the total distance travelled by a body to the total time of the motion.',
+  'The SI unit of speed is m/s. km/h is also used: <b>1 m/s = 3.6 km/h</b> and 1 km/h = 1/3.6 m/s.',
+  'On the sloping track the ball gets faster, while on the level section it moves almost uniformly. That is why the average speed on the whole path is usually not equal to the arithmetic mean of the speeds on the sections.'],
+ mersH:'Procedure',
+ mers:['Find the division value of the track scale.','Measure the distance d₁ (sloping section) and d₂ (level section).','Release the ball from the 0 mark and measure the time t₁ on the sloping section and the time t<sub>t</sub> of the whole motion. Repeat 3 times.','Calculate the mean times and the time t₂ = t<sub>t</sub> − t₁.','Calculate the average speeds 𝓋₁ = d₁/t₁, 𝓋₂ = d₂/t₂ and 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>; express 𝓋<sub>m</sub> in km/h.','Compare 𝓋<sub>m</sub> with the arithmetic mean (𝓋₁ + 𝓋₂)/2.'],
+ tabH:'Table of measurements and results',nr:'No.',por:'Section',porN:['1 (sloping)','2 (level)','Whole path'],
+ trH:'Table of times',tr:'Trial',mean:'Mean',
+ baremH:'Scoring (34 points)',
+ barem:[['Measurements: division value, d₁, d₂, 3 trials',6],['Worked calculations',6],['Conversion to km/h and comparing the speeds',2],['Table of measurements and results',2],['Conclusions (5 × 1 p)',5],['Theory questions (5 × 1 p)',5],['Check exercises (4 × 2 p)',8]],
+ nota:'Mark',puncte:'Points',total:'Total',
+ realH:'For the real lab',realP:'Printable A4 student sheet: measurements, calculations, tables, conclusions, questions, exercises and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same lab online',onlP:'A simulation by the University of Colorado: forces and motion, the speed of a body. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',
+ swH:'Stopwatch',swMan:'Manual',swAuto:'Automatic (light gates)',
+ launch:'▶ Release the ball',back:'↺ Bring the ball back',start:'Start',lap:'Lap',stop:'Stop',
+ swLap:'t₁ (lap)',swTot:'t<sub>t</sub> (total)',
+ hMan:'Release the ball, then start the stopwatch (Start). When the ball passes the end of the sloping section press “Lap”, and when it stops at the end press “Stop”. You can also use the Space key.',
+ hAuto:'When the ball is released the stopwatch starts by itself; the light gate at the end of the sloping section records t₁ and the gate at the end stops the stopwatch.',
+ simHint:'Read the distances on the track scale (the magnifiers show the ends of the sections). Each release is one trial: write t₁ and t<sub>t</sub> in the table.',
+ lupa1:'Magnifier: end of section 1',lupa2:'Magnifier: end of section 2',trialN:n=>`Releases: ${n}`,
+ measH:'1. Measurements (write them on the page)',measP:'Write the distances read on the scale and the times of the 3 trials.',
+ dv:'Division value of the scale, m',
+ calcH:'2. Worked calculations',
+ calc:['Mean time on section 1','Mean time of the whole motion','Time on section 2','Average speed on section 1','Average speed on section 2','Average speed on the whole path','Average speed in km/h','Arithmetic mean of the speeds on the sections'],
+ tabFill:'3. Table of measurements and results',tabP:'Copy the distances, mean times and speeds into the table.',
+ conclH:'4. Conclusions',conclP:'Answer the 5 questions in order; together they make up the conclusion of the lab.',
+ concl:['Which physical quantity did you determine? What did you measure and with which instruments?','Why did you repeat the time measurement 3 times?','On which section did the ball move faster? How did you find out?','Is the average speed on the whole path equal to the arithmetic mean of the speeds on the sections? Explain.','Which average speed did you get in m/s and in km/h? Compare it with the speed of a walking person (≈ 1.4 m/s).'],
+ quizH:'5. Theory questions',quizP:'Choose one answer for each question.',
+ exH:'6. Check exercises',exP:'Solve and write only the numerical answer.',
+ ex:[(d,t)=>`A trolley travels ${d} m in ${t} s. What is its average speed in m/s?`,(x)=>`A bus travels at ${x} km/h. What is this speed in m/s?`,(v,t)=>`A cyclist rides at an average speed of ${v} m/s for ${t} s. What distance does he cover, in metres?`,(a,b,c,d)=>`A student walks ${a} m in ${b} s, then another ${c} m in ${d} s. What is the average speed on the whole path, in m/s?`],
+ exU:['m/s','m/s','m','m/s'],answer:'Answer',
+ finH:'7. Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',needRun:'First release the ball at least 3 times.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
+ firstRec:(a,n)=>`Your first result has been recorded: <b>${a} of 29 p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{meas:['Division value of the scale','Distance d₁','Distance d₂','Trial 1: t₁ and t<sub>t</sub>','Trial 2: t₁ and t<sub>t</sub>','Trial 3: t₁ and t<sub>t</sub>'],tr:['Conversion to km/h','Arithmetic mean of the speeds'],tab:['Sections 1 and 2','Whole path'],q:'Question',e:'Exercise',item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},
+ hintL:'Hint',hMeas:'Division value: 1 cm = 0.01 m. Write the distances in metres with two decimal places (62 cm = 0.62 m). Write the times in seconds with two decimal places, as the stopwatch shows.',
+ hCalc:'Mean: add the 3 values and divide by 3. Round the times and speeds to two decimal places. 1 m/s = 3.6 km/h.',hTab:'For the whole path: d<sub>t</sub> = d₁ + d₂ and the time is t<sub>t</sub> (not the sum of the speeds!).',
+ hConcl:'Answer in full sentences, using the terms: distance, time, average speed, stopwatch, tape measure.',hQuiz:'Each question has exactly one correct answer.',hEx:'Write only the number; the unit is given.',
+ fc:[['Distance','Read on the track scale'],['Stopwatch','Start · Lap · Stop'],['Remember','']],
+ swRules:['<b>Start</b> – starts the stopwatch at the moment the ball is released.','<b>Lap</b> – records the time t₁ when the ball passes the end of the sloping section; the stopwatch keeps running.','<b>Stop</b> – stops the stopwatch when the ball reaches the end: read t<sub>t</sub>.','Read the times to two decimal places. Repeat each measurement 3 times and calculate the mean.'],
+ ret:['Always release the ball from the 0 mark, without pushing it.','Read the distance on the scale, looking straight at it, to the nearest 1 cm.','1 m/s = 3.6 km/h; 1 km/h = 1/3.6 m/s.','Average speed on the whole path: 𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub>, not the mean of the speeds on the sections.'],
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ dH:'Height of the support',dD1:'Length of section 1',dD2:'Length of section 2',dShow:'Show values on the scene',dIdeas:'Ideas: raise the support and compare the speeds; show that the average speed on the whole path differs from the mean of the speeds; compare the manual stopwatch with the light gates.',
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You award the conclusion points (out of 5).',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',d12:'d₁ / d₂, m',t1:'t₁, s',tt:'t<sub>t</sub>, s',v1:'𝓋₁, m/s',v2:'𝓋₂, m/s',vm:'𝓋<sub>m</sub>, m/s',vk:'𝓋<sub>m</sub>, km/h',quiz:'Theory answers',ex:'Exercises',student:'Student',meas:'Measurements /6',calc:'Calculations /6',tr:'km/h and comparison /2',tab:'Table /2',q:'Questions /5',e:'Exercises /8',auto:'Automatic /29',first:'First check /29',tries:'Checks',det:'Details',concl:'Conclusions /5',total:'Total /34'},
+ invalid:'Invalid or altered code',
+ pdfTitle:'Laboratory work no. 3',pdfSub:'Determining the average speed of a body',pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',xA:'A. Complete the table',xAp:'Calculate the average speed in m/s and in km/h.',xB:'B. Convert',xC:'C. Problems',xD:'D. Think',
+ xCp:['A train travels 120 km in 2 h. What is its average speed in km/h and in m/s?','A snail crawls at 1.5 mm/s. What distance does it cover in 1 min?','A student walks 600 m to school at 1.5 m/s. How long does it take?','A car travels for 30 min at 60 km/h, then for 30 min at 90 km/h. What is its average speed on the whole path?'],
+ xDp:['Why is the average speed on the whole path usually not equal to the arithmetic mean of the speeds?','Which measures time more precisely: a manual stopwatch or a light gate? Why?','How would the time t₁ change if the support of the track were higher?'],
+ quiz:[['What is average speed?',['The ratio of the total distance to the total time of the motion','The arithmetic mean of the speeds','The distance travelled in one hour','The speed at the end of the motion'],0],
+  ['What is the SI unit of speed?',['m/s','km/h','cm/s','m'],0],
+  ['How much is 1 m/s in km/h?',['3.6 km/h','36 km/h','1 km/h','0.36 km/h'],0],
+  ['How much is 36 km/h in m/s?',['10 m/s','36 m/s','3.6 m/s','100 m/s'],0],
+  ['Which instrument measures the time of motion?',['A stopwatch','A tape measure','A balance','A thermometer'],0],
+  ['Why is the time measured several times?',['To reduce the effect of random errors','To make the ball faster','To make the distance longer','There is no reason'],0],
+  ['How does the ball move on the sloping track?',['Faster and faster','At a constant speed','Slower and slower','It does not move'],0],
+  ['How is the average speed on the whole path calculated?',['𝓋ₘ = dₜ/tₜ','𝓋ₘ = (𝓋₁ + 𝓋₂)/2','𝓋ₘ = d₁·t₁','𝓋ₘ = dₜ·tₜ'],0],
+  ['Uniform motion is motion in which…',['the speed stays constant','the speed increases','the body is at rest','the body moves in a circle'],0],
+  ['A body travels 100 m in 20 s. What is its average speed?',['5 m/s','2000 m/s','0.2 m/s','120 m/s'],0]]}};
+const NOTA_LO=[[0,1],[2,2],[4,3],[7,4],[11,5],[16,6],[21,7],[27,8],[30,9],[33,10]];
+const notaFor=p=>{let n=1;for(const[lo,nn]of NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=34;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo===hi?String(lo):lo+'–'+hi)}return o})();
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
+const fmt=(x,d=2)=>FL.fmt(x,d);
+const UN={ro:{m:'m',s:'s',ms:'m/s',kmh:'km/h',cm:'cm'},en:{m:'m',s:'s',ms:'m/s',kmh:'km/h',cm:'cm'},ru:{m:'м',s:'с',ms:'м/с',kmh:'км/ч',cm:'см'}},U=k=>UN[FL.lang][k];
+/* în versiunea rusă: simbolurile rusești ale unităților (Anexa 1, regula 10); imaginile încorporate nu se ating */
+const uconv0=h=>h.replace(/mm\/s/g,'мм/с').replace(/km\/h/g,'км/ч').replace(/m\/s/g,'м/с').replace(/(?<=[\d>(]\s?|, )km\b/g,'км').replace(/(?<=[\d>(]\s?|, )cm\b/g,'см').replace(/(?<=[\d>(]\s?|, )mm\b/g,'мм').replace(/(?<=[\d>(]\s?|, )m\b/g,'м').replace(/(?<=[\d>(]\s?|, )s\b/g,'с').replace(/(?<=[\d>(]\s?|, )h\b/g,'ч').replace(/(?<=[\d>(]\s?|, )min\b/g,'мин');
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hsh(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')}
+function h8(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')}
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const G=9.81;
+/* mișcarea bilei: pe jgheabul înclinat viteza crește, pe porțiunea orizontală scade foarte puțin (frecarea de rostogolire) */
+function motion(D1,D2,sinA,b,k=1){const a=5/7*G*sinA*k,t1=Math.sqrt(2*D1/a),vB=a*t1;let bb=b;if(vB*vB<2*bb*D2*1.05)bb=vB*vB/(2*D2*1.05);const t2=(vB-Math.sqrt(vB*vB-2*bb*D2))/bb;return{a,t1,vB,b:bb,t2,tt:t1+t2}}
+const LAB='VI3';
+const CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh('fl-vi3-'+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+function variant(v){
+  const r=rng(6300+v*139);
+  const D1=(400+Math.floor(r()*400))/1000,D2=(600+Math.floor(r()*600))/1000,sinA=.06+r()*.07,b=.04+r()*.04;
+  const M=motion(D1,D2,sinA,b),T1=r2(M.t1),TT=r2(M.tt);
+  const d1=r2(D1),d2=r2(D2),t2=r2(TT-T1),v1=r2(d1/T1),v2=r2(d2/t2),vm=r2((d1+d2)/TT);
+  const q=rng(9400+v*67),qs=shuffle([...Array(10).keys()],q).slice(0,5).map(i=>({i,perm:shuffle([0,1,2,3],q)}));
+  const e=rng(4600+v*79);const ed=r1(1+e()*9),et=2+Math.floor(e()*7),X=[18,36,54,72,90,108][Math.floor(e()*6)],ev=2+Math.floor(e()*8),et2=5+Math.floor(e()*26);
+  const a=20+Math.floor(e()*41),bb=4+Math.floor(e()*7),c=20+Math.floor(e()*41),dd=4+Math.floor(e()*7);
+  const ex=[{args:[ed,et],ans:r2(ed/et)},{args:[X],ans:X/3.6},{args:[ev,et2],ans:ev*et2},{args:[a,bb,c,dd],ans:r2((a+c)/(bb+dd))}];
+  return{v,D1,D2,sinA,b,T1,TT,d1,d2,t2,v1,v2,vm,vk:r1(vm*3.6),va:r2((v1+v2)/2),seed:v*983,code:CODE[v],qs,ex};
+}
+const parseVar=s=>{const m=/VI3-?([A-Z0-9]{3})/i.exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+
+/* ================= scena: jgheabul gradat, bila, porțile optice ================= */
+class Track{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.ph='rest';this.t=0;this.runs=0;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(p){this.p=p;this.ph='rest';this.t=0;this.M=motion(p.D1,p.D2,p.sinA,p.b);this.g1=null;this.g2=null}
+  launch(){if(this.ph!=='rest')return false;const k=1+(Math.random()-.5)*.016;this.M=motion(this.p.D1,this.p.D2,this.p.sinA,this.p.b*(1+(Math.random()-.5)*.1),k);this.ph='run';this.t=0;this.g1=null;this.g2=null;this.o.onLaunch&&this.o.onLaunch();return true}
+  back(){if(this.ph==='run')return;this.ph='rest';this.t=0;this.g1=null;this.g2=null}
+  s(){const M=this.M,t=this.t;if(this.ph==='rest')return 0;if(t<=M.t1)return M.a*t*t/2;const u=Math.min(t,M.tt)-M.t1;return this.p.D1+M.vB*u-M.b*u*u/2}
+  step(dt){if(this.ph!=='run')return;this.t+=dt;const M=this.M;
+    if(this.g1==null&&this.t>=M.t1){this.g1=M.t1;this.o.onGate&&this.o.onGate(1,M.t1)}
+    if(this.t>=M.tt){this.t=M.tt;this.g2=M.tt;this.ph='done';this.runs++;this.o.onGate&&this.o.onGate(2,M.tt)}}
+  geo(){const W=this.W,H=this.H,p=this.p,mini=this.o.mini,th=Math.max(.1,Math.min(.28,Math.asin(p.sinA)*2.2));
+    const yT=H*(mini?.78:.74),R=mini?0:Math.min(95,W*.15,H*.17);
+    let k=(W-(mini?40:90))/(p.D1*Math.cos(th)+p.D2+.12);k=Math.min(k,(yT-(mini?20:2*R+70))/(p.D1*Math.sin(th)));
+    const x0=mini?24:Math.max(40,(W-k*(p.D1*Math.cos(th)+p.D2+.12))/2+10);
+    const S={x:x0,y:yT-p.D1*Math.sin(th)*k},B={x:x0+p.D1*Math.cos(th)*k,y:yT},E={x:B.x+p.D2*k,y:yT};return{W,H,th,yT,k,S,B,E,R,mini}}
+  pt(Gm,s){const p=this.p;if(s<=p.D1){const f=s/p.D1;return{x:Gm.S.x+(Gm.B.x-Gm.S.x)*f,y:Gm.S.y+(Gm.B.y-Gm.S.y)*f,a:Gm.th}}return{x:Gm.B.x+(s-p.D1)*Gm.k,y:Gm.yT,a:0}}
+  scene(c,Gm,zoom){const {W,H,th,yT,k,S,B,E}=Gm,dk=!zoom&&FL.isDark(),p=this.p;
+    const wg=c.createLinearGradient(0,0,0,yT+30);wg.addColorStop(0,dk?'#173540':'#dcebea');wg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=wg;c.fillRect(-W,-H,W*3,yT+30+H);
+    if(!zoom){c.strokeStyle=dk?'rgba(150,220,230,.07)':'rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yT+30);c.stroke()}for(let y=0;y<yT+30;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+    const tb=yT+30,bg=c.createLinearGradient(0,tb,0,H);bg.addColorStop(0,dk?'#7b5634':'#b98552');bg.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=bg;c.fillRect(-W,tb,W*3,H);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-W,tb,W*3,2);
+    // suportul
+    c.fillStyle='#6b4a2b';c.fillRect(S.x-14,S.y+8,24,tb-S.y-8);c.fillStyle='#8a6440';c.fillRect(S.x-14,S.y+8,6,tb-S.y-8);
+    c.fillStyle='#5b6672';c.fillRect(B.x-6,yT+8,12,tb-yT-8);c.fillRect(E.x+8,yT+8,10,tb-yT-8);
+    // jgheabul (profil de aluminiu) cu scala pe fața din față
+    const seg=(P,Q,h)=>{const dx=Q.x-P.x,dy=Q.y-P.y,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;c.fillStyle='#d7dde4';c.beginPath();c.moveTo(P.x,P.y);c.lineTo(Q.x,Q.y);c.lineTo(Q.x+nx*h,Q.y+ny*h);c.lineTo(P.x+nx*h,P.y+ny*h);c.closePath();c.fill();c.strokeStyle='#7b8794';c.lineWidth=zoom?.4:1;c.stroke();c.fillStyle='#9aa6b2';c.beginPath();c.moveTo(P.x,P.y);c.lineTo(Q.x,Q.y);c.lineTo(Q.x+nx*2.5,Q.y+ny*2.5);c.lineTo(P.x+nx*2.5,P.y+ny*2.5);c.closePath();c.fill()};
+    const E2={x:E.x+18,y:yT};seg(S,B,14);seg(B,E2,14);
+    const scale=(P,Q,len)=>{const dx=Q.x-P.x,dy=Q.y-P.y,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;c.strokeStyle='#1f2937';c.fillStyle='#1f2937';c.font=`700 ${zoom?3.4:9}px Inter, sans-serif`;c.textAlign='center';
+      for(let cm=0;cm<=Math.floor(len*100+1e-6);cm++){const d=cm/100*k,x=P.x+ux*d,y=P.y+uy*d,ln=cm%10===0?9:cm%5===0?6:3.5;c.lineWidth=zoom?(cm%10?.18:.3):(cm%10?.6:1);c.beginPath();c.moveTo(x+nx*2.5,y+ny*2.5);c.lineTo(x+nx*(2.5+ln),y+ny*(2.5+ln));c.stroke();
+        if((zoom&&cm%5===0)||(!zoom&&cm%10===0&&(k>3.2||cm%20===0))){c.save();c.translate(x+nx*13,y+ny*13);c.rotate(Math.atan2(uy,ux));c.fillText(String(cm),0,zoom?1.2:3);c.restore()}}c.textAlign='left'};
+    scale(S,B,p.D1);scale(B,E2,p.D2+.18*0+18/k);
+    // linia de start, linia de îmbinare B, opritorul E
+    c.strokeStyle='#dc2626';c.lineWidth=zoom?.5:2;c.beginPath();c.moveTo(B.x,yT-8);c.lineTo(B.x,yT+16);c.stroke();
+    c.fillStyle='#334155';c.fillRect(E.x,yT-16,7,16);
+    // porțile optice (în regim automat)
+    if(this.o.auto&&this.o.auto()){[[B,this.g1],[E,this.g2]].forEach(([P,on])=>{const x=P===E?E.x-6:P.x;c.strokeStyle='#0f172a';c.lineWidth=zoom?1:3;c.beginPath();c.moveTo(x-6,yT+2);c.lineTo(x-6,yT-34);c.lineTo(x+6,yT-34);c.lineTo(x+6,yT+2);c.stroke();c.fillStyle=on!=null?'#ef4444':'#22c55e';c.beginPath();c.arc(x,yT-34,zoom?1.2:3.5,0,7);c.fill()})}
+    // bila
+    const s=this.s(),q=this.pt(Gm,s),rb=Math.max(7,.014*k),nx=-Math.sin(q.a),ny=-Math.cos(q.a);
+    const bx=q.x+nx*rb,by=q.y+ny*rb;c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(bx+2,q.y+1,rb*.8,2.2,0,0,7);c.fill();
+    const gr=c.createRadialGradient(bx-rb*.35,by-rb*.4,1,bx,by,rb);gr.addColorStop(0,'#ffffff');gr.addColorStop(.35,'#c7d0da');gr.addColorStop(1,'#4b5563');c.fillStyle=gr;c.beginPath();c.arc(bx,by,rb,0,7);c.fill();
+    if(this.ph==='rest'){c.fillStyle='#f59e0b';c.fillRect(S.x-4-rb*0,S.y-rb*2.4,4,rb*2.2)}}
+  draw(){const c=this.c,Gm=this.geo();if(Gm.W<80)return;c.clearRect(0,0,Gm.W,Gm.H);this.scene(c,Gm,false);if(Gm.mini)return;
+    const Z=Math.max(2.5,Math.min(7,18/(.01*Gm.k))),R=Gm.R;
+    [[Gm.B,Gm.W/2-R*1.25,T('lupa1')],[{x:Gm.E.x,y:Gm.yT},Gm.W/2+R*1.25,T('lupa2')]].forEach(([F,lx,lb])=>{const ly=R+18;
+      c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-F.x,-(F.y+7));this.scene(c,Gm,true);c.restore();
+      c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
+      c.fillStyle='rgba(6,42,42,.78)';c.font='700 11px Inter, sans-serif';const tw=c.measureText(lb).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+12,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lb,lx-tw/2,ly+R+26);c.restore()});
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,230,52,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`d₁ = ${FL.fmt(this.p.D1*100,1)} cm`,22,34);c.fillText(`d₂ = ${FL.fmt(this.p.D2*100,1)} cm`,22,54)}}
+}
+
+/* ================= starea elevului ================= */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const FIELDS=['dv','d1','d2','a1','a2','a3','b1','b2','b3','k1','k2','k3a','k3b','kt2','k4d','k4t','kv1','k5d','k5t','kv2','k6a','k6b','k6t','kvm','kvk','kva','p1d','p1t','p1v','p2d','p2t','p2v','p3d','p3t','p3v','e0','e1','e2','e3'];
+const SKEY='fizlab-ll63',NQ=5;
+let V,st={q:{},cc:['','','','',''],runs:0,auto:false};
+function save(){try{const o={code:V.code,f:{},q:st.q,cc:st.cc,name:$('#stName').value,cls:$('#stClass').value,runs:st.runs,auto:st.auto};FIELDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+
+/* ---- cronometrul ---- */
+const SW={run:false,t0:0,acc:0,lap:null,tot:null};
+const swNow=()=>SW.run?(performance.now()-SW.t0)/1000:SW.acc;
+function swShow(){$('#swD').textContent=FL.fmt(Math.floor(swNow()*100)/100,2);$('#swL1').textContent=SW.lap==null?'–':FL.fmt(SW.lap,2);$('#swL2').textContent=SW.tot==null?'–':FL.fmt(SW.tot,2)}
+function swReset(){SW.run=false;SW.acc=0;SW.lap=null;SW.tot=null;swShow()}
+function swStart(){if(SW.run)return;swReset();SW.run=true;SW.t0=performance.now()}
+function swLap(){if(!SW.run)return;SW.lap=Math.floor(swNow()*100)/100;swShow()}
+function swStop(){if(!SW.run)return;SW.acc=Math.floor(swNow()*100)/100;SW.run=false;SW.tot=SW.acc;swShow()}
+(function tick(){requestAnimationFrame(tick);if(SW.run)swShow()})();
+const Tr=new Track($('#cvT'),{auto:()=>st.auto,
+  onLaunch:()=>{if(st.auto){swReset();SW.run=true;SW.t0=performance.now()}},
+  onGate:(n,t)=>{if(n===2){st.runs++;$('#trN').textContent=T('trialN')(st.runs);save()}if(!st.auto)return;if(n===1){SW.lap=Math.floor(t*100)/100}else{SW.run=false;SW.acc=Math.floor(t*100)/100;SW.tot=SW.acc}swShow()}});
+$('#launch').onclick=()=>{if(Tr.ph==='done')Tr.back();Tr.launch()};
+$('#back').onclick=()=>{Tr.back();if(st.auto)swReset()};
+$('#swStart').onclick=swStart;$('#swLap').onclick=swLap;$('#swStop').onclick=swStop;
+/* tasta Spațiu: Start → Tur → Stop (doar în regim manual și în afara câmpurilor) */
+addEventListener('keydown',e=>{if(e.code!=='Space'||st.auto||$('#t-virt').classList.contains('hide'))return;const tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||tg==='BUTTON')return;e.preventDefault();if(!SW.run)swStart();else if(SW.lap==null)swLap();else swStop()});
+function setSwMode(auto){st.auto=auto;$$('#swMode button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m==='auto')===auto));$('#swBtns').classList.toggle('hide',auto);$('#swHint').innerHTML=T(auto?'hAuto':'hMan');swReset();save()}
+$$('#swMode button').forEach(b=>b.onclick=()=>setSwMode(b.dataset.m==='auto'));
+
+function setVar(v,keep){V=variant(v);Tr.set(V);$('#vCode').textContent=V.code;
+  if(!keep){st.q={};st.cc=['','','','',''];st.runs=0}
+  renderQuiz();renderEx();renderConcl();if(!keep)FIELDS.forEach(id=>{const e=$('#'+id);if(e)e.value=''});$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#trN').textContent='';swReset();save()}
+function restore(sv,v){V=variant(v);Tr.set(V);$('#vCode').textContent=V.code;st.q=sv.q||{};st.cc=sv.cc||['','','','',''];st.runs=sv.runs||0;st.auto=!!sv.auto;
+  renderQuiz();renderEx();renderConcl();FIELDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});$('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';$('#trN').textContent=st.runs?T('trialN')(st.runs):''}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+(FL.lang==='ru'?'← Мои работы':FL.lang==='en'?'← My labs':'← Lucrările mele')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName!=='TEXTAREA'){e.target.classList.remove('miss');save()}});
+
+/* ---- formularul ---- */
+const inp=(id,w)=>`<input id="${id}" inputmode="decimal"${w?' class="wide"':''}>`;
+function buildForm(){const keep={};FIELDS.forEach(id=>{const e=$('#'+id);if(e)keep[id]=e.value});
+  $('#trV').innerHTML=`<tr><th>${T('tr')}</th><th>1</th><th>2</th><th>3</th></tr><tr><td>t₁, ${U('s')}</td><td>${inp('a1')}</td><td>${inp('a2')}</td><td>${inp('a3')}</td></tr><tr><td>t<sub>t</sub>, ${U('s')}</td><td>${inp('b1')}</td><td>${inp('b2')}</td><td>${inp('b3')}</td></tr>`;
+  const L=T('calc'),ms=U('ms'),s=U('s');
+  $('#calcBox').innerHTML=[
+    [L[0],`<span data-tex="t_1 = \\dfrac{t_1' + t_1'' + t_1'''}{3} ="></span> ${inp('k1')} ${s}`],
+    [L[1],`<span data-tex="t_{\\text{t}} = \\dfrac{t_{\\text{t}}' + t_{\\text{t}}'' + t_{\\text{t}}'''}{3} ="></span> ${inp('k2')} ${s}`],
+    [L[2],`<span data-tex="t_2 = t_{\\text{t}} - t_1 ="></span> ${inp('k3a')} − ${inp('k3b')} = ${inp('kt2')} ${s}`],
+    [L[3],`<span data-tex="𝓋_1 = d_1/t_1 ="></span> ${inp('k4d')}/${inp('k4t')} = ${inp('kv1')} ${ms}`],
+    [L[4],`<span data-tex="𝓋_2 = d_2/t_2 ="></span> ${inp('k5d')}/${inp('k5t')} = ${inp('kv2')} ${ms}`],
+    [L[5],`<span data-tex="𝓋_{\\text{m}} = (d_1 + d_2)/t_{\\text{t}} ="></span> (${inp('k6a')} + ${inp('k6b')})/${inp('k6t')} = ${inp('kvm')} ${ms}`],
+    [L[6],`<span data-tex="𝓋_{\\text{m}} = 3{,}6{\\cdot}𝓋_{\\text{m}} ="></span> ${inp('kvk',1)} ${U('kmh')}`],
+    [L[7],`<span data-tex="\\dfrac{𝓋_1 + 𝓋_2}{2} ="></span> ${inp('kva')} ${ms}`]].map(([l,h])=>`<div class="eq"><span class="lb">${l}</span>${h}</div>`).join('');
+  const pn=T('porN');
+  $('#tabV').innerHTML=`<tr><th>${T('por')}</th><th>d, ${U('m')}</th><th>t, ${U('s')}</th><th>𝓋, ${ms}</th></tr>`+[1,2,3].map(i=>`<tr><td class="l">${pn[i-1]}</td><td>${inp('p'+i+'d')}</td><td>${inp('p'+i+'t')}</td><td>${inp('p'+i+'v')}</td></tr>`).join('');
+  texIn($('#calcBox'));FIELDS.forEach(id=>{const e=$('#'+id);if(e&&keep[id]!=null)e.value=keep[id]})}
+function texIn(el){if(!window.katex)return;el.querySelectorAll('[data-tex]').forEach(e=>{try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}})}
+
+/* ================= textele: limbă ================= */
+let FT=null;
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  texIn(document);
+  $$('[data-u]').forEach(e=>e.textContent=U(e.dataset.u));
+  $('#retL').innerHTML=T('ret').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#swRulesL').innerHTML=T('swRules').map(x=>`<li>${x}</li>`).join('');
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const v=T(e.dataset.tx);if(v!=null)e.innerHTML=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${FL.lang==='en'?'Part':FL.lang==='ru'?'Этап':'Etapa'}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>34</b></td></tr>`;
+  $('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  $('#trTpl').innerHTML=`<tr><th>${T('tr')}</th><th>1</th><th>2</th><th>3</th><th>${T('mean')}</th></tr><tr><td>t₁, ${U('s')}</td><td></td><td></td><td></td><td></td></tr><tr><td>t<sub>t</sub>, ${U('s')}</td><td></td><td></td><td></td><td></td></tr>`;
+  $('#tabTpl').innerHTML=`<tr><th>${T('por')}</th><th>d, ${U('m')}</th><th>t, ${U('s')}</th><th>𝓋, ${U('ms')}</th></tr>`+T('porN').map(x=>`<tr><td class="l">${x}</td><td></td><td></td><td></td></tr>`).join('');
+  $('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/forces-and-motion-basics`;
+  $('#stName').placeholder=FL.lang==='ru'?'напр. Попеску Анна':FL.lang==='en'?'e.g. Ana Popescu':'ex. Popescu Ana';
+  $('#distIn').placeholder=FL.lang==='ru'?'Попеску Анна\nРусу Михай':FL.lang==='en'?'Ana Popescu\nMihai Rusu':'Popescu Ana\nRusu Mihai';
+  buildForm();if(V){renderQuiz();renderEx();renderConcl();$('#trN').textContent=st.runs?T('trialN')(st.runs):''}
+  $('#swHint').innerHTML=T(st.auto?'hAuto':'hMan');swShow();if(D)demoOut();
+  if(!FT){FT=new Track($('#cvF1'),{mini:true});FT.set(variant(9))}
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+function renderQuiz(){$('#quiz').innerHTML=V.qs.map((q,k)=>{const Q=T('quiz')[q.i];return`<fieldset><legend>${k+1}. ${Q[0]}</legend>${q.perm.map((o,j)=>`<label><input type="radio" name="q${k}" value="${o}"${st.q[k]===o?' checked':''}> <span>${'abcd'[j]}) ${Q[1][o]}</span></label>`).join('')}</fieldset>`}).join('');
+  $$('#quiz input').forEach(r=>r.onchange=()=>{st.q[+r.name.slice(1)]=+r.value;r.closest('fieldset').classList.remove('miss');save()})}
+function renderEx(){const keep=[0,1,2,3].map(i=>$('#e'+i)?$('#e'+i).value:'');$('#exL').innerHTML=V.ex.map((x,i)=>`<div class="exi"><div class="exn"><b>${i+1}</b><span>${T('ex')[i](...x.args.map(a=>FL.fmt(a)))}</span></div><div class="mrow"><label><span>${T('answer')}:</span><input id="e${i}" inputmode="decimal"><span>${T('exU')[i]}</span></label></div></div>`).join('');[0,1,2,3].forEach(i=>$('#e'+i).value=keep[i])}
+function renderConcl(){const el=$('#conclL');if(!el.children.length){el.innerHTML=[0,1,2,3,4].map(i=>`<label class="cq"><span id="cqL${i}"></span><textarea id="cc${i}" rows="2"></textarea></label>`).join('');[0,1,2,3,4].forEach(i=>$('#cc'+i).addEventListener('input',e=>{st.cc[i]=e.target.value;e.target.classList.remove('miss');save()}))}
+  [0,1,2,3,4].forEach(i=>{$('#cqL'+i).textContent=`${i+1}. ${T('concl')[i]}`;$('#cc'+i).value=st.cc[i]||''})}
+addEventListener('lab-lang',applyTx);
+
+/* ================= verificarea completării ================= */
+function missing(show){const miss=[];
+  FIELDS.forEach(id=>{const e=$('#'+id);if(!e.value.trim()){e.classList.add('miss');miss.push(id)}});
+  [0,1,2,3,4].forEach(i=>{const e=$('#cc'+i);if(!e.value.trim()){e.classList.add('miss');miss.push('cc'+i)}});
+  $$('#quiz fieldset').forEach((f,k)=>{if(st.q[k]==null){f.classList.add('miss');miss.push('q'+k)}});
+  if(show){const li=[];if(st.runs<3)li.push(['r',T('needRun')]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>'fizlab-ll63-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false);
+  if(m||st.runs<3){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(st.runs<3?`<li class="r">${T('needRun')}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const sc=score(decodeRep(repCode()));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,P:sc.P,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  const h=T('hd'),Pp=sc.P;
+  $('#res5').innerHTML=[[h.meas,Pp.meas],[h.calc,Pp.calc],[h.tr,Pp.tr],[h.tab,Pp.tab],[h.q,Pp.q],[h.e,Pp.e]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')+`<div class="tot">${h.auto}<b>${Pp.auto}</b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ================= codul raportului ================= */
+const NF=FIELDS.length;
+function repCode(){
+  const vals=FIELDS.map(id=>{const x=num($('#'+id).value);return Number.isFinite(x)?Math.round(x*100).toString(36):''});
+  let q=0;for(let k=NQ-1;k>=0;k--)q=q*5+(st.q[k]==null?4:st.q[k]);
+  const f=getFirst();
+  const body=['R63',V.v.toString(36),...vals,q.toString(36),st.runs>=3?'1':'0',f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`R63(\\.[A-Z0-9-]*){${NF+5}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(s){const m=REPRX.exec((s||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={};FIELDS.forEach((id,i)=>{const x=p[2+i];f[id]=x===''?NaN:parseInt(x,36)/100});
+  const o=2+NF;let q=parseInt(p[o],36);const qa=[];for(let k=0;k<NQ;k++){const d=q%5;q=Math.floor(q/5);qa.push(d===4?null:d)}
+  return{v,f,qa,runs:p[o+1]==='1',first:p[o+2]===''?null:parseInt(p[o+2],36),tries:parseInt(p[o+3]||'0',36)}}
+const eq=(a,b,t=.011)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const near=(a,b,ab,rel)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=Math.max(ab,rel*Math.abs(b));
+function score(r){const x=variant(r.v),f=r.f;
+  const meas=[eq(f.dv,.01,.0001),eq(f.d1,x.D1,.0101),eq(f.d2,x.D2,.0101),...[1,2,3].map(i=>eq(f['a'+i],x.T1,.3)&&eq(f['b'+i],x.TT,.35))];
+  const calc=[near(f.k1,(f.a1+f.a2+f.a3)/3,.011,0),near(f.k2,(f.b1+f.b2+f.b3)/3,.011,0),
+    eq(f.k3a,f.k2)&&eq(f.k3b,f.k1)&&eq(f.kt2,f.k3a-f.k3b),
+    eq(f.k4d,f.d1)&&eq(f.k4t,f.k1)&&near(f.kv1,f.k4d/f.k4t,.011,.01),
+    eq(f.k5d,f.d2)&&eq(f.k5t,f.kt2)&&near(f.kv2,f.k5d/f.k5t,.011,.01),
+    eq(f.k6a,f.d1)&&eq(f.k6b,f.d2)&&eq(f.k6t,f.k2)&&near(f.kvm,(f.k6a+f.k6b)/f.k6t,.011,.01)];
+  const tr=[near(f.kvk,f.kvm*3.6,.051,.01),near(f.kva,(f.kv1+f.kv2)/2,.011,.01)];
+  const tab=[eq(f.p1d,f.d1)&&eq(f.p1t,f.k1)&&near(f.p1v,f.kv1,.011,0)&&eq(f.p2d,f.d2)&&eq(f.p2t,f.kt2)&&near(f.p2v,f.kv2,.011,0),near(f.p3d,f.d1+f.d2,.011,0)&&eq(f.p3t,f.k2)&&near(f.p3v,f.kvm,.011,0)];
+  const qz=x.qs.map((q,k)=>r.qa[k]===0);
+  const ex=x.ex.map((e,i)=>i===1?eq(f.e1,e.ans,.051):i===2?eq(f.e2,e.ans,.51):near(f['e'+i],e.ans,.011,.005));
+  const s=a=>a.filter(Boolean).length;const Pp={meas:s(meas),calc:s(calc),tr:s(tr),tab:s(tab),q:s(qz),e:2*s(ex)};Pp.auto=Pp.meas+Pp.calc+Pp.tr+Pp.tab+Pp.q+Pp.e;return{x,P:Pp,meas,calc,tr,tab,qz,ex}}
+
+/* ================= cod QR și PDF ================= */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=uconv(html);msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const lines=n=>Array.from({length:n},()=>'<div class="ln"></div>').join('');
+const pdHead=sub=>`<div class="hd"><div><h1>${T('pdfTitle')}</h1><div>${T('pdfSub')}</div></div><div style="text-align:right;white-space:nowrap;flex:none;padding-left:12px">${FL.lang==='ru'?'Физика. Астрономия':FL.lang==='en'?'Physics. Astronomy':'Fizică. Astronomie'}<br>${T('chips')[0]}<br>${sub}</div></div>`;
+const pts=p=>`<span style="float:right;border:1.5px solid #0b5e7a;border-radius:6px;padding:1px 8px;font-weight:800;color:#0b5e7a">${p} p</span>`;
+const blank=w=>`<span style="display:inline-block;min-width:${w}px;border-bottom:1px solid #333">&nbsp;</span>`;
+const val=(s,w)=>s?`<span style="display:inline-block;min-width:${w}px;border-bottom:1px solid #333;text-align:center;font-weight:700">${esc(s)}</span>`:blank(w);
+function sheetHtml(sub,F,x,code,rep,qr){
+  const g=id=>F?F[id]:'';const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,5,7,9].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
+  const EX=x?x.ex:[{args:[4.8,4]},{args:[54]},{args:[5,12]},{args:[40,8,60,12]}];const L=T('calc'),pn=T('porN');
+  return `<div class="pd">${pdHead(sub)}
+<p>${T('student')}: ${val(F&&F.name,230)} &nbsp; ${T('cls')}: ${val(F&&F.cls,60)} &nbsp; ${T('date')}: ${F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):blank(90)}${code?` &nbsp; <b>${T('hd.code')}: ${code}</b>`:''}</p>
+<h2>${T('scopH')}</h2><p>${T('scop')}</p>
+<h2>${T('matH')}</h2><p>${T('mat')}</p>
+<h2>${T('teorH')}</h2><p>${T('teor.0')} <b>𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub></b>; ${T('teor.1')}</p>
+<h2>${T('mersH')}</h2><p>${T('mers').map((s,i)=>`${i+1}. ${s}`).join(' ')}</p>
+<div class="av"><h2>${T('measH').replace(/\s*\(.*\)/,'')} ${pts(6)}</h2>
+<p>${T('dv')}: ${val(g('dv'),55)}; &nbsp; d₁ = ${val(g('d1'),60)} m; &nbsp; d₂ = ${val(g('d2'),60)} m</p>
+<table><tr><th>${T('tr')}</th><th>1</th><th>2</th><th>3</th></tr><tr><td>t₁, s</td>${['a1','a2','a3'].map(id=>`<td style="height:26px">${esc(g(id))}</td>`).join('')}</tr><tr><td>t<sub>t</sub>, s</td>${['b1','b2','b3'].map(id=>`<td style="height:26px">${esc(g(id))}</td>`).join('')}</tr></table></div>
+<div class="av"><h2>${T('calcH')} ${pts(8)}</h2>
+<p>${L[0]}: t₁ = (t₁′ + t₁″ + t₁‴)/3 = ${val(g('k1'),60)} s</p>
+<p>${L[1]}: t<sub>t</sub> = (t<sub>t</sub>′ + t<sub>t</sub>″ + t<sub>t</sub>‴)/3 = ${val(g('k2'),60)} s</p>
+<p>${L[2]}: t₂ = t<sub>t</sub> − t₁ = ${val(g('k3a'),50)} − ${val(g('k3b'),50)} = ${val(g('kt2'),55)} s</p>
+<p>${L[3]}: 𝓋₁ = d₁/t₁ = ${val(g('k4d'),50)}/${val(g('k4t'),50)} = ${val(g('kv1'),55)} m/s</p>
+<p>${L[4]}: 𝓋₂ = d₂/t₂ = ${val(g('k5d'),50)}/${val(g('k5t'),50)} = ${val(g('kv2'),55)} m/s</p>
+<p>${L[5]}: 𝓋<sub>m</sub> = (d₁ + d₂)/t<sub>t</sub> = (${val(g('k6a'),45)} + ${val(g('k6b'),45)})/${val(g('k6t'),45)} = ${val(g('kvm'),55)} m/s</p>
+<p>${L[6]}: 𝓋<sub>m</sub> = 3,6·𝓋<sub>m</sub> = ${val(g('kvk'),60)} km/h; &nbsp; ${L[7]}: (𝓋₁ + 𝓋₂)/2 = ${val(g('kva'),55)} m/s</p></div>
+<div class="av"><h2>${T('tabH')} ${pts(2)}</h2><table><tr><th>${T('por')}</th><th>d, m</th><th>t, s</th><th>𝓋, m/s</th></tr>${[1,2,3].map(i=>`<tr><td style="text-align:left">${pn[i-1]}</td>${['d','t','v'].map(c=>`<td style="height:26px">${esc(g('p'+i+c))}</td>`).join('')}</tr>`).join('')}</table></div>
+<h2>${T('conclH')} ${pts(5)}</h2>${T('concl').map((q,i)=>`<div class="av"><p style="margin:6px 0 2px"><b>${i+1}.</b> ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #777;padding-bottom:3px">${esc(F.cc[i])}</p>`:lines(2)}</div>`).join('')}
+<h2>${T('quizH')} ${pts(5)}</h2><table style="font-size:12px">${Q.map((q,k)=>`<tr class="av"><td style="text-align:left;width:42%"><b>${k+1}.</b> ${q.Q[0]}</td><td style="text-align:left">${q.perm.map((o,j)=>{const ch=F&&F.qa&&F.qa[k]===o;return`<span style="display:inline-block;width:49%;vertical-align:top;margin:1px 0">${ch?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`}).join('')}</td></tr>`).join('')}</table>
+<h2>${T('exH')} ${pts(8)}</h2>${EX.map((e,i)=>`<p class="av"><b>${i+1}.</b> ${T('ex')[i](...e.args.map(a=>FL.fmt(a)))} &nbsp; ${T('answer')}: ${val(g('e'+i),70)} ${T('exU')[i]}</p>`).join('')}
+<div class="av"><h2>${T('baremH')}</h2><table style="font-size:12px"><tr><th style="text-align:left">${FL.lang==='en'?'Part':FL.lang==='ru'?'Этап':'Etapa'}</th><th>max</th><th>${T('puncte')}</th></tr>${T('barem').map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td><td style="width:70px"></td></tr>`).join('')}<tr><td style="text-align:left"><b>${T('total')}</b></td><td><b>34</b></td><td></td></tr></table>
+<table style="font-size:12px"><tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr></table>
+<p style="margin-top:6px">${T('total')}: _______ &nbsp;&nbsp; ${T('nota')}: _______ &nbsp;&nbsp; ${T('teacher')}: ____________________</p></div>
+${rep?`<h2>${T('finCode')}</h2><table style="border:0"><tr><td style="border:0;text-align:left;vertical-align:top"><div class="box" style="word-break:break-all">${rep}</div><p style="margin-top:6px;color:#555">${T('qrL')}</p></td>${qr?`<td style="border:0;width:150px"><img src="${qr}" style="width:140px;height:140px"></td>`:''}</tr></table>`:''}
+</div>`}
+function extraPage(){const L=FL.lang,f=a=>L==='en'?a.replace(',','.'):a;
+  const rowsA=[[150,30],[2400,120],[36,4],[900,60],[12,8],[5000,250]];
+  const conv=[['54 km/h','m/s'],['20 m/s','km/h'],['90 km/h','m/s'],['1,5 m/s','km/h'],['3,6 km/h','m/s'],['30 m/s','km/h']].map(([a,u])=>`<td>${f(a)} = __________ ${u}</td>`);
+  return `<h2 style="margin-top:18px;font-size:16px;border-top:3px solid #5eead4;padding-top:8px">${T('extraT')}</h2>
+<div class="av"><h2>${T('xA')}</h2><p>${T('xAp')}</p><table><tr><th>${T('nr')}</th><th>d, m</th><th>t, s</th><th>𝓋, m/s</th><th>𝓋, km/h</th></tr>${rowsA.map(([d,t],i)=>`<tr><td>${i+1}</td><td>${d}</td><td>${t}</td><td></td><td></td></tr>`).join('')}</table></div>
+<div class="av"><h2>${T('xB')}</h2><table><tr>${conv.slice(0,3).join('')}</tr><tr>${conv.slice(3).join('')}</tr></table></div>
+${T('xCp').map((p,i)=>`<div class="av">${i?'':`<h2>${T('xC')}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
+${T('xDp').map((p,i)=>`<div class="av">${i?'':`<h2>${T('xD')}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}`}
+$('#pdfReal').onclick=()=>makePdf(sheetHtml(T('pdfReal'),null,null,null,null).replace(/<\/div>$/,extraPage()+'</div>'),`Fisa_LL3_viteza_medie_cl6_${FL.lang}.pdf`,$('#msgReal'));
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
+  makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code,qr),`LL3_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);Tr.back();$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
+  $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
+  let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);
+  if(!sub){sub={elev:ACC,lab:LAB,first:{rep:code,P:sc.P,D:detRows(r,sc),t:Date.now()},n:0};db.subs.push(sub)}
+  sub.n=(sub.n||0)+1;sub.last={rep:code,P:sc.P,t:Date.now()};sub.t=sub.first.t;sub.P=sub.first.P;sub.rep=sub.first.rep;
+  localStorage.setItem('fizlab-db',JSON.stringify(db))}catch(e){}}
+
+/* ================= regim profesor ================= */
+const PWH='6f2b128a934608a2';
+let D=null;
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo();openRep()}else $('#pwMsg').textContent=T('wrong')};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+function demoSet(){const d1=+$('#dD1').value/100,d2=+$('#dD2').value/100,h=+$('#dH').value/100;D.set({D1:d1,D2:d2,sinA:Math.min(.3,h/d1),b:.05});demoOut()}
+function demoOut(){$('#oH').textContent=`${$('#dH').value} ${U('cm')}`;$('#oD1').textContent=`${$('#dD1').value} ${U('cm')}`;$('#oD2').textContent=`${$('#dD2').value} ${U('cm')}`;
+  $('#dL1').textContent=D.g1==null?'–':FL.fmt(D.g1,2);$('#dL2').textContent=D.g2==null?'–':FL.fmt(D.g2,2)}
+function initDemo(){if(D)return;D=new Track($('#cvD'),{auto:()=>true,show:()=>true,onGate:demoOut});['dH','dD1','dD2'].forEach(id=>$('#'+id).addEventListener('input',demoSet));
+  $('#dGo').onclick=()=>{if(D.ph==='done')D.back();D.launch();demoOut()};$('#dBack').onclick=()=>{D.back();demoOut()};demoSet()}
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+const qKey=x=>x.qs.map((q,k)=>`${k+1}${'abcd'[q.perm.indexOf(0)]}`).join(' ');
+const exKey=x=>x.ex.map(e=>FL.fmt(r2(e.ans))).join(' · ');
+const keyRow=x=>[x.v,x.code,`${fmt(x.d1)} / ${fmt(x.d2)}`,fmt(x.T1),fmt(x.TT),fmt(x.t2),fmt(x.v1),fmt(x.v2),fmt(x.vm),FL.fmt(x.vk,1),fmt(x.va),qKey(x),exKey(x)];
+const keyHead=()=>{const h=T('hd');return[T('nr'),h.code,h.d12,h.t1,h.tt,'t₂, '+U('s'),h.v1,h.v2,h.vm,h.vk,'(𝓋₁ + 𝓋₂)/2',h.quiz,h.ex]};
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+keyHead().map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+keyRow(x).map((y,i)=>`<td class="${i===11?'l':'num'}">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[keyHead().join('\t').replace(/<\/?sub>/g,''),...ALL.map(x=>keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="pd">${pdHead(T('pdfKey'))}<table style="font-size:9.5px"><tr>${keyHead().map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table><p style="color:#555">d ± 0,01 m; t ± 0,3 s</p></div>`,'Cheia_LL3_viteza_medie_cl6.pdf',$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){const h=T('hd');$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${h.student}</th><th>${h.code}</th><th>${h.d12}</th></tr>`+distRows.map((r,i)=>{const x=ALL[r.v-1];return`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${x.code}</b></td><td class="num">${fmt(x.d1)} / ${fmt(x.d2)}</td></tr>`}).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="pd">${pdHead(T('pdfDist'))}<table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b><br><span style="font-size:10px">${T('pdfTitle')} · ${location.host||''}</span></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,'Coduri_LL3_cl6.pdf',$('#msgDist'))};
+/* coduri de exemplu: unul corect, unul cu greșeli */
+function sampleCode(v,good){const x=variant(v);const a=[x.T1-.04,x.T1+.03,x.T1+.01].map(r2),b=[x.TT+.05,x.TT-.02,x.TT+.03].map(r2);if(!good){a[2]=r2(x.T1+.9)}
+  const k1=r2((a[0]+a[1]+a[2])/3),k2=r2((b[0]+b[1]+b[2])/3),t2=r2(k2-k1),v1=r2(x.d1/k1),v2=r2(x.d2/t2),vm=r2((x.d1+x.d2)/k2);
+  const f={dv:.01,d1:x.d1,d2:good?x.d2:r2(x.d2+.05),a1:a[0],a2:a[1],a3:a[2],b1:b[0],b2:b[1],b3:b[2],k1,k2,k3a:k2,k3b:k1,kt2:t2,k4d:x.d1,k4t:k1,kv1:v1,k5d:x.d2,k5t:t2,kv2:v2,k6a:x.d1,k6b:x.d2,k6t:k2,kvm:vm,kvk:good?r2(vm*3.6):r2(vm/3.6),kva:r2((v1+v2)/2),
+    p1d:x.d1,p1t:k1,p1v:v1,p2d:x.d2,p2t:t2,p2v:v2,p3d:r2(x.d1+x.d2),p3t:k2,p3v:good?vm:r2((v1+v2)/2)};x.ex.forEach((e,i)=>f['e'+i]=good||i!==1?e.ans:e.ans*3.6);
+  const vals=FIELDS.map(id=>Math.round(f[id]*100).toString(36));let q=0;for(let k=NQ-1;k>=0;k--)q=q*5+(good||k%2?0:1);
+  const body=['R63',v.toString(36),...vals,q.toString(36),'1',good?'T':'M','1'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`Popescu Ana: ${sampleCode(7,true)}`,`Rusu Mihai: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf('R63'),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),cc:0}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+function renderVer(){const h=T('hd');
+  $('#verT').innerHTML=`<tr><th>${h.student}</th><th>${h.code}</th><th>${h.meas}</th><th>${h.calc}</th><th>${h.tr}</th><th>${h.tab}</th><th>${h.q}</th><th>${h.e}</th><th>${h.auto}</th><th>${h.first}</th><th>${h.tries}</th><th>${h.concl}</th><th>${h.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="14" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td><td class="num">${w.sc.P.meas}</td><td class="num">${w.sc.P.calc}</td><td class="num">${w.sc.P.tr}</td><td class="num">${w.sc.P.tab}</td><td class="num">${w.sc.P.q}</td><td class="num">${w.sc.P.e}</td><td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td><td><input data-i="${i}" inputmode="numeric" value="${w.cc}"></td><td class="num" id="vt${i}"><b>${base(w)+w.cc}</b></td><td class="num" id="vn${i}"><b>${notaFor(base(w)+w.cc)}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${h.det}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i];w.cc=Math.max(0,Math.min(5,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${base(w)+w.cc}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(base(w)+w.cc)}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const h=T('hd');const txt=[[h.student,h.code,h.meas,h.calc,h.tr,h.tab,h.q,h.e,h.concl,h.total,T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,w.sc.P.meas,w.sc.P.calc,w.sc.P.tr,w.sc.P.tab,w.sc.P.q,w.sc.P.e,w.cc,base(w)+w.cc,notaFor(base(w)+w.cc)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+function detRows(r,sc){const x=sc.x,f=r.f,I=T('it'),rows=[];const v=y=>Number.isFinite(y)?FL.fmt(y):'–';const h=T('hd');
+  const add=(sec,lab,ans,ok,cor,p)=>rows.push([sec,lab,ans,ok,cor,p]);
+  [[v(f.dv),'0,01'],[v(f.d1),fmt(x.d1)+' ± 0,01'],[v(f.d2),fmt(x.d2)+' ± 0,01'],...[1,2,3].map(i=>[`${v(f['a'+i])}; ${v(f['b'+i])}`,`${fmt(x.T1)}; ${fmt(x.TT)} ± 0,3`])].forEach(([a,c],i)=>add(h.meas,I.meas[i],a,sc.meas[i],c,sc.meas[i]?1:0));
+  [[f.k1],[f.k2],[f.k3a,f.k3b,f.kt2],[f.k4d,f.k4t,f.kv1],[f.k5d,f.k5t,f.kv2],[f.k6a,f.k6b,f.k6t,f.kvm]].forEach((a,i)=>add(h.calc,T('calc')[i],a.map(v).join('; '),sc.calc[i],'',sc.calc[i]?1:0));
+  [[f.kvk],[f.kva]].forEach((a,i)=>add(h.tr,I.tr[i],a.map(v).join('; '),sc.tr[i],'',sc.tr[i]?1:0));
+  [[f.p1d,f.p1t,f.p1v,f.p2d,f.p2t,f.p2v],[f.p3d,f.p3t,f.p3v]].forEach((a,i)=>add(h.tab,I.tab[i],a.map(v).join('; '),sc.tab[i],'',sc.tab[i]?1:0));
+  x.qs.forEach((q,k)=>{const a=r.qa[k];add(h.q,`${I.q} ${k+1}`,a==null?'–':'abcd'[q.perm.indexOf(a)],sc.qz[k],'abcd'[q.perm.indexOf(0)],sc.qz[k]?1:0)});
+  x.ex.forEach((e,i)=>add(h.e,`${I.e} ${i+1}`,v(f['e'+i]),sc.ex[i],v(r2(e.ans)),sc.ex[i]?2:0));return rows}
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+window.FL63={decodeRep,score,variant,CODE,Tr,SW,repCode,detRows,sampleCode,get V(){return V},st};
+
+/* ================= file ================= */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t))}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+applyTx();pickStart();setSwMode(st.auto);
+if(P.get('cod')||ACC)showTab('virt');
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+if(REP){showTab('prof');$('#pw').focus()}
+try{if(sessionStorage.getItem('fl-prof')==='1'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo();openRep()}}catch(e){}
+}
+
+</script>
+</body>
+</html>
