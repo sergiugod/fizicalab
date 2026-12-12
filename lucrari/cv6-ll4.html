@@ -296,6 +296,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="../common.js"></script>
+<script src="../cloud.js"></script>
 <script>
 /* ===== Curriculumul actual · clasa a VI-a · LL nr. 4: temperatura apei care se răcește ===== */
 const TX={
@@ -734,7 +735,8 @@ let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now
   setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
   $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
 $('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
-function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r0=decodeRep(code),s0=score(r0);FLC.submit(LAB,code,s0.P,detRows(r0,s0),ACC).catch(()=>{})}}catch(e){}
+  try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
   let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);
   if(!sub){sub={elev:ACC,lab:LAB,first:{rep:code,P:sc.P,D:detRows(r,sc),t:Date.now()},n:0};db.subs.push(sub)}
   sub.n=(sub.n||0)+1;sub.last={rep:code,P:sc.P,t:Date.now()};sub.t=sub.first.t;sub.P=sub.first.P;sub.rep=sub.first.rep;
@@ -796,7 +798,8 @@ if(P.get('cod')||ACC)showTab('virt');
 const REP=P.get('rep');
 function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
 if(REP){showTab('prof');$('#pw').focus()}
-try{if(sessionStorage.getItem('fl-prof')==='1'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo();openRep()}}catch(e){}
+window.flOpenProf=()=>{$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo();openRep()};
+try{if(sessionStorage.getItem('fl-prof')==='1')window.flOpenProf()}catch(e){}
 }
 
 </script>

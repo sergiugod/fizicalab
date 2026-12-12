@@ -1,0 +1,144 @@
+/* ===== FizicaLab · conturi: administrator, profesor, elev =====
+   Configurarea: lipiți aici obiectul firebaseConfig din consola Firebase (proiectul „fizicalab”).
+   Cât timp FB_CONFIG este null, paginile lucrează în mod demonstrativ (datele rămân doar în acest browser). */
+const FB_CONFIG=null;
+const ADMINS=['godser@gmail.com','godovaniucana@gmail.com'];
+const MAX_TEACHERS=20;
+/* lucrările care pot fi atribuite: codurile variantelor se calculează la fel ca în pagina lucrării */
+const LABS_ACC={VI1:{url:'lucrari/cl6-ll1.html',pre:'VI1',salt:'fl-vi1-',max:29},VI2:{url:'lucrari/cl6-ll2.html',pre:'VI2',salt:'fl-vi2-',max:29},VI3:{url:'lucrari/cl6-ll3.html',pre:'VI3',salt:'fl-vi3-',max:29},A64:{url:'lucrari/cv6-ll4.html',pre:'A64',salt:'fl-a64-',max:25}};
+const FLC=(()=>{
+  const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+  const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+  const codesOf=lab=>{const L=LABS_ACC[lab],C=[],B={};for(let v=1;v<=50;v++){let k=0,c;do{c=`${L.pre}-${hsh(L.salt+v+'-'+k)}`;k++}while(B[c]);C.push(c);B[c]=1}return C};
+  const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+  const stKey=(name,pin)=>'s'+h8(norm(name)+'|'+String(pin).trim());
+  const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+  const ccode=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=A[Math.floor(Math.random()*A.length)];return s};
+  const isAdminEmail=e=>!!e&&ADMINS.includes(String(e).toLowerCase());
+  const E=(code)=>{const e=new Error(code);e.code=code;return e};
+  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  /* sesiunea elevului (nume + PIN) rămâne în acest browser */
+  const SK='fl-student';
+  const getSt=()=>{try{return JSON.parse(localStorage.getItem(SK)||'null')}catch(e){return null}};
+  const setSt=s=>{try{s?localStorage.setItem(SK,JSON.stringify(s)):localStorage.removeItem(SK)}catch(e){}};
+
+  /* ---------- backend demonstrativ: localStorage ---------- */
+  function Local(){
+    const K='fl-cloud-db',AK='fl-cloud-auth';
+    const ld=()=>{try{const d=JSON.parse(localStorage.getItem(K)||'{}');for(const k of['users','teachers','classes','codes','stud','students','assign','subs'])d[k]=d[k]||{};return d}catch(e){return{users:{},teachers:{},classes:{},codes:{},stud:{},students:{},assign:{},subs:{}}}};
+    const sv=d=>{try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}};
+    let user=null;try{user=JSON.parse(localStorage.getItem(AK)||'null')}catch(e){}
+    const setU=u=>{user=u;try{u?localStorage.setItem(AK,JSON.stringify(u)):localStorage.removeItem(AK)}catch(e){}};
+    return{mode:'local',
+      async init(){return user},user:()=>user,
+      async signInGoogle(){throw E('noGoogle')},
+      async signInEmail(email,pw){const d=ld(),u=d.users[norm(email)];if(!u||u.pw!==h8('pw:'+pw))throw E('badLogin');setU({uid:u.uid,email:u.email,name:u.name||''});return user},
+      async signUp(email,pw,name){const d=ld();if(d.users[norm(email)])throw E('exists');const u={uid:rid(),email:norm(email),pw:h8('pw:'+pw),name};d.users[norm(email)]=u;sv(d);setU({uid:u.uid,email:u.email,name});return user},
+      async signOut(){setU(null)},
+      async getTeacher(uid){return ld().teachers[uid]||null},
+      async saveTeacher(uid,data){const d=ld();d.teachers[uid]={...(d.teachers[uid]||{}),...data};sv(d)},
+      async listTeachers(){const d=ld();return Object.entries(d.teachers).map(([uid,t])=>({uid,...t}))},
+      async setStatus(uid,st){const d=ld();if(d.teachers[uid])d.teachers[uid].status=st;sv(d)},
+      async removeTeacher(uid){const d=ld();delete d.teachers[uid];sv(d)},
+      async createClass(c){const d=ld();let code;do code=ccode();while(d.codes[code]);const id=rid();d.classes[id]={...c,code,created:Date.now()};d.codes[code]={cid:id};sv(d);return{id,...d.classes[id]}},
+      async classes(teacher){const d=ld();return Object.entries(d.classes).filter(([,c])=>!teacher||c.teacher===teacher).map(([id,c])=>({id,...c})).sort((a,b)=>a.created-b.created)},
+      async getClass(id){const c=ld().classes[id];return c?{id,...c}:null},
+      async deleteClass(id){const d=ld();const c=d.classes[id];if(c)delete d.codes[c.code];delete d.classes[id];for(const k of['students','assign','subs'])delete d[k][id];sv(d)},
+      async classByCode(code){const d=ld(),x=d.codes[String(code).trim().toUpperCase()];return x?{id:x.cid,...d.classes[x.cid]}:null},
+      async getStud(key){return ld().stud[key]||null},
+      async addStudent(cid,key,name){const d=ld();d.stud[key]={cid,name};(d.students[cid]=d.students[cid]||{})[key]={name,joined:Date.now()};sv(d)},
+      async students(cid){const d=ld();return Object.entries(d.students[cid]||{}).map(([key,s])=>({key,...s})).sort((a,b)=>a.name.localeCompare(b.name))},
+      async removeStudent(cid,key){const d=ld();if(d.students[cid])delete d.students[cid][key];delete d.stud[key];sv(d)},
+      async assigns(cid){const d=ld();return Object.values(d.assign[cid]||{})},
+      async setAssign(cid,a){const d=ld();(d.assign[cid]=d.assign[cid]||{})[a.lab]=a;sv(d)},
+      async delAssign(cid,lab){const d=ld();if(d.assign[cid])delete d.assign[cid][lab];sv(d)},
+      async setCode(cid,lab,key,code){const d=ld();const a=d.assign[cid]&&d.assign[cid][lab];if(a){a.codes=a.codes||{};a.codes[key]=code;sv(d)}},
+      async subs(cid){const d=ld();return Object.entries(d.subs[cid]||{}).map(([id,s])=>({id,...s}))},
+      async getSub(cid,id){const d=ld();return(d.subs[cid]||{})[id]||null},
+      async putSub(cid,id,s){const d=ld();(d.subs[cid]=d.subs[cid]||{})[id]=s;sv(d)},
+      async gradeSub(cid,id,tp){const d=ld();const s=(d.subs[cid]||{})[id];if(s){s.tp=tp;sv(d)}}}}
+
+  /* ---------- backend Firebase (Firestore + Authentication) ---------- */
+  function Fire(){
+    let auth,db,user=null;
+    const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+    const V='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+    const C=p=>db.collection(p),D=p=>db.doc(p);
+    const ensureAnon=async()=>{if(!auth.currentUser)await auth.signInAnonymously()};
+    const all=async q=>(await q.get()).docs.map(x=>({id:x.id,...x.data()}));
+    return{mode:'cloud',
+      async init(){if(!auth){await load(V+'firebase-app-compat.js');await load(V+'firebase-auth-compat.js');await load(V+'firebase-firestore-compat.js');
+        firebase.initializeApp(FB_CONFIG);auth=firebase.auth();db=firebase.firestore()}
+        await new Promise(r=>{const un=auth.onAuthStateChanged(u=>{un();r()})});const u=auth.currentUser;user=u&&!u.isAnonymous?{uid:u.uid,email:u.email,name:u.displayName||''}:null;return user},
+      user:()=>user,
+      async signInGoogle(){const r=await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());user={uid:r.user.uid,email:r.user.email,name:r.user.displayName||''};return user},
+      async signInEmail(e,p){try{const r=await auth.signInWithEmailAndPassword(e,p);user={uid:r.user.uid,email:r.user.email,name:r.user.displayName||''};return user}catch(x){throw E('badLogin')}},
+      async signUp(e,p,name){try{const r=await auth.createUserWithEmailAndPassword(e,p);await r.user.updateProfile({displayName:name});user={uid:r.user.uid,email:r.user.email,name};return user}catch(x){throw E(x.code==='auth/email-already-in-use'?'exists':x.code==='auth/weak-password'?'passShort':'badLogin')}},
+      async signOut(){await auth.signOut();user=null},
+      async getTeacher(uid){const s=await D('teachers/'+uid).get();return s.exists?s.data():null},
+      async saveTeacher(uid,data){await D('teachers/'+uid).set(data,{merge:true})},
+      async listTeachers(){return(await all(C('teachers'))).map(t=>({uid:t.id,...t}))},
+      async setStatus(uid,st){await D('teachers/'+uid).update({status:st})},
+      async removeTeacher(uid){await D('teachers/'+uid).delete()},
+      async createClass(c){let code,tries=0;do{code=ccode();tries++}while((await D('codes/'+code).get()).exists&&tries<8);const ref=C('classes').doc();const data={...c,code,created:Date.now()};await ref.set(data);await D('codes/'+code).set({cid:ref.id});return{id:ref.id,...data}},
+      async classes(teacher){const q=teacher?C('classes').where('teacher','==',teacher):C('classes');return(await all(q)).sort((a,b)=>a.created-b.created)},
+      async getClass(id){await ensureAnon();const s=await D('classes/'+id).get();return s.exists?{id,...s.data()}:null},
+      async deleteClass(id){const c=await this.getClass(id);if(c)await D('codes/'+c.code).delete().catch(()=>{});for(const sub of['students','assign','subs']){const ds=await C(`classes/${id}/${sub}`).get();for(const x of ds.docs)await x.ref.delete()}await D('classes/'+id).delete()},
+      async classByCode(code){await ensureAnon();const s=await D('codes/'+String(code).trim().toUpperCase()).get();if(!s.exists)return null;return this.getClass(s.data().cid)},
+      async getStud(key){await ensureAnon();const s=await D('stud/'+key).get();return s.exists?s.data():null},
+      async addStudent(cid,key,name){await ensureAnon();await D('stud/'+key).set({cid,name});await D(`classes/${cid}/students/${key}`).set({name,joined:Date.now()})},
+      async students(cid){return(await all(C(`classes/${cid}/students`))).map(s=>({key:s.id,...s})).sort((a,b)=>a.name.localeCompare(b.name))},
+      async removeStudent(cid,key){await D(`classes/${cid}/students/${key}`).delete();await D('stud/'+key).delete().catch(()=>{})},
+      async assigns(cid){await ensureAnon();return all(C(`classes/${cid}/assign`))},
+      async setAssign(cid,a){await D(`classes/${cid}/assign/${a.lab}`).set(a)},
+      async delAssign(cid,lab){await D(`classes/${cid}/assign/${lab}`).delete()},
+      async setCode(cid,lab,key,code){await D(`classes/${cid}/assign/${lab}`).update({['codes.'+key]:code})},
+      async subs(cid){return all(C(`classes/${cid}/subs`))},
+      async getSub(cid,id){await ensureAnon();const s=await D(`classes/${cid}/subs/${id}`).get();return s.exists?s.data():null},
+      async putSub(cid,id,s){await ensureAnon();await D(`classes/${cid}/subs/${id}`).set(s)},
+      async gradeSub(cid,id,tp){await D(`classes/${cid}/subs/${id}`).update({tp})}}}
+
+  const B=FB_CONFIG?Fire():Local();
+  let ready=null,role='none',tdoc=null;
+  async function boot(){const u=await B.init();role='none';tdoc=null;
+    if(u){if(isAdminEmail(u.email))role='admin';tdoc=await B.getTeacher(u.uid).catch(()=>null);if(role!=='admin')role=tdoc?(tdoc.status==='approved'?'teacher':tdoc.status==='rejected'?'rejected':'pending'):'new'}
+    return{user:u,role,tdoc}}
+  const api={mode:B.mode,B,codesOf,stKey,isAdminEmail,LABS:LABS_ACC,MAX:MAX_TEACHERS,
+    ready:()=>ready||(ready=boot()),
+    async refresh(){ready=boot();return ready},
+    role:()=>role,tdoc:()=>tdoc,user:()=>B.user(),
+    async login(email,pw){await api.ready();await B.signInEmail(email,pw);return api.refresh()},
+    async google(){await api.ready();await B.signInGoogle();return api.refresh()},
+    async register(email,pw,name,school){await api.ready();if(String(pw).length<6)throw E('passShort');const u=await B.signUp(email,pw,name);await B.saveTeacher(u.uid,{name,school,email:norm(email),status:isAdminEmail(email)?'approved':'pending',created:Date.now()});return api.refresh()},
+    async completeProfile(name,school){const u=B.user();await B.saveTeacher(u.uid,{name,school,email:norm(u.email),status:isAdminEmail(u.email)?'approved':'pending',created:Date.now()});return api.refresh()},
+    async logout(){await B.signOut();setSt(null);ready=null;role='none';tdoc=null},
+    /* ---- elevul ---- */
+    student:getSt,
+    async studentLogin(name,pin,code){await api.ready();if(!norm(name)||!/^\d{4}$/.test(String(pin).trim()))throw E('fill');const key=stKey(name,pin);let s=await B.getStud(key);
+      if(!s){if(!code)throw E('needCode');const c=await B.classByCode(code);if(!c)throw E('badCode');await B.addStudent(c.id,key,String(name).trim().replace(/\s+/g,' '));s={cid:c.id,name:String(name).trim()}}
+      else if(code){const c=await B.classByCode(code);if(c&&c.id!==s.cid)throw E('pinTaken')}
+      const c=await B.getClass(s.cid);if(!c)throw E('noClass');const st={key,cid:s.cid,name:s.name,cls:c.name,teacher:c.tname||''};setSt(st);return st},
+    studentLogout(){setSt(null)},
+    async myLabs(){const st=getSt();if(!st)return[];await api.ready();const A=await B.assigns(st.cid),out=[];
+      for(const a of A){if(!LABS_ACC[a.lab])continue;let code=a.codes&&a.codes[st.key];
+        if(!code){const used=new Set(Object.values(a.codes||{})),free=codesOf(a.lab).filter(c=>!used.has(c));code=shuffle(free.length?free:codesOf(a.lab))[0];await B.setCode(st.cid,a.lab,st.key,code).catch(()=>{})}
+        const sub=await B.getSub(st.cid,st.key+'_'+a.lab).catch(()=>null);out.push({...a,code,sub})}
+      return out.sort((x,y)=>(x.created||0)-(y.created||0))},
+    async submit(lab,rep,P,D,acc){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now();
+      if(!s)s={key:st.key,name:st.name,lab,first:{rep,P,D,t:now},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now};await B.putSub(st.cid,id,s)},
+    /* ---- profesorul ---- */
+    async createClass(name){const u=B.user();return B.createClass({name,teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
+    async assign(cid,lab,due){const S=await B.students(cid),pool=shuffle(codesOf(lab)),codes={};S.forEach((s,i)=>codes[s.key]=pool[i%50]);await B.setAssign(cid,{lab,due:due||'',created:Date.now(),codes})}};
+  return api})();
+
+/* ---------- legătura cu paginile lucrărilor ---------- */
+(()=>{if(!document.getElementById('profIn'))return;
+  const L={ro:['🙈 Ascunde datele','👁 Arată datele'],ru:['🙈 Скрыть данные','👁 Показать данные'],en:['🙈 Hide data','👁 Show data']};
+  const pi=document.getElementById('profIn'),b=document.createElement('button');b.className='btn alt';b.id='boardB';b.style.cssText='float:right;min-height:42px;margin-right:8px';
+  const lbl=()=>{b.textContent=(L[FL.lang]||L.ro)[document.body.classList.contains('board')?1:0]};lbl();
+  b.onclick=()=>{document.body.classList.toggle('board');lbl()};addEventListener('lab-lang',lbl);
+  const po=document.getElementById('pOut');po.parentNode.insertBefore(b,po.nextSibling);
+  let flag=null;try{flag=localStorage.getItem('fl-acc-t')}catch(e){}
+  if(flag==='1')addEventListener('load',()=>FLC.ready().then(r=>{const ok=r.role==='teacher'||r.role==='admin';
+    if(ok){if(pi.classList.contains('hide')&&window.flOpenProf)window.flOpenProf()}else{try{localStorage.removeItem('fl-acc-t')}catch(e){}}}).catch(()=>{}));
+})();
