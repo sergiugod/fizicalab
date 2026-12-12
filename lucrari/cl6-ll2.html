@@ -262,7 +262,7 @@
       <div id="pwMsg" class="th" style="color:var(--bad)"></div>
     </div>
     <div id="profIn" class="hide">
-      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div>
+      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
       <div id="p-demo" class="pgrid">
         <div class="sim" id="simD"><canvas id="cvD"></canvas></div>
         <div style="display:grid;gap:16px;align-content:start">
@@ -318,7 +318,7 @@ const SUBN={ro:['aluminiu','oțel','cupru','alamă','zinc','plumb','plexiglas','
  ru:['алюминий','сталь','медь','латунь','цинк','свинец','оргстекло','дуб (сухой)','гранит','стекло','мрамор','фарфор','серебро','парафин'],
  en:['aluminium','steel','copper','brass','zinc','lead','acrylic glass','oak (dry)','granite','glass','marble','porcelain','silver','paraffin wax']};
 const TX={
-ro:{
+ro:{logout:'⎋ Ieșire din regimul de profesor',
  doc:'Densitatea substanței · Clasa a VI-a',tileT:'LUCRAREA',tileS:'DENSITATEA',
  crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a VI-a › Mărimi fizice. Măsurări',
  h1:'Lucrarea de laborator nr. 2. <span class="gtext">Determinarea densității</span> unei substanțe',
@@ -422,7 +422,7 @@ ro:{
    ['Două corpuri au același volum. Cel cu masa mai mare are densitatea…',['mai mare','mai mică','aceeași','zero'],0],
    ['Ce substanță are densitatea mai mare?',['Plumbul','Aluminiul','Lemnul','Apa'],0],
    ['Cum se recunoaște substanța din care este făcut un corp?',['Se compară densitatea lui cu tabelul densităților','După culoare','După masă','După volum'],0]]}},
-ru:{
+ru:{logout:'⎋ Выйти из режима учителя',
  doc:'Плотность вещества · 6 класс',tileT:'РАБОТА',tileS:'ПЛОТНОСТЬ',
  crumb:'<a href="../index.html">Главная</a> › Гимназия › 6 класс › Физические величины. Измерения',
  h1:'Лабораторная работа № 2. <span class="gtext">Определение плотности</span> вещества',
@@ -526,7 +526,7 @@ ru:{
    ['Два тела имеют одинаковый объём. У тела с большей массой плотность…',['больше','меньше','такая же','равна нулю'],0],
    ['У какого вещества плотность больше?',['У свинца','У алюминия','У дерева','У воды'],0],
    ['Как определить вещество, из которого сделано тело?',['Сравнить его плотность с таблицей плотностей','По цвету','По массе','По объёму'],0]]}},
-en:{
+en:{logout:'⎋ Leave teacher mode',
  doc:'Density of a substance · Grade 6',tileT:'LAB',tileS:'DENSITY',
  crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 6 › Physical quantities. Measurements',
  h1:'Laboratory work no. 2. <span class="gtext">Determining the density</span> of a substance',
@@ -1211,6 +1211,7 @@ function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')
 const PWH='6f2b128a934608a2';
 let D=null;
 $('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo();openRep()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
 $$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
 function demoSet(){dSubV=$('#dSub').value;const i=+dSubV,mm=+$('#dSize').value,k=SUB[i].k,V3=(mm/10)**3,m=r1(SUB[i].r*V3);

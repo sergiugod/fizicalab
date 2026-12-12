@@ -224,7 +224,7 @@
       <div id="pwMsg" class="th" style="color:var(--bad)"></div>
     </div>
     <div id="profIn" class="hide">
-      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div>
+      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
       <div id="p-demo" class="pgrid">
         <div class="sim" id="simD"><canvas id="cvD"></canvas></div>
         <div style="display:grid;gap:16px">
@@ -279,7 +279,7 @@
 <script>
 /* ===== textele lucrării VI-1 în trei limbi ===== */
 const TX={
-ro:{
+ro:{logout:'⎋ Ieșire din regimul de profesor',
  reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.', chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
  firstRec:(a,n)=>`Primul rezultat a fost înregistrat: <b>${a} din 29 p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
  notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
@@ -360,7 +360,7 @@ ro:{
   ['Un corp care plutește pe apă:',['Nu se scufundă singur, deci V₂ − V₁ nu dă volumul lui întreg','Se măsoară la fel ca o piatră','Are volumul zero','Dezlocuiește toată apa'],0],
   ['Ce mărime fizică arată cât loc ocupă un corp în spațiu?',['Volumul','Masa','Temperatura','Viteza'],0]],
 },
-ru:{
+ru:{logout:'⎋ Выйти из режима учителя',
  reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.', chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
  firstRec:(a,n)=>`Первый результат записан: <b>${a} из 29 б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
  notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
@@ -441,7 +441,7 @@ ru:{
   ['Тело, плавающее на воде:',['Само не погружается, поэтому V₂ − V₁ не даёт весь его объём','Измеряется так же, как камень','Имеет нулевой объём','Вытесняет всю воду'],0],
   ['Какая физическая величина показывает, сколько места тело занимает в пространстве?',['Объём','Масса','Температура','Скорость'],0]],
 },
-en:{
+en:{logout:'⎋ Leave teacher mode',
  reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.', chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
  firstRec:(a,n)=>`Your first result has been recorded: <b>${a} of 29 p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
  notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
@@ -884,6 +884,7 @@ function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')
 const PWH='6f2b128a934608a2';
 let D=null;
 $('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo();openRep()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
 $$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
 function demoSet(){dCylV=$('#dCyl').value;dBodyV=$('#dBody').value;const C=CYL[+dCylV];const vm=r1(vmax(C));$('#dB').max=vm;if(+$('#dB').value>vm)$('#dB').value=vm;$('#dW').max=r1(C.cap*.95);if(+$('#dW').value>C.cap*.95)$('#dW').value=r1(C.cap*.5);
