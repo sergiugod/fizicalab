@@ -38,6 +38,7 @@ input[type=checkbox],input[type=radio]{min-height:auto;accent-color:var(--blue)}
 .links{display:flex;gap:4px;margin-left:10px}
 .links a{padding:8px 12px;border-radius:9px;color:var(--mut);font-weight:700;font-size:14px;text-decoration:none}
 .links a:hover{color:var(--ink);background:var(--card2)}
+.links a[data-v=model]{background:linear-gradient(150deg,#f59e0b,#f06d1a);color:#fff;box-shadow:0 8px 18px -10px rgba(240,109,26,.9)}.links a[data-v=model]:hover{color:#fff;background:linear-gradient(150deg,#f59e0b,#e05a0c)}
 .links a.on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
 :root[data-theme=dark] .links a.on{color:#8cc0ff}
 .right{display:flex;align-items:center;gap:10px;margin-left:auto}

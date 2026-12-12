@@ -22,7 +22,6 @@ let grade='all',prof='all';
 function homeTx(){
   $$('[data-h]').forEach(e=>{if(e.dataset.ro==null)e.dataset.ro=e.innerHTML;const v=L()==='ro'?e.dataset.ro:getp(HT[L()],e.dataset.h);if(v!=null)e.innerHTML=v});
   $('#fX').setAttribute('aria-label',L()==='ro'?'Închide':HT[L()].close);
-  $('#dlModel').href=`fise/Fisa_model_LL1_cl6_${L()}.pdf`;
   document.title=(L()==='ru'?'Лабораторные работы по физике':L()==='en'?'Physics laboratory works':'Lucrări de laborator de fizică')+' · FizicaLab';
 }
 function gsel(){
@@ -42,13 +41,12 @@ function cards(){
   const dk=FL.isDark();
   vis.forEach(l0=>{const l=tl(l0),K=CC[clsOf(l)],lic=l.g==='R'||l.g==='U';
     const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
-    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${dnum(l0)}</b></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
-      <div class="cb"><div class="meta"></div><h3></h3><p></p><div class="fx"></div><div class="acts"><button class="op">${H('open')}</button>${l.ready?`<button class="go">${H('start')}</button>`:''}</div></div>`;
+    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${dnum(l0)}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
+      <div class="cb"><div class="meta"></div><h3></h3><p></p><div class="fx"></div></div>`;
     a.querySelector('.meta').textContent=`${gname(l.g)} · ${l.f}`;a.querySelector('h3').textContent=l.t;a.querySelector('p').textContent=l.d;
     tex(a.querySelector('.fx'),texOf(l0.g+l0.n,L()));
     CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
-    a.querySelector('.op').onclick=()=>openFisa(l0);
-    if(l.ready)a.querySelector('.go').onclick=()=>location.href=l.href;
+    if(l.ready){a.classList.add('go');a.tabIndex=0;a.setAttribute('role','link');a.title=H('go').replace('▶ ','');a.onclick=()=>location.href=l.href;a.onkeydown=e=>{if(e.key==='Enter')location.href=l.href}}
     box.append(a)});
 }
 let curF=null;
@@ -70,7 +68,7 @@ $('#fCp').onclick=async()=>{if(!curF)return;const{l,F,l0}=curF,c=H('cpT');const 
 $('#rstF').onclick=()=>{grade='all';prof='all';$('#hq').value='';gsel();cards()};
 let hqT;$('#hq').addEventListener('input',()=>{cards();clearTimeout(hqT);hqT=setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth',block:'start'}),450)});
 $('#goCat').onclick=()=>$('#catalog').scrollIntoView({behavior:'smooth'});
-function statics(){$$('[data-tex]').forEach(e=>tex(e,e.dataset.tex));CardArt.draw($('#modelArt'),'cyl',FL.isDark(),L())}
+function statics(){$$('[data-tex]').forEach(e=>tex(e,e.dataset.tex));0}
 addEventListener('lab-lang',()=>{homeTx();gsel();cards();statics();if($('#fisa').open&&curF)openFisa(curF.l0)});
 addEventListener('lab-theme',()=>{cards();statics()});
 homeTx();gsel();cards();statics();

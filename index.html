@@ -90,8 +90,8 @@
 .seg2 button{border:0;background:none;padding:6px 10px;border-radius:8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}
 .seg2 button[aria-pressed=true]{background:var(--teal);color:#fff}
 /* cardurile */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}}
 .lc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,border-color .28s}
 .lc:hover{transform:translateY(-8px);box-shadow:var(--shh);border-color:var(--k)}
 .lc .art{position:relative;aspect-ratio:320/185;overflow:hidden;background:#c6dcdb;border-bottom:3px solid var(--k)}
@@ -101,12 +101,17 @@
 .lc .no small{display:block;font:800 8.5px Inter;letter-spacing:1.4px}.lc .no b{font-size:22px;font-weight:900}
 .lc .st{position:absolute;right:10px;top:10px;font:800 11px Inter;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#4d5d7a;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
 .lc .st.ok{background:#e8f7ee;color:#15803d}
-.lc .cb{padding:15px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.lc .cb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
 .lc .meta{font:800 10.5px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--k2)}
-.lc h3{margin:0;font-size:17.5px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
-.lc p{margin:0;color:var(--mut);font-size:14px}
+.lc h3{margin:0;font-size:15.5px;line-height:1.25;font-weight:800;letter-spacing:-.2px}
+.lc p{margin:0;color:var(--mut);font-size:13px}
 .lc .fx{margin-top:auto;border-radius:14px;padding:9px;text-align:center;background:var(--fx);border:1.5px solid var(--fxb);box-shadow:inset 0 -3px 0 var(--fxb);overflow-x:auto}
-.lc .fx .katex{font-size:1.25em}
+.lc .fx .katex{font-size:1.1em}
+.lc.go{cursor:pointer}.lc.go:focus-visible{outline:3px solid var(--k);outline-offset:3px}
+.lc .hov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,29,74,.55);opacity:0;transition:opacity .25s}
+.lc .hov span{background:#fff;color:var(--navy);font-weight:900;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transform:translateY(8px);transition:transform .25s}
+.lc:hover .hov,.lc:focus-visible .hov{opacity:1}.lc:hover .hov span{transform:none}
+.lc:not(.go) .hov span{background:rgba(255,255,255,.9);color:#4d5d7a}
 .lc .acts{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
 .lc .acts button{border:0;background:none;color:var(--link);font-weight:800;font-size:14px;cursor:pointer;padding:6px 0}
 .lc .acts .go{background:var(--navy);color:#fff;padding:7px 14px;border-radius:10px}
@@ -167,22 +172,9 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
     <div class="stat"><strong style="background:linear-gradient(150deg,#8b5cf6,#6c4ad6)">11</strong><div><b data-h="st.2.0">Liceu, umanist, arte, sport</b><small data-h="st.2.1">Clasele X–XII.</small></div></div>
   </div>
 
-  <section class="sec">
-    <div class="sh"><div><div class="kick" data-h="mk">Lucrarea model</div><h2 data-h="mh">Încearcă lucrarea <span>completă.</span></h2></div></div>
-    <div class="card model">
-      <div class="im"><canvas id="modelArt" width="640" height="370" aria-hidden="true"></canvas></div>
-      <div class="tx">
-        <span class="lbl" style="background:var(--blue);width:max-content" data-h="mlbl">Clasa a VI-a · Lucrarea nr. 1</span>
-        <h3 data-h="mt">Măsurarea volumului lichidelor și a corpurilor neregulate</h3>
-        <ul><li data-h="ml.0">Experiment virtual cu mouse-ul sau pe ecranul tactil</li><li data-h="ml.1">50 de variante, distribuite la întâmplare</li><li data-h="ml.2">Măsurări, calcule, concluzii, întrebări și barem de 34 de puncte</li><li data-h="ml.3">Regim de profesor: cheia, distribuirea și verificarea</li></ul>
-        <div class="fbox"><span data-tex="V = V_2 - V_1"></span></div>
-        <div class="btns"><a class="btn primary" href="lucrari/cl6-ll1.html" data-h="mb1">Deschide lucrarea model ↗</a><a class="btn alt" id="dlModel" href="fise/Fisa_model_LL1_cl6_ro.pdf" download data-h="mb2">Descarcă fișa model (PDF)</a></div>
-      </div>
-    </div>
-  </section>
 
   <section class="sec" id="catalog">
-    <div class="sh"><div><div class="kick" data-h="kick">Catalog · lucrări de laborator</div><h2 data-h="h2">Alege <span>lucrarea.</span></h2><p data-h="cp">Alege clasa pentru a filtra lucrările. Fiecare lucrare are o fișă rapidă; cele marcate „Disponibilă” funcționează complet.</p></div><button class="rst" id="rstF" data-h="rst">Arată toate clasele</button></div>
+    <div class="sh"><div><div class="kick" data-h="kick">Catalog · lucrări de laborator</div><h2 data-h="h2">Alege <span>lucrarea.</span></h2><p data-h="cp">Alege clasa pentru a filtra lucrările. Apasă pe o lucrare marcată „Disponibilă” ca s-o deschizi.</p></div><button class="rst" id="rstF" data-h="rst">Arată toate clasele</button></div>
     <div class="gsel" id="gsel" role="group" aria-label="Clasa"></div>
     <div class="fbar"><div class="badge"><b id="gbadge"></b><span id="count" aria-live="polite"></span></div><span class="seg2 hide" id="prof"><button data-p="all" aria-pressed="true" data-h="prof.0">Ambele profiluri</button><button data-p="R" aria-pressed="false" data-h="prof.1">Real</button><button data-p="U" aria-pressed="false" data-h="prof.2">Umanist</button></span></div>
     <div class="grid" id="cards"></div>
@@ -210,7 +202,7 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
 
 <footer class="foot"><div class="w">
   <div class="fl"><img src="img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
-  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 Godovaniuc Sergiu, Godovaniuc Ana · <a href="LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
 </div></footer>
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>

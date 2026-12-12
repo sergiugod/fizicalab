@@ -86,6 +86,12 @@
 .okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
 .sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
 .det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+.rulesD{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2);overflow:hidden}
+.rulesD summary{cursor:pointer;list-style:none;padding:10px 14px;font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px}
+.rulesD summary::-webkit-details-marker{display:none}
+.rulesD summary::before{content:"⚖";display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--blue);color:#fff;font-size:13px}
+.rulesD summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}.rulesD[open] summary::after{transform:rotate(180deg)}
+.rulesD ol{margin:0;padding:0 14px 12px 34px;font-size:13.5px;line-height:1.45}.rulesD li{margin:3px 0}
 </style>
 <style>
 .stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
@@ -159,7 +165,7 @@
     </div>
   </div>
   <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">m</span><div><h3 data-tf="fc.0.0"></h3><small data-tf="fc.0.1"></small></div></div><div class="figx" style="position:relative;height:250px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div><h4 style="margin:14px 0 6px" data-tx="rulesH"></h4><ol id="rulesL" class="th" style="margin:0;padding-left:20px;font-size:14px;line-height:1.5"></ol></div>
+    <div class="glass card"><div class="sech"><span class="num">m</span><div><h3 data-tf="fc.0.0"></h3><small data-tf="fc.0.1"></small></div></div><div class="figx" style="position:relative;height:250px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div><details class="rulesD"><summary><span data-tx="rulesH"></span></summary><ol id="rulesL" class="th"></ol></details></div>
     <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">V</span><div><h3 data-tf="fc.1.0"></h3><small data-tf="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:250px"><canvas id="cvF2" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas><canvas id="cvF3" class="hide" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
     <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tf="fc.2.0"></h3></div><ul id="retL"></ul></div>
   </div></div>
@@ -296,7 +302,7 @@
 
 <footer class="foot"><div class="w">
   <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
-  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 Godovaniuc Sergiu, Godovaniuc Ana · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
 </div></footer>
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="pdfHost" aria-hidden="true"></div>
