@@ -1,0 +1,77 @@
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=()=>FL.lang;
+const H=k=>{const o=HT[L()];return o&&o[k]!==undefined?o[k]:HT.ro[k]};
+const getp=(o,k)=>k.split('.').reduce((a,p)=>a==null?a:a[p],o);
+const tex=(el,s)=>{try{katex.render(s,el,{throwOnError:false,strict:'ignore'})}catch(e){el.textContent=s}};
+/* culorile claselor (ca pe planșe) */
+const CC={VI:['#1d5fd0','linear-gradient(150deg,#16b0d4,#1d5fd0)','#1d5fd0'],VII:['#0d9488','linear-gradient(150deg,#14b8a6,#0d9488)','#0d9488'],VIII:['#f06d1a','linear-gradient(150deg,#fb923c,#f06d1a)','#d9590f'],IX:['#6c4ad6','linear-gradient(150deg,#8b5cf6,#6c4ad6)','#6c4ad6'],X:['#13306b','linear-gradient(150deg,#1e3a8a,#0b1d4a)','#2c4fa3'],XI:['#0284c7','linear-gradient(150deg,#0ea5e9,#0369a1)','#0284c7'],XII:['#be123c','linear-gradient(150deg,#e11d48,#9f1239)','#be123c']};
+const CLS=[['VI','Măsurări. Mișcare'],['VII','Interacțiuni. Oscilații'],['VIII','Căldură. Curent electric'],['IX','Electromagnetism. Optică'],['X','Mecanica'],['XI','Gaze. Electricitate'],['XII','Câmpuri. Unde. Nucleu']];
+const clsOf=l=>l.g==='R'||l.g==='U'?l.f.split(' · ')[0]:l.g;
+const fiOf=l=>FISA[l.g+l.n]||FISA.VII4;
+const gname=g=>L()==='ro'?GNAME[g]:HT[L()].GN[g];
+const fmapL=t=>{const i=L()==='ru'?0:1;const p=t.split(' · ');return p.length>1?p[0]+' · '+(FMAP[p[1]]?FMAP[p[1]][i]:p[1]):(FMAP[t]?FMAP[t][i]:t)};
+const tl=l=>{if(L()==='ro')return l;const x=LT[L()][LABS.indexOf(l)];return x?{...l,t:x[0],d:x[1],f:fmapL(l.f)}:l};
+const tf=l=>{const F=fiOf(l);if(L()==='ro')return F;const x=FT[L()][l.g+l.n]||FT[L()].VII4;return{...F,...x}};
+const noteOf=l=>{const k=l.g+l.n;if(L()==='ro')return NRO[k]||nfix(fiOf(l).n);return nfix(tf(l).n)};
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let grade='all',prof='all';
+
+function homeTx(){
+  $$('[data-h]').forEach(e=>{if(e.dataset.ro==null)e.dataset.ro=e.innerHTML;const v=L()==='ro'?e.dataset.ro:getp(HT[L()],e.dataset.h);if(v!=null)e.innerHTML=v});
+  $('#fX').setAttribute('aria-label',L()==='ro'?'Închide':HT[L()].close);
+  $('#dlModel').href=`fise/Fisa_model_LL1_cl6_${L()}.pdf`;
+  document.title=(L()==='ru'?'Лабораторные работы по физике':L()==='en'?'Physics laboratory works':'Lucrări de laborator de fizică')+' · FizicaLab';
+}
+function gsel(){
+  $('#gsel').innerHTML=CLS.map(([k,t])=>`<button class="gc" data-k="${k}" style="background:${CC[k][1]}" aria-pressed="${grade===k}"><small>${L()==='en'?'GRADE':L()==='ru'?'КЛАСС':'CLASA'}</small><strong>${L()==='en'?({VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12})[k]:k}</strong><em>${L()==='ro'?t:HT[L()].CLS[k]}</em><span class="n">${LABS.filter(l=>clsOf(l)===k).length}</span></button>`).join('');
+  $$('#gsel .gc').forEach(b=>b.onclick=()=>{grade=grade===b.dataset.k?'all':b.dataset.k;prof='all';gsel();cards()});
+  $('#prof').classList.toggle('hide',!['X','XI','XII'].includes(grade));
+  $$('#prof button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===prof)));
+  $('#gbadge').textContent=grade==='all'?H('all'):H('cls')(grade);
+}
+$$('#prof button').forEach(b=>b.onclick=()=>{prof=b.dataset.p;gsel();cards()});
+function cards(){
+  const q=norm($('#hq').value.trim());
+  const vis=LABS.filter(l=>{const F=fiOf(l),X=tl(l),Y=tf(l);return(grade==='all'||clsOf(l)===grade)&&(prof==='all'||l.g===prof)&&norm([l.t,l.f,l.d,GNAME[l.g],clsOf(l),F.s,...F.m,X.t,X.f,X.d,gname(l.g),Y.s,...Y.m].join(' ')).includes(q)});
+  $('#count').textContent=H('count')(vis.length,LABS.length);
+  const box=$('#cards');box.innerHTML='';
+  if(!vis.length){box.innerHTML='<div class="empty">'+H('empty')+'</div>';$('#rst2').onclick=()=>$('#rstF').click();return}
+  const dk=FL.isDark();
+  vis.forEach(l0=>{const l=tl(l0),K=CC[clsOf(l)],lic=l.g==='R'||l.g==='U';
+    const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
+    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
+      <div class="cb"><div class="meta"></div><h3></h3><p></p><div class="fx"></div><div class="acts"><button class="op">${H('open')}</button>${l.ready?`<button class="go">${H('start')}</button>`:''}</div></div>`;
+    a.querySelector('.meta').textContent=`${gname(l.g)} · ${l.f}`;a.querySelector('h3').textContent=l.t;a.querySelector('p').textContent=l.d;
+    tex(a.querySelector('.fx'),texOf(l0.g+l0.n,L()));
+    CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
+    a.querySelector('.op').onclick=()=>openFisa(l0);
+    if(l.ready)a.querySelector('.go').onclick=()=>location.href=l.href;
+    box.append(a)});
+}
+let curF=null;
+function openFisa(l0){const l=tl(l0),F=tf(l0);curF={l,F,l0};
+  $('#fM').textContent=`${gname(l.g)} · ${l.f} · ${H('min')}`;$('#fT').textContent=l.t;$('#fS').textContent=F.s;
+  $('#fMat').innerHTML='';F.m.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('#fMat').append(li)});
+  tex($('#fF'),texOf(l0.g+l0.n,L()));$('#fN').innerHTML=noteOf(l0);
+  $('#fP').innerHTML='';F.p.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('#fP').append(li)});
+  $('#fW').textContent=l.ready?H('wReady'):H('wPrep');
+  const S=simOf(l0);$('#fSimW').classList.toggle('hide',!S);if(S){$('#fSim').href=S.url;$('#fSim').textContent=`▶ ${S.name} (PhET) ↗`;$('#fSimN').textContent=(S.exact?H('simEq'):H('simNear'))+S.note+H('simTail')}
+  $('#fGo').classList.toggle('hide',!l.ready);if(l.href)$('#fGo').href=l.href;$('#fOk').style.opacity=0;$('#fisa').showModal()}
+const closeF=()=>$('#fisa').close();
+$('#fX').onclick=closeF;$('#fClose').onclick=closeF;
+$('#fisa').addEventListener('click',e=>{if(e.target.id==='fisa')closeF()});
+$('#fCp').onclick=async()=>{if(!curF)return;const{l,F,l0}=curF,c=H('cpT');const nt=document.createElement('div');nt.innerHTML=noteOf(l0);
+  const txt=[`${c[0]} — ${l.t}`,`${gname(l.g)} | ${l.f} | ${c[1]}`,`\n1. ${c[2]}:\n${F.s}`,`\n2. ${c[3]}:\n- ${F.m.join('\n- ')}`,`\n3. ${c[4]}:\n${nt.textContent}`,`\n4. ${c[5]}:\n${F.p.map((x,i)=>`${i+1}. ${x}`).join('\n')}`,...(simOf(l0)?[`\n5. ${c[6]}: ${simOf(l0).name} — ${simOf(l0).url}`]:[])].join('\n');
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){}
+  $('#fOk').textContent=ok?H('fOk'):H('noCopy');$('#fOk').style.opacity=1;setTimeout(()=>$('#fOk').style.opacity=0,2500)};
+$('#rstF').onclick=()=>{grade='all';prof='all';$('#hq').value='';gsel();cards()};
+let hqT;$('#hq').addEventListener('input',()=>{cards();clearTimeout(hqT);hqT=setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth',block:'start'}),450)});
+$('#goCat').onclick=()=>$('#catalog').scrollIntoView({behavior:'smooth'});
+function statics(){$$('[data-tex]').forEach(e=>tex(e,e.dataset.tex));CardArt.draw($('#modelArt'),'cyl',FL.isDark(),L())}
+addEventListener('lab-lang',()=>{homeTx();gsel();cards();statics();if($('#fisa').open&&curF)openFisa(curF.l0)});
+addEventListener('lab-theme',()=>{cards();statics()});
+homeTx();gsel();cards();statics();
+$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v==='acasa'));
+try{const q0=sessionStorage.getItem('lab-q');if(q0){sessionStorage.removeItem('lab-q');$('#hq').value=q0;cards();setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth'}),400)}}catch(e){}
+}

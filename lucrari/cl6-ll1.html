@@ -1,414 +1,29 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
+<title>Volumul corpurilor · Clasa a VI-a · FizicaLab</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07121a">
-<title>Volumul corpurilor · Clasa a VI-a</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d399'/%3E%3Cstop offset='.55' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='33' r='15' fill='none' stroke='white' stroke-width='5'/%3E%3Cpath d='M32 9v46' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
 <script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE spectaculos și elegant, ca un planetariu: pastel luminos pe întuneric, după modelul ales de profesor
-   IDEA universul experimentelor: fiecare lucrare este un obiect luminos pe care îl rotești și îl modifici
-   PICTURE scena 3D din cardul de titlu (pendul, resort, lentilă, atom, circuit) și ilustrațiile luminoase ale fiecărei lucrări
-   COLOUR noapte #0b0c17 cu mentă, bleu, lavandă și piersică; trei palete de lumină; zi = hârtie lavandă cu aceleași accente, mai saturate
-   TYPE Inter 850 cu litere strânse + JetBrains Mono pentru etichete + Orbitron pentru cronometru
-   LAYOUT card mare: text în stânga peste scenă, bara de control jos; apoi cifre, catalog cu căutare, ghid; pe telefon totul pe o coloană */
-:root{color-scheme:light;--bg:#f1f7f6;--text:#0f1f2a;--muted:#4f6470;--mint:#0b927a;--sky:#2f68d8;--lav:#0369a1;--peach:#4d7c0f;--pa:#ffffff;--pb:#eaf4f2;--field:#ffffff;--stroke:rgba(15,60,80,.15);--b1:#cdeee6;--b2:#d4e9ff;--h1:#d3f1ea;--h2:#dcecfb;--h3:#eef7f5;--h4:#f3f9f8;--ok:#08875f;--bad:#c8352a;--ld0:#fff;--ld1:#d9f3ec;--ld2:#e2efff;--ld3:#e6f7ef;--ld4:#fff;--ld5:#fff;--ld6:color-mix(in srgb,var(--d) 55%,#000)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#07121a;--text:#f2f8fb;--muted:#a9bfca;--mint:#85f6dd;--sky:#89caff;--lav:#7dd3fc;--peach:#bef264;--pa:#1a2c38;--pb:#0f1c25;--field:#142530;--stroke:rgba(255,255,255,.14);--b1:#0f3a3a;--b2:#12324d;--h1:#0f4048;--h2:#10263a;--h3:#0c1a24;--h4:#08131b;--ok:#7ef0b3;--bad:#ff9a8a;--ld0:#062a2a;--ld1:#0f3340;--ld2:#182739;--ld3:#132a24;--ld4:#062a2a;--ld5:#062a2a;--ld6:var(--d)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#07121a;--text:#f2f8fb;--muted:#a9bfca;--mint:#85f6dd;--sky:#89caff;--lav:#7dd3fc;--peach:#bef264;--pa:#1a2c38;--pb:#0f1c25;--field:#142530;--stroke:rgba(255,255,255,.14);--b1:#0f3a3a;--b2:#12324d;--h1:#0f4048;--h2:#10263a;--h3:#0c1a24;--h4:#08131b;--ok:#7ef0b3;--bad:#ff9a8a;--ld0:#062a2a;--ld1:#0f3340;--ld2:#182739;--ld3:#132a24;--ld4:#062a2a;--ld5:#062a2a;--ld6:var(--d)}}
-:root{--p0:#5eead4;--p1:#60a5fa;--p2:#34d399;--p3:#38bdf8;--p4:#a3e635}
-
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:radial-gradient(ellipse at 85% -8%,var(--b1) 0,transparent 43%),radial-gradient(ellipse at 2% 35%,var(--b2) 0,transparent 39%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;text-wrap:balance}
-a{color:inherit}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.w{max-width:1440px;margin:0 auto;padding:0 40px}
-.hide{display:none!important}
-.scroll{overflow-x:auto}
-.kick{font:800 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2px;color:var(--lav);text-transform:uppercase}
-.gradient{background:linear-gradient(95deg,var(--mint) 0,var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid var(--stroke);color:var(--text);font-weight:750;font-size:14px;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--lav)}
-.btn.primary{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0;box-shadow:0 12px 27px #77d5fa30}
-.btn.warm{color:#0b2a24;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc);border:0}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-input,select,textarea{min-height:44px;border:1px solid var(--stroke);border-radius:10px;background:var(--field);color:var(--text);padding:8px 11px;font-size:16px}
-input[type=range]{-webkit-appearance:none;appearance:none;min-height:0;height:22px;padding:0;border:0;background:none;width:100%;margin:4px 0 0}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
-input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--p1);box-shadow:0 0 12px var(--p2)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--p1)}
-.panel,.glass{background:linear-gradient(145deg,var(--pa),var(--pb));border:1px solid var(--stroke);border-radius:22px}
-.card{padding:20px}
-.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-/* VOICE spectaculos și elegant, ca un planetariu: pastel luminos pe întuneric, după modelul ales de profesor
-   IDEA universul experimentelor: fiecare lucrare este un obiect luminos pe care îl rotești și îl modifici
-   PICTURE scena 3D din cardul de titlu (pendul, resort, lentilă, atom, circuit) și ilustrațiile luminoase ale fiecărei lucrări
-   COLOUR noapte #0b0c17 cu mentă, bleu, lavandă și piersică; trei palete de lumină; zi = hârtie lavandă cu aceleași accente, mai saturate
-   TYPE Inter 850 cu litere strânse + JetBrains Mono pentru etichete + Orbitron pentru cronometru
-   LAYOUT card mare: text în stânga peste scenă, bara de control jos; apoi cifre, catalog cu căutare, ghid; pe telefon totul pe o coloană */
-:root{color-scheme:light;--bg:#f1f7f6;--text:#0f1f2a;--muted:#4f6470;--mint:#0b927a;--sky:#2f68d8;--lav:#0369a1;--peach:#4d7c0f;--pa:#ffffff;--pb:#eaf4f2;--field:#ffffff;--stroke:rgba(15,60,80,.15);--b1:#cdeee6;--b2:#d4e9ff;--h1:#d3f1ea;--h2:#dcecfb;--h3:#eef7f5;--h4:#f3f9f8;--ok:#08875f;--bad:#c8352a;--ld0:#fff;--ld1:#d9f3ec;--ld2:#e2efff;--ld3:#e6f7ef;--ld4:#fff;--ld5:#fff;--ld6:color-mix(in srgb,var(--d) 55%,#000)}
-:root[data-theme=dark]{color-scheme:dark;--bg:#07121a;--text:#f2f8fb;--muted:#a9bfca;--mint:#85f6dd;--sky:#89caff;--lav:#7dd3fc;--peach:#bef264;--pa:#1a2c38;--pb:#0f1c25;--field:#142530;--stroke:rgba(255,255,255,.14);--b1:#0f3a3a;--b2:#12324d;--h1:#0f4048;--h2:#10263a;--h3:#0c1a24;--h4:#08131b;--ok:#7ef0b3;--bad:#ff9a8a;--ld0:#062a2a;--ld1:#0f3340;--ld2:#182739;--ld3:#132a24;--ld4:#062a2a;--ld5:#062a2a;--ld6:var(--d)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#07121a;--text:#f2f8fb;--muted:#a9bfca;--mint:#85f6dd;--sky:#89caff;--lav:#7dd3fc;--peach:#bef264;--pa:#1a2c38;--pb:#0f1c25;--field:#142530;--stroke:rgba(255,255,255,.14);--b1:#0f3a3a;--b2:#12324d;--h1:#0f4048;--h2:#10263a;--h3:#0c1a24;--h4:#08131b;--ok:#7ef0b3;--bad:#ff9a8a;--ld0:#062a2a;--ld1:#0f3340;--ld2:#182739;--ld3:#132a24;--ld4:#062a2a;--ld5:#062a2a;--ld6:var(--d)}}
-:root{--p0:#5eead4;--p1:#60a5fa;--p2:#34d399;--p3:#38bdf8;--p4:#a3e635}
-
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:radial-gradient(ellipse at 85% -8%,var(--b1) 0,transparent 43%),radial-gradient(ellipse at 2% 35%,var(--b2) 0,transparent 39%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{margin:0;text-wrap:balance}
-a{color:inherit}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.w{max-width:1440px;margin:0 auto;padding:0 40px}
-.hide{display:none!important}
-.scroll{overflow-x:auto}
-.kick{font:800 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2px;color:var(--lav);text-transform:uppercase}
-.gradient{background:linear-gradient(95deg,var(--mint) 0,var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid var(--stroke);color:var(--text);font-weight:750;font-size:14px;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
-.btn:hover{transform:translateY(-2px);border-color:var(--lav)}
-.btn.primary{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0;box-shadow:0 12px 27px #77d5fa30}
-.btn.warm{color:#0b2a24;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc);border:0}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
-input,select,textarea{min-height:44px;border:1px solid var(--stroke);border-radius:10px;background:var(--field);color:var(--text);padding:8px 11px;font-size:16px}
-input[type=range]{-webkit-appearance:none;appearance:none;min-height:0;height:22px;padding:0;border:0;background:none;width:100%;margin:4px 0 0}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
-input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--p1);box-shadow:0 0 12px var(--p2)}
-input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--p1)}
-.panel,.glass{background:linear-gradient(145deg,var(--pa),var(--pb));border:1px solid var(--stroke);border-radius:22px}
-.card{padding:20px}
-.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<style>
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke)}
-.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-1px;text-decoration:none;color:var(--text)}
-.brand span{color:var(--muted);font-weight:400}
-.mark{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;background:conic-gradient(from 35deg,var(--p3),var(--p2),var(--p1),var(--p0),var(--p3));color:#062a2a;font-weight:900;font-size:24px;box-shadow:0 0 26px color-mix(in srgb,var(--p1) 40%,transparent)}
-.links{display:flex;gap:6px;font-size:13px;font-weight:700}
-.links a{padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted)}
-.links a:hover,.links a.on{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
-.right{display:flex;align-items:center;gap:10px}
-.live{color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:100px;padding:7px 12px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.6px;white-space:nowrap}
-.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ok);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--ok)}
-.tg{width:42px;height:42px;border-radius:12px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);display:grid;place-items:center}
-.tg .sun{display:none}
-:root[data-theme=dark] .tg .sun{display:block}:root[data-theme=dark] .tg .moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{display:block}:root:not([data-theme=light]) .tg .moon{display:none}}
-.hs{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--stroke);border-radius:12px;padding:0 10px;width:270px;color:var(--muted)}
-.hs:focus-within{border-color:var(--lav)}
-.hs input{border:0;background:none;min-height:38px;padding:0;width:100%;outline:none;font-size:14px}
-@media(max-width:1250px){.live{display:none}}@media(max-width:1000px){.hs{width:200px}}@media(max-width:700px){.right{flex:1;justify-content:flex-end}.hs{width:auto;flex:1;max-width:240px}}@media(max-width:430px){.brand div{display:none}}
-@media(max-width:700px){.links{display:none}.w{padding:0 15px}.nav{height:64px}.brand{font-size:18px}.mark{width:34px;height:34px;font-size:20px}}
-.lang{display:inline-flex;gap:2px;padding:3px;border-radius:12px;border:1px solid var(--stroke);background:var(--field)}
-.lang button{min-width:34px;height:34px;border:0;border-radius:9px;background:transparent;color:var(--muted);font:800 12px 'JetBrains Mono',monospace;cursor:pointer;padding:0 6px}
-.lang button[aria-pressed=true]{background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc);color:#062a2a}
-@media(max-width:520px){.lang button{min-width:28px;height:30px;font-size:11px;padding:0 3px}.tg{width:38px;height:38px}.right{gap:6px}}
-@supports not (color:color-mix(in srgb,red,blue)){.top{background:var(--bg)}.lc{background:var(--pa)!important}.tg,.ib,.mode,.links a:hover,.links a.on,.box,.gi{background:var(--pb)}.pill,.live{background:transparent}}
-</style>
-<style>
-.hero{position:relative;border:1px solid var(--stroke);border-radius:30px;overflow:hidden;margin-top:28px;background:radial-gradient(ellipse at 71% 42%,var(--h1) 0,var(--h2) 37%,var(--h3) 69%,var(--h4) 93%);box-shadow:0 35px 85px rgba(0,0,0,.28);min-height:600px;isolation:isolate;display:flex;flex-direction:column}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--h4) 0%,color-mix(in srgb,var(--h4) 88%,transparent) 27%,color-mix(in srgb,var(--h4) 20%,transparent) 48%,transparent 62%),linear-gradient(0deg,color-mix(in srgb,var(--h4) 75%,transparent) 0%,transparent 30%)}
-.hcopy{position:relative;z-index:2;padding:72px 0 64px 54px;width:47%;pointer-events:none;flex:1}
-.hcopy>*{pointer-events:auto}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--lav) 40%,transparent);background:color-mix(in srgb,var(--lav) 12%,transparent);color:var(--lav);border-radius:8px;letter-spacing:1.5px;font:850 10px 'JetBrains Mono',monospace;text-transform:uppercase}
-.pill::before{content:"";width:6px;height:6px;background:var(--p2);border-radius:50%;box-shadow:0 0 9px var(--p2)}
-.hero h1{font-size:clamp(42px,5.2vw,82px);line-height:.98;font-weight:850;letter-spacing:-.06em;margin:22px 0 20px}
-.hero h1 .gradient{display:block}
-.lead{font-size:18px;color:var(--muted);max-width:460px;margin:0 0 28px;line-height:1.7}
-.actions{display:flex;flex-wrap:wrap;gap:11px}
-.facts{display:flex;gap:18px;margin:24px 0 0;color:var(--muted);font-size:12px;flex-wrap:wrap}
-.facts span::before{content:"✦";color:var(--peach);margin-right:6px}
-.stage{position:absolute;z-index:0;inset:0 0 0 22%;overflow:hidden}
-.stage.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
-.stage.pic{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
-@media(max-width:780px){.stage.pic{-webkit-mask-image:none;mask-image:none}}
-.stage:active{cursor:grabbing}
-.stage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
-.cap{position:absolute;top:24px;right:26px;z-index:2;font:600 10px/1.8 'JetBrains Mono',monospace;letter-spacing:1px;text-align:right;color:var(--muted);pointer-events:none}
-.cap strong{display:block;color:var(--mint);font-size:12px;letter-spacing:1.8px}
-.cap em{display:block;font-style:normal;color:var(--text);font:700 13px Inter;letter-spacing:0}
-.read{position:absolute;right:26px;bottom:172px;z-index:2;display:grid;gap:4px;font:600 11px 'JetBrains Mono',monospace;color:var(--muted);text-align:right;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.25)}
-.read b{color:var(--text);font-size:13px;margin-left:8px}
-.controls{position:relative;z-index:3;margin:0 22px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) auto auto;gap:16px;align-items:center;padding:15px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--lav) 25%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 88%,transparent),color-mix(in srgb,var(--pb) 92%,transparent));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 28px rgba(0,0,0,.2)}
-.clab{display:flex;justify-content:space-between;gap:6px;align-items:center;text-transform:uppercase;color:var(--muted);letter-spacing:1px;font:850 9.5px Inter;margin-bottom:7px}
-.clab output{color:var(--mint);letter-spacing:0;font:700 11.5px 'JetBrains Mono',monospace;text-transform:none;white-space:nowrap}
-.modes{display:flex;gap:5px;flex-wrap:wrap}
-.mode{flex:1;min-height:38px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font-size:12px;font-weight:750;border-radius:9px;padding:8px 8px;white-space:nowrap}
-.mode[aria-pressed=true]{background:linear-gradient(120deg,var(--p2),var(--p0));color:#062a2a;border-color:transparent}
-.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
-.params select{min-height:34px;padding:4px 8px;font-size:13px;width:100%}
-.palette{display:flex;align-items:center;gap:8px}
-.sw{width:32px;height:32px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--stroke)}
-.sw[aria-pressed=true]{border:3px solid #fff;box-shadow:0 0 0 2px #0ea5e9}
-.sw[data-p=aurora]{background:conic-gradient(#63f9e2,#60a5fa,#34d399,#ffc08a,#63f9e2)}
-.sw[data-p=solar]{background:conic-gradient(#ffde78,#f97b66,#2dd4bf,#7b8bff,#ffde78)}
-.sw[data-p=ocean]{background:conic-gradient(#81ffba,#6af1ff,#5e8eff,#38bdf8,#81ffba)}
-.ibs{display:flex;gap:5px}
-.ib{width:38px;height:38px;border:1px solid var(--stroke);border-radius:10px;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font-size:16px;line-height:1;display:grid;place-items:center}
-.ib:hover{background:color-mix(in srgb,var(--text) 14%,transparent)}
-.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
-@media(max-width:1100px){.w{padding:0 24px}.hcopy{padding:48px 0 36px 34px;width:52%}.controls{grid-template-columns:1fr 1fr}.read{bottom:220px}}
-@media(max-width:780px){.hero{min-height:0;border-radius:22px;margin-top:16px}.hero::after{display:none}.hcopy{width:auto;padding:28px 20px 6px}.hero h1{font-size:clamp(38px,10vw,60px)}.lead{font-size:15px}.stage{position:relative;inset:auto;height:280px}.cap{top:12px;right:14px;font-size:9px}.read{position:static;margin:0 20px 10px;text-align:left;display:flex;flex-wrap:wrap;gap:4px 14px}.controls{margin:0 10px 10px;grid-template-columns:1fr;gap:14px}}
-</style>
-<style>
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 58px}
-.stat{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:17px 22px;border-radius:17px}
-.stat::after{content:"";position:absolute;right:-34px;top:-46px;width:110px;height:110px;border-radius:50%;background:var(--c);filter:blur(48px);opacity:.22;pointer-events:none}
-.stat strong{font:800 30px/1 'JetBrains Mono',monospace;color:var(--c)}
-.stat b{display:block;font-size:14px}
-.stat small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
-.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
-h2{font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.055em;margin:9px 0;font-weight:850}
-.muted{color:var(--muted);margin:0;font-size:14px}
-.count{font:600 12px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
-.tools{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
-.tabs2{display:flex;gap:6px;flex-wrap:wrap}
-.tab2{min-height:38px;border:1px solid var(--stroke);background:var(--field);color:var(--muted);padding:7px 14px;font-size:13px;border-radius:10px;font-weight:750}
-.tab2[aria-pressed=true]{background:var(--lav);color:var(--ld0);border-color:var(--lav)}
-.search{display:flex;align-items:center;background:var(--field);border:1px solid var(--stroke);border-radius:10px;gap:8px;padding:0 12px;min-width:260px;color:var(--muted)}
-.search input{background:none;border:0;outline:none;width:100%;min-height:40px;padding:0}
-.search:focus-within{border-color:var(--lav)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.lc{position:relative;border:1px solid var(--stroke);border-top:4px solid var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 16%,var(--pa)),color-mix(in srgb,var(--k) 6%,var(--pb)) 70%);border-radius:23px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
-.lc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 15px 35px rgba(0,0,0,.3),0 0 22px color-mix(in srgb,var(--c) 18%,transparent)}
-.art{height:185px;position:relative;overflow:hidden;background:#0d1020}
-.art canvas{width:100%;height:100%;display:block}
-.art .nm{position:absolute;left:14px;top:14px;font:700 10px 'JetBrains Mono',monospace;color:#d6f3ff;letter-spacing:1px}
-.st{position:absolute;top:12px;right:12px;border:1px solid #ffffff30;background:#0e1020ba;border-radius:50px;padding:5px 9px;color:#d4e6ee;font-size:10.5px;font-weight:700}
-.st.ok{color:#a5ffcf;border-color:#a5ffcf44;background:#15332de6}
-.cb{padding:19px;flex:1;display:flex;flex-direction:column}
-.meta{color:var(--cc);font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;font-weight:850}
-.cb h3{font-size:19px;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.25}
-.cb p{color:var(--muted);font-size:13.5px;margin:0 0 16px;flex:1}
-.cbot{border-top:1px solid var(--stroke);padding-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
-.cbot button{background:none;border:0;color:var(--cc);font-size:13px;font-weight:800;padding:6px 0;min-height:36px}
-.cbot button:hover{text-decoration:underline}
-.empty{grid-column:1/-1;padding:35px;border:1px dashed var(--stroke);border-radius:18px;color:var(--muted);text-align:center}
-.guide{margin:62px 0 45px;background:linear-gradient(130deg,var(--ld1),var(--ld2) 58%,var(--ld3));border:1px solid var(--stroke);border-radius:25px;padding:28px}
-.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
-.gi{padding:18px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:14px}
-.gi b{color:var(--lav);font:800 11px 'JetBrains Mono',monospace;letter-spacing:1px}
-.gi h3{margin:7px 0;font-size:18px;letter-spacing:-.02em}
-.gi p{color:var(--muted);margin:0;font-size:13.5px}
-dialog{border:1px solid var(--stroke);border-radius:20px;color:var(--text);background:linear-gradient(145deg,var(--pa),var(--pb));padding:0;max-width:calc(100% - 24px);width:600px;box-shadow:0 20px 90px rgba(0,0,0,.5)}
-dialog::backdrop{background:rgba(5,6,16,.75);backdrop-filter:blur(8px)}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 19px;border-bottom:1px solid var(--stroke)}
-.dh h3{font-size:19px;letter-spacing:-.02em}
-.db{padding:20px 22px}
-.db p,.db li{color:var(--muted)}
-#catalog{scroll-margin-top:90px}
-.simlink{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--mint) 50%,transparent);background:color-mix(in srgb,var(--mint) 9%,transparent);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.3}
-.simlink:hover{border-style:solid;border-color:var(--mint)}
-.simlink .pl{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:var(--ld4);font-size:9px}
-.simlink.big{margin:0;display:inline-flex;font-size:14px;color:var(--lav)}
-.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:50px;height:50px;border-radius:50%;border:0;display:grid;place-items:center;color:#062a2a;background:linear-gradient(135deg,#86efac,#5eead4 50%,#7dd3fc);box-shadow:0 12px 28px -10px rgba(16,185,129,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
-.totop.on{opacity:1;transform:none;pointer-events:auto}
-.totop:hover{transform:translateY(-3px)}
-@media(max-width:600px){.totop{right:14px;bottom:14px;width:46px;height:46px}}
-.rst{border:0;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--lav) 14%,transparent);color:var(--lav);min-height:36px}
-.gsel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.gc{text-align:left;padding:12px 13px;border-radius:14px;border:1px solid var(--stroke);background:linear-gradient(145deg,var(--pa),var(--pb));color:var(--text);display:grid;gap:4px;transition:transform .2s,border-color .2s,box-shadow .2s}
-.gc:hover{border-color:var(--lav)}
-.gc{border-top:4px solid var(--k)}
-.gc[aria-pressed=true]{background:linear-gradient(135deg,var(--k),var(--kd));border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -12px var(--k)}
-.gt{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.gt b{font-size:14px;font-weight:800;white-space:nowrap}
-.gt em{font:700 11px 'JetBrains Mono',monospace;font-style:normal;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 8%,transparent)}
-.gc[aria-pressed=true] em{background:rgba(34,211,238,.22);color:#67e8f9}
-.gc small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gc[aria-pressed=true] small{color:#bae6fd}
-.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--stroke)}
-.fl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.gbadge{padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,#0c4a6e,#0b3b4f);color:#fff;font-size:12px;font-weight:700}
-.seg2{display:inline-flex;gap:3px;padding:3px;border-radius:10px;border:1px solid var(--stroke);background:var(--field)}
-.seg2 button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;min-height:30px}
-.seg2 button[aria-pressed=true]{background:var(--lav);color:var(--ld5)}
-.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
-.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
-.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
-.dif{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--d) 45%,transparent);color:var(--ld6);background:color-mix(in srgb,var(--d) 13%,transparent);white-space:nowrap}
-.bts{display:flex;gap:14px;align-items:center}
-.fh{background:linear-gradient(110deg,#0c4a6e,#0b3b4f 55%,#0f172a);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
-.fh .fm{font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:5px}
-.fh h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
-.fh .x{flex:none;width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px}
-.fb2{padding:20px 22px;display:grid;gap:16px;max-height:min(62vh,640px);overflow:auto}
-.fb2 h4{margin:0 0 7px;font:800 11.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--lav)}
-.box{margin:0;background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--stroke);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px}
-ul.box,ol.box{padding-left:32px}
-.box li{margin:4px 0}
-.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
-.fx{background:linear-gradient(135deg,#0c4a6e,#0f172a);border-radius:12px;padding:16px;color:#fff;display:grid;place-items:center;align-content:center;text-align:center;gap:8px;min-height:120px;height:calc(100% - 25px)}
-.fx code{font:800 19px 'JetBrains Mono',monospace;color:#67e8f9}
-.fx span{font-size:12.5px;color:#cbd5e1}
-.ff{padding:12px 22px;border-top:1px solid var(--stroke);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-.ff .okm{color:var(--ok);font-size:12.5px;font-weight:700;opacity:0;transition:opacity .3s;margin-right:auto}
-dialog#fisa{width:740px}
-@media(max-width:1100px){.gsel{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){.gsel{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.legend{display:none}}
-@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:780px){.stats{grid-template-columns:1fr;margin:14px 0 40px;gap:8px}.sh{flex-direction:column;align-items:start;gap:3px}.gg{grid-template-columns:1fr}.guide{padding:20px}.search{width:100%;min-width:0}}
-@media(max-width:560px){.grid{grid-template-columns:1fr}}
-</style>
-<style>
-:root{--ink:var(--text);--mut:var(--muted);--line:var(--stroke);--glass2:var(--field);--glass:color-mix(in srgb,var(--pa) 70%,transparent);--grad:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc);--sh:0 22px 50px -24px rgba(0,0,0,.5)}
-.band{padding:clamp(20px,3vw,40px) 0}
-.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
-@media(max-width:1100px){.wrap{padding:0 24px}}@media(max-width:700px){.wrap{padding:0 15px}}
-.gtext{background:linear-gradient(95deg,var(--mint),var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.btn.cool{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
-.btn:not(.alt):not(.warm):not(.cool):not(.primary){color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
-.pr{display:grid;gap:2px;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--mut)}.pr span{display:flex;justify-content:space-between}.pr output{color:var(--ink);white-space:nowrap}
-</style>
-<style>
-.lhead h1{font-size:clamp(26px,3.8vw,46px);max-width:26ch;font-weight:800}
-.crumb{font-size:14px;color:var(--mut);margin-bottom:10px;font-weight:700}
-.crumb a{color:var(--mut)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.chip{padding:6px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px;font-weight:700}
-.chip.k{background:var(--grad);color:#fff;border:0}
-.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-top:20px;background:var(--glass2);border:1px solid var(--line)}
-.tabs button{min-height:44px;padding:8px 18px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
-.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px #0ea5e9}
-.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.th{font-size:15.5px}
-.th p{margin:0 0 10px}
-.th ol{padding-left:22px;margin:0}
-.th li{margin-bottom:6px}
-.formula{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
-.formula div{border-radius:14px;padding:10px 16px;font:800 18px Inter;background:var(--glass2);border:1px solid var(--line);box-shadow:inset 0 -3px 0 #0ea5e9}
-table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-table.t th,table.t td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 8px;text-align:center}
-table.t tr>*:last-child{border-right:0}
-table.t th{background:linear-gradient(100deg,rgba(34,211,238,.16),rgba(14,165,233,.16),rgba(16,185,129,.16));font-weight:800}
-table.t td.l{text-align:left}
-.num{font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:900px){.two{grid-template-columns:1fr}}
-</style>
-<style>
-.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
-.lstage{position:relative;height:clamp(460px,76vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0a0d24}
-.lstage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
-.loupe{position:absolute;right:14px;top:14px;width:clamp(150px,30%,210px);aspect-ratio:1;border-radius:50%;z-index:2;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 0 0 8px rgba(14,165,233,.6),0 0 40px rgba(34,211,238,.45);pointer-events:none}
-.loupe canvas{width:100%;height:100%;border-radius:50%;display:block}
-.loupe span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;color:#fff;background:rgba(10,12,40,.6);padding:3px 10px;border-radius:999px}
-.ovl{position:absolute;left:14px;top:14px;z-index:2;padding:8px 14px;border-radius:14px;font:800 15px Inter}
-.figbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-height:44px}
-.chk input{min-height:auto;width:20px;height:20px;accent-color:#0ea5e9}
-.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:12px}
-.vrow label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
-.vinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px}
-.vinfo div{border-radius:14px;padding:9px 11px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
-.vinfo b{display:block;font:800 16px Inter;color:var(--ink);word-break:break-all}
-.watch{position:relative;border-radius:30px;padding:16px 18px 16px;background:linear-gradient(160deg,#173544,#061219 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 18px rgba(0,0,0,.6),0 20px 40px -20px #000,0 0 0 3px #3d6a78,0 0 0 5px #0f2630}
-.lcd{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#071a19,#03100f);box-shadow:inset 0 0 22px rgba(0,0,0,.8);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.lcd .d{font:800 clamp(34px,5vw,48px)/1 Orbitron,Inter,monospace;color:#5dffc8;text-shadow:0 0 12px #2dd4a5,0 0 30px #10b981;font-variant-numeric:tabular-nums}
-.lcd small{color:#3aa889;font:700 12px Inter}
-.lcd .st{color:#fbbf24;text-shadow:0 0 10px #10b981}
-.wb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
-.wb button{min-height:50px;border-radius:999px;border:0;color:#fff;font-weight:800;cursor:pointer;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%),var(--b);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 8px 18px -8px var(--b)}
-.wb button:active{transform:translateY(2px)}
-.wnote{color:#93b8c4;font-size:12.5px;margin-top:10px;text-align:center}
-table.m input{width:100%;min-width:5.5em;min-height:40px;text-align:center;padding:4px}
-table.m td{padding:4px}
-input.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
-input.no{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 25%,transparent)}
-.fb{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
-.fb li{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-weight:600}
-.fb .g{background:color-mix(in srgb,var(--ok) 16%,transparent)}
-.fb .r{background:color-mix(in srgb,var(--bad) 16%,transparent)}
-.code{font:800 18px Inter;letter-spacing:.04em;word-break:break-all;border-radius:14px;padding:12px 14px;margin-top:8px;background:var(--glass2);border:2px solid transparent;background-image:linear-gradient(var(--glass2),var(--glass2)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
-.pmsg{font-size:14px;color:var(--mut);margin-left:8px}
-@media(max-width:900px){.lab{grid-template-columns:1fr}.lstage{height:500px}}
-</style>
-<style>
-.gate{max-width:540px}
-.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
-.ctl{display:grid;gap:10px}
-.dread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.dread div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700}
-.dread b{display:block;font:800 22px Inter;color:var(--ink);white-space:nowrap}
-.gfig{position:relative;height:160px;border-radius:18px;margin-top:12px;overflow:hidden}
-.gfig canvas{position:absolute;inset:0;width:100%;height:100%}
-.ptabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-bottom:16px;background:var(--glass2);border:1px solid var(--line)}
-.ptabs button{min-height:44px;padding:8px 16px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
-.ptabs button.on{background:linear-gradient(100deg,#f97316,#10b981,#0ea5e9);color:#fff}
-.keyt{max-height:540px;overflow:auto;border-radius:16px}
-.keyt table{font-size:14px}
-.v-ok{color:var(--ok);font-weight:800}.v-no{color:var(--bad);font-weight:800}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
-</style>
-<style>
-.acc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;padding:4px;margin-bottom:14px;background:var(--glass2);border:1px solid var(--line)}
-.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
-.seg button.on{background:var(--grad);color:#fff}
-.lg label{display:grid;gap:4px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--mut)}
-.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
-.kp div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
-.kp b{display:block;font:800 24px Inter;color:var(--ink)}
-.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#22d3ee)}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-@media(max-width:900px){.acc{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<style>
-.lhead .wrap{margin-inline:max(40px,calc((100% - 1360px)/2));position:relative;border:1px solid var(--stroke);border-radius:28px;padding:34px 40px 26px;background:radial-gradient(ellipse at 85% 20%,var(--h1) 0,var(--h2) 45%,var(--h4) 95%);overflow:hidden}
-@media(max-width:1100px){.lhead .wrap{margin-inline:24px}}@media(max-width:700px){.lhead .wrap{padding:22px 18px 18px;border-radius:20px;margin-inline:15px}}
-.lhead h1{font-weight:850;letter-spacing:-.05em;font-size:clamp(28px,3.8vw,52px);line-height:1.02;max-width:24ch}
-.lhead{padding-top:28px!important}
-.tabs button.on,.seg button.on{color:#062a2a!important;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)!important}
-.chip.k{color:#062a2a;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)}
-.ptabs button.on{color:#0b2a24!important;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc)!important}
-.crumb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
-.lstage{background:#0d1020}
-table.t th{background:color-mix(in srgb,var(--lav) 14%,transparent)}
-.formula div{box-shadow:inset 0 -3px 0 var(--lav)}
-.tag.go{background:var(--grad);color:#062a2a}
-.kp b,.dread b,.vinfo b{font-family:'JetBrains Mono',monospace}
-</style>
-<style>
-footer.foot{padding:24px 0 35px;border-top:1px solid var(--stroke);color:var(--muted);font-size:12.5px;margin-top:20px}
-footer.foot .w{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min-height:36px}
-#pdfHost{position:absolute;left:-10000px;top:0;width:748px;background:#fff;color:#111;font:13px/1.45 Inter,Arial,sans-serif}
-.pd{box-sizing:border-box;padding:18px 22px;width:748px;background:#fff;color:#111}
-.pd h1{font:800 18px Inter,Arial;margin:0 0 4px;color:#0b5e7a;letter-spacing:0}
-.pd h2{font:800 14px Inter,Arial;margin:14px 0 6px;color:#0b5e7a;letter-spacing:0}
-.pd p{margin:0 0 6px}
-.pd table{border-collapse:collapse;width:100%;margin:6px 0}
-.pd th,.pd td{border:1px solid #444;padding:5px 6px;text-align:center}
-.pd th{background:#e3f5f1}
-.pd .ln{border-bottom:1px solid #777;height:22px}
-.pd .hd{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:10px;border-bottom:4px solid;border-image:linear-gradient(90deg,#5eead4,#60a5fa,#34d399,#38bdf8) 1}
-.pd .box{border:2px dashed #0ea5e9;border-radius:6px;background:#f0fbff;color:#111;padding:8px 10px;font:800 13px 'JetBrains Mono',Consolas,monospace;letter-spacing:.02em;word-break:break-all}
-.pd .pb{page-break-before:always}
-</style>
 </head>
 <body>
 <header class="top"><div class="w nav">
-  <a class="brand" href="../index.html#acasa"><span class="mark">φ</span><div data-c="brand">FIZICĂ<span>/LAB</span></div></a>
-  <nav class="links"><a href="../index.html#acasa" data-v="acasa" data-c="nav.0">Acasă</a><a href="../index.html#lucrare-vii-4" data-v="lucrare-vii-4" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
-  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label><div class="live" data-c="live">SIMULARE ACTIVĂ</div>
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
     <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
-    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
   </div>
 </div></header>
+
 <style>
 .sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
 .sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
@@ -429,7 +44,7 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
 .mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
 .mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
 .mrow input{width:96px}
-.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font:700 15px 'JetBrains Mono',monospace}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
 .eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
 .eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
 .eq input.wide{width:92px}
@@ -454,7 +69,7 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
 .vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
 </style>
 <main class="view">
-  <div class="lhead band" style="padding-bottom:6px"><div class="wrap">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VOLUMUL</em></div><div class="wrap">
     <div class="crumb" data-tx="crumb"></div>
     <h1 data-tx="h1"></h1>
     <div class="chips" id="chips"></div>
@@ -468,7 +83,7 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
       <h3 style="margin-top:16px" data-tx="teorH"></h3>
       <p data-tx="teor.0"></p><p data-tx="teor.1"></p>
-      <div class="formula"><div>V = V₂ − V₁</div><div>V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n</div><div>ΔV = ½ · V₀</div></div>
+      <div class="formula"><div data-tex="V = V_2 - V_1"></div><div data-tex="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n}"></div><div data-tex="\Delta V = \dfrac{V_0}{2}"></div><div data-tex="V^* = (V \pm \Delta V)\ \text{cm}^3" data-tex-ru="V^* = (V \pm \Delta V)\ \text{см}^3"></div></div>
       <p data-tx="teor.2"></p>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
@@ -476,7 +91,7 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
     <div style="display:grid;gap:18px">
       <div class="glass card">
         <h3 data-tx="tabH"></h3>
-        <div class="scroll"><table class="t"><tr><th data-tx="nr"></th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr><td>1.</td><td style="height:40px"></td><td></td><td></td><td></td><td></td></tr></table></div>
+        <div class="scroll"><table class="t"><tr><th data-tx="nr"></th><th>V₀, <span data-u="mL">mL</span></th><th>V₁, <span data-u="mL">mL</span></th><th>V₂, <span data-u="mL">mL</span></th><th>V, <span data-u="cm3">cm³</span></th><th>ΔV, <span data-u="cm3">cm³</span></th></tr><tr><td>1.</td><td style="height:40px"></td><td></td><td></td><td></td><td></td></tr></table></div>
       </div>
       <div class="glass card">
         <h3 data-tx="baremH"></h3>
@@ -528,18 +143,18 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
       <div class="glass card">
         <h3 data-tx="measH"></h3><p class="hint" data-tx="measP"></p>
         <div class="mrow"><label><span data-tx="va"></span><input id="Va" inputmode="decimal"></label><label><span data-tx="vb"></span><input id="Vb" inputmode="decimal"></label><label><span data-tx="nd"></span><input id="nd" inputmode="decimal"></label></div>
-        <div class="mrow" style="margin-top:10px"><label>V₀, mL<input id="V0" inputmode="decimal"></label><label>V₁, mL<input id="V1" inputmode="decimal"></label><label>V₂, mL<input id="V2" inputmode="decimal"></label></div>
+        <div class="mrow" style="margin-top:10px"><label>V₀, <span data-u="mL">mL</span><input id="V0" inputmode="decimal"></label><label>V₁, <span data-u="mL">mL</span><input id="V1" inputmode="decimal"></label><label>V₂, <span data-u="mL">mL</span><input id="V2" inputmode="decimal"></label></div>
       </div>
       <div class="glass card">
         <h3 data-tx="calcH"></h3>
-        <div class="eq"><span class="lb" data-tx="calc.0"></span>V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n = (<input id="c1a" inputmode="decimal"> − <input id="c1b" inputmode="decimal">) / <input id="c1n" inputmode="decimal"> = <input id="c1r" inputmode="decimal"> mL</div>
-        <div class="eq"><span class="lb" data-tx="calc.1"></span>V = V₂ − V₁ = <input id="c2a" inputmode="decimal"> − <input id="c2b" inputmode="decimal"> = <input id="c2r" inputmode="decimal"> cm³</div>
-        <div class="eq"><span class="lb" data-tx="calc.2"></span>ΔV = ½ · V₀ = ½ · <input id="c3a" inputmode="decimal"> = <input id="c3r" inputmode="decimal"> cm³</div>
-        <div class="eq"><span class="lb" data-tx="calc.3"></span>V = ( <input id="c4a" inputmode="decimal" class="wide"> ± <input id="c4b" inputmode="decimal"> ) cm³</div>
+        <div class="eq"><span class="lb" data-tx="calc.0"></span><span data-tex="V_0 = (V_{\text{b}} - V_{\text{a}})/n ="></span> (<input id="c1a" inputmode="decimal"> − <input id="c1b" inputmode="decimal">)/<input id="c1n" inputmode="decimal"> = <input id="c1r" inputmode="decimal"> <span data-u="mL">mL</span></div>
+        <div class="eq"><span class="lb" data-tx="calc.1"></span><span data-tex="V = V_2 - V_1 ="></span> <input id="c2a" inputmode="decimal"> − <input id="c2b" inputmode="decimal"> = <input id="c2r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
+        <div class="eq"><span class="lb" data-tx="calc.2"></span><span data-tex="\Delta V = V_0/2 ="></span> <input id="c3a" inputmode="decimal">/2 = <input id="c3r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
+        <div class="eq"><span class="lb" data-tx="calc.3"></span><span data-tex="V^* ="></span> ( <input id="c4a" inputmode="decimal" class="wide"> ± <input id="c4b" inputmode="decimal"> ) <span data-u="cm3">cm³</span></div>
       </div>
       <div class="glass card full">
         <h3 data-tx="tabFill"></h3><p class="hint" data-tx="tabP"></p>
-        <div class="scroll"><table class="t tt"><tr><th data-tx="nr"></th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr>
+        <div class="scroll"><table class="t tt"><tr><th data-tx="nr"></th><th>V₀, <span data-u="mL">mL</span></th><th>V₁, <span data-u="mL">mL</span></th><th>V₂, <span data-u="mL">mL</span></th><th>V, <span data-u="cm3">cm³</span></th><th>ΔV, <span data-u="cm3">cm³</span></th></tr>
           <tr><td>1.</td><td><input id="t0" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="t4" inputmode="decimal"></td></tr></table></div>
       </div>
       <div class="glass card">
@@ -614,16 +229,20 @@ footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min
   </div></div>
 </main>
 
-<footer class="foot"><div class="w"><span data-c="foot">FIZICĂ/LAB · Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})" data-c="top">Înapoi la început ↑</button></div></footer>
-<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><img src="https://licensebuttons.net/l/by-nc-sa/4.0/88x31.png" alt="CC BY-NC-SA 4.0" width="88" height="31" style="height:24px;width:auto"></a><span data-c="lic">© 2026 Godovaniuc Sergiu, Godovaniuc Ana · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="pdfHost" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="../common.js"></script>
 <script>
 /* ===== textele lucrării VI-1 în trei limbi ===== */
 const TX={
 ro:{
- doc:'Volumul corpurilor · Clasa a VI-a',
+ doc:'Volumul corpurilor · Clasa a VI-a',tileT:'LUCRAREA',tileS:'VOLUMUL',
  crumb:'<a href="../index.html#acasa">Acasă</a> › Gimnaziu › Clasa a VI-a › Mărimi fizice. Măsurări',
  h1:'Lucrarea de laborator nr. 1. <span class="gtext">Măsurarea volumului</span> lichidelor și a corpurilor solide neregulate',
  chips:['Clasa a VI-a','Metoda dezlocuirii','50 de variante','Barem: 34 de puncte'],
@@ -633,7 +252,7 @@ ro:{
  teorH:'Note teoretice',
  teor:['<b>Volumul</b> este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. Unitatea în SI este m³; în laborator folosim mL și cm³: <b>1 mL = 1 cm³</b>, 1 L = 1000 mL = 1 dm³, 1 cm³ = 10⁻⁶ m³.',
   'Volumul unui corp de formă neregulată este egal cu volumul lichidului dezlocuit de el. Dacă volumul apei înainte de scufundarea corpului este V₁, iar după scufundare V₂, atunci volumul corpului este <b>V = V₂ − V₁</b>.',
-  'V₀ este valoarea unei diviziuni: V<sub>a</sub> și V<sub>b</sub> sunt două valori scrise pe scală, iar n este numărul de diviziuni dintre ele. Eroarea absolută este jumătate din valoarea unei diviziuni. Nivelul se citește la <b>partea de jos a meniscului</b>, cu ochiul la nivelul lichidului.'],
+  'V₀ este valoarea unei diviziuni: V<sub>a</sub> și V<sub>b</sub> sunt două valori scrise pe scală, iar n este numărul de diviziuni dintre ele. Eroarea absolută este jumătate din valoarea unei diviziuni: ΔV = V₀/2. Rezultatul se scrie <b>V* = (V ± ΔV) cm³</b>. Nivelul se citește la <b>partea de jos a meniscului</b>, cu ochiul la nivelul lichidului.'],
  mersH:'Modul de lucru',
  mers:['Determinați valoarea unei diviziuni V₀ a cilindrului gradat.','Turnați apa din pahar în cilindru și determinați volumul ei V₁.','Scufundați complet corpul legat de fir și determinați volumul V₂.','Calculați volumul corpului și eroarea absolută; completați tabelul.','Formulați concluziile și răspundeți la întrebări.'],
  tabH:'Tabelul măsurărilor și determinărilor',nr:'Nr.',
@@ -657,7 +276,7 @@ ro:{
  calc:['Valoarea unei diviziuni','Volumul corpului','Eroarea absolută','Rezultatul'],
  tabFill:'3. Tabelul măsurărilor și determinărilor',tabP:'Treceți în tabel valorile obținute mai sus.',
  conclH:'4. Concluzii',conclP:'Răspundeți pe rând la cele 5 întrebări; împreună formează concluzia lucrării.',
- concl:['Ce mărime fizică ați determinat și cu ce instrument?','Ce metodă ați folosit pentru corpul de formă neregulată și pe ce se bazează ea?','Ce rezultat ați obținut? Scrieți-l sub forma V = (V ± ΔV) cm³.','De ce depinde precizia măsurării volumului cu cilindrul gradat?','Ce surse de erori au influențat rezultatul și cum pot fi micșorate?'],
+ concl:['Ce mărime fizică ați determinat și cu ce instrument?','Ce metodă ați folosit pentru corpul de formă neregulată și pe ce se bazează ea?','Ce rezultat ați obținut? Scrieți-l sub forma V* = (V ± ΔV) cm³.','De ce depinde precizia măsurării volumului cu cilindrul gradat?','Ce surse de erori au influențat rezultatul și cum pot fi micșorate?'],
  quizH:'5. Întrebări teoretice',quizP:'Alegeți un singur răspuns la fiecare întrebare.',
  exH:'6. Exerciții de verificare',exP:'Rezolvați și scrieți doar rezultatul numeric.',
  ex:[(a,b,n)=>`Între gradațiile ${a} mL și ${b} mL ale unui cilindru sunt ${n} diviziuni. Care este valoarea unei diviziuni?`,(a,b)=>`Un cilindru gradat arată ${a} mL înainte și ${b} mL după scufundarea unei pietre. Ce volum are piatra?`,(a)=>`Un corp are volumul de ${a} cm³. Exprimați volumul lui în litri.`],
@@ -684,7 +303,7 @@ ro:{
   ['La ce nivel se citește volumul apei din cilindrul gradat?',['La partea de jos a meniscului','La marginea de sus a meniscului','La mijlocul cilindrului','Oriunde, nu contează'],0],
   ['Cum se determină volumul unui corp de formă neregulată?',['Prin volumul lichidului dezlocuit de el','Prin produsul a trei dimensiuni','Prin cântărire','Cu o riglă'],0],
   ['De ce corpul trebuie scufundat complet?',['Ca să dezlocuiască un volum de apă egal cu volumul lui','Ca să se ude complet','Ca să nu cadă de pe fir','Ca apa să se încălzească'],0],
-  ['Cum se calculează valoarea unei diviziuni?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n / (V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub> · n'],0],
+  ['Cum se calculează valoarea unei diviziuni?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n/(V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub>·n'],0],
   ['Cât este eroarea absolută a măsurării cu cilindrul gradat?',['Jumătate din valoarea unei diviziuni','O diviziune întreagă','Zece diviziuni','Zero'],0],
   ['Unde trebuie să fie ochiul la citirea nivelului?',['La nivelul lichidului','Deasupra cilindrului','Sub fundul cilindrului','Nu contează'],0],
   ['Care cilindru dă o măsurare mai precisă?',['Cel cu valoarea diviziunii mai mică','Cel cu valoarea diviziunii mai mare','Cel mai înalt','Cel mai greu'],0],
@@ -693,7 +312,7 @@ ro:{
   ['Ce mărime fizică arată cât loc ocupă un corp în spațiu?',['Volumul','Masa','Temperatura','Viteza'],0]],
 },
 ru:{
- doc:'Объём тел · 6 класс',
+ doc:'Объём тел · 6 класс',tileT:'РАБОТА',tileS:'ОБЪЁМ',
  crumb:'<a href="../index.html#acasa">Главная</a> › Гимназия › 6 класс › Физические величины. Измерения',
  h1:'Лабораторная работа № 1. <span class="gtext">Измерение объёма</span> жидкостей и твёрдых тел неправильной формы',
  chips:['6 класс','Метод вытеснения','50 вариантов','Баллы: 34'],
@@ -703,7 +322,7 @@ ru:{
  teorH:'Теоретические сведения',
  teor:['<b>Объём</b> — физическая величина, характеризующая место, которое занимает тело в пространстве. Единица в СИ — м³; в лаборатории используем мл и см³: <b>1 мл = 1 см³</b>, 1 л = 1000 мл = 1 дм³, 1 см³ = 10⁻⁶ м³.',
   'Объём тела неправильной формы равен объёму вытесненной им жидкости. Если объём воды до погружения тела V₁, а после погружения V₂, то объём тела <b>V = V₂ − V₁</b>.',
-  'V₀ — цена деления: V<sub>a</sub> и V<sub>b</sub> — два числа на шкале, n — число делений между ними. Абсолютная погрешность равна половине цены деления. Уровень читают по <b>нижнему краю мениска</b>, глаз — на уровне жидкости.'],
+  'V₀ — цена деления: V<sub>a</sub> и V<sub>b</sub> — два числа на шкале, n — число делений между ними. Абсолютная погрешность равна половине цены деления: ΔV = V₀/2. Результат записывают так: <b>V* = (V ± ΔV) см³</b>. Уровень читают по <b>нижнему краю мениска</b>, глаз — на уровне жидкости.'],
  mersH:'Ход работы',
  mers:['Определите цену деления V₀ мензурки.','Перелейте воду из стакана в мензурку и определите её объём V₁.','Полностью погрузите тело на нити и определите объём V₂.','Вычислите объём тела и абсолютную погрешность; заполните таблицу.','Сформулируйте выводы и ответьте на вопросы.'],
  tabH:'Таблица измерений и вычислений',nr:'№',
@@ -727,7 +346,7 @@ ru:{
  calc:['Цена деления','Объём тела','Абсолютная погрешность','Результат'],
  tabFill:'3. Таблица измерений и вычислений',tabP:'Перенесите в таблицу полученные выше значения.',
  conclH:'4. Выводы',conclP:'Ответьте по порядку на 5 вопросов; вместе они составляют вывод работы.',
- concl:['Какую физическую величину вы определили и каким прибором?','Каким методом вы пользовались для тела неправильной формы и на чём он основан?','Какой результат вы получили? Запишите его в виде V = (V ± ΔV) см³.','От чего зависит точность измерения объёма мензуркой?','Какие источники погрешностей повлияли на результат и как их уменьшить?'],
+ concl:['Какую физическую величину вы определили и каким прибором?','Каким методом вы пользовались для тела неправильной формы и на чём он основан?','Какой результат вы получили? Запишите его в виде V* = (V ± ΔV) см³.','От чего зависит точность измерения объёма мензуркой?','Какие источники погрешностей повлияли на результат и как их уменьшить?'],
  quizH:'5. Теоретические вопросы',quizP:'Выберите один ответ на каждый вопрос.',
  exH:'6. Проверочные упражнения',exP:'Решите и запишите только числовой ответ.',
  ex:[(a,b,n)=>`Между отметками ${a} мл и ${b} мл мензурки ${n} делений. Какова цена деления?`,(a,b)=>`Мензурка показывает ${a} мл до и ${b} мл после погружения камня. Каков объём камня?`,(a)=>`Объём тела ${a} см³. Выразите его в литрах.`],
@@ -754,7 +373,7 @@ ru:{
   ['По какому уровню читают объём воды в мензурке?',['По нижнему краю мениска','По верхнему краю мениска','По середине мензурки','Неважно'],0],
   ['Как определяют объём тела неправильной формы?',['По объёму вытесненной им жидкости','Как произведение трёх размеров','Взвешиванием','Линейкой'],0],
   ['Почему тело нужно погрузить полностью?',['Чтобы оно вытеснило объём воды, равный своему объёму','Чтобы оно полностью намокло','Чтобы не упало с нити','Чтобы вода нагрелась'],0],
-  ['Как вычисляют цену деления?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n / (V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub> · n'],0],
+  ['Как вычисляют цену деления?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n/(V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub>·n'],0],
   ['Чему равна абсолютная погрешность измерения мензуркой?',['Половине цены деления','Целому делению','Десяти делениям','Нулю'],0],
   ['Где должен находиться глаз при чтении уровня?',['На уровне жидкости','Над мензуркой','Ниже дна мензурки','Неважно'],0],
   ['Какая мензурка даёт более точное измерение?',['С меньшей ценой деления','С большей ценой деления','Самая высокая','Самая тяжёлая'],0],
@@ -763,7 +382,7 @@ ru:{
   ['Какая физическая величина показывает, сколько места тело занимает в пространстве?',['Объём','Масса','Температура','Скорость'],0]],
 },
 en:{
- doc:'Volume of bodies · Grade 6',
+ doc:'Volume of bodies · Grade 6',tileT:'LAB',tileS:'VOLUME',
  crumb:'<a href="../index.html#acasa">Home</a> › Lower secondary › Grade 6 › Physical quantities. Measurements',
  h1:'Laboratory work no. 1. <span class="gtext">Measuring the volume</span> of liquids and irregular solid bodies',
  chips:['Grade 6','Displacement method','50 variants','Score: 34 points'],
@@ -773,7 +392,7 @@ en:{
  teorH:'Theory',
  teor:['<b>Volume</b> is the physical quantity that describes the space occupied by a body. Its SI unit is m³; in the lab we use mL and cm³: <b>1 mL = 1 cm³</b>, 1 L = 1000 mL = 1 dm³, 1 cm³ = 10⁻⁶ m³.',
   'The volume of an irregular body equals the volume of liquid it displaces. If the water volume before immersion is V₁ and after immersion V₂, the volume of the body is <b>V = V₂ − V₁</b>.',
-  'V₀ is the value of one scale division: V<sub>a</sub> and V<sub>b</sub> are two numbers printed on the scale and n is the number of divisions between them. The absolute error is half of a division. Read the level at the <b>bottom of the meniscus</b>, with your eye at liquid level.'],
+  'V₀ is the value of one scale division: V<sub>a</sub> and V<sub>b</sub> are two numbers printed on the scale and n is the number of divisions between them. The absolute error is half of a division: ΔV = V₀/2. The result is written as <b>V* = (V ± ΔV) cm³</b>. Read the level at the <b>bottom of the meniscus</b>, with your eye at liquid level.'],
  mersH:'Procedure',
  mers:['Determine the value of one division V₀ of the graduated cylinder.','Pour the water from the glass into the cylinder and determine its volume V₁.','Fully immerse the body hanging on the thread and determine the volume V₂.','Calculate the volume of the body and the absolute error; fill in the table.','Write the conclusions and answer the questions.'],
  tabH:'Table of measurements and results',nr:'No.',
@@ -797,7 +416,7 @@ en:{
  calc:['Value of one division','Volume of the body','Absolute error','Result'],
  tabFill:'3. Table of measurements and results',tabP:'Copy the values obtained above into the table.',
  conclH:'4. Conclusions',conclP:'Answer the 5 questions in order; together they make up the conclusion of the lab.',
- concl:['Which physical quantity did you determine, and with which instrument?','Which method did you use for the irregular body, and what is it based on?','What result did you obtain? Write it as V = (V ± ΔV) cm³.','What does the precision of measuring volume with a graduated cylinder depend on?','Which sources of error affected the result, and how can they be reduced?'],
+ concl:['Which physical quantity did you determine, and with which instrument?','Which method did you use for the irregular body, and what is it based on?','What result did you obtain? Write it as V* = (V ± ΔV) cm³.','What does the precision of measuring volume with a graduated cylinder depend on?','Which sources of error affected the result, and how can they be reduced?'],
  quizH:'5. Theory questions',quizP:'Choose one answer for each question.',
  exH:'6. Check exercises',exP:'Solve and write only the numerical answer.',
  ex:[(a,b,n)=>`There are ${n} divisions between the ${a} mL and ${b} mL marks of a cylinder. What is the value of one division?`,(a,b)=>`A graduated cylinder reads ${a} mL before and ${b} mL after a stone is immersed. What is the volume of the stone?`,(a)=>`A body has a volume of ${a} cm³. Express its volume in litres.`],
@@ -824,7 +443,7 @@ en:{
   ['At what level do you read the water volume in a graduated cylinder?',['At the bottom of the meniscus','At the top edge of the meniscus','In the middle of the cylinder','Anywhere, it does not matter'],0],
   ['How is the volume of an irregular body determined?',['By the volume of liquid it displaces','As the product of three dimensions','By weighing','With a ruler'],0],
   ['Why must the body be fully immersed?',['So that it displaces a volume of water equal to its own volume','So that it gets completely wet','So that it does not fall off the thread','So that the water warms up'],0],
-  ['How is the value of one division calculated?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n / (V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub> · n'],0],
+  ['How is the value of one division calculated?',['V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n','V₀ = V<sub>b</sub> + V<sub>a</sub>','V₀ = n/(V<sub>b</sub> − V<sub>a</sub>)','V₀ = V<sub>b</sub>·n'],0],
   ['What is the absolute error of a measurement with a graduated cylinder?',['Half of one division','One whole division','Ten divisions','Zero'],0],
   ['Where should your eye be when reading the level?',['At the level of the liquid','Above the cylinder','Below the bottom of the cylinder','It does not matter'],0],
   ['Which cylinder gives a more precise measurement?',['The one with the smaller division value','The one with the larger division value','The tallest one','The heaviest one'],0],
@@ -843,6 +462,9 @@ const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(l
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
 const fmt=(x,d=1)=>FL.fmt(x,d), fmtA=x=>FL.fmt(Math.round(x*1000)/1000);
+const UN={ro:{mL:'mL',cm3:'cm³'},en:{mL:'mL',cm3:'cm³'},ru:{mL:'мл',cm3:'см³'}},U=k=>UN[FL.lang][k];
+/* în versiunea rusă se folosesc simbolurile rusești ale unităților (Anexa 1, regula 10) */
+const uconv=h=>FL.lang!=='ru'?h:h.replace(/(?<=[\d\s>(;,_])mL\b/g,'мл').replace(/cm³/g,'см³').replace(/dm³/g,'дм³').replace(/(?<=[\d\s>,_])m³/g,'м³').replace(/(?<=\d\s?)L\b/g,'л');
 $('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html#acasa'}});
 
 /* ================= date: cilindri, corpuri, variante ================= */
@@ -940,7 +562,7 @@ class Lab{
     const gl=c.createLinearGradient(lx-R,ly-R,lx+R,ly+R);gl.addColorStop(0,'rgba(255,255,255,.35)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.beginPath();c.arc(lx,ly,R,0,7);c.fill();
     c.strokeStyle='#0b3b4f';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(lx-R*.72,ly+R*.72);c.lineTo(lx-R*1.05,ly+R*1.05);c.stroke();c.restore();
     c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=T('lupa');const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,lx-tw/2,ly+R+29);
-    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,200,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${T('water')}: ${fmt(this.Vw,1)} mL`,24,34);c.fillText(`${T('level')}: ${fmt(lv.L*this.C.A,1)} mL`,24,54);c.fillText(`${T('bodyV')}: ${fmt(this.Vb,1)} cm³`,24,74)}
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,200,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${T('water')}: ${fmt(this.Vw,1)} ${U('mL')}`,24,34);c.fillText(`${T('level')}: ${fmt(lv.L*this.C.A,1)} ${U('mL')}`,24,54);c.fillText(`${T('bodyV')}: ${fmt(this.Vb,1)} ${U('cm3')}`,24,74)}
     // indicație pentru tragere
     if(this.bkFree()&&!this.man&&!this.o.demo){const b=this.bkGeo(G),P=this.restPose(G),a=(Math.sin(t*3)+1)/2;c.save();c.fillStyle=`rgba(94,234,212,${.35+.4*a})`;c.beginPath();c.arc(P.x,P.y-b.h-18-a*6,7,0,7);c.fill();c.restore()}
   }
@@ -978,7 +600,7 @@ class Lab{
     for(let v=0;v<=C.cap+1e-6;v=r1(v+C.div)){const y=yZ-v/C.A*k,maj=Math.abs(v/C.lab-Math.round(v/C.lab))<1e-6,mid=!maj&&Math.abs(v/(C.lab/2)-Math.round(v/(C.lab/2)))<1e-6&&(C.lab/2)%C.div===0;
       c.lineWidth=zoom?(maj?.45:.3):(maj?1.4:.9);c.beginPath();c.moveTo(xs,y);c.lineTo(xs+(maj?ri*1.05:mid?ri*.75:ri*.45),y);c.stroke();
       if(maj&&v>0)c.fillText(String(v),xs+ri*1.12,y+fs*.36)}
-    c.font=`800 ${fs}px Inter, sans-serif`;c.fillText('mL',xs+ri*.2,yTop+fs*1.6);
+    c.font=`800 ${fs}px Inter, sans-serif`;c.fillText(U('mL'),xs+ri*.2,yTop+fs*1.6);
     this.beaker(c,G,t,dk);
   }
   body(c,bx,by,k){
@@ -1038,7 +660,10 @@ document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-
 
 /* ================= textele: limbă ================= */
 function applyTx(){
-  document.title=T('doc')+' · FIZICĂ/LAB';
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('[data-u]').forEach(e=>e.textContent=U(e.dataset.u==='cm3'?'cm3':'mL'));
+  $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v==='model'));
   $$('[data-tx]').forEach(e=>{const v=T(e.dataset.tx);if(v!=null)e.innerHTML=v});
   $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
   $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
@@ -1046,7 +671,7 @@ function applyTx(){
   $('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
   $('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/density`;
   $('#stName').placeholder=FL.lang==='ru'?'напр. Попеску Анна':FL.lang==='en'?'e.g. Ana Popescu':'ex. Popescu Ana';
-  $('#dCyl').innerHTML=CYL.map((c,i)=>`<option value="${i}">${c.cap} mL · V₀ = ${c.div} mL</option>`).join('');$('#dCyl').value=dCylV;
+  $('#dCyl').innerHTML=CYL.map((c,i)=>`<option value="${i}">${c.cap} ${U('mL')} · V₀ = ${c.div} ${U('mL')}</option>`).join('');$('#dCyl').value=dCylV;
   $('#dBody').innerHTML=BODIES.map((b,i)=>`<option value="${i}">${bName(i)}</option>`).join('');$('#dBody').value=dBodyV;
   if(V){renderQuiz();renderEx();renderConcl()}
   $('#distIn').placeholder=FL.lang==='ru'?'Попеску Анна\nРусу Михай':FL.lang==='en'?'Ana Popescu\nMihai Rusu':'Popescu Ana\nRusu Mihai';
@@ -1089,7 +714,7 @@ function score(r){const x=variant(r.v),C=x.C,f=r.f,tol=C.div/2+.05;
 /* ================= PDF ================= */
 let dlNs;
 async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
-async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=html;msg.textContent=T('prep');
+async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=uconv(html);msg.textContent=T('prep');
   try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
     const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
   }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
@@ -1110,15 +735,15 @@ function sheetHtml(sub,F,x,code,rep){
 <p>${T('student')}: ${val(F&&F.name,230)} &nbsp; ${T('cls')}: ${val(F&&F.cls,60)} &nbsp; ${T('date')}: ${F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):blank(90)}${code?` &nbsp; <b>${T('hd.code')}: ${code}</b>`:''}</p>
 <h2>${T('scopH')}</h2><p>${T('scop')}</p>
 <h2>${T('matH')}</h2><p>${T('mat')}</p>
-<h2>${T('teorH')}</h2><p>${T('teor.1')} 1 mL = 1 cm³. <b>V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n</b>; <b>ΔV = ½ · V₀</b>.</p>
+<h2>${T('teorH')}</h2><p>${T('teor.1')} 1 mL = 1 cm³. <b>V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n</b>; <b>ΔV = V₀/2</b>; <b>V* = (V ± ΔV) cm³</b>.</p>
 <h2>${T('mersH')}</h2><p>${T('mers').map((s,i)=>`${i+1}. ${s}`).join(' ')}</p>
 <div class="av"><h2>${T('measH').replace(/\s*\(.*\)/,'')} ${pts(4)}</h2>
 <p>V<sub>a</sub> = ${val(g('Va'),60)} mL; &nbsp; V<sub>b</sub> = ${val(g('Vb'),60)} mL; &nbsp; n = ${val(g('nd'),50)}; &nbsp;&nbsp; V₀ = ${val(g('V0'),55)} mL; &nbsp; V₁ = ${val(g('V1'),60)} mL; &nbsp; V₂ = ${val(g('V2'),60)} mL</p></div>
 <div class="av"><h2>${T('calcH')} ${pts(8)}</h2>
-<p>${T('calc.0')}: V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n = (${val(g('c1a'),48)} − ${val(g('c1b'),48)}) / ${val(g('c1n'),40)} = ${val(g('c1r'),55)} mL</p>
+<p>${T('calc.0')}: V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n = (${val(g('c1a'),48)} − ${val(g('c1b'),48)})/${val(g('c1n'),40)} = ${val(g('c1r'),55)} mL</p>
 <p>${T('calc.1')}: V = V₂ − V₁ = ${val(g('c2a'),55)} − ${val(g('c2b'),55)} = ${val(g('c2r'),60)} cm³</p>
-<p>${T('calc.2')}: ΔV = ½ · V₀ = ½ · ${val(g('c3a'),50)} = ${val(g('c3r'),55)} cm³</p>
-<p>${T('calc.3')}: V = ( ${val(g('c4a'),65)} ± ${val(g('c4b'),50)} ) cm³</p></div>
+<p>${T('calc.2')}: ΔV = V₀/2 = ${val(g('c3a'),50)}/2 = ${val(g('c3r'),55)} cm³</p>
+<p>${T('calc.3')}: V* = ( ${val(g('c4a'),65)} ± ${val(g('c4b'),50)} ) cm³</p></div>
 <div class="av"><h2>${T('tabH')} ${pts(5)}</h2><table><tr><th>${T('nr')}</th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr><td>1.</td>${['t0','t1','t2','t3','t4'].map(id=>`<td style="height:30px">${esc(g(id))}</td>`).join('')}</tr></table></div>
 <h2>${T('conclH')} ${pts(5)}</h2>${T('concl').map((q,i)=>`<div class="av"><p style="margin:6px 0 2px"><b>${i+1}.</b> ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #777;padding-bottom:3px">${esc(F.cc[i])}</p>`:lines(2)}</div>`).join('')}
 <h2>${T('quizH')} ${pts(6)}</h2><table style="font-size:12px">${Q.map((q,k)=>`<tr class="av"><td style="text-align:left;width:42%"><b>${k+1}.</b> ${q.Q[0]}</td><td style="text-align:left">${q.perm.map((o,j)=>{const ch=F&&F.qa&&F.qa[k]===o;return`<span style="display:inline-block;width:49%;vertical-align:top;margin:1px 0">${ch?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`}).join('')}</td></tr>`).join('')}</table>
@@ -1166,23 +791,23 @@ $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
 $$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
 function demoSet(){dCylV=$('#dCyl').value;dBodyV=$('#dBody').value;const C=CYL[+dCylV];const vm=r1(vmax(C));$('#dB').max=vm;if(+$('#dB').value>vm)$('#dB').value=vm;$('#dW').max=r1(C.cap*.95);if(+$('#dW').value>C.cap*.95)$('#dW').value=r1(C.cap*.5);
   D.set(C,+dBodyV,+$('#dB').value,0,+dBodyV*31+7,1.4);D.Vw=+$('#dW').value;D.poured=true;D.pos=+$('#dP').value;outs()}
-function outs(){$('#oW').textContent=fmt(+$('#dW').value)+' mL';$('#oB').textContent=fmt(+$('#dB').value)+' cm³';$('#oP').textContent=$('#dP').value+'%'}
+function outs(){$('#oW').textContent=fmt(+$('#dW').value)+' '+U('mL');$('#oB').textContent=fmt(+$('#dB').value)+' '+U('cm3');$('#oP').textContent=$('#dP').value+'%'}
 function initDemo(){if(D)return;D=new Lab($('#cvD'),{demo:true,show:()=>$('#dShow').checked,onPos:p=>{$('#dP').value=Math.round(p);outs()}});demoSet();
   ['dCyl','dBody','dB','dW'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dP').addEventListener('input',()=>{D.pos=+$('#dP').value;outs()});
-  setInterval(()=>{if(!D.C)return;const l=D.level();$('#dL').textContent=fmt(l.L*D.C.A,1)+' mL';$('#dS').textContent=Math.round(l.f*100)+'%';$('#dV0').textContent=D.C.div+' mL'},150)}
+  setInterval(()=>{if(!D.C)return;const l=D.level();$('#dL').textContent=fmt(l.L*D.C.A,1)+' '+U('mL');$('#dS').textContent=Math.round(l.f*100)+'%';$('#dV0').textContent=D.C.div+' '+U('mL')},150)}
 const ALL=Array.from({length:50},(_,i)=>variant(i+1));
 let keyBuilt=false;
 const qKey=x=>x.qs.map((q,k)=>`${k+1}${'abcd'[q.perm.indexOf(0)]}`).join(' ');
 const exKey=x=>x.ex.map(e=>FL.fmt(e.ans)).join(' · ');
 const keyRow=x=>[x.v,x.code,`${x.C.cap} / ${x.C.div}`,fmt(x.Vp),fmt(x.V2),fmt(x.Vb),fmtA(x.C.div/2),bName(x.bi),qKey(x),exKey(x)];
-const keyHead=()=>{const h=T('hd');return[T('nr'),h.code,`${h.cyl}, mL / V₀`,`${h.v1}, mL`,`${h.v2}, mL`,`${h.vb}, cm³`,h.dv,h.body,h.quiz,h.ex]};
+const keyHead=()=>{const h=T('hd');return[T('nr'),h.code,`${h.cyl}, ${U('mL')} / V₀`,`${h.v1}, ${U('mL')}`,`${h.v2}, ${U('mL')}`,`${h.vb}, ${U('cm3')}`,h.dv,h.body,h.quiz,h.ex]};
 function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+keyHead().map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+keyRow(x).map((y,i)=>`<td class="${i===7||i===8?'l':'num'}">${y}</td>`).join('')+'</tr>').join('')}
 $('#cpKey').onclick=async()=>{const txt=[keyHead().join('\t'),...ALL.map(x=>keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
 $('#pdfKey').onclick=()=>makePdf(`<div class="pd">${pdHead(T('pdfKey'))}<table style="font-size:10px"><tr>${keyHead().map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table><p style="color:#555">± ½ V₀</p></div>`,'Cheia_LL1_volum_cl6.pdf',$('#msgKey'));
 /* distribuirea aleatorie */
 let distRows=[];
 $('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
-function renderDist(){const h=T('hd');$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${h.student}</th><th>${h.code}</th><th>${h.cyl}</th><th>${h.body}</th></tr>`+distRows.map((r,i)=>{const x=ALL[r.v-1];return`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${x.code}</b></td><td>${x.C.cap} mL</td><td class="l">${bName(x.bi)}</td></tr>`}).join('');$('#msgDist').textContent=''}
+function renderDist(){const h=T('hd');$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${h.student}</th><th>${h.code}</th><th>${h.cyl}</th><th>${h.body}</th></tr>`+distRows.map((r,i)=>{const x=ALL[r.v-1];return`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${x.code}</b></td><td>${x.C.cap} ${U('mL')}</td><td class="l">${bName(x.bi)}</td></tr>`}).join('');$('#msgDist').textContent=''}
 $('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
 $('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="pd">${pdHead(T('pdfDist'))}<table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b><br><span style="font-size:10px">${T('pdfTitle')} · ${location.host||''}</span></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,'Coduri_LL1_cl6.pdf',$('#msgDist'))};
 /* verificarea rapoartelor */
