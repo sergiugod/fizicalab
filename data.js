@@ -4,7 +4,7 @@ const LABS=[
  L('VI',1,'Mărimi fizice. Măsurări','Măsurarea volumului lichidelor și a corpurilor neregulate','Citește gradațiile cilindrului și află volumul unui corp neregulat prin dezlocuirea apei.','cyl',true,'lucrari/cl6-ll1.html'),
  L('VI',2,'Mărimi fizice. Măsurări','Determinarea experimentală a densității unei substanțe','Măsoară masa și volumul, apoi calculează densitatea și recunoaște substanța.','dens',true,'lucrari/cl6-ll2.html'),
  L('VI',3,'Fenomene mecanice','Determinarea vitezei medii a unui corp','Măsoară distanța și timpul mișcării și calculează viteza medie.','speed',true,'lucrari/cl6-ll3.html'),
- L('VII',1,'Interacțiuni','Determinarea constantei elastice a unui resort','Încarcă resortul cu mase diferite, măsoară alungirea și află constanta elastică.','spring'),
+ L('VII',1,'Interacțiuni','Determinarea constantei elastice a unui resort','Încarcă resortul cu mase diferite, măsoară alungirea și află constanta elastică.','spring',true,'lucrari/cl7-ll1.html'),
  L('VII',2,'Presiuni. Statica fluidelor','Densitatea unei substanțe necunoscute prin legea lui Arhimede','Cântărește corpul în aer și în apă și află densitatea substanței.','arch',true,'lucrari/cl7-ll2.html'),
  L('VII',3,'Lucrul, puterea, energia','Lucrul mecanic: ridicare verticală și pe plan înclinat','Ridică același corp în două moduri și compară lucrul mecanic efectuat.','incline'),
  L('VII',4,'Oscilații și unde mecanice','Perioada și frecvența oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend'),
