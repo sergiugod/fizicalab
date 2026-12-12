@@ -1,7 +1,7 @@
 /* ===== FizicaLab · conturi: administrator, profesor, elev =====
    Configurarea: lipiți aici obiectul firebaseConfig din consola Firebase (proiectul „fizicalab”).
    Cât timp FB_CONFIG este null, paginile lucrează în mod demonstrativ (datele rămân doar în acest browser). */
-const FB_CONFIG=null;
+const FB_CONFIG={apiKey:"AIzaSyCuP-0pDXR0i_3S-ODGmxoYrBP5hlscehI",authDomain:"fizicalab-fa7b1.firebaseapp.com",projectId:"fizicalab-fa7b1",storageBucket:"fizicalab-fa7b1.firebasestorage.app",messagingSenderId:"631205531030",appId:"1:631205531030:web:8ab2bca7c266ae3601a1b7"};
 const ADMINS=['godser@gmail.com','godovaniucana@gmail.com'];
 const MAX_TEACHERS=20;
 /* lucrările care pot fi atribuite: codurile variantelor se calculează la fel ca în pagina lucrării */
@@ -62,7 +62,7 @@ const FLC=(()=>{
   function Fire(){
     let auth,db,user=null;
     const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-    const V='https://cdn.jsdelivr.net/npm/firebase@10.12.2/';
+    const V='https://www.gstatic.com/firebasejs/10.12.2/';
     const C=p=>db.collection(p),D=p=>db.doc(p);
     const ensureAnon=async()=>{if(!auth.currentUser)await auth.signInAnonymously()};
     const all=async q=>(await q.get()).docs.map(x=>({id:x.id,...x.data()}));
