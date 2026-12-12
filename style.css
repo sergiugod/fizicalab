@@ -168,3 +168,4 @@ table.t td.l{text-align:left}table.t td.num{font-family:'JetBrains Mono',monospa
 .lhead p,.lhead .th{color:#c9d8f6!important}
 .seg button.on{background:var(--navy);color:#fff}:root[data-theme=dark] .seg button.on{background:var(--blue)}
 .demo{background:rgba(255,255,255,.06);color:#e3ecfb}
+.ccb{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:7px;padding:2px 7px;font:800 10.5px Inter;letter-spacing:.5px;color:var(--ink);text-decoration:none}.ccb b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--card);font-size:10px}
