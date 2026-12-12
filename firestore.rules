@@ -60,11 +60,13 @@ service cloud.firestore {
       match /subs/{sid} {
         allow get: if signed();
         allow list: if owns(cid) || isAdmin();
-        // elevul trimite raportul; punctele profesorului (tp) le poate schimba doar profesorul clasei
-        allow create: if signed() && !('tp' in request.resource.data);
+                // elevul: trimite verificările și predă lucrarea o singură dată; punctele (tp) și nota (gr) le pune doar profesorul clasei
+        allow create: if signed() && !('tp' in request.resource.data) && !('gr' in request.resource.data);
         allow update: if owns(cid)
           || (signed() && request.resource.data.get('tp', null) == resource.data.get('tp', null)
-              && request.resource.data.first == resource.data.first);
+              && request.resource.data.get('gr', null) == resource.data.get('gr', null)
+              && request.resource.data.first == resource.data.first
+              && (resource.data.get('handed', null) == null || request.resource.data.handed == resource.data.handed));
         allow delete: if owns(cid) || isAdmin();
       }
     }

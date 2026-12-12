@@ -56,7 +56,7 @@ const FLC=(()=>{
       async subs(cid){const d=ld();return Object.entries(d.subs[cid]||{}).map(([id,s])=>({id,...s}))},
       async getSub(cid,id){const d=ld();return(d.subs[cid]||{})[id]||null},
       async putSub(cid,id,s){const d=ld();(d.subs[cid]=d.subs[cid]||{})[id]=s;sv(d)},
-      async gradeSub(cid,id,tp){const d=ld();const s=(d.subs[cid]||{})[id];if(s){s.tp=tp;sv(d)}}}}
+      async setSub(cid,id,o){const d=ld();const s=(d.subs[cid]||{})[id];if(s){Object.assign(s,o);sv(d)}}}}
 
   /* ---------- backend Firebase (Firestore + Authentication) ---------- */
   function Fire(){
@@ -96,7 +96,7 @@ const FLC=(()=>{
       async subs(cid){return all(C(`classes/${cid}/subs`))},
       async getSub(cid,id){await ensureAnon();const s=await D(`classes/${cid}/subs/${id}`).get();return s.exists?s.data():null},
       async putSub(cid,id,s){await ensureAnon();await D(`classes/${cid}/subs/${id}`).set(s)},
-      async gradeSub(cid,id,tp){await D(`classes/${cid}/subs/${id}`).update({tp})}}}
+      async setSub(cid,id,o){await D(`classes/${cid}/subs/${id}`).update(o)}}}
 
   const B=FB_CONFIG?Fire():Local();
   let ready=null,role='none',tdoc=null;
@@ -126,7 +126,10 @@ const FLC=(()=>{
         if(!code){const used=new Set(Object.values(a.codes||{})),free=codesOf(a.lab).filter(c=>!used.has(c));code=shuffle(free.length?free:codesOf(a.lab))[0];await B.setCode(st.cid,a.lab,st.key,code).catch(()=>{})}
         const sub=await B.getSub(st.cid,st.key+'_'+a.lab).catch(()=>null);out.push({...a,code,sub})}
       return out.sort((x,y)=>(x.created||0)-(y.created||0))},
-    async submit(lab,rep,P,D,acc,snap,vcode){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now();
+    async hand(lab,d,acc){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])throw E('noStudent');await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now(),snap=d.snap?JSON.stringify(d.snap):null;
+      if(s&&s.handed)return s;if(!s)s={key:st.key,name:st.name,lab,vcode:d.vcode||'',first:{rep:d.code,P:d.P,D:d.D,t:now,snap},n:1};s.handed={rep:d.code,P:d.P,D:d.D,t:now,snap};await B.putSub(st.cid,id,s);return s},
+    async mySub(lab,acc){const st=getSt();if(!st||(acc&&acc!==st.key))return null;await api.ready();return B.getSub(st.cid,st.key+'_'+lab).catch(()=>null)},
+    async submit(lab,rep,P,D,acc,snap,vcode){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);if(s&&s.handed)return;const now=Date.now();
       snap=snap?JSON.stringify(snap):null;if(!s)s={key:st.key,name:st.name,lab,vcode:vcode||'',first:{rep,P,D,t:now,snap},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now,snap};await B.putSub(st.cid,id,s)},
     /* ---- profesorul ---- */
     async createClass(name){const u=B.user();return B.createClass({name,teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
@@ -136,14 +139,27 @@ const FLC=(()=>{
 /* ---------- legătura cu paginile lucrărilor ---------- */
 (()=>{if(!document.getElementById('profIn'))return;
   const q=new URLSearchParams(location.search),el=q.get('elev')||'';
-  if(el.startsWith('vz')){const V={ro:'Vizualizarea profesorului: lucrarea elevului',ru:'Просмотр учителя: работа ученика',en:'Teacher view: the student’s work'},W={ro:{f:'prima trimitere',l:'ultima trimitere'},ru:{f:'первая отправка',l:'последняя отправка'},en:{f:'first submission',l:'last submission'}};
-    const d=document.createElement('div');d.className='vzb';const put=()=>{const L=FL.lang;d.innerHTML=`👁 <b>${V[L]||V.ro}</b> · ${FL.esc(q.get('nume')||'')} · ${(W[L]||W.ro)[el[2]==='l'?'l':'f']}${q.get('t')?' · '+new Date(+q.get('t')).toLocaleString(L==='en'?'en-GB':L):''}`};put();addEventListener('lab-lang',put);
+  if(el.startsWith('vz')){const V={ro:'Vizualizarea profesorului: lucrarea elevului',ru:'Просмотр учителя: работа ученика',en:'Teacher view: the student’s work'},W={ro:{f:'prima verificare',l:'ultima verificare',h:'lucrarea predată'},ru:{f:'первая проверка',l:'последняя проверка',h:'сданная работа'},en:{f:'first check',l:'latest check',h:'handed-in work'}};
+    const d=document.createElement('div');d.className='vzb';const put=()=>{const L=FL.lang;d.innerHTML=`👁 <b>${V[L]||V.ro}</b> · ${FL.esc(q.get('nume')||'')} · ${(W[L]||W.ro)[{l:'l',h:'h'}[el[2]]||'f']}${q.get('t')?' · '+new Date(+q.get('t')).toLocaleString(L==='en'?'en-GB':L):''}`};put();addEventListener('lab-lang',put);
     const m=document.querySelector('main');m&&m.insertBefore(d,m.firstChild)}
   const L={ro:['🙈 Ascunde datele','👁 Arată datele'],ru:['🙈 Скрыть данные','👁 Показать данные'],en:['🙈 Hide data','👁 Show data']};
   const pi=document.getElementById('profIn'),b=document.createElement('button');b.className='btn alt';b.id='boardB';b.style.cssText='float:right;min-height:42px;margin-right:8px';
   const lbl=()=>{b.textContent=(L[FL.lang]||L.ro)[document.body.classList.contains('board')?1:0]};lbl();
   b.onclick=()=>{document.body.classList.toggle('board');lbl()};addEventListener('lab-lang',lbl);
   const po=document.getElementById('pOut');po.parentNode.insertBefore(b,po.nextSibling);
+  /* elevul conectat: „Predă profesorului” la sfârșitul lucrării */
+  const HX={ro:{h:'Predarea lucrării',p:'Când ai terminat, predă lucrarea profesorului. Profesorul o va verifica și îți va trimite nota în contul tău.',b:'📤 Predă profesorului',q:'Predai lucrarea profesorului? După predare nu o mai poți preda încă o dată.',m:n=>`Ai ${n} câmpuri necompletate (marcate cu roșu). Predai oricum?`,ok:t=>`✓ Lucrarea a fost predată: ${t}.`,w:'Profesorul o evaluează. Nota va apărea aici și în contul tău.',g:(n,p)=>`Nota: <b>${n}</b> (${p} din 34 de puncte).`,after:'Modificările făcute după predare nu mai ajung la profesor.',err:'Nu s-a putut preda lucrarea. Verificați internetul și încercați din nou.',my:'← Lucrările mele'},
+    ru:{h:'Сдача работы',p:'Когда закончишь, сдай работу учителю. Учитель проверит её и отправит оценку в твой аккаунт.',b:'📤 Сдать учителю',q:'Сдать работу учителю? Повторно сдать её будет нельзя.',m:n=>`Не заполнено полей: ${n} (отмечены красным). Всё равно сдать?`,ok:t=>`✓ Работа сдана: ${t}.`,w:'Учитель проверяет работу. Оценка появится здесь и в твоём аккаунте.',g:(n,p)=>`Оценка: <b>${n}</b> (${p} из 34 баллов).`,after:'Изменения после сдачи учителю не передаются.',err:'Не удалось сдать работу. Проверьте интернет и попробуйте снова.',my:'← Мои работы'},
+    en:{h:'Handing in',p:'When you have finished, hand the work in to your teacher. The teacher will check it and send the mark to your account.',b:'📤 Hand in to the teacher',q:'Hand the work in to your teacher? It cannot be handed in a second time.',m:n=>`${n} fields are empty (marked in red). Hand in anyway?`,ok:t=>`✓ The work was handed in: ${t}.`,w:'Your teacher is marking it. The mark will appear here and in your account.',g:(n,p)=>`Mark: <b>${n}</b> (${p} of 34 points).`,after:'Changes made after handing in do not reach the teacher.',err:'The work could not be handed in. Check the internet connection and try again.',my:'← My labs'}};
+  const st=FLC.student();
+  if(st&&el&&el===st.key)addEventListener('load',()=>{if(!window.flLab)return;const chk=document.getElementById('chk'),card=chk&&chk.closest('.card');if(!card)return;
+    const box=document.createElement('div');box.className='handb';card.appendChild(box);let sub=null,busy=false;
+    const nota=p=>{const L=[[0,1],[2,2],[4,3],[7,4],[11,5],[16,6],[21,7],[27,8],[30,9],[33,10]];let n=1;for(const[a,b]of L)if(p>=a)n=b;return n};
+    const draw=()=>{const X=HX[FL.lang]||HX.ro,h=sub&&sub.handed;
+      box.innerHTML=`<h4>${X.h}</h4>`+(h?`<p class="okt">${X.ok(new Date(h.t).toLocaleString(FL.lang==='en'?'en-GB':FL.lang))}</p><p>${sub.gr?X.g(sub.gr.nota,sub.gr.total):X.w}</p><p class="note2">${X.after}</p>`:`<p class="note2">${X.p}</p><button class="btn warm" id="handB" ${busy?'disabled':''}>${X.b}</button><span class="pmsg" id="handM"></span>`)+`<p style="margin:8px 0 0"><a href="../cont.html">${X.my}</a></p>`;
+      const b=document.getElementById('handB');if(b)b.onclick=async()=>{const X=HX[FL.lang]||HX.ro,m=window.flLab.miss();if(!confirm(m>0?X.m(m):X.q))return;busy=true;draw();
+        try{sub=await FLC.hand(window.flLab.lab,window.flLab.get(),el)}catch(e){busy=false;draw();document.getElementById('handM').textContent=X.err;return}busy=false;draw()}};
+    draw();addEventListener('lab-lang',draw);FLC.mySub(window.flLab.lab,el).then(s=>{sub=s;draw()}).catch(()=>{})});
   let flag=null;try{flag=localStorage.getItem('fl-acc-t')}catch(e){}
   if(flag==='1')addEventListener('load',()=>FLC.ready().then(r=>{const ok=r.role==='teacher'||r.role==='admin';
     if(ok){if(pi.classList.contains('hide')&&window.flOpenProf)window.flOpenProf()}else{try{localStorage.removeItem('fl-acc-t')}catch(e){}}}).catch(()=>{}));

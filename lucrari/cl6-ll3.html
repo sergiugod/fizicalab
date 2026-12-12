@@ -893,6 +893,8 @@ let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now
   setVar(V.v);Tr.back();$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
   $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
 $('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+/* legătura cu contul elevului (predarea lucrării) */
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);save();let sn=null;try{sn=JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){}return{code,P:s.P,D:detRows(r,s),snap:sn,vcode:new URLSearchParams(location.search).get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
 function saveSub(code){try{if(typeof FLC!=='undefined'){const r0=decodeRep(code),s0=score(r0);save();let sn=null;try{sn=JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){}FLC.submit(LAB,code,s0.P,detRows(r0,s0),ACC,sn,P.get('cod')).catch(()=>{})}}catch(e){}
   try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
   let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);

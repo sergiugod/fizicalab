@@ -203,3 +203,4 @@ body.board .bd,body.board #p-key,body.board #p-ver,body.board #p-dist,body.board
 @media(max-width:480px){.accb{height:36px;padding:0 10px}.accb span{display:none}.accb.in{width:36px}}
 .vzb{position:sticky;top:0;z-index:30;background:#fff7ed;color:#9a3412;border-bottom:2px solid #fb923c;padding:10px 20px;font-size:15px;text-align:center}:root[data-theme=dark] .vzb{background:#3b1d0a;color:#fed7aa}
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px}.gbtn svg{background:#fff;border-radius:50%;padding:2px}
+.handb{margin-top:16px;padding:14px 16px;border-radius:14px;border:2px dashed var(--orange,#f97316);background:color-mix(in srgb,var(--orange,#f97316) 8%,transparent)}.handb h4{margin:0 0 6px}.handb p{margin:4px 0}
