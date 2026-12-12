@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07121a">
+<title>Volumul corpurilor · Clasa 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE spectaculos și elegant, ca un planetariu: pastel luminos pe întuneric, după modelul ales de profesor
+   IDEA universul experimentelor: fiecare lucrare este un obiect luminos pe care îl rotești și îl modifici
+   PICTURE scena 3D din cardul de titlu (pendul, resort, lentilă, atom, circuit) și ilustrațiile luminoase ale fiecărei lucrări
+   COLOUR noapte #0b0c17 cu mentă, bleu, lavandă și piersică; trei palete de lumină; zi = hârtie lavandă cu aceleași accente, mai saturate
+   TYPE Inter 850 cu litere strânse + JetBrains Mono pentru etichete + Orbitron pentru cronometru
+   LAYOUT card mare: text în stânga peste scenă, bara de control jos; apoi cifre, catalog cu căutare, ghid; pe telefon totul pe o coloană */
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f6,#07121a);--text:light-dark(#0f1f2a,#f2f8fb);--muted:light-dark(#4f6470,#a9bfca);--mint:light-dark(#0b927a,#85f6dd);--sky:light-dark(#2f68d8,#89caff);--lav:light-dark(#0369a1,#7dd3fc);--peach:light-dark(#4d7c0f,#bef264);--pa:light-dark(#ffffff,#1a2c38);--pb:light-dark(#eaf4f2,#0f1c25);--field:light-dark(#ffffff,#142530);--stroke:light-dark(rgba(15,60,80,.15),rgba(255,255,255,.14));--b1:light-dark(#cdeee6,#0f3a3a);--b2:light-dark(#d4e9ff,#12324d);--h1:light-dark(#d3f1ea,#0f4048);--h2:light-dark(#dcecfb,#10263a);--h3:light-dark(#eef7f5,#0c1a24);--h4:light-dark(#f3f9f8,#08131b);--ok:light-dark(#08875f,#7ef0b3);--bad:light-dark(#c8352a,#ff9a8a);--p0:#5eead4;--p1:#60a5fa;--p2:#34d399;--p3:#38bdf8;--p4:#a3e635}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 85% -8%,var(--b1) 0,transparent 43%),radial-gradient(ellipse at 2% 35%,var(--b2) 0,transparent 39%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.w{max-width:1440px;margin:0 auto;padding:0 40px}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+.kick{font:800 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2px;color:var(--lav);text-transform:uppercase}
+.gradient{background:linear-gradient(95deg,var(--mint) 0,var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid var(--stroke);color:var(--text);font-weight:750;font-size:14px;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--lav)}
+.btn.primary{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0;box-shadow:0 12px 27px #77d5fa30}
+.btn.warm{color:#0b2a24;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc);border:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+input,select,textarea{min-height:44px;border:1px solid var(--stroke);border-radius:10px;background:var(--field);color:var(--text);padding:8px 11px;font-size:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;min-height:0;height:22px;padding:0;border:0;background:none;width:100%;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--p1);box-shadow:0 0 12px var(--p2)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--p1)}
+.panel,.glass{background:linear-gradient(145deg,var(--pa),var(--pb));border:1px solid var(--stroke);border-radius:22px}
+.card{padding:20px}
+.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-1px;text-decoration:none;color:var(--text)}
+.brand span{color:var(--muted);font-weight:400}
+.mark{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;background:conic-gradient(from 35deg,var(--p3),var(--p2),var(--p1),var(--p0),var(--p3));color:#062a2a;font-weight:900;font-size:24px;box-shadow:0 0 26px color-mix(in srgb,var(--p1) 40%,transparent)}
+.links{display:flex;gap:6px;font-size:13px;font-weight:700}
+.links a{padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted)}
+.links a:hover,.links a.on{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+.right{display:flex;align-items:center;gap:10px}
+.live{color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:100px;padding:7px 12px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.6px;white-space:nowrap}
+.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ok);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--ok)}
+.tg{width:42px;height:42px;border-radius:12px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);display:grid;place-items:center}
+.tg .sun{display:none}
+:root[data-theme=dark] .tg .sun{display:block}:root[data-theme=dark] .tg .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{display:block}:root:not([data-theme=light]) .tg .moon{display:none}}
+.hs{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--stroke);border-radius:12px;padding:0 10px;width:270px;color:var(--muted)}
+.hs:focus-within{border-color:var(--lav)}
+.hs input{border:0;background:none;min-height:38px;padding:0;width:100%;outline:none;font-size:14px}
+@media(max-width:1250px){.live{display:none}}@media(max-width:1000px){.hs{width:200px}}@media(max-width:700px){.right{flex:1;justify-content:flex-end}.hs{width:auto;flex:1;max-width:240px}}@media(max-width:430px){.brand div{display:none}}
+@media(max-width:700px){.links{display:none}.w{padding:0 15px}.nav{height:64px}.brand{font-size:18px}.mark{width:34px;height:34px;font-size:20px}}
+</style>
+<style>
+.hero{position:relative;border:1px solid var(--stroke);border-radius:30px;overflow:hidden;margin-top:28px;background:radial-gradient(ellipse at 71% 42%,var(--h1) 0,var(--h2) 37%,var(--h3) 69%,var(--h4) 93%);box-shadow:0 35px 85px rgba(0,0,0,.28);min-height:600px;isolation:isolate;display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--h4) 0%,color-mix(in srgb,var(--h4) 88%,transparent) 27%,color-mix(in srgb,var(--h4) 20%,transparent) 48%,transparent 62%),linear-gradient(0deg,color-mix(in srgb,var(--h4) 75%,transparent) 0%,transparent 30%)}
+.hcopy{position:relative;z-index:2;padding:72px 0 64px 54px;width:47%;pointer-events:none;flex:1}
+.hcopy>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--lav) 40%,transparent);background:color-mix(in srgb,var(--lav) 12%,transparent);color:var(--lav);border-radius:8px;letter-spacing:1.5px;font:850 10px 'JetBrains Mono',monospace;text-transform:uppercase}
+.pill::before{content:"";width:6px;height:6px;background:var(--p2);border-radius:50%;box-shadow:0 0 9px var(--p2)}
+.hero h1{font-size:clamp(42px,5.2vw,82px);line-height:.98;font-weight:850;letter-spacing:-.06em;margin:22px 0 20px}
+.hero h1 .gradient{display:block}
+.lead{font-size:18px;color:var(--muted);max-width:460px;margin:0 0 28px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:11px}
+.facts{display:flex;gap:18px;margin:24px 0 0;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.facts span::before{content:"✦";color:var(--peach);margin-right:6px}
+.stage{position:absolute;z-index:0;inset:0 0 0 22%;overflow:hidden}
+.stage.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.stage.pic{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+@media(max-width:780px){.stage.pic{-webkit-mask-image:none;mask-image:none}}
+.stage:active{cursor:grabbing}
+.stage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.cap{position:absolute;top:24px;right:26px;z-index:2;font:600 10px/1.8 'JetBrains Mono',monospace;letter-spacing:1px;text-align:right;color:var(--muted);pointer-events:none}
+.cap strong{display:block;color:var(--mint);font-size:12px;letter-spacing:1.8px}
+.cap em{display:block;font-style:normal;color:var(--text);font:700 13px Inter;letter-spacing:0}
+.read{position:absolute;right:26px;bottom:172px;z-index:2;display:grid;gap:4px;font:600 11px 'JetBrains Mono',monospace;color:var(--muted);text-align:right;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.read b{color:var(--text);font-size:13px;margin-left:8px}
+.controls{position:relative;z-index:3;margin:0 22px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) auto auto;gap:16px;align-items:center;padding:15px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--lav) 25%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 88%,transparent),color-mix(in srgb,var(--pb) 92%,transparent));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 28px rgba(0,0,0,.2)}
+.clab{display:flex;justify-content:space-between;gap:6px;align-items:center;text-transform:uppercase;color:var(--muted);letter-spacing:1px;font:850 9.5px Inter;margin-bottom:7px}
+.clab output{color:var(--mint);letter-spacing:0;font:700 11.5px 'JetBrains Mono',monospace;text-transform:none;white-space:nowrap}
+.modes{display:flex;gap:5px;flex-wrap:wrap}
+.mode{flex:1;min-height:38px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font-size:12px;font-weight:750;border-radius:9px;padding:8px 8px;white-space:nowrap}
+.mode[aria-pressed=true]{background:linear-gradient(120deg,var(--p2),var(--p0));color:#062a2a;border-color:transparent}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.params select{min-height:34px;padding:4px 8px;font-size:13px;width:100%}
+.palette{display:flex;align-items:center;gap:8px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--stroke)}
+.sw[aria-pressed=true]{border:3px solid #fff;box-shadow:0 0 0 2px #0ea5e9}
+.sw[data-p=aurora]{background:conic-gradient(#63f9e2,#60a5fa,#34d399,#ffc08a,#63f9e2)}
+.sw[data-p=solar]{background:conic-gradient(#ffde78,#f97b66,#2dd4bf,#7b8bff,#ffde78)}
+.sw[data-p=ocean]{background:conic-gradient(#81ffba,#6af1ff,#5e8eff,#38bdf8,#81ffba)}
+.ibs{display:flex;gap:5px}
+.ib{width:38px;height:38px;border:1px solid var(--stroke);border-radius:10px;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font-size:16px;line-height:1;display:grid;place-items:center}
+.ib:hover{background:color-mix(in srgb,var(--text) 14%,transparent)}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+@media(max-width:1100px){.w{padding:0 24px}.hcopy{padding:48px 0 36px 34px;width:52%}.controls{grid-template-columns:1fr 1fr}.read{bottom:220px}}
+@media(max-width:780px){.hero{min-height:0;border-radius:22px;margin-top:16px}.hero::after{display:none}.hcopy{width:auto;padding:28px 20px 6px}.hero h1{font-size:clamp(38px,10vw,60px)}.lead{font-size:15px}.stage{position:relative;inset:auto;height:280px}.cap{top:12px;right:14px;font-size:9px}.read{position:static;margin:0 20px 10px;text-align:left;display:flex;flex-wrap:wrap;gap:4px 14px}.controls{margin:0 10px 10px;grid-template-columns:1fr;gap:14px}}
+</style>
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 58px}
+.stat{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:17px 22px;border-radius:17px}
+.stat::after{content:"";position:absolute;right:-34px;top:-46px;width:110px;height:110px;border-radius:50%;background:var(--c);filter:blur(48px);opacity:.22;pointer-events:none}
+.stat strong{font:800 30px/1 'JetBrains Mono',monospace;color:var(--c)}
+.stat b{display:block;font-size:14px}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.055em;margin:9px 0;font-weight:850}
+.muted{color:var(--muted);margin:0;font-size:14px}
+.count{font:600 12px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
+.tools{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap}
+.tab2{min-height:38px;border:1px solid var(--stroke);background:var(--field);color:var(--muted);padding:7px 14px;font-size:13px;border-radius:10px;font-weight:750}
+.tab2[aria-pressed=true]{background:var(--lav);color:light-dark(#fff,#062a2a);border-color:var(--lav)}
+.search{display:flex;align-items:center;background:var(--field);border:1px solid var(--stroke);border-radius:10px;gap:8px;padding:0 12px;min-width:260px;color:var(--muted)}
+.search input{background:none;border:0;outline:none;width:100%;min-height:40px;padding:0}
+.search:focus-within{border-color:var(--lav)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.lc{position:relative;border:1px solid var(--stroke);border-top:4px solid var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 16%,var(--pa)),color-mix(in srgb,var(--k) 6%,var(--pb)) 70%);border-radius:23px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.lc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 15px 35px rgba(0,0,0,.3),0 0 22px color-mix(in srgb,var(--c) 18%,transparent)}
+.art{height:185px;position:relative;overflow:hidden;background:#0d1020}
+.art canvas{width:100%;height:100%;display:block}
+.art .nm{position:absolute;left:14px;top:14px;font:700 10px 'JetBrains Mono',monospace;color:#d6f3ff;letter-spacing:1px}
+.st{position:absolute;top:12px;right:12px;border:1px solid #ffffff30;background:#0e1020ba;border-radius:50px;padding:5px 9px;color:#d4e6ee;font-size:10.5px;font-weight:700}
+.st.ok{color:#a5ffcf;border-color:#a5ffcf44;background:#15332de6}
+.cb{padding:19px;flex:1;display:flex;flex-direction:column}
+.meta{color:var(--cc);font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;font-weight:850}
+.cb h3{font-size:19px;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.25}
+.cb p{color:var(--muted);font-size:13.5px;margin:0 0 16px;flex:1}
+.cbot{border-top:1px solid var(--stroke);padding-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.cbot button{background:none;border:0;color:var(--cc);font-size:13px;font-weight:800;padding:6px 0;min-height:36px}
+.cbot button:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:35px;border:1px dashed var(--stroke);border-radius:18px;color:var(--muted);text-align:center}
+.guide{margin:62px 0 45px;background:linear-gradient(130deg,light-dark(#d9f3ec,#0f3340),light-dark(#e2efff,#182739) 58%,light-dark(#e6f7ef,#132a24));border:1px solid var(--stroke);border-radius:25px;padding:28px}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.gi{padding:18px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:14px}
+.gi b{color:var(--lav);font:800 11px 'JetBrains Mono',monospace;letter-spacing:1px}
+.gi h3{margin:7px 0;font-size:18px;letter-spacing:-.02em}
+.gi p{color:var(--muted);margin:0;font-size:13.5px}
+dialog{border:1px solid var(--stroke);border-radius:20px;color:var(--text);background:linear-gradient(145deg,var(--pa),var(--pb));padding:0;max-width:calc(100% - 24px);width:600px;box-shadow:0 20px 90px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,6,16,.75);backdrop-filter:blur(8px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 19px;border-bottom:1px solid var(--stroke)}
+.dh h3{font-size:19px;letter-spacing:-.02em}
+.db{padding:20px 22px}
+.db p,.db li{color:var(--muted)}
+#catalog{scroll-margin-top:90px}
+.simlink{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--mint) 50%,transparent);background:color-mix(in srgb,var(--mint) 9%,transparent);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.3}
+.simlink:hover{border-style:solid;border-color:var(--mint)}
+.simlink .pl{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:light-dark(#fff,#062a2a);font-size:9px}
+.simlink.big{margin:0;display:inline-flex;font-size:14px;color:var(--lav)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:50px;height:50px;border-radius:50%;border:0;display:grid;place-items:center;color:#062a2a;background:linear-gradient(135deg,#86efac,#5eead4 50%,#7dd3fc);box-shadow:0 12px 28px -10px rgba(16,185,129,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+@media(max-width:600px){.totop{right:14px;bottom:14px;width:46px;height:46px}}
+.rst{border:0;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--lav) 14%,transparent);color:var(--lav);min-height:36px}
+.gsel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.gc{text-align:left;padding:12px 13px;border-radius:14px;border:1px solid var(--stroke);background:linear-gradient(145deg,var(--pa),var(--pb));color:var(--text);display:grid;gap:4px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gc:hover{border-color:var(--lav)}
+.gc{border-top:4px solid var(--k)}
+.gc[aria-pressed=true]{background:linear-gradient(135deg,var(--k),var(--kd));border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -12px var(--k)}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gt b{font-size:14px;font-weight:800;white-space:nowrap}
+.gt em{font:700 11px 'JetBrains Mono',monospace;font-style:normal;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.gc[aria-pressed=true] em{background:rgba(34,211,238,.22);color:#67e8f9}
+.gc small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc[aria-pressed=true] small{color:#bae6fd}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--stroke)}
+.fl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbadge{padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,#0c4a6e,#0b3b4f);color:#fff;font-size:12px;font-weight:700}
+.seg2{display:inline-flex;gap:3px;padding:3px;border-radius:10px;border:1px solid var(--stroke);background:var(--field)}
+.seg2 button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;min-height:30px}
+.seg2 button[aria-pressed=true]{background:var(--lav);color:light-dark(#fff,#062a2a)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dif{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--d) 45%,transparent);color:light-dark(color-mix(in srgb,var(--d) 55%,#000),var(--d));background:color-mix(in srgb,var(--d) 13%,transparent);white-space:nowrap}
+.bts{display:flex;gap:14px;align-items:center}
+.fh{background:linear-gradient(110deg,#0c4a6e,#0b3b4f 55%,#0f172a);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fh .fm{font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:5px}
+.fh h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.fh .x{flex:none;width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px}
+.fb2{padding:20px 22px;display:grid;gap:16px;max-height:min(62vh,640px);overflow:auto}
+.fb2 h4{margin:0 0 7px;font:800 11.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--lav)}
+.box{margin:0;background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--stroke);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px}
+ul.box,ol.box{padding-left:32px}
+.box li{margin:4px 0}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fx{background:linear-gradient(135deg,#0c4a6e,#0f172a);border-radius:12px;padding:16px;color:#fff;display:grid;place-items:center;align-content:center;text-align:center;gap:8px;min-height:120px;height:calc(100% - 25px)}
+.fx code{font:800 19px 'JetBrains Mono',monospace;color:#67e8f9}
+.fx span{font-size:12.5px;color:#cbd5e1}
+.ff{padding:12px 22px;border-top:1px solid var(--stroke);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ff .okm{color:var(--ok);font-size:12.5px;font-weight:700;opacity:0;transition:opacity .3s;margin-right:auto}
+dialog#fisa{width:740px}
+@media(max-width:1100px){.gsel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.gsel{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.legend{display:none}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.stats{grid-template-columns:1fr;margin:14px 0 40px;gap:8px}.sh{flex-direction:column;align-items:start;gap:3px}.gg{grid-template-columns:1fr}.guide{padding:20px}.search{width:100%;min-width:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<style>
+:root{--ink:var(--text);--mut:var(--muted);--line:var(--stroke);--glass2:var(--field);--glass:color-mix(in srgb,var(--pa) 70%,transparent);--grad:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc);--sh:0 22px 50px -24px rgba(0,0,0,.5)}
+.band{padding:clamp(20px,3vw,40px) 0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media(max-width:1100px){.wrap{padding:0 24px}}@media(max-width:700px){.wrap{padding:0 15px}}
+.gtext{background:linear-gradient(95deg,var(--mint),var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.cool{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
+.btn:not(.alt):not(.warm):not(.cool):not(.primary){color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
+.pr{display:grid;gap:2px;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--mut)}.pr span{display:flex;justify-content:space-between}.pr output{color:var(--ink);white-space:nowrap}
+</style>
+<style>
+.lhead h1{font-size:clamp(26px,3.8vw,46px);max-width:26ch;font-weight:800}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px;font-weight:700}
+.crumb a{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chip.k{background:var(--grad);color:#fff;border:0}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-top:20px;background:var(--glass2);border:1px solid var(--line)}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px #0ea5e9}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.th{font-size:15.5px}
+.th p{margin:0 0 10px}
+.th ol{padding-left:22px;margin:0}
+.th li{margin-bottom:6px}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.formula div{border-radius:14px;padding:10px 16px;font:800 18px Inter;background:var(--glass2);border:1px solid var(--line);box-shadow:inset 0 -3px 0 #0ea5e9}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 8px;text-align:center}
+table.t tr>*:last-child{border-right:0}
+table.t th{background:linear-gradient(100deg,rgba(34,211,238,.16),rgba(14,165,233,.16),rgba(16,185,129,.16));font-weight:800}
+table.t td.l{text-align:left}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.lstage{position:relative;height:clamp(460px,76vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0a0d24}
+.lstage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.loupe{position:absolute;right:14px;top:14px;width:clamp(150px,30%,210px);aspect-ratio:1;border-radius:50%;z-index:2;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 0 0 8px rgba(14,165,233,.6),0 0 40px rgba(34,211,238,.45);pointer-events:none}
+.loupe canvas{width:100%;height:100%;border-radius:50%;display:block}
+.loupe span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;color:#fff;background:rgba(10,12,40,.6);padding:3px 10px;border-radius:999px}
+.ovl{position:absolute;left:14px;top:14px;z-index:2;padding:8px 14px;border-radius:14px;font:800 15px Inter}
+.figbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-height:44px}
+.chk input{min-height:auto;width:20px;height:20px;accent-color:#0ea5e9}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:12px}
+.vrow label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
+.vinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px}
+.vinfo div{border-radius:14px;padding:9px 11px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
+.vinfo b{display:block;font:800 16px Inter;color:var(--ink);word-break:break-all}
+.watch{position:relative;border-radius:30px;padding:16px 18px 16px;background:linear-gradient(160deg,#173544,#061219 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 18px rgba(0,0,0,.6),0 20px 40px -20px #000,0 0 0 3px #3d6a78,0 0 0 5px #0f2630}
+.lcd{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#071a19,#03100f);box-shadow:inset 0 0 22px rgba(0,0,0,.8);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lcd .d{font:800 clamp(34px,5vw,48px)/1 Orbitron,Inter,monospace;color:#5dffc8;text-shadow:0 0 12px #2dd4a5,0 0 30px #10b981;font-variant-numeric:tabular-nums}
+.lcd small{color:#3aa889;font:700 12px Inter}
+.lcd .st{color:#fbbf24;text-shadow:0 0 10px #10b981}
+.wb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.wb button{min-height:50px;border-radius:999px;border:0;color:#fff;font-weight:800;cursor:pointer;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%),var(--b);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 8px 18px -8px var(--b)}
+.wb button:active{transform:translateY(2px)}
+.wnote{color:#93b8c4;font-size:12.5px;margin-top:10px;text-align:center}
+table.m input{width:100%;min-width:5.5em;min-height:40px;text-align:center;padding:4px}
+table.m td{padding:4px}
+input.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+input.no{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 25%,transparent)}
+.fb{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.fb li{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-weight:600}
+.fb .g{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.fb .r{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.code{font:800 18px Inter;letter-spacing:.04em;word-break:break-all;border-radius:14px;padding:12px 14px;margin-top:8px;background:var(--glass2);border:2px solid transparent;background-image:linear-gradient(var(--glass2),var(--glass2)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
+.pmsg{font-size:14px;color:var(--mut);margin-left:8px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.lstage{height:500px}}
+</style>
+<style>
+.gate{max-width:540px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.ctl{display:grid;gap:10px}
+.dread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dread div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700}
+.dread b{display:block;font:800 22px Inter;color:var(--ink);white-space:nowrap}
+.gfig{position:relative;height:160px;border-radius:18px;margin-top:12px;overflow:hidden}
+.gfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ptabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-bottom:16px;background:var(--glass2);border:1px solid var(--line)}
+.ptabs button{min-height:44px;padding:8px 16px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
+.ptabs button.on{background:linear-gradient(100deg,#f97316,#10b981,#0ea5e9);color:#fff}
+.keyt{max-height:540px;overflow:auto;border-radius:16px}
+.keyt table{font-size:14px}
+.v-ok{color:var(--ok);font-weight:800}.v-no{color:var(--bad);font-weight:800}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+</style>
+<style>
+.acc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;padding:4px;margin-bottom:14px;background:var(--glass2);border:1px solid var(--line)}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.seg button.on{background:var(--grad);color:#fff}
+.lg label{display:grid;gap:4px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kp div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
+.kp b{display:block;font:800 24px Inter;color:var(--ink)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#22d3ee)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:900px){.acc{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style>
+.lhead .wrap{margin-inline:max(40px,calc((100% - 1360px)/2));position:relative;border:1px solid var(--stroke);border-radius:28px;padding:34px 40px 26px;background:radial-gradient(ellipse at 85% 20%,var(--h1) 0,var(--h2) 45%,var(--h4) 95%);overflow:hidden}
+@media(max-width:1100px){.lhead .wrap{margin-inline:24px}}@media(max-width:700px){.lhead .wrap{padding:22px 18px 18px;border-radius:20px;margin-inline:15px}}
+.lhead h1{font-weight:850;letter-spacing:-.05em;font-size:clamp(28px,3.8vw,52px);line-height:1.02;max-width:24ch}
+.lhead{padding-top:28px!important}
+.tabs button.on,.seg button.on{color:#062a2a!important;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)!important}
+.chip.k{color:#062a2a;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)}
+.ptabs button.on{color:#0b2a24!important;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc)!important}
+.crumb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.lstage{background:#0d1020}
+table.t th{background:color-mix(in srgb,var(--lav) 14%,transparent)}
+.formula div{box-shadow:inset 0 -3px 0 var(--lav)}
+.tag.go{background:var(--grad);color:#062a2a}
+.kp b,.dread b,.vinfo b{font-family:'JetBrains Mono',monospace}
+</style>
+<style>
+footer.foot{padding:24px 0 35px;border-top:1px solid var(--stroke);color:var(--muted);font-size:12.5px;margin-top:20px}
+footer.foot .w{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min-height:36px}
+#pdfHost{position:absolute;left:-10000px;top:0;width:794px;background:#fff;color:#111;font:13px/1.45 Inter,Arial,sans-serif}
+.pd{padding:28px 34px;width:794px;background:#fff;color:#111}
+.pd h1{font:800 18px Inter,Arial;margin:0 0 4px;color:#0b5e7a;letter-spacing:0}
+.pd h2{font:800 14px Inter,Arial;margin:14px 0 6px;color:#0b5e7a;letter-spacing:0}
+.pd p{margin:0 0 6px}
+.pd table{border-collapse:collapse;width:100%;margin:6px 0}
+.pd th,.pd td{border:1px solid #444;padding:5px 6px;text-align:center}
+.pd th{background:#e3f5f1}
+.pd .ln{border-bottom:1px solid #777;height:22px}
+.pd .hd{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:10px;border-bottom:4px solid;border-image:linear-gradient(90deg,#5eead4,#60a5fa,#34d399,#38bdf8) 1}
+.pd .box{border:2px dashed #0ea5e9;padding:8px 10px;font:800 15px Inter,Arial;letter-spacing:.03em}
+.pd .pb{page-break-before:always}
+</style>
+</head>
+<body>
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html#acasa"><span class="mark">φ</span><div>FIZICĂ<span>/LAB</span></div></a>
+  <nav class="links"><a href="../index.html#acasa" data-v="acasa">Acasă</a><a href="../index.html#lucrare-vii-4" data-v="lucrare-vii-4">Lucrarea model</a><a href="../index.html#cont" data-v="cont">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator"></label><div class="live">SIMULARE ACTIVĂ</div>
+    <button class="tg" id="themeBtn" aria-label="Regim de zi sau de noapte" title="Zi / noapte"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+  </div>
+</div></header>
+<style>
+.sim{position:relative;height:clamp(520px,80vh,680px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.stepper{display:grid;gap:10px;margin-top:12px}
+.stp{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:12px;border-radius:16px;border:1px solid var(--line);background:var(--glass2)}
+.stp.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.stp.done{opacity:.75}
+.stp .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--k,#0d9488);color:#fff}
+.stp b{display:block;font-size:15px}
+.stp p{margin:2px 0 8px;font-size:13.5px;color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.pos input{min-height:auto}
+.tag6{display:inline-block;font:700 11px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:7px;background:color-mix(in srgb,var(--mint) 15%,transparent);color:var(--mint)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+</style>
+<main class="view">
+  <div class="lhead band" style="padding-bottom:6px"><div class="wrap">
+    <div class="crumb"><a href="../index.html#acasa">Acasă</a> › Gimnaziu › Clasa a VI-a › Mărimi fizice. Măsurări</div>
+    <h1>Lucrarea de laborator nr. 1. <span class="gtext">Măsurarea volumului</span> lichidelor și a corpurilor solide neregulate</h1>
+    <div class="chips"><span class="chip k">Clasa a VI-a</span><span class="chip">Metoda dezlocuirii</span><span class="chip">50 de variante</span><span class="chip">Barem: 16 puncte</span></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa">Fișa lucrării</button><button data-t="virt">Laborator virtual</button><button data-t="prof">Regim de profesor</button></div>
+  </div></div>
+
+  <!-- ================= FIȘA ================= -->
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3>Scopul lucrării</h3>
+      <p>Să se măsoare volumul unui lichid cu cilindrul gradat și să se determine volumul unui corp solid de formă neregulată prin metoda dezlocuirii.</p>
+      <h3 style="margin-top:16px">Materiale</h3>
+      <p>Cilindru gradat, pahar cu apă, corp de formă neregulată (piatră, piuliță, fragment de ceramică), fir de ață.</p>
+      <h3 style="margin-top:16px">Note teoretice</h3>
+      <p><b>Volumul</b> este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. În SI se măsoară în m³; în laborator folosim mL și cm³: <b>1 mL = 1 cm³</b>, 1 L = 1000 mL = 1 dm³.</p>
+      <p>Volumul unui corp de formă neregulată se determină prin volumul lichidului dezlocuit de el. Dacă volumul apei înainte de scufundarea corpului este V₁, iar după scufundare V₂, atunci:</p>
+      <div class="formula"><div>V = V₂ − V₁</div><div>V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n</div><div>ΔV = ½ · V₀</div></div>
+      <p>V₀ este valoarea unei diviziuni: V<sub>a</sub> și V<sub>b</sub> sunt două valori scrise pe scală, iar n este numărul de diviziuni dintre ele. Citim nivelul la <b>partea de jos a meniscului</b>, cu ochiul la nivelul lichidului.</p>
+      <h3 style="margin-top:16px">Modul de lucru</h3>
+      <ol>
+        <li>Determinați valoarea unei diviziuni V₀ a cilindrului gradat.</li>
+        <li>Turnați apa din pahar în cilindru și determinați volumul ei V₁.</li>
+        <li>Scufundați complet corpul legat de fir și determinați volumul final V₂.</li>
+        <li>Calculați volumul corpului V = V₂ − V₁ și eroarea absolută ΔV.</li>
+        <li>Scrieți rezultatul V = (V ± ΔV) cm³ și formulați concluzia.</li>
+      </ol>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="glass card">
+        <h3>Tabelul măsurărilor și determinărilor</h3>
+        <div class="scroll"><table class="t">
+          <tr><th>Nr.</th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr>
+          <tr><td>1.</td><td style="height:40px"></td><td></td><td></td><td></td><td></td></tr>
+        </table></div>
+      </div>
+      <div class="glass card">
+        <h3>Baremul (16 puncte)</h3>
+        <div class="scroll"><table class="t barem">
+          <tr><th>Etapa</th><th>Puncte</th></tr>
+          <tr><td>Valoarea diviziunii și măsurările V₁, V₂</td><td>4</td></tr>
+          <tr><td>Tabelul completat corect</td><td>6</td></tr>
+          <tr><td>Calculul volumului și al erorii</td><td>2</td></tr>
+          <tr><td>Concluzia și transformarea în m³ și L</td><td>4</td></tr>
+        </table></div>
+        <div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px"><tr><th>Nota</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td>Puncte</td><td>0</td><td>1</td><td>2</td><td>3–4</td><td>5–7</td><td>8–10</td><td>11–12</td><td>13–14</td><td>15</td><td>16</td></tr></table></div>
+      </div>
+      <div class="glass card">
+        <h3>Pentru laboratorul real</h3>
+        <p class="th" style="margin:0 0 12px">Fișa elevului A4, cu tabel, barem, exemple de calcul și exerciții de citire a cilindrului gradat.</p>
+        <button class="btn cool" id="pdfReal">Descarcă fișa elevului (PDF)</button><span class="pmsg" id="msgReal"></span>
+      </div>
+      <div class="glass card">
+        <h3>Aceeași lucrare online</h3>
+        <a class="simlink big" href="https://phet.colorado.edu/ro/simulations/density" target="_blank" rel="noopener">▶ Density (PhET) ↗</a>
+        <p class="th" style="margin:8px 0 0;color:var(--mut)">Simulare apropiată a Universității Colorado: în ecranul „Experiment” volumul corpului se află din creșterea nivelului apei. Se deschide într-o filă nouă.</p>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ================= LABORATOR VIRTUAL ================= -->
+  <div class="band tab hide" id="t-virt"><div class="wrap lab">
+    <div>
+      <div class="sim" id="simS"><canvas id="cvS" aria-label="Cilindru gradat cu apă, pahar și corp legat de fir"></canvas></div>
+      <p class="th" style="color:var(--mut);margin:10px 0 0">Lupa din dreapta arată scala lângă nivelul apei. Citiți la partea de jos a meniscului. Corpul se poate trage cu mouse-ul sau cu degetul ori coborî cu glisorul.</p>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="glass card">
+        <div class="vrow"><label>Nume, prenume<input id="stName" placeholder="ex. Popescu Ana"></label><label>Clasa<input id="stClass" placeholder="ex. 6 B"></label></div>
+        <div class="vrow"><label>Codul variantei<input id="vCode" placeholder="VI1-07-…"></label><label>sau numărul<select id="vNum"></select></label></div>
+        <div class="vinfo" id="vInfo"></div>
+        <div class="stepper">
+          <div class="stp on" id="s1"><span class="n">1</span><div><b>Valoarea unei diviziuni</b><p>Alegeți două valori scrise pe scală și numărați diviziunile dintre ele.</p><div class="row"><label class="pos">V₀, mL<input id="V0" inputmode="decimal" style="width:110px"></label></div></div></div>
+          <div class="stp" id="s2"><span class="n">2</span><div><b>Volumul apei V₁</b><p>Turnați apa din pahar în cilindru, apoi citiți nivelul în lupă.</p><div class="row"><button class="btn" id="pour">Toarnă apa în cilindru</button><label class="pos">V₁, mL<input id="V1" inputmode="decimal" style="width:110px"></label></div></div></div>
+          <div class="stp" id="s3"><span class="n">3</span><div><b>Scufundarea corpului, V₂</b><p>Coborâți corpul până este complet acoperit de apă, apoi citiți nivelul.</p><label class="pos">Poziția corpului<input type="range" id="pos" min="0" max="100" value="0" disabled></label><div class="row" style="margin-top:6px"><label class="pos">V₂, mL<input id="V2" inputmode="decimal" style="width:110px"></label></div></div></div>
+          <div class="stp" id="s4"><span class="n">4</span><div><b>Calcule</b><p>V = V₂ − V₁ și ΔV = ½ · V₀ (1 mL = 1 cm³).</p><div class="row"><label class="pos">V, cm³<input id="V" inputmode="decimal" style="width:110px"></label><label class="pos">ΔV, cm³<input id="dV" inputmode="decimal" style="width:110px"></label></div></div></div>
+        </div>
+      </div>
+      <div class="glass card">
+        <h3>Rezultatul și concluzia</h3>
+        <div class="res" id="resLine">V = ( … ± … ) cm³</div>
+        <label style="display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut);margin-top:10px">Concluzia<textarea id="concl" rows="3" placeholder="Volumul corpului determinat prin metoda dezlocuirii este …"></textarea></label>
+        <div class="figbar"><button class="btn" id="chk">Verifică</button><button class="btn warm" id="rep">Raportul în PDF</button><button class="btn alt" id="reset">Reia măsurarea</button><span class="pmsg" id="msgRep"></span></div>
+        <ul class="fb" id="fb"></ul>
+        <div id="repBox" class="hide"><div class="th" style="margin-top:6px">Codul raportului (trimite-l profesorului):</div><div class="code" id="repCode"></div></div>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- ================= REGIM PROFESOR ================= -->
+  <div class="band tab hide" id="t-prof"><div class="wrap">
+    <div id="gate" class="glass card gate">
+      <h3>Acces pentru profesor</h3>
+      <p class="th" style="margin:0 0 12px;color:var(--mut)">În varianta fără conturi regimul se deschide cu parola profesorului. Parola de test: <b>profesor</b>.</p>
+      <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label>Parola<input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo">Intră</button></div>
+      <div id="pwMsg" class="th" style="color:var(--bad)"></div>
+    </div>
+    <div id="profIn" class="hide">
+      <div class="ptabs"><button class="on" data-p="demo">Demonstrație</button><button data-p="key">Cheia celor 50 de variante</button><button data-p="ver">Verificarea rapoartelor</button></div>
+      <div id="p-demo" class="pgrid">
+        <div class="sim" id="simD"><canvas id="cvD"></canvas></div>
+        <div style="display:grid;gap:16px">
+          <div class="glass card ctl">
+            <label class="pr">Cilindrul gradat<select id="dCyl"></select></label>
+            <label class="pr"><span>Volumul apei <output id="oW"></output></span><input type="range" id="dW" min="5" max="150" step="0.5" value="40"></label>
+            <label class="pr">Corpul<select id="dBody"></select></label>
+            <label class="pr"><span>Volumul corpului <output id="oB"></output></span><input type="range" id="dB" min="2" max="60" step="0.5" value="12"></label>
+            <label class="pr"><span>Poziția corpului <output id="oP"></output></span><input type="range" id="dP" min="0" max="100" value="0"></label>
+            <label class="chk"><input type="checkbox" id="dShow" checked> Arată valorile pe scenă</label>
+          </div>
+          <div class="dread"><div class="glass">Nivelul apei<b id="dL">–</b></div><div class="glass">Corp scufundat<b id="dS">–</b></div><div class="glass">Valoarea diviziunii<b id="dV0">–</b></div></div>
+          <p class="th" style="margin:0;color:var(--mut)">Idei: arătați cum crește nivelul pe măsură ce corpul intră în apă; comparați citirea corectă (partea de jos a meniscului) cu o citire greșită; schimbați cilindrul și discutați precizia (valoarea diviziunii).</p>
+        </div>
+      </div>
+      <div id="p-key" class="hide">
+        <div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey">Cheia în PDF</button><button class="btn alt" id="cpKey">Copiază tabelul</button><span class="pmsg" id="msgKey"></span></div>
+        <div class="keyt glass"><table class="t" id="keyT"></table></div>
+      </div>
+      <div id="p-ver" class="hide">
+        <div class="glass card">
+          <h3>Lipiți codurile primite de la elevi</h3>
+          <p class="th" style="margin:0 0 10px;color:var(--mut)">Câte unul pe rând, „Nume: cod” sau doar codul. Datele se citesc din cod și se compară cu valorile corecte ale variantei.</p>
+          <textarea id="verIn" rows="5" style="width:100%"></textarea>
+          <div class="figbar"><button class="btn warm" id="verGo">Verifică</button><button class="btn alt" id="verEx">Pune 3 coduri de exemplu</button><button class="btn alt" id="verCp">Copiază rezultatele</button><span class="pmsg" id="msgVer"></span></div>
+        </div>
+        <div class="scroll" style="margin-top:14px"><table class="t" id="verT"></table></div>
+      </div>
+    </div>
+  </div></div>
+</main>
+
+<footer class="foot"><div class="w"><span>FIZICĂ/LAB · Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Înapoi la început ↑</button></div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(x,d=1)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'–';
+const fmtA=x=>Number.isFinite(x)?String(Math.round(x*100)/100).replace('.',','):'–';
+const num=v=>{const x=parseFloat(String(v).replace(',','.').trim());return Number.isFinite(x)?x:NaN};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+try{const t=localStorage.getItem('lab-tema');if(t)root.dataset.theme=t}catch(e){}
+$('#themeBtn').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('lab-tema',root.dataset.theme)}catch(e){}};
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html#acasa'}});
+const tt=$('#toTop');const ttU=()=>tt.classList.toggle('on',scrollY>400);addEventListener('scroll',ttU,{passive:true});ttU();tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ================= date: cilindri, corpuri, variante ================= */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hsh(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')}
+const r1=x=>Math.round(x*10)/10;
+// d – diametrul interior (cm); lab – pasul valorilor scrise pe scală
+const CYL=[{cap:50,div:1,d:2.1,lab:10},{cap:100,div:1,d:2.7,lab:10},{cap:100,div:2,d:2.7,lab:10},{cap:250,div:2,d:3.7,lab:20},{cap:250,div:5,d:3.7,lab:50}];
+CYL.forEach(c=>{c.A=Math.PI*(c.d/2)**2;c.H=c.cap/c.A;c.name=`${c.cap} mL`});
+const BODIES=[{k:'stone',n:'Piatră de râu',c:['#d9d3c7','#8f897d','#4f4b45']},{k:'metal',n:'Bucată de oțel',c:['#eef2f6','#9aa5b1','#4a5562']},{k:'ceramic',n:'Fragment de ceramică',c:['#f2c7a6','#b8754f','#6e3b22']},{k:'glass',n:'Bucată de sticlă colorată',c:['#c8f5ec','#3fb8a2','#0f5f55']},{k:'plast',n:'Bucată de plastilină',c:['#bfe3a5','#6fa84c','#365a22']}];
+const vmax=c=>{const w=.78*c.d,h=Math.min(2.2*w,c.H*.45);return Math.PI/6*w*h*.85*w};
+function bodyGeom(V,d,a){let w=Math.cbrt(6*V/(Math.PI*.85*a));if(w>.78*d){w=.78*d;a=6*V/(Math.PI*.85*w**3)}return{w,h:a*w}}
+const LAB='VI1';
+function variant(v){
+  const r=rng(6100+v*131),C=CYL[Math.floor(r()*5)],B=BODIES[Math.floor(r()*BODIES.length)];
+  const Vb=r1(vmax(C)*(.45+.5*r())),g=bodyGeom(Vb,C.d,1.1+.9*r());
+  let Vp=r1(Math.max(C.A*(g.h+.9),C.cap*(.3+.25*r())));if(Vp+Vb>C.cap*.92)Vp=r1(C.cap*.92-Vb);
+  return{v,C,B,Vb,Vp,V2:r1(Vp+Vb),g,seed:v*977,code:`${LAB}-${String(v).padStart(2,'0')}-${hsh(LAB+v)}`};
+}
+function parseVar(s){const m=/VI1-(\d{1,2})-([A-Z0-9]{3})/i.exec(s||'');if(!m)return null;const v=+m[1];return v>=1&&v<=50&&hsh(LAB+v)===m[2].toUpperCase()?v:null}
+
+/* ================= forma corpului neregulat ================= */
+function makeShape(seed,w,h){
+  const r=rng(seed),N=13,pts=[];
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2+(r()-.5)*.35,k=.78+r()*.3;pts.push([Math.cos(a)*k,Math.sin(a)*k])}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const P=pts.map(([x,y])=>[((x-x0)/(x1-x0)-.5)*w,(1-(y-y0)/(y1-y0))*h]); // x centrat, y de la bază (0) în sus (h)
+  // distribuția volumului pe înălțime: aria secțiunii ~ lățimea^2
+  const M=60,wd=[];for(let i=0;i<M;i++){const y=(i+.5)/M*h;let lo=1e9,hi=-1e9;for(let j=0;j<P.length;j++){const a=P[j],b=P[(j+1)%P.length];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1]){const x=a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]);lo=Math.min(lo,x);hi=Math.max(hi,x)}}wd.push(hi>lo?(hi-lo)**2:0)}
+  const tot=wd.reduce((s,x)=>s+x,0)||1,cdf=[0];wd.forEach((x,i)=>cdf.push(cdf[i]+x/tot));
+  const facets=[];for(let i=0;i<4;i++){const a=P[Math.floor(r()*P.length)],b=P[Math.floor(r()*P.length)];facets.push([a,[(a[0]+b[0])*.3,(a[1]+b[1])*.5]])}
+  return{P,cdf,M,facets};
+}
+const frac=(S,t)=>{if(t<=0)return 0;if(t>=1)return 1;const x=t*S.M,i=Math.floor(x);return S.cdf[i]+(S.cdf[i+1]-S.cdf[i])*(x-i)};
+
+/* ================= scena 2D (canvas) ================= */
+class Lab{
+  constructor(cv,o){
+    this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.pos=0;this.Vw=0;this.pourT=-1;this.bub=[];this.wave=0;this.prevF=0;this.drag=false;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{this.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent)return;this.step(dt);this.draw(now/1000)};requestAnimationFrame(loop);
+  }
+  set(C,B,Vb,Vbeaker,seed,a){this.C=C;this.B=B;this.Vb=Vb;this.g=bodyGeom(Vb,C.d,a||1.4);this.S=makeShape(seed,this.g.w,this.g.h);this.Vbk=Vbeaker;this.Vbk0=Vbeaker;this.bkCap=C.cap<=100?100:250;}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  geo(){const W=this.W,H=this.H,C=this.C,yB=H-62,k=Math.min((yB-58)/(C.H+3.4),(W*.5)/(C.d*4));const cx=W<560?W*.36:W*.4;const yZ=yB-.9*k;return{W,H,yB,k,cx,yZ,ri:C.d/2*k,yTop:yZ-(C.H+2)*k}}
+  zBody(G){const top=this.C.H+2;const zHi=top+.6,zLo=.05;return zHi+(zLo-zHi)*this.pos/100}
+  level(){const C=this.C,A=C.A,z=this.zBody(),h=this.g.h;let lo=this.Vw/A,hi=(this.Vw+this.Vb)/A;for(let i=0;i<40;i++){const m=(lo+hi)/2;if((this.Vw+this.Vb*frac(this.S,(m-z)/h))/A>m)lo=m;else hi=m}const L=(lo+hi)/2;return{L,f:frac(this.S,(L-z)/h)}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  bodyBox(G){const z=this.zBody(),k=G.k;return{x0:G.cx-this.g.w/2*k-14,x1:G.cx+this.g.w/2*k+14,y0:G.yZ-(z+this.g.h)*k-14,y1:G.yZ-z*k+14}}
+  pd(e){if(!this.C||(this.o.locked&&this.o.locked()))return;const G=this.geo(),[x,y]=this.xy(e),b=this.bodyBox(G);if(x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1){this.drag=true;this.dy=y;this.dp=this.pos;this.cv.setPointerCapture(e.pointerId)}}
+  pm(e){if(!this.C)return;const G=this.geo(),[x,y]=this.xy(e);if(this.drag){const top=this.C.H+2+.6;const p=this.dp+(y-this.dy)/(top*G.k)*100;this.setPos(Math.max(0,Math.min(100,p)));this.o.onPos&&this.o.onPos(this.pos)}else{const b=this.bodyBox(G);this.cv.style.cursor=(x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1&&!(this.o.locked&&this.o.locked()))?'grab':''}}
+  setPos(p){this.pos=p}
+  pour(){if(this.pourT>=0||this.Vbk<=0)return;this.pourT=0}
+  step(dt){
+    if(!this.C)return;
+    if(this.pourT>=0){const T=this.pourT+=dt/3.2;const k=Math.min(1,Math.max(0,(T-.22)/.6));const tot=this.Vbk0;this.Vw=tot*k;this.Vbk=tot*(1-k);if(T>=1){this.pourT=-1;this.Vw=tot;this.Vbk=0;this.o.onPoured&&this.o.onPoured()}}
+    const {f}=this.level();if(f>this.prevF+.002&&this.bub.length<60){const G=this.geo(),z=this.zBody();for(let i=0;i<3;i++)this.bub.push({x:(Math.random()-.5)*this.g.w*.8,z:z+Math.random()*this.g.h*Math.min(1,f+.1),r:1+Math.random()*2.2,v:2+Math.random()*2});this.wave=Math.min(1,this.wave+.25)}
+    if(Math.abs(f-this.prevF)>.002)this.wave=Math.min(1,this.wave+.05);this.prevF=f;this.wave*=Math.pow(.25,dt);
+    const L=this.level().L;this.bub.forEach(b=>{b.z+=b.v*dt;});this.bub=this.bub.filter(b=>b.z<L-.05);
+  }
+  draw(t){
+    const c=this.c;if(!this.C){return}const G=this.geo();
+    if(G.W<80||G.H<120)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,t,false);
+    // lupa
+    const lv=this.level(),R=Math.min(112,G.W*.17),lx=G.W-R-22,ly=R+26,pd=this.C.div/this.C.A*G.k,pl=this.C.lab/this.C.A*G.k,Z=Math.max(1.6,Math.min(5,14/pd,R/(.62*pl)));
+    const fx=G.cx+G.ri*.45,fy=G.yZ-lv.L*G.k;
+    c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,G,t,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
+    const gl=c.createLinearGradient(lx-R,ly-R,lx+R,ly+R);gl.addColorStop(0,'rgba(255,255,255,.35)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.beginPath();c.arc(lx,ly,R,0,7);c.fill();
+    c.strokeStyle='#0b3b4f';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(lx-R*.72,ly+R*.72);c.lineTo(lx-R*1.05,ly+R*1.05);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.75)';c.font='700 12px Inter, sans-serif';const lbl='Lupă: nivelul apei';const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,lx-tw/2,ly+R+29);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.8)';c.beginPath();c.roundRect(12,12,190,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`Apă:   ${fmt(this.Vw,1)} mL`,24,34);c.fillText(`Nivel: ${fmt(lv.L*this.C.A,1)} mL`,24,54);c.fillText(`Corp:  ${fmt(this.Vb,1)} cm³`,24,74)}
+  }
+  scene(c,G,t,zoom){
+    const {W,H,yB,k,cx,yZ,ri,yTop}=G,C=this.C;
+    // perete și masă
+    const wg=c.createLinearGradient(0,0,0,yB);wg.addColorStop(0,'#dcebea');wg.addColorStop(1,'#c3d9d8');c.fillStyle=wg;c.fillRect(-W,-H,W*3,yB+H);
+    if(!zoom){c.strokeStyle='rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yB);c.stroke()}for(let y=0;y<yB;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+    const bg=c.createLinearGradient(0,yB,0,H);bg.addColorStop(0,'#b98552');bg.addColorStop(1,'#8a5a31');c.fillStyle=bg;c.fillRect(-W,yB,W*3,H);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-W,yB,W*3,2);
+    c.strokeStyle='rgba(70,35,10,.18)';for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,yB+8+i*9);c.bezierCurveTo(W*.3,yB+5+i*9,W*.6,yB+12+i*9,W,yB+7+i*9);c.stroke()}
+    // pahar
+    this.beaker(c,G,t);
+    // umbre
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(cx+6,yB+4,ri*2.2,6,0,0,7);c.fill();
+    // baza cilindrului
+    const bw=ri*2.9;c.fillStyle='#164e63';c.beginPath();c.moveTo(cx-bw,yB);c.lineTo(cx+bw,yB);c.lineTo(cx+bw*.75,yB-.55*k);c.lineTo(cx-bw*.75,yB-.55*k);c.closePath();c.fill();c.fillStyle='#22d3ee55';c.fillRect(cx-bw*.75,yB-.55*k,bw*1.5,2);
+    // peretele din spate
+    const wall=.16*k,x0=cx-ri-wall,x1=cx+ri+wall,yb=yZ+.32*k;
+    c.fillStyle='rgba(210,235,240,.35)';c.beginPath();c.roundRect(x0,yTop,x1-x0,yb-yTop,[0,0,6,6]);c.fill();
+    // corpul și firul
+    const z=this.zBody(),lv=this.level(),yL=yZ-lv.L*k;
+    const bx=cx,by=yZ-z*k,top=by-this.g.h*k;
+    if((this.pourT<0&&this.Vw>0)||this.o.demo){c.strokeStyle='#5b4a32';c.lineWidth=zoom?.6:1.2;c.beginPath();c.moveTo(bx,-H);c.lineTo(bx,top+2);c.stroke();this.body(c,bx,by,k)}
+    // apa
+    if(this.Vw>0.05){
+      const amp=this.wave*1.6*Math.sin(t*9),men=Math.min(.32*k,ri*.35);
+      c.save();c.beginPath();c.rect(cx-ri,yL-men-4,ri*2,yZ-yL+men+4);c.clip();
+      const wgr=c.createLinearGradient(cx-ri,0,cx+ri,0);wgr.addColorStop(0,'rgba(20,140,170,.55)');wgr.addColorStop(.5,'rgba(90,200,220,.38)');wgr.addColorStop(1,'rgba(20,120,160,.6)');c.fillStyle=wgr;
+      c.beginPath();c.moveTo(cx-ri,yZ);c.lineTo(cx-ri,yL-men);c.quadraticCurveTo(cx-ri*.55,yL+amp,cx,yL+amp);c.quadraticCurveTo(cx+ri*.55,yL+amp,cx+ri,yL-men);c.lineTo(cx+ri,yZ);c.closePath();c.fill();
+      c.strokeStyle='rgba(10,80,110,.85)';c.lineWidth=zoom?.45:1.4;c.beginPath();c.moveTo(cx-ri,yL-men);c.quadraticCurveTo(cx-ri*.55,yL+amp,cx,yL+amp);c.quadraticCurveTo(cx+ri*.55,yL+amp,cx+ri,yL-men);c.stroke();
+      c.fillStyle='rgba(255,255,255,.35)';c.fillRect(cx-ri,yL+1.5,ri*2,zoom?.6:2);
+      this.bub.forEach(b=>{c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=zoom?.25:1;c.beginPath();c.arc(cx+b.x*k,yZ-b.z*k,b.r*(zoom?.35:1),0,7);c.stroke()});
+      c.restore();
+    }
+    // jet la turnare
+    if(this.pourT>=0){const T=this.pourT;if(T>.2&&T<.86){const sp=this.spout(G,T);c.strokeStyle='rgba(60,170,200,.75)';c.lineWidth=zoom?1:3.2;c.beginPath();c.moveTo(sp[0],sp[1]);c.quadraticCurveTo(cx-ri*.2,sp[1]+10,cx,Math.min(yL,yZ));c.stroke();c.setLineDash([3,7]);c.lineDashOffset=-t*60;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=zoom?.5:1.2;c.stroke();c.setLineDash([])}}
+    // sticla din față, scala
+    const gg=c.createLinearGradient(x0,0,x1,0);gg.addColorStop(0,'rgba(255,255,255,.55)');gg.addColorStop(.08,'rgba(255,255,255,.12)');gg.addColorStop(.5,'rgba(255,255,255,.03)');gg.addColorStop(.88,'rgba(255,255,255,.1)');gg.addColorStop(1,'rgba(60,110,130,.45)');
+    c.fillStyle=gg;c.beginPath();c.roundRect(x0,yTop,x1-x0,yb-yTop,[0,0,6,6]);c.fill();
+    c.strokeStyle='rgba(40,90,110,.55)';c.lineWidth=zoom?.35:1.2;c.stroke();
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=zoom?.5:2;c.beginPath();c.moveTo(x0+wall*.6,yTop+6);c.lineTo(x0+wall*.6,yb-8);c.stroke();
+    c.fillStyle='rgba(230,245,250,.9)';c.beginPath();c.ellipse(cx,yTop,ri+wall+1,Math.max(2,ri*.18),0,0,7);c.fill();c.strokeStyle='rgba(40,90,110,.5)';c.lineWidth=zoom?.3:1;c.stroke();
+    c.beginPath();c.moveTo(cx+ri+wall,yTop);c.quadraticCurveTo(cx+ri+wall+6,yTop-4,cx+ri+wall+9,yTop-7);c.stroke();
+    // diviziuni
+    const xs=cx-ri*.5;c.strokeStyle='#103446';c.fillStyle='#103446';const fs=Math.max(9,Math.min(14,k*.42));c.font=`700 ${fs}px Inter, sans-serif`;
+    for(let v=0;v<=C.cap+1e-6;v=r1(v+C.div)){const y=yZ-v/C.A*k,maj=Math.abs(v/C.lab-Math.round(v/C.lab))<1e-6,mid=!maj&&Math.abs(v/(C.lab/2)-Math.round(v/(C.lab/2)))<1e-6&&(C.lab/2)%C.div===0;
+      c.lineWidth=zoom?(maj?.45:.3):(maj?1.4:.9);c.beginPath();c.moveTo(xs,y);c.lineTo(xs+(maj?ri*1.05:mid?ri*.75:ri*.45),y);c.stroke();
+      if(maj&&v>0)c.fillText(String(v),xs+ri*1.12,y+fs*.36)}
+    c.font=`800 ${fs}px Inter, sans-serif`;c.fillText('mL',xs+ri*.2,yTop+fs*1.6);
+  }
+  body(c,bx,by,k){
+    const S=this.S,B=this.B;c.save();c.translate(bx,by);
+    const pts=S.P.map(([x,y])=>[x*k,-y*k]);const g=c.createRadialGradient(-this.g.w*k*.2,-this.g.h*k*.7,2,0,-this.g.h*k*.5,Math.max(this.g.w,this.g.h)*k*.75);
+    g.addColorStop(0,B.c[0]);g.addColorStop(.55,B.c[1]);g.addColorStop(1,B.c[2]);c.fillStyle=g;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.4;S.facets.forEach(([a,b])=>{c.beginPath();c.moveTo(a[0]*k,-a[1]*k);c.lineTo(b[0]*k,-b[1]*k);c.stroke()});
+    c.strokeStyle='#5b4a32';c.lineWidth=1.2;c.beginPath();c.ellipse(0,-this.g.h*k-1,3,2,0,0,7);c.stroke();c.restore();
+  }
+  bkGeo(G){const k=Math.min(G.k,15),w=(this.bkCap===100?4.8:6.6)*k,h=(this.bkCap===100?6.6:8.8)*k;return{k,w,h}}
+  spout(G,T){const b=this.bkGeo(G);const P=this.bkPose(G,T);const ang=P.a;const sx=P.x+Math.cos(ang)*(b.w/2)-Math.sin(ang)*(-b.h),sy=P.y+Math.sin(ang)*(b.w/2)+Math.cos(ang)*(-b.h);return[sx,sy]}
+  bkPose(G,T){const b=this.bkGeo(G);const rest={x:Math.max(b.w*.7+10,G.cx-G.ri*2-b.w*1.4),y:G.yB,a:0};const pour={x:G.cx-G.ri-b.w*.9-6,y:G.yTop-12,a:1.15};if(T<0)return rest;const e=T<.2?T/.2:T>.86?1-(T-.86)/.14:1,s=e*e*(3-2*e);return{x:rest.x+(pour.x-rest.x)*s,y:rest.y+(pour.y-rest.y)*s,a:pour.a*s}}
+  beaker(c,G,t){
+    const b=this.bkGeo(G),P=this.bkPose(G,this.pourT),w=b.w,h=b.h;
+    c.save();c.translate(P.x,P.y);c.rotate(P.a);
+    const path=()=>{c.beginPath();c.moveTo(-w/2,-h);c.lineTo(-w/2,-6);c.quadraticCurveTo(-w/2,0,-w/2+6,0);c.lineTo(w/2-6,0);c.quadraticCurveTo(w/2,0,w/2,-6);c.lineTo(w/2,-h);c.lineTo(w/2+6,-h-5)};
+    // lichid: suprafață orizontală în coordonatele lumii
+    const fr=this.Vbk/this.bkCap;if(fr>0.002){c.save();path();c.closePath();c.clip();c.rotate(-P.a);
+      let yL;if(P.a<.05)yL=-fr*h*1.05;else{const ys=(w/2)*Math.sin(P.a)-h*Math.cos(P.a);yL=ys+4+(1-this.Vbk/Math.max(.001,this.Vbk0))*h*.45}
+      c.fillStyle='rgba(40,150,185,.5)';c.fillRect(-w*3,yL,w*6,h*4);c.fillStyle='rgba(255,255,255,.4)';c.fillRect(-w*3,yL,w*6,1.5);c.restore()}
+    c.fillStyle='rgba(220,240,245,.28)';path();c.fill();c.strokeStyle='rgba(40,90,110,.6)';c.lineWidth=1.3;path();c.stroke();
+    c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.beginPath();c.moveTo(-w/2+5,-h+8);c.lineTo(-w/2+5,-10);c.stroke();
+    c.strokeStyle='rgba(16,52,70,.6)';c.lineWidth=1;c.font='600 9px Inter, sans-serif';c.fillStyle='rgba(16,52,70,.7)';
+    for(let i=1;i<=4;i++){const y=-i*h*.2;c.beginPath();c.moveTo(w/2-14,y);c.lineTo(w/2-4,y);c.stroke()}c.fillText('~'+this.bkCap,-w/2+8,-h*.86);
+    c.restore();
+  }
+}
+
+/* ================= laborator virtual (elev) ================= */
+let V=variant(1);
+$('#vNum').innerHTML=Array.from({length:50},(_,i)=>`<option value="${i+1}">Varianta ${i+1}</option>`).join('');
+const S=new Lab($('#cvS'),{locked:()=>S.Vw<=0||S.pourT>=0,onPoured:()=>{$('#pos').disabled=false;steps(3)},onPos:p=>{$('#pos').value=p}});
+function steps(n){$$('.stp').forEach((s,i)=>{s.classList.toggle('on',i+1===n);s.classList.toggle('done',i+1<n)})}
+function setVar(v){V=variant(v);$('#vNum').value=v;$('#vCode').value=V.code;S.set(V.C,V.B,V.Vb,V.Vp,V.seed,V.g.h/V.g.w);S.Vw=0;S.pos=0;S.pourT=-1;S.bub=[];
+  $('#pos').value=0;$('#pos').disabled=true;steps(1);
+  $('#vInfo').innerHTML=`<div>Cod<b>${V.code}</b></div><div>Cilindru<b>${V.C.cap} mL</b></div><div>Corpul<b>${V.B.n}</b></div>`;
+  ['V0','V1','V2','V','dV'].forEach(id=>{$('#'+id).value='';$('#'+id).className=''});$('#fb').innerHTML='';$('#repBox').classList.add('hide');res()}
+$('#vNum').onchange=e=>setVar(+e.target.value);
+$('#vCode').onchange=e=>{const v=parseVar(e.target.value);if(v)setVar(v);else $('#fb').innerHTML='<li class="r">Codul nu este valid. Verificați-l sau alegeți numărul variantei.</li>'};
+$('#pour').onclick=()=>{if(S.Vw>0){$('#fb').innerHTML='<li class="r">Apa este deja în cilindru. Pentru o nouă măsurare apăsați „Reia măsurarea”.</li>';return}S.pour();steps(2)};
+$('#pos').oninput=e=>S.setPos(+e.target.value);
+$('#reset').onclick=()=>setVar(V.v);
+$('#V0').addEventListener('input',()=>{if(S.Vw<=0)steps(2)});
+const res=()=>{const v=num($('#V').value),d=num($('#dV').value);$('#resLine').textContent=`V = ( ${Number.isFinite(v)?fmtA(v):'…'} ± ${Number.isFinite(d)?fmtA(d):'…'} ) cm³`};
+['V','dV'].forEach(id=>$('#'+id).addEventListener('input',res));
+['V1','V2'].forEach(id=>$('#'+id).addEventListener('input',()=>{if($('#V1').value&&$('#V2').value)steps(4)}));
+function mark(id,ok){$('#'+id).className=ok?'ok':'no';return ok}
+$('#chk').onclick=()=>{
+  const v0=num($('#V0').value),v1=num($('#V1').value),v2=num($('#V2').value),vv=num($('#V').value),dv=num($('#dV').value),fb=[],C=V.C,tol=C.div/2+.05;
+  if(S.Vw<=0){$('#fb').innerHTML='<li class="r">Mai întâi turnați apa în cilindru și faceți măsurările.</li>';return}
+  const ok0=mark('V0',Math.abs(v0-C.div)<.001);fb.push(ok0?['g','Valoarea diviziunii este corectă.']:['r','Valoarea diviziunii nu este corectă. Luați două valori scrise pe scală și împărțiți diferența la numărul de diviziuni dintre ele.']);
+  const ok1=mark('V1',Math.abs(v1-V.Vp)<=tol);fb.push(ok1?['g','Volumul apei V₁ este citit corect.']:['r','V₁ nu este citit corect. Citiți la partea de jos a meniscului, privind în lupă.']);
+  const ok2=mark('V2',Math.abs(v2-V.V2)<=tol);fb.push(ok2?['g','Volumul V₂ este citit corect.']:['r',S.pos<50&&S.level().f<.99?'Corpul nu este complet scufundat. Coborâți-l până este acoperit de apă.':'V₂ nu este citit corect. Citiți la partea de jos a meniscului.']);
+  const okv=mark('V',Math.abs(vv-(v2-v1))<.011);const okd=mark('dV',Math.abs(dv-v0/2)<.011);
+  fb.push(okv&&okd?['g','Calculele sunt corecte.']:['r','Verificați calculele: V = V₂ − V₁ și ΔV = ½ · V₀.']);
+  if(ok1&&ok2&&okv)fb.push(Math.abs(vv-V.Vb)<=C.div?['g',`Rezultatul este în limitele erorii de măsurare.`]:['r','Rezultatul se abate mult de la volumul real. Refaceți citirile.']);
+  $('#fb').innerHTML=fb.map(([c,s])=>`<li class="${c}">${s}</li>`).join('');
+};
+function repCode(){const a=[num($('#V0').value),num($('#V1').value),num($('#V2').value)].map(x=>Math.round(x*10));if(a.some(x=>!(x>0)))return null;const body=['R61',V.v.toString(36),...a.map(x=>x.toString(36))].join('-').toUpperCase();return body+'-'+hsh(body)}
+function decodeRep(s){const m=/R61(-[A-Z0-9]+){4}-[A-Z0-9]{3}/i.exec(s||'');if(!m)return null;const p=m[0].toUpperCase().split('-');const ck=p.pop();if(hsh(p.join('-'))!==ck)return null;const[,v,a,b,c]=p.map(x=>parseInt(x,36));return{v,v0:a/10,v1:b/10,v2:c/10}}
+
+/* ================= PDF ================= */
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=html;msg.textContent='Se pregătește PDF-ul…';
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent='PDF salvat.'}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='PDF descărcat.'}
+  }catch(e){msg.textContent=e&&e.code==='declined'?'Descărcarea a fost anulată.':'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.'}host.innerHTML=''}
+const lines=n=>Array.from({length:n},()=>'<div class="ln"></div>').join('');
+const pdHead=sub=>`<div class="hd"><div><h1>Lucrarea de laborator nr. 1</h1><div>Măsurarea volumului lichidelor și determinarea volumului corpurilor solide neregulate prin metoda dezlocuirii</div></div><div style="text-align:right">Fizică. Astronomie<br>Clasa a VI-a<br>${sub}</div></div>`;
+const pts=p=>`<span style="float:right;border:1.5px solid #0b5e7a;border-radius:6px;padding:1px 8px;font-weight:800;color:#0b5e7a">${p}p</span>`;
+function miniCyl(C,Vw){const cv=document.createElement('canvas');cv.width=150;cv.height=330;const c=cv.getContext('2d');const L=new Lab(document.createElement('canvas'),{});L.C=C;L.B=BODIES[0];L.Vb=0.1;L.g={w:.1,h:.1};L.S=makeShape(1,.1,.1);L.Vw=Vw;L.Vbk=0;L.bkCap=100;L.pos=0;L.W=150;L.H=330;
+  const G=L.geo();const k=(330-60-40)/(C.H+3.4),cx=75,yB=330-30,yZ=yB-.9*k,Gz={W:150,H:330,yB,k,cx,yZ,ri:C.d/2*k*1.6,yTop:yZ-(C.H+2)*k};
+  L.beaker=()=>{};L.body=()=>{};L.zBody=()=>999;L.scene(c,Gz,0,false);return cv.toDataURL('image/png')}
+$('#pdfReal').onclick=()=>{
+  const ex=[[CYL[1],37],[CYL[3],126],[CYL[4],85]];
+  makePdf(`<div class="pd">${pdHead('Laborator real')}
+<p>Elevul: _________________________________ Clasa a VI-a ____ Data: ______________ Profesor: ______________</p>
+<h2>Scopul lucrării</h2><p>Să se măsoare volumul unui lichid cu cilindrul gradat și să se determine volumul unui corp solid de formă neregulată prin metoda dezlocuirii.</p>
+<h2>Materiale</h2><p>Cilindru gradat, pahar cu apă, corp de formă neregulată, fir de ață.</p>
+<h2>Note teoretice</h2><p>Volumul corpului de formă neregulată este egal cu volumul lichidului dezlocuit de el: <b>V = V₂ − V₁</b> (1), unde V₁ este volumul apei înainte, iar V₂ după scufundarea corpului. 1 mL = 1 cm³. Valoarea unei diviziuni: <b>V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n</b>. Eroarea absolută: <b>ΔV = ½ · V₀</b>.</p>
+<h2>Modul de lucru</h2><p>1. Determinați valoarea unei diviziuni a cilindrului gradat. 2. Turnați apa în cilindru și determinați volumul ei V₁. 3. Scufundați complet corpul legat de fir și determinați volumul V₂. 4. Calculați volumul corpului cu formula (1) și eroarea absolută. 5. Formulați concluzia.</p>
+<h2>Tabelul măsurărilor și determinărilor ${pts(4)}</h2><table><tr><th>Nr.</th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr><td>1.</td><td style="height:34px"></td><td></td><td></td><td></td><td></td></tr></table>
+<h2>Exemple de calcul ${pts(6)}</h2><p>Valoarea unei diviziuni: V₀ = (V<sub>b</sub> − V<sub>a</sub>) / n = ______________________________</p><p>Volumul corpului: V = V₂ − V₁ = ______________________________</p><p>Eroarea absolută: ΔV = ½ · V₀ = ______________________________</p><p>Rezultatul: V = ( ________ ± ________ ) cm³</p>
+<h2>Concluzii ${pts(2)}</h2>${lines(3)}
+<h2>Întrebări și exerciții ${pts(4)}</h2><p>1. Transformați rezultatul final în m³ și în L.</p>${lines(2)}
+<table style="margin-top:12px"><tr><th>Nota</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr><tr><td>Puncte</td><td>0</td><td>1</td><td>2</td><td>3–4</td><td>5–7</td><td>8–10</td><td>11–12</td><td>13–14</td><td>15</td><td>16</td></tr></table>
+<p style="margin-top:6px">Total: _______ puncte &nbsp;&nbsp; Nota: _______</p>
+<div class="pb"></div>${pdHead('Exerciții suplimentare')}
+<h2>A. Citiți volumul apei din fiecare cilindru</h2><p>Pentru fiecare cilindru determinați valoarea unei diviziuni și volumul apei (citiți la partea de jos a meniscului).</p>
+<table><tr>${ex.map(([C,v])=>`<td style="border:0"><img src="${miniCyl(C,v)}" style="height:230px"></td>`).join('')}</tr><tr>${ex.map((_,i)=>`<td style="text-align:left">Cilindrul ${i+1}:<br>V₀ = ________ mL<br>V = ________ mL</td>`).join('')}</tr></table>
+<h2>B. Transformați</h2><table><tr><td>35 mL = ______ cm³</td><td>2,5 L = ______ mL</td><td>18 cm³ = ______ m³</td></tr><tr><td>0,4 dm³ = ______ cm³</td><td>750 mL = ______ L</td><td>1 m³ = ______ L</td></tr></table>
+<h2>C. Problemă</h2><p>În cilindru erau 60 mL de apă. După scufundarea a 5 bile identice, nivelul a ajuns la 75 mL. Ce volum are o bilă?</p>${lines(3)}
+<h2>D. Gândește</h2><p>1. De ce corpul trebuie scufundat complet? 2. Ce se întâmplă cu rezultatul dacă privim gradațiile de sus? 3. Cum ați determina volumul unui corp care plutește?</p>${lines(5)}
+</div>`,'Fisa_LL1_volum_clasa6.pdf',$('#msgReal'))};
+$('#rep').onclick=()=>{const code=repCode();if(!code){$('#fb').innerHTML='<li class="r">Pentru raport completați V₀, V₁ și V₂.</li>';return}$('#repCode').textContent=code;$('#repBox').classList.remove('hide');const g=id=>esc($('#'+id).value||'');
+  makePdf(`<div class="pd">${pdHead('Laborator virtual')}
+<p><b>Elev:</b> ${g('stName')||'______________________'} &nbsp; <b>Clasa:</b> ${g('stClass')||'______'} &nbsp; <b>Data:</b> ${new Date().toLocaleDateString('ro-RO')}</p>
+<p><b>Codul variantei:</b> ${V.code} &nbsp; <b>Cilindru:</b> ${V.C.cap} mL &nbsp; <b>Corpul:</b> ${V.B.n}</p>
+<h2>Tabelul măsurărilor și determinărilor</h2><table><tr><th>Nr.</th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr><td>1.</td><td>${g('V0')}</td><td>${g('V1')}</td><td>${g('V2')}</td><td>${g('V')}</td><td>${g('dV')}</td></tr></table>
+<h2>Rezultatul</h2><p>V = ( ${g('V')||'____'} ± ${g('dV')||'____'} ) cm³</p>
+<h2>Concluzia</h2><p>${g('concl')||'<span style="color:#888">(necompletată)</span>'}</p>${g('concl')?'':lines(3)}
+<h2>Codul raportului</h2><div class="box">${code}</div><p style="margin-top:8px;color:#555">Profesorul introduce acest cod în regimul de profesor. Dacă este modificat, codul devine invalid.</p>
+<h2>Întrebări și exerciții</h2><p>1. Transformați rezultatul final în m³ și în L.</p>${lines(2)}<p>2. De ce corpul trebuie scufundat complet?</p>${lines(2)}<p>3. Ce se întâmplă cu rezultatul dacă citiți nivelul de la marginea de sus a meniscului?</p>${lines(2)}
+</div>`,`Raport_LL1_${V.code}.pdf`,$('#msgRep'))};
+
+/* ================= regim profesor ================= */
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let D=null;
+$('#pwGo').onclick=()=>{if($('#pw').value.trim()==='profesor'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo()}else $('#pwMsg').textContent='Parola nu este corectă.'};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+$('#dCyl').innerHTML=CYL.map((c,i)=>`<option value="${i}">${c.cap} mL, diviziunea ${c.div} mL</option>`).join('');
+$('#dBody').innerHTML=BODIES.map((b,i)=>`<option value="${i}">${b.n}</option>`).join('');
+$('#dCyl').value=1;
+function demoSet(){const C=CYL[+$('#dCyl').value],B=BODIES[+$('#dBody').value];const vm=r1(vmax(C));$('#dB').max=vm;if(+$('#dB').value>vm)$('#dB').value=vm;$('#dW').max=r1(C.cap*.95);if(+$('#dW').value>C.cap*.95)$('#dW').value=r1(C.cap*.5);
+  D.set(C,B,+$('#dB').value,0,+$('#dBody').value*31+7,1.4);D.Vw=+$('#dW').value;D.setPos(+$('#dP').value);outs()}
+function outs(){$('#oW').textContent=fmt(+$('#dW').value)+' mL';$('#oB').textContent=fmt(+$('#dB').value)+' cm³';$('#oP').textContent=$('#dP').value+'%'}
+function initDemo(){if(D)return;D=new Lab($('#cvD'),{demo:true,show:()=>$('#dShow').checked,onPos:p=>{$('#dP').value=Math.round(p);outs()}});demoSet();
+  ['dCyl','dBody','dB','dW'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dP').addEventListener('input',()=>{D.setPos(+$('#dP').value);outs()});
+  setInterval(()=>{if(!D.C)return;const l=D.level();$('#dL').textContent=fmt(l.L*D.C.A,1)+' mL';$('#dS').textContent=Math.round(l.f*100)+'%';$('#dV0').textContent=D.C.div+' mL'},150)}
+let keyBuilt=false;
+const keyRow=v=>[v.v,v.code,`${v.C.cap} / ${v.C.div}`,fmt(v.Vp),fmt(v.V2),fmt(v.Vb),fmtA(v.C.div/2),v.B.n];
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr><th>Nr.</th><th>Cod</th><th>Cilindru, mL / V₀</th><th>V₁, mL</th><th>V₂, mL</th><th>V corp, cm³</th><th>ΔV</th><th>Corpul</th></tr>'+ALL.map(v=>'<tr>'+keyRow(v).map((x,i)=>`<td class="${i===7?'l':'num'}">${x}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=['Nr\tCod\tCilindru/V0\tV1\tV2\tV corp\tdV\tCorp',...ALL.map(v=>keyRow(v).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent='Tabelul a fost copiat.'}catch(e){$('#msgKey').textContent='Copierea nu este permisă în această vizualizare.'}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="pd">${pdHead('Cheia variantelor (profesor)')}<table style="font-size:11px"><tr><th>Nr.</th><th>Cod</th><th>Cilindru, mL / V₀</th><th>V₁, mL</th><th>V₂, mL</th><th>V corp, cm³</th><th>ΔV</th><th>Corpul</th></tr>${ALL.map(v=>'<tr>'+keyRow(v).map(x=>`<td>${x}</td>`).join('')+'</tr>').join('')}</table><p style="color:#555">Citirea se acceptă cu abaterea de cel mult jumătate de diviziune față de valoarea din tabel.</p></div>`,'Cheia_LL1_volum_clasa6.pdf',$('#msgKey'));
+let verRows=[];
+$('#verEx').onclick=()=>{const mk=(n,v,d1,d2,bad0)=>{const x=variant(v);const a=[bad0?x.C.div*2:x.C.div,r1(x.Vp+d1),r1(x.V2+d2)].map(y=>Math.round(y*10));const body=['R61',v.toString(36),...a.map(y=>y.toString(36))].join('-').toUpperCase();return`${n}: ${body}-${hsh(body)}`};
+  $('#verIn').value=[mk('Popescu Ana',7,.3,-.2),mk('Rusu Mihai',23,0,.5),mk('Ceban Elena',41,4,-3,true)].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf(':'),name=i>0?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};const x=variant(r.v),tol=x.C.div/2+.05;
+    const ok0=Math.abs(r.v0-x.C.div)<.001,ok1=Math.abs(r.v1-x.Vp)<=tol,ok2=Math.abs(r.v2-x.V2)<=tol,p=(ok0?1:0)+(ok1?1.5:0)+(ok2?1.5:0);return{name,v:r.v,r,x,ok0,ok1,ok2,p}});
+  $('#verT').innerHTML='<tr><th>Elev</th><th>Varianta</th><th>V₀</th><th>V₁</th><th>V₂</th><th>V = V₂ − V₁</th><th>V real</th><th>Măsurări (din 4 p)</th></tr>'+verRows.map(w=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="7" class="v-no">Cod invalid sau modificat</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td>${w.v}</td><td class="num ${w.ok0?'v-ok':'v-no'}">${fmtA(w.r.v0)}</td><td class="num ${w.ok1?'v-ok':'v-no'}">${fmt(w.r.v1)}</td><td class="num ${w.ok2?'v-ok':'v-no'}">${fmt(w.r.v2)}</td><td class="num">${fmt(w.r.v2-w.r.v1)}</td><td class="num">${fmt(w.x.Vb)}</td><td class="num">${String(w.p).replace('.',',')}</td></tr>`).join('');
+  $('#msgVer').textContent=verRows.length?`${verRows.length} rapoarte verificate.`:'Nu ați introdus niciun cod.'};
+$('#verCp').onclick=async()=>{const txt=['Elev\tVarianta\tV0\tV1\tV2\tV\tV real\tPuncte masurari',...verRows.filter(w=>!w.bad).map(w=>[w.name,w.v,fmtA(w.r.v0),fmt(w.r.v1),fmt(w.r.v2),fmt(w.r.v2-w.r.v1),fmt(w.x.Vb),w.p].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent='Rezultatele au fost copiate.'}catch(e){$('#msgVer').textContent='Copierea nu este permisă în această vizualizare.'}};
+
+/* ================= file ================= */
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('hide',t.id!=='t-'+b.dataset.t))});
+setVar(1);
+}
+
+</script>
+</body>
+</html>

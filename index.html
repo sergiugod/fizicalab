@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07121a">
+<title>Laborator de fizică</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE spectaculos și elegant, ca un planetariu: pastel luminos pe întuneric, după modelul ales de profesor
+   IDEA universul experimentelor: fiecare lucrare este un obiect luminos pe care îl rotești și îl modifici
+   PICTURE scena 3D din cardul de titlu (pendul, resort, lentilă, atom, circuit) și ilustrațiile luminoase ale fiecărei lucrări
+   COLOUR noapte #0b0c17 cu mentă, bleu, lavandă și piersică; trei palete de lumină; zi = hârtie lavandă cu aceleași accente, mai saturate
+   TYPE Inter 850 cu litere strânse + JetBrains Mono pentru etichete + Orbitron pentru cronometru
+   LAYOUT card mare: text în stânga peste scenă, bara de control jos; apoi cifre, catalog cu căutare, ghid; pe telefon totul pe o coloană */
+:root{color-scheme:light dark;--bg:light-dark(#f1f7f6,#07121a);--text:light-dark(#0f1f2a,#f2f8fb);--muted:light-dark(#4f6470,#a9bfca);--mint:light-dark(#0b927a,#85f6dd);--sky:light-dark(#2f68d8,#89caff);--lav:light-dark(#0369a1,#7dd3fc);--peach:light-dark(#4d7c0f,#bef264);--pa:light-dark(#ffffff,#1a2c38);--pb:light-dark(#eaf4f2,#0f1c25);--field:light-dark(#ffffff,#142530);--stroke:light-dark(rgba(15,60,80,.15),rgba(255,255,255,.14));--b1:light-dark(#cdeee6,#0f3a3a);--b2:light-dark(#d4e9ff,#12324d);--h1:light-dark(#d3f1ea,#0f4048);--h2:light-dark(#dcecfb,#10263a);--h3:light-dark(#eef7f5,#0c1a24);--h4:light-dark(#f3f9f8,#08131b);--ok:light-dark(#08875f,#7ef0b3);--bad:light-dark(#c8352a,#ff9a8a);--p0:#5eead4;--p1:#60a5fa;--p2:#34d399;--p3:#38bdf8;--p4:#a3e635}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 85% -8%,var(--b1) 0,transparent 43%),radial-gradient(ellipse at 2% 35%,var(--b2) 0,transparent 39%),var(--bg);color:var(--text);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.w{max-width:1440px;margin:0 auto;padding:0 40px}
+.hide{display:none!important}
+.scroll{overflow-x:auto}
+.kick{font:800 11px/1.4 'JetBrains Mono',ui-monospace,monospace;letter-spacing:2px;color:var(--lav);text-transform:uppercase}
+.gradient{background:linear-gradient(95deg,var(--mint) 0,var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:11px 18px;border-radius:12px;background:color-mix(in srgb,var(--text) 7%,transparent);border:1px solid var(--stroke);color:var(--text);font-weight:750;font-size:14px;text-decoration:none;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--lav)}
+.btn.primary{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0;box-shadow:0 12px 27px #77d5fa30}
+.btn.warm{color:#0b2a24;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc);border:0}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+input,select,textarea{min-height:44px;border:1px solid var(--stroke);border-radius:10px;background:var(--field);color:var(--text);padding:8px 11px;font-size:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;min-height:0;height:22px;padding:0;border:0;background:none;width:100%;margin:4px 0 0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--p0),var(--p1),var(--p2),var(--p3))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#fff;border:3px solid var(--p1);box-shadow:0 0 12px var(--p2)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--p1)}
+.panel,.glass{background:linear-gradient(145deg,var(--pa),var(--pb));border:1px solid var(--stroke);border-radius:22px}
+.card{padding:20px}
+.card h3{font-size:17px;letter-spacing:-.02em;margin-bottom:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--stroke)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:flex;gap:12px;align-items:center;font-size:21px;font-weight:900;letter-spacing:-1px;text-decoration:none;color:var(--text)}
+.brand span{color:var(--muted);font-weight:400}
+.mark{display:grid;place-items:center;width:41px;height:41px;border-radius:14px;background:conic-gradient(from 35deg,var(--p3),var(--p2),var(--p1),var(--p0),var(--p3));color:#062a2a;font-weight:900;font-size:24px;box-shadow:0 0 26px color-mix(in srgb,var(--p1) 40%,transparent)}
+.links{display:flex;gap:6px;font-size:13px;font-weight:700}
+.links a{padding:8px 12px;border-radius:9px;text-decoration:none;color:var(--muted)}
+.links a:hover,.links a.on{color:var(--text);background:color-mix(in srgb,var(--text) 8%,transparent)}
+.right{display:flex;align-items:center;gap:10px}
+.live{color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent);border-radius:100px;padding:7px 12px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.6px;white-space:nowrap}
+.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ok);border-radius:50%;margin-right:8px;box-shadow:0 0 12px var(--ok)}
+.tg{width:42px;height:42px;border-radius:12px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);display:grid;place-items:center}
+.tg .sun{display:none}
+:root[data-theme=dark] .tg .sun{display:block}:root[data-theme=dark] .tg .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{display:block}:root:not([data-theme=light]) .tg .moon{display:none}}
+.hs{display:flex;align-items:center;gap:8px;background:var(--field);border:1px solid var(--stroke);border-radius:12px;padding:0 10px;width:270px;color:var(--muted)}
+.hs:focus-within{border-color:var(--lav)}
+.hs input{border:0;background:none;min-height:38px;padding:0;width:100%;outline:none;font-size:14px}
+@media(max-width:1250px){.live{display:none}}@media(max-width:1000px){.hs{width:200px}}@media(max-width:700px){.right{flex:1;justify-content:flex-end}.hs{width:auto;flex:1;max-width:240px}}@media(max-width:430px){.brand div{display:none}}
+@media(max-width:700px){.links{display:none}.w{padding:0 15px}.nav{height:64px}.brand{font-size:18px}.mark{width:34px;height:34px;font-size:20px}}
+</style>
+<header class="top"><div class="w nav">
+  <a class="brand" href="#acasa"><span class="mark">φ</span><div>FIZICĂ<span>/LAB</span></div></a>
+  <nav class="links"><a href="#acasa" data-v="acasa">Acasă</a><a href="#lucrare-vii-4" data-v="lucrare-vii-4">Lucrarea model</a><a href="#cont" data-v="cont">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator"></label><div class="live">SIMULARE ACTIVĂ</div>
+    <button class="tg" id="themeBtn" aria-label="Regim de zi sau de noapte" title="Zi / noapte"><svg class="moon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+  </div>
+</div></header>
+
+<style>
+.hero{position:relative;border:1px solid var(--stroke);border-radius:30px;overflow:hidden;margin-top:28px;background:radial-gradient(ellipse at 71% 42%,var(--h1) 0,var(--h2) 37%,var(--h3) 69%,var(--h4) 93%);box-shadow:0 35px 85px rgba(0,0,0,.28);min-height:600px;isolation:isolate;display:flex;flex-direction:column}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:linear-gradient(90deg,var(--h4) 0%,color-mix(in srgb,var(--h4) 88%,transparent) 27%,color-mix(in srgb,var(--h4) 20%,transparent) 48%,transparent 62%),linear-gradient(0deg,color-mix(in srgb,var(--h4) 75%,transparent) 0%,transparent 30%)}
+.hcopy{position:relative;z-index:2;padding:72px 0 64px 54px;width:47%;pointer-events:none;flex:1}
+.hcopy>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid color-mix(in srgb,var(--lav) 40%,transparent);background:color-mix(in srgb,var(--lav) 12%,transparent);color:var(--lav);border-radius:8px;letter-spacing:1.5px;font:850 10px 'JetBrains Mono',monospace;text-transform:uppercase}
+.pill::before{content:"";width:6px;height:6px;background:var(--p2);border-radius:50%;box-shadow:0 0 9px var(--p2)}
+.hero h1{font-size:clamp(42px,5.2vw,82px);line-height:.98;font-weight:850;letter-spacing:-.06em;margin:22px 0 20px}
+.hero h1 .gradient{display:block}
+.lead{font-size:18px;color:var(--muted);max-width:460px;margin:0 0 28px;line-height:1.7}
+.actions{display:flex;flex-wrap:wrap;gap:11px}
+.facts{display:flex;gap:18px;margin:24px 0 0;color:var(--muted);font-size:12px;flex-wrap:wrap}
+.facts span::before{content:"✦";color:var(--peach);margin-right:6px}
+.stage{position:absolute;z-index:0;inset:0 0 0 22%;overflow:hidden}
+.stage.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.stage.pic{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
+@media(max-width:780px){.stage.pic{-webkit-mask-image:none;mask-image:none}}
+.stage:active{cursor:grabbing}
+.stage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none}
+.cap{position:absolute;top:24px;right:26px;z-index:2;font:600 10px/1.8 'JetBrains Mono',monospace;letter-spacing:1px;text-align:right;color:var(--muted);pointer-events:none}
+.cap strong{display:block;color:var(--mint);font-size:12px;letter-spacing:1.8px}
+.cap em{display:block;font-style:normal;color:var(--text);font:700 13px Inter;letter-spacing:0}
+.read{position:absolute;right:26px;bottom:172px;z-index:2;display:grid;gap:4px;font:600 11px 'JetBrains Mono',monospace;color:var(--muted);text-align:right;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.25)}
+.read b{color:var(--text);font-size:13px;margin-left:8px}
+.controls{position:relative;z-index:3;margin:0 22px 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) auto auto;gap:16px;align-items:center;padding:15px 16px;border-radius:20px;border:1px solid color-mix(in srgb,var(--lav) 25%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--pa) 88%,transparent),color-mix(in srgb,var(--pb) 92%,transparent));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 18px 28px rgba(0,0,0,.2)}
+.clab{display:flex;justify-content:space-between;gap:6px;align-items:center;text-transform:uppercase;color:var(--muted);letter-spacing:1px;font:850 9.5px Inter;margin-bottom:7px}
+.clab output{color:var(--mint);letter-spacing:0;font:700 11.5px 'JetBrains Mono',monospace;text-transform:none;white-space:nowrap}
+.modes{display:flex;gap:5px;flex-wrap:wrap}
+.mode{flex:1;min-height:38px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--text) 5%,transparent);color:var(--text);font-size:12px;font-weight:750;border-radius:9px;padding:8px 8px;white-space:nowrap}
+.mode[aria-pressed=true]{background:linear-gradient(120deg,var(--p2),var(--p0));color:#062a2a;border-color:transparent}
+.params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px}
+.params select{min-height:34px;padding:4px 8px;font-size:13px;width:100%}
+.palette{display:flex;align-items:center;gap:8px}
+.sw{width:32px;height:32px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--stroke)}
+.sw[aria-pressed=true]{border:3px solid #fff;box-shadow:0 0 0 2px #0ea5e9}
+.sw[data-p=aurora]{background:conic-gradient(#63f9e2,#60a5fa,#34d399,#ffc08a,#63f9e2)}
+.sw[data-p=solar]{background:conic-gradient(#ffde78,#f97b66,#2dd4bf,#7b8bff,#ffde78)}
+.sw[data-p=ocean]{background:conic-gradient(#81ffba,#6af1ff,#5e8eff,#38bdf8,#81ffba)}
+.ibs{display:flex;gap:5px}
+.ib{width:38px;height:38px;border:1px solid var(--stroke);border-radius:10px;background:color-mix(in srgb,var(--text) 6%,transparent);color:var(--text);font-size:16px;line-height:1;display:grid;place-items:center}
+.ib:hover{background:color-mix(in srgb,var(--text) 14%,transparent)}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+@media(max-width:1100px){.w{padding:0 24px}.hcopy{padding:48px 0 36px 34px;width:52%}.controls{grid-template-columns:1fr 1fr}.read{bottom:220px}}
+@media(max-width:780px){.hero{min-height:0;border-radius:22px;margin-top:16px}.hero::after{display:none}.hcopy{width:auto;padding:28px 20px 6px}.hero h1{font-size:clamp(38px,10vw,60px)}.lead{font-size:15px}.stage{position:relative;inset:auto;height:280px}.cap{top:12px;right:14px;font-size:9px}.read{position:static;margin:0 20px 10px;text-align:left;display:flex;flex-wrap:wrap;gap:4px 14px}.controls{margin:0 10px 10px;grid-template-columns:1fr;gap:14px}}
+</style>
+<main id="v-acasa" class="view">
+<div class="w">
+<section class="hero">
+  <div class="hcopy">
+    <div class="pill">Fizică. Astronomie · VI–XII</div>
+    <h1>Lucrări de laborator<span class="gradient">care prind viață.</span></h1>
+    <p class="lead">Toate cele 42 de lucrări din curriculumul aprobat la 2 decembrie 2026: fișa pentru laboratorul real, experimentul virtual 3D cu 50 de variante și regimul de profesor.</p>
+    <div class="actions"><button class="btn primary" id="goCat">Explorează lucrările <span>↗</span></button><a class="btn" href="#lucrare-vii-4">▶ Începe experimentul</a></div>
+    <div class="facts"><span>Laborator virtual 3D</span><span>50 de variante pe lucrare</span><span>PDF pentru laboratorul real</span></div>
+  </div>
+  <div class="stage pic" id="stage"><img src="hero.jpg" alt="Masă de laborator de fizică: stativ cu pendul, prismă care descompune lumina, circuit cu bec și ampermetru, resort cu greutăți, magnet și caiet de laborator" width="1800" height="1013"></div>
+</section>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:22px 0 58px}
+.stat{position:relative;overflow:hidden;display:flex;gap:16px;align-items:center;padding:17px 22px;border-radius:17px}
+.stat::after{content:"";position:absolute;right:-34px;top:-46px;width:110px;height:110px;border-radius:50%;background:var(--c);filter:blur(48px);opacity:.22;pointer-events:none}
+.stat strong{font:800 30px/1 'JetBrains Mono',monospace;color:var(--c)}
+.stat b{display:block;font-size:14px}
+.stat small{display:block;color:var(--muted);font-size:12px;margin-top:1px}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:18px}
+h2{font-size:clamp(30px,4vw,52px);line-height:1.1;letter-spacing:-.055em;margin:9px 0;font-weight:850}
+.muted{color:var(--muted);margin:0;font-size:14px}
+.count{font:600 12px 'JetBrains Mono',monospace;color:var(--muted);white-space:nowrap}
+.tools{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap}
+.tab2{min-height:38px;border:1px solid var(--stroke);background:var(--field);color:var(--muted);padding:7px 14px;font-size:13px;border-radius:10px;font-weight:750}
+.tab2[aria-pressed=true]{background:var(--lav);color:light-dark(#fff,#062a2a);border-color:var(--lav)}
+.search{display:flex;align-items:center;background:var(--field);border:1px solid var(--stroke);border-radius:10px;gap:8px;padding:0 12px;min-width:260px;color:var(--muted)}
+.search input{background:none;border:0;outline:none;width:100%;min-height:40px;padding:0}
+.search:focus-within{border-color:var(--lav)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.lc{position:relative;border:1px solid var(--stroke);border-top:4px solid var(--k);background:linear-gradient(180deg,color-mix(in srgb,var(--k) 16%,var(--pa)),color-mix(in srgb,var(--k) 6%,var(--pb)) 70%);border-radius:23px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s;display:flex;flex-direction:column}
+.lc:hover{transform:translateY(-6px);border-color:var(--c);box-shadow:0 15px 35px rgba(0,0,0,.3),0 0 22px color-mix(in srgb,var(--c) 18%,transparent)}
+.art{height:185px;position:relative;overflow:hidden;background:#0d1020}
+.art canvas{width:100%;height:100%;display:block}
+.art .nm{position:absolute;left:14px;top:14px;font:700 10px 'JetBrains Mono',monospace;color:#d6f3ff;letter-spacing:1px}
+.st{position:absolute;top:12px;right:12px;border:1px solid #ffffff30;background:#0e1020ba;border-radius:50px;padding:5px 9px;color:#d4e6ee;font-size:10.5px;font-weight:700}
+.st.ok{color:#a5ffcf;border-color:#a5ffcf44;background:#15332de6}
+.cb{padding:19px;flex:1;display:flex;flex-direction:column}
+.meta{color:var(--cc);font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;font-weight:850}
+.cb h3{font-size:19px;letter-spacing:-.035em;margin:6px 0 8px;line-height:1.25}
+.cb p{color:var(--muted);font-size:13.5px;margin:0 0 16px;flex:1}
+.cbot{border-top:1px solid var(--stroke);padding-top:12px;display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.cbot button{background:none;border:0;color:var(--cc);font-size:13px;font-weight:800;padding:6px 0;min-height:36px}
+.cbot button:hover{text-decoration:underline}
+.empty{grid-column:1/-1;padding:35px;border:1px dashed var(--stroke);border-radius:18px;color:var(--muted);text-align:center}
+.guide{margin:62px 0 45px;background:linear-gradient(130deg,light-dark(#d9f3ec,#0f3340),light-dark(#e2efff,#182739) 58%,light-dark(#e6f7ef,#132a24));border:1px solid var(--stroke);border-radius:25px;padding:28px}
+.gg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.gi{padding:18px;border:1px solid var(--stroke);background:color-mix(in srgb,var(--bg) 45%,transparent);border-radius:14px}
+.gi b{color:var(--lav);font:800 11px 'JetBrains Mono',monospace;letter-spacing:1px}
+.gi h3{margin:7px 0;font-size:18px;letter-spacing:-.02em}
+.gi p{color:var(--muted);margin:0;font-size:13.5px}
+dialog{border:1px solid var(--stroke);border-radius:20px;color:var(--text);background:linear-gradient(145deg,var(--pa),var(--pb));padding:0;max-width:calc(100% - 24px);width:600px;box-shadow:0 20px 90px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(5,6,16,.75);backdrop-filter:blur(8px)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 19px;border-bottom:1px solid var(--stroke)}
+.dh h3{font-size:19px;letter-spacing:-.02em}
+.db{padding:20px 22px}
+.db p,.db li{color:var(--muted)}
+#catalog{scroll-margin-top:90px}
+.simlink{display:flex;align-items:center;gap:8px;margin:-4px 0 14px;padding:8px 11px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--mint) 50%,transparent);background:color-mix(in srgb,var(--mint) 9%,transparent);color:var(--text);font-size:12.5px;font-weight:700;text-decoration:none;line-height:1.3}
+.simlink:hover{border-style:solid;border-color:var(--mint)}
+.simlink .pl{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--mint);color:light-dark(#fff,#062a2a);font-size:9px}
+.simlink.big{margin:0;display:inline-flex;font-size:14px;color:var(--lav)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:40;width:50px;height:50px;border-radius:50%;border:0;display:grid;place-items:center;color:#062a2a;background:linear-gradient(135deg,#86efac,#5eead4 50%,#7dd3fc);box-shadow:0 12px 28px -10px rgba(16,185,129,.7);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s,transform .25s}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop:hover{transform:translateY(-3px)}
+@media(max-width:600px){.totop{right:14px;bottom:14px;width:46px;height:46px}}
+.rst{border:0;border-radius:9px;padding:7px 12px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--lav) 14%,transparent);color:var(--lav);min-height:36px}
+.gsel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.gc{text-align:left;padding:12px 13px;border-radius:14px;border:1px solid var(--stroke);background:linear-gradient(145deg,var(--pa),var(--pb));color:var(--text);display:grid;gap:4px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gc:hover{border-color:var(--lav)}
+.gc{border-top:4px solid var(--k)}
+.gc[aria-pressed=true]{background:linear-gradient(135deg,var(--k),var(--kd));border-color:transparent;color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -12px var(--k)}
+.gt{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.gt b{font-size:14px;font-weight:800;white-space:nowrap}
+.gt em{font:700 11px 'JetBrains Mono',monospace;font-style:normal;padding:2px 7px;border-radius:6px;background:color-mix(in srgb,var(--text) 8%,transparent)}
+.gc[aria-pressed=true] em{background:rgba(34,211,238,.22);color:#67e8f9}
+.gc small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc[aria-pressed=true] small{color:#bae6fd}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--stroke)}
+.fl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gbadge{padding:5px 11px;border-radius:8px;background:linear-gradient(135deg,#0c4a6e,#0b3b4f);color:#fff;font-size:12px;font-weight:700}
+.seg2{display:inline-flex;gap:3px;padding:3px;border-radius:10px;border:1px solid var(--stroke);background:var(--field)}
+.seg2 button{border:0;background:none;color:var(--muted);font-size:12px;font-weight:700;padding:5px 10px;border-radius:7px;min-height:30px}
+.seg2 button[aria-pressed=true]{background:var(--lav);color:light-dark(#fff,#062a2a)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.mrow{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.dif{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;border:1px solid color-mix(in srgb,var(--d) 45%,transparent);color:light-dark(color-mix(in srgb,var(--d) 55%,#000),var(--d));background:color-mix(in srgb,var(--d) 13%,transparent);white-space:nowrap}
+.bts{display:flex;gap:14px;align-items:center}
+.fh{background:linear-gradient(110deg,#0c4a6e,#0b3b4f 55%,#0f172a);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.fh .fm{font-size:12px;color:#67e8f9;font-weight:700;margin-bottom:5px}
+.fh h3{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.fh .x{flex:none;width:38px;height:38px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:20px}
+.fb2{padding:20px 22px;display:grid;gap:16px;max-height:min(62vh,640px);overflow:auto}
+.fb2 h4{margin:0 0 7px;font:800 11.5px Inter,sans-serif;letter-spacing:1px;text-transform:uppercase;color:var(--lav)}
+.box{margin:0;background:color-mix(in srgb,var(--text) 4%,transparent);border:1px solid var(--stroke);border-radius:12px;padding:12px 14px;color:var(--muted);font-size:14px}
+ul.box,ol.box{padding-left:32px}
+.box li{margin:4px 0}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.fx{background:linear-gradient(135deg,#0c4a6e,#0f172a);border-radius:12px;padding:16px;color:#fff;display:grid;place-items:center;align-content:center;text-align:center;gap:8px;min-height:120px;height:calc(100% - 25px)}
+.fx code{font:800 19px 'JetBrains Mono',monospace;color:#67e8f9}
+.fx span{font-size:12.5px;color:#cbd5e1}
+.ff{padding:12px 22px;border-top:1px solid var(--stroke);display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.ff .okm{color:var(--ok);font-size:12.5px;font-weight:700;opacity:0;transition:opacity .3s;margin-right:auto}
+dialog#fisa{width:740px}
+@media(max-width:1100px){.gsel{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:600px){.gsel{grid-template-columns:repeat(2,minmax(0,1fr))}.fg{grid-template-columns:1fr}.legend{display:none}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.stats{grid-template-columns:1fr;margin:14px 0 40px;gap:8px}.sh{flex-direction:column;align-items:start;gap:3px}.gg{grid-template-columns:1fr}.guide{padding:20px}.search{width:100%;min-width:0}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+<div class="stats">
+  <div class="stat panel" style="--c:var(--mint)"><strong>14</strong><div><b>Gimnaziu, clasele VI–IX</b><small>Primele lucrări sunt deja disponibile.</small></div></div>
+  <div class="stat panel" style="--c:var(--lav)"><strong>17</strong><div><b>Liceu, profilul real</b><small>Clasele X–XII, urmează după gimnaziu.</small></div></div>
+  <div class="stat panel" style="--c:var(--peach)"><strong>11</strong><div><b>Liceu, umanist, arte, sport</b><small>Clasele X–XII.</small></div></div>
+</div>
+<section id="catalog">
+  <div class="sh"><div><div class="kick">Catalog / lucrări de laborator</div><h2>Alege lucrarea.</h2><p class="muted">Alege clasa pentru a filtra lucrările. Fiecare lucrare are o fișă rapidă; lucrarea „Disponibilă” funcționează deja complet.</p></div><button class="rst" id="rstF">Arată toate clasele</button></div>
+  <div class="gsel" id="gsel" role="group" aria-label="Alege clasa"></div>
+  <div class="fbar"><div class="fl"><span class="gbadge" id="gbadge">Toate clasele (VI–XII)</span><span class="seg2 hide" id="prof"><button data-p="all" aria-pressed="true">Ambele profiluri</button><button data-p="R" aria-pressed="false">Real</button><button data-p="U" aria-pressed="false">Umanist</button></span><span class="count" id="count" aria-live="polite"></span></div><div class="legend"><span><i style="background:#34d399"></i>Ușor</span><span><i style="background:#fbbf24"></i>Mediu</span><span><i style="background:#fb7185"></i>Avansat</span></div></div>
+  <div class="grid" id="cards"></div>
+</section>
+<section class="guide">
+  <div class="kick">Trei moduri de lucru</div><h2>Din laboratorul real, în cel virtual.</h2>
+  <div class="gg">
+    <div class="gi"><b>01 / LABORATOR REAL</b><h3>Fișa elevului în PDF</h3><p>Tabelul măsurărilor, calculul erorii, sarcini suplimentare și autoevaluare, gata de tipar.</p></div>
+    <div class="gi"><b>02 / LABORATOR VIRTUAL</b><h3>50 de variante cu cod</h3><p>Elevul măsoară singur cu rigla și cronometrul, cu erori ca în realitate, și descarcă raportul.</p></div>
+    <div class="gi"><b>03 / REGIM DE PROFESOR</b><h3>Demonstrații și verificare</h3><p>Parametri liberi pentru demonstrație, cheia variantelor și verificarea codurilor primite de la clasă.</p></div>
+  </div>
+</section>
+</div>
+</main>
+<dialog id="fisa" aria-labelledby="fT"><div class="fh"><div><div class="fm" id="fM"></div><h3 id="fT"></h3></div><button class="x" id="fX" aria-label="Închide">×</button></div><div class="fb2"><div><h4>1. Scopul lucrării</h4><p class="box" id="fS"></p></div><div class="fg"><div><h4>2. Materiale necesare</h4><ul class="box" id="fMat"></ul></div><div><h4>3. Formula de calcul</h4><div class="fx"><code id="fF"></code><span id="fN"></span></div></div></div><div><h4>4. Mod de lucru (pași esențiali)</h4><ol class="box" id="fP"></ol></div><div id="fSimW"><h4>5. Aceeași lucrare online</h4><div class="box"><a class="simlink big" id="fSim" target="_blank" rel="noopener"></a><div id="fSimN" style="font-size:13px;margin-top:4px"></div></div></div><p class="muted" id="fW" style="font-size:13px"></p></div><div class="ff"><span class="okm" id="fOk">✓ Fișa a fost copiată</span><button class="btn alt" id="fCp">Copiază fișa</button><a class="btn primary hide" id="fGo" href="#lucrare-vii-4">Începe lucrarea ↗</a><button class="btn" id="fClose">Am înțeles</button></div></dialog>
+<style>
+:root{--ink:var(--text);--mut:var(--muted);--line:var(--stroke);--glass2:var(--field);--glass:color-mix(in srgb,var(--pa) 70%,transparent);--grad:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc);--sh:0 22px 50px -24px rgba(0,0,0,.5)}
+.band{padding:clamp(20px,3vw,40px) 0}
+.wrap{max-width:1440px;margin:0 auto;padding:0 40px}
+@media(max-width:1100px){.wrap{padding:0 24px}}@media(max-width:700px){.wrap{padding:0 15px}}
+.gtext{background:linear-gradient(95deg,var(--mint),var(--sky) 31%,var(--lav) 64%,var(--peach) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn.cool{color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
+.btn:not(.alt):not(.warm):not(.cool):not(.primary){color:#062a2a;background:linear-gradient(110deg,#86efac 0,#5eead4 58%,#7dd3fc 100%);border:0}
+.pr{display:grid;gap:2px;margin-bottom:8px;font-size:14px;font-weight:700;color:var(--mut)}.pr span{display:flex;justify-content:space-between}.pr output{color:var(--ink);white-space:nowrap}
+</style>
+<style>
+.lhead h1{font-size:clamp(26px,3.8vw,46px);max-width:26ch;font-weight:800}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:10px;font-weight:700}
+.crumb a{color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:6px 12px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);font-size:14px;font-weight:700}
+.chip.k{background:var(--grad);color:#fff;border:0}
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-top:20px;background:var(--glass2);border:1px solid var(--line)}
+.tabs button{min-height:44px;padding:8px 18px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px #0ea5e9}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.th{font-size:15.5px}
+.th p{margin:0 0 10px}
+.th ol{padding-left:22px;margin:0}
+.th li{margin-bottom:6px}
+.formula{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 14px}
+.formula div{border-radius:14px;padding:10px 16px;font:800 18px Inter;background:var(--glass2);border:1px solid var(--line);box-shadow:inset 0 -3px 0 #0ea5e9}
+table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 8px;text-align:center}
+table.t tr>*:last-child{border-right:0}
+table.t th{background:linear-gradient(100deg,rgba(34,211,238,.16),rgba(14,165,233,.16),rgba(16,185,129,.16));font-weight:800}
+table.t td.l{text-align:left}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+<section id="v-lucrare-vii-4" class="view hide">
+  <div class="lhead band" style="padding-bottom:6px"><div class="wrap">
+    <div class="crumb"><a href="#acasa">Acasă</a> › Gimnaziu › Clasa a VII-a › UÎ 4. Oscilații și unde mecanice</div>
+    <h1>Lucrarea de laborator nr. 4. <span class="gtext">Perioada și frecvența</span> oscilațiilor pendulului gravitațional</h1>
+    <div class="chips"><span class="chip k">Clasa a VII-a</span><span class="chip">45 min</span><span class="chip">50 de variante</span><span class="chip">Curriculum, p. 34</span></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa">Fișa lucrării</button><button data-t="virt">Laborator virtual 3D</button><button data-t="prof">Regim de profesor</button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3>Scopul lucrării</h3>
+      <p>Determinarea experimentală a perioadei și a frecvenței oscilațiilor unui pendul gravitațional.</p>
+      <h3 style="margin-top:16px">Materiale necesare</h3>
+      <p>Stativ cu clemă, fir subțire inextensibil (circa 1 m), bilă metalică cu cârlig, riglă sau ruletă cu diviziuni milimetrice, cronometru (sau telefon).</p>
+      <h3 style="margin-top:16px">Ce trebuie să știm</h3>
+      <p>O <b>oscilație completă</b> este mișcarea bilei dintr-o poziție extremă până în cealaltă și înapoi. Timpul unei oscilații complete este <b>perioada</b> <i>T</i>, iar numărul de oscilații într-o secundă este <b>frecvența</b> <i>ν</i>.</p>
+      <div class="formula"><div>T = t / N</div><div>ν = N / t = 1 / T</div><div>[T] = s · [ν] = Hz</div></div>
+      <p>Măsurăm timpul <i>t</i> pentru <i>N</i> oscilații, nu pentru una singură, ca greșeala de pornire și oprire a cronometrului să se împartă la N.</p>
+      <h3 style="margin-top:16px">Mersul lucrării</h3>
+      <ol>
+        <li>Fixați firul în clema stativului și agățați bila.</li>
+        <li>Măsurați lungimea pendulului <i>l</i>: de la punctul de suspensie până la <b>centrul</b> bilei.</li>
+        <li>Deviați bila cu un unghi mic (cel mult 10–15°) și lăsați-o liber, fără împingere.</li>
+        <li>Porniți cronometrul când bila este într-o poziție extremă, numărați <i>N</i> oscilații complete și opriți cronometrul.</li>
+        <li>Repetați măsurarea de 3 ori și completați tabelul.</li>
+        <li>Calculați <i>T<sub>i</sub></i>, valoarea medie <i>T</i><sub>med</sub>, eroarea absolută și frecvența.</li>
+      </ol>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="glass card">
+        <h3>Tabelul măsurărilor</h3>
+        <div class="scroll"><table class="t">
+          <tr><th>Nr.</th><th>l, m</th><th>N</th><th>t, s</th><th>T<sub>i</sub>, s</th><th>ΔT<sub>i</sub>, s</th></tr>
+          <tr><td>1</td><td rowspan="3"></td><td rowspan="3"></td><td></td><td></td><td></td></tr>
+          <tr><td>2</td><td></td><td></td><td></td></tr>
+          <tr><td>3</td><td></td><td></td><td></td></tr>
+          <tr><td colspan="4" class="l"><b>Valori medii</b></td><td>T<sub>med</sub> =</td><td>ΔT<sub>med</sub> =</td></tr>
+        </table></div>
+        <p class="th" style="margin:12px 0 0">ΔT<sub>i</sub> = |T<sub>med</sub> − T<sub>i</sub>|, ΔT<sub>med</sub> = (ΔT<sub>1</sub> + ΔT<sub>2</sub> + ΔT<sub>3</sub>) / 3. Rezultatul: <b>T = (T<sub>med</sub> ± ΔT<sub>med</sub>) s</b>.</p>
+      </div>
+      <div class="glass card th">
+        <h3>Întrebări de reflecție</h3>
+        <ol>
+          <li>De ce măsurăm timpul pentru 10–20 de oscilații și nu pentru una singură?</li>
+          <li>Se schimbă perioada dacă înlocuim bila cu una mai grea? Propuneți un experiment.</li>
+          <li>Cum se modifică perioada dacă lungimea firului crește de 4 ori?</li>
+          <li>Numiți două surse de erori în această lucrare și cum pot fi micșorate.</li>
+        </ol>
+      </div>
+      <div class="glass card">
+        <h3>Pentru laboratorul real</h3>
+        <p class="th" style="margin:0 0 12px">Fișa elevului A4: tabel, calcule, rezultat, concluzie, sarcini suplimentare și autoevaluare.</p>
+        <button class="btn cool" id="pdfReal">Descarcă fișa elevului (PDF)</button><span class="pmsg" id="msgReal"></span>
+      </div>
+      <div class="glass card">
+        <h3>Aceeași lucrare online</h3>
+        <a class="simlink big" href="https://phet.colorado.edu/ro/simulations/pendulum-lab" target="_blank" rel="noopener">▶ Pendulum Lab (PhET) ↗</a>
+        <p class="th" style="margin:8px 0 0;color:var(--mut)">Simulare echivalentă a Universității Colorado: perioada pendulului, cu cronometru și riglă. Se deschide într-o filă nouă.</p>
+      </div>
+    </div>
+  </div></div>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.lstage{position:relative;height:clamp(460px,76vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0a0d24}
+.lstage canvas.gl{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+.loupe{position:absolute;right:14px;top:14px;width:clamp(150px,30%,210px);aspect-ratio:1;border-radius:50%;z-index:2;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 0 0 8px rgba(14,165,233,.6),0 0 40px rgba(34,211,238,.45);pointer-events:none}
+.loupe canvas{width:100%;height:100%;border-radius:50%;display:block}
+.loupe span{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;color:#fff;background:rgba(10,12,40,.6);padding:3px 10px;border-radius:999px}
+.ovl{position:absolute;left:14px;top:14px;z-index:2;padding:8px 14px;border-radius:14px;font:800 15px Inter}
+.figbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;min-height:44px}
+.chk input{min-height:auto;width:20px;height:20px;accent-color:#0ea5e9}
+.vrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-bottom:12px}
+.vrow label{display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)}
+.vinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:8px}
+.vinfo div{border-radius:14px;padding:9px 11px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
+.vinfo b{display:block;font:800 16px Inter;color:var(--ink);word-break:break-all}
+.watch{position:relative;border-radius:30px;padding:16px 18px 16px;background:linear-gradient(160deg,#173544,#061219 60%);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -6px 18px rgba(0,0,0,.6),0 20px 40px -20px #000,0 0 0 3px #3d6a78,0 0 0 5px #0f2630}
+.lcd{border-radius:16px;padding:14px 16px;background:linear-gradient(180deg,#071a19,#03100f);box-shadow:inset 0 0 22px rgba(0,0,0,.8);display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.lcd .d{font:800 clamp(34px,5vw,48px)/1 Orbitron,Inter,monospace;color:#5dffc8;text-shadow:0 0 12px #2dd4a5,0 0 30px #10b981;font-variant-numeric:tabular-nums}
+.lcd small{color:#3aa889;font:700 12px Inter}
+.lcd .st{color:#fbbf24;text-shadow:0 0 10px #10b981}
+.wb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.wb button{min-height:50px;border-radius:999px;border:0;color:#fff;font-weight:800;cursor:pointer;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 45%),var(--b);box-shadow:inset 0 -4px 8px rgba(0,0,0,.35),0 8px 18px -8px var(--b)}
+.wb button:active{transform:translateY(2px)}
+.wnote{color:#93b8c4;font-size:12.5px;margin-top:10px;text-align:center}
+table.m input{width:100%;min-width:5.5em;min-height:40px;text-align:center;padding:4px}
+table.m td{padding:4px}
+input.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+input.no{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 25%,transparent)}
+.fb{margin:10px 0 0;padding:0;list-style:none;font-size:15px}
+.fb li{padding:8px 12px;border-radius:12px;margin-bottom:6px;font-weight:600}
+.fb .g{background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.fb .r{background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.code{font:800 18px Inter;letter-spacing:.04em;word-break:break-all;border-radius:14px;padding:12px 14px;margin-top:8px;background:var(--glass2);border:2px solid transparent;background-image:linear-gradient(var(--glass2),var(--glass2)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box}
+.pmsg{font-size:14px;color:var(--mut);margin-left:8px}
+@media(max-width:900px){.lab{grid-template-columns:1fr}.lstage{height:500px}}
+</style>
+  <div class="band tab hide" id="t-virt"><div class="wrap lab">
+    <div>
+      <div class="lstage" id="labStage">
+        <div class="loupe" id="loupe"><canvas id="cvL" width="420" height="420"></canvas><span>Lupa: rigla lângă bilă</span></div>
+        <div class="ovl glass hide" id="cntO">Oscilații: 0</div>
+      </div>
+      <div class="figbar">
+        <button class="btn alt" id="sDev">Deviază cu unghiul recomandat</button>
+        <button class="btn alt" id="sStop">Oprește bila</button>
+        <button class="btn alt" id="sCam">Vedere din față</button>
+        <label class="chk"><input type="checkbox" id="sCnt"> Contor de oscilații</label>
+      </div>
+      <p class="th" style="color:var(--mut);margin:8px 0 0">Trageți bila cu mouse-ul sau cu degetul și eliberați-o. Rotiți și apropiați scena pentru a vedea rigla. Când bila stă pe loc, lupa arată rigla lângă bilă: citiți marginea de sus și de jos a bilei; centrul este la mijloc.</p>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="glass card">
+        <div class="vrow"><label>Nume, prenume<input id="stName" placeholder="ex. Popescu Ana"></label><label>Clasa<input id="stClass" placeholder="ex. 7 B"></label></div>
+        <div class="vrow"><label>Codul variantei<input id="vCode" placeholder="VII4-07-…"></label><label>sau numărul<select id="vNum"></select></label></div>
+        <div class="vinfo" id="vInfo"></div>
+      </div>
+      <div class="watch">
+        <div class="lcd"><div><div class="d" id="swD">00:00.00</div><small>Spațiu = pornește / oprește</small></div><small class="st" id="swSt">STOP</small></div>
+        <div class="wb"><button id="swGo" style="--b:#10b981">Pornește</button><button id="swRec" style="--b:#0ea5e9">Înregistrează</button><button id="swRs" style="--b:#f97316">Zero</button></div>
+      </div>
+      <div class="glass card">
+        <h3>Măsurări și calcule</h3>
+        <div class="scroll"><table class="t m">
+          <tr><th>Nr.</th><th>t, s</th><th>T<sub>i</sub>, s</th><th>ΔT<sub>i</sub>, s</th></tr>
+          <tr><td>1</td><td><input id="t1" inputmode="decimal"></td><td><input id="T1" inputmode="decimal"></td><td><input id="d1" inputmode="decimal"></td></tr>
+          <tr><td>2</td><td><input id="t2" inputmode="decimal"></td><td><input id="T2" inputmode="decimal"></td><td><input id="d2" inputmode="decimal"></td></tr>
+          <tr><td>3</td><td><input id="t3" inputmode="decimal"></td><td><input id="T3" inputmode="decimal"></td><td><input id="d3" inputmode="decimal"></td></tr>
+        </table></div>
+        <div class="vrow" style="margin-top:12px">
+          <label>l, m<input id="lm" inputmode="decimal" placeholder="0,000"></label>
+          <label><span>T<sub>med</sub>, s</span><input id="Tm" inputmode="decimal"></label>
+          <label><span>ΔT<sub>med</sub>, s</span><input id="dm" inputmode="decimal"></label>
+          <label>ν, Hz<input id="nu" inputmode="decimal"></label>
+        </div>
+        <label style="display:grid;gap:4px;font-size:14px;font-weight:700;color:var(--mut)">Concluzia<textarea id="concl" rows="3" placeholder="Perioada pendulului de lungime … este …"></textarea></label>
+        <div class="figbar"><button class="btn" id="chk">Verifică</button><button class="btn warm" id="rep">Raportul în PDF</button><span class="pmsg" id="msgRep"></span></div>
+        <ul class="fb" id="fb"></ul>
+        <div id="repBox" class="hide"><div class="th" style="margin-top:6px">Codul raportului (trimite-l profesorului):</div><div class="code" id="repCode"></div></div>
+      </div>
+    </div>
+  </div></div>
+
+<style>
+.gate{max-width:540px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.ctl{display:grid;gap:10px}
+.dread{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dread div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700}
+.dread b{display:block;font:800 22px Inter;color:var(--ink);white-space:nowrap}
+.gfig{position:relative;height:160px;border-radius:18px;margin-top:12px;overflow:hidden}
+.gfig canvas{position:absolute;inset:0;width:100%;height:100%}
+.ptabs{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:18px;margin-bottom:16px;background:var(--glass2);border:1px solid var(--line)}
+.ptabs button{min-height:44px;padding:8px 16px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-weight:800;cursor:pointer}
+.ptabs button.on{background:linear-gradient(100deg,#f97316,#10b981,#0ea5e9);color:#fff}
+.keyt{max-height:540px;overflow:auto;border-radius:16px}
+.keyt table{font-size:14px}
+.v-ok{color:var(--ok);font-weight:800}.v-no{color:var(--bad);font-weight:800}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr}}
+</style>
+  <div class="band tab hide" id="t-prof"><div class="wrap">
+    <div id="gate" class="glass card gate">
+      <h3>Acces pentru profesor</h3>
+      <p class="th" style="margin:0 0 12px;color:var(--mut)">În varianta fără conturi regimul se deschide cu parola profesorului. În acest model parola este <b>profesor</b>.</p>
+      <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label>Parola<input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo">Intră</button></div>
+      <div id="pwMsg" class="th" style="color:var(--bad)"></div>
+    </div>
+    <div id="profIn" class="hide">
+      <div class="ptabs"><button class="on" data-p="demo">Demonstrație</button><button data-p="key">Cheia celor 50 de variante</button><button data-p="ver">Verificarea rapoartelor</button></div>
+      <div id="p-demo" class="pgrid">
+        <div><div class="lstage" id="demoStage"></div><div class="gfig glass"><canvas id="cvG"></canvas></div></div>
+        <div style="display:grid;gap:16px">
+          <div class="glass card ctl">
+            <label class="pr"><span>Lungimea firului <output id="oL">1,00 m</output></span><input type="range" id="rL" min="0.1" max="2" step="0.01" value="1"></label>
+            <label class="pr"><span>Unghiul inițial <output id="oA">10°</output></span><input type="range" id="rA" min="2" max="60" step="1" value="10"></label>
+            <label class="pr"><span>Masa bilei <output id="oM">100 g</output></span><input type="range" id="rM" min="20" max="500" step="10" value="100"></label>
+            <label class="pr">Unde se află pendulul<select id="rG"><option value="9.81">Pământ (g ≈ 9,8 N/kg)</option><option value="1.62">Luna (g ≈ 1,6 N/kg)</option><option value="3.71">Marte (g ≈ 3,7 N/kg)</option><option value="24.8">Jupiter (g ≈ 24,8 N/kg)</option></select></label>
+            <label class="pr">Viteza de redare<select id="rS"><option value="1">reală (1×)</option><option value="0.5">încetinită (0,5×)</option><option value="0.25">foarte lentă (0,25×)</option></select></label>
+            <label class="chk"><input type="checkbox" id="rTr" checked> Urma luminoasă a bilei</label>
+            <div class="figbar" style="margin:0"><button class="btn warm" id="dGo">Lansează</button><button class="btn alt" id="dStop">Oprește</button></div>
+          </div>
+          <div class="dread"><div class="glass">Oscilații<b id="dN">0</b></div><div class="glass">Perioada<b id="dT">–</b></div><div class="glass">Frecvența<b id="dF">–</b></div></div>
+          <p class="th" style="margin:0;color:var(--mut)">Idei: schimbați masa și arătați că perioada nu se schimbă; măriți lungimea de 4 ori și perioada se dublează; la unghiuri mari perioada crește ușor; pe Lună pendulul oscilează mult mai lent.</p>
+        </div>
+      </div>
+      <div id="p-key" class="hide">
+        <div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey">Cheia în PDF</button><button class="btn alt" id="cpKey">Copiază tabelul</button><span class="pmsg" id="msgKey"></span></div>
+        <div class="keyt glass"><table class="t" id="keyT"></table></div>
+      </div>
+      <div id="p-ver" class="hide">
+        <div class="glass card">
+          <h3>Lipiți codurile primite de la elevi</h3>
+          <p class="th" style="margin:0 0 10px;color:var(--mut)">Câte unul pe rând, „Nume: cod” sau doar codul. Datele se citesc din cod și se compară cu valorile corecte ale variantei.</p>
+          <textarea id="verIn" rows="5" style="width:100%"></textarea>
+          <div class="figbar"><button class="btn warm" id="verGo">Verifică</button><button class="btn alt" id="verEx">Pune 3 coduri de exemplu</button><button class="btn alt" id="verCp">Copiază rezultatele</button><span class="pmsg" id="msgVer"></span></div>
+        </div>
+        <div class="scroll" style="margin-top:14px"><table class="t" id="verT"></table></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<style>
+.acc{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:18px;align-items:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:14px;padding:4px;margin-bottom:14px;background:var(--glass2);border:1px solid var(--line)}
+.seg button{min-height:42px;border:0;border-radius:11px;background:transparent;color:var(--ink);font-weight:800;cursor:pointer}
+.seg button.on{background:var(--grad);color:#fff}
+.lg label{display:grid;gap:4px;margin-bottom:10px;font-size:14px;font-weight:700;color:var(--mut)}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kp div{border-radius:16px;padding:10px 12px;font-size:13px;color:var(--mut);font-weight:700;background:var(--glass2);border:1px solid var(--line)}
+.kp b{display:block;font:800 24px Inter;color:var(--ink)}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#84cc16,#22d3ee)}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+@media(max-width:900px){.acc{grid-template-columns:1fr}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="v-cont" class="view hide">
+  <div class="band"><div class="wrap">
+    <div class="head2"><div><h2>Varianta cu <span class="gtext">conturi</span> de profesor și elev</h2><p>Aceeași bibliotecă de lucrări, plus clase, atribuirea variantelor și rezultatele adunate automat. Previzualizare cu date de exemplu.</p></div></div>
+    <div class="acc">
+      <div class="glass card lg">
+        <div class="seg"><button class="on" id="lgP">Profesor</button><button id="lgE">Elev</button></div>
+        <div id="fP"><label>E-mail<input placeholder="profesor@scoala.md"></label><label>Parola<input type="password"></label><button class="btn" style="width:100%">Intră</button><button class="btn alt" style="width:100%;margin-top:8px">Intră cu contul Google</button></div>
+        <div id="fE" class="hide"><label>Numele de utilizator<input placeholder="ana.popescu7b"></label><label>PIN<input inputmode="numeric" placeholder="4 cifre"></label><button class="btn cool" style="width:100%">Intră</button><p class="note">Elevul primește numele și PIN-ul de la profesor; nu are nevoie de e-mail.</p></div>
+      </div>
+      <div class="glass card">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center"><h3 style="margin:0">Clasa 7 B · Lucrarea nr. 4, pendulul</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn alt">Atribuie variante</button><button class="btn">Exportă rezultatele</button></div></div>
+        <div class="kp"><div>Elevi<b>24</b></div><div>Au predat<b>18</b></div><div>Eroare medie<b>2,7%</b></div><div>De refăcut<b>2</b></div></div>
+        <div class="scroll"><table class="t" id="accT"></table></div>
+        <p class="note">Date de exemplu. În versiunea reală conturile și rezultatele se păstrează într-o bază de date (de ex. Firebase), ca la platforma de matematică.</p>
+      </div>
+    </div>
+  </div></div>
+</section><style>
+.lhead .wrap{margin-inline:max(40px,calc((100% - 1360px)/2));position:relative;border:1px solid var(--stroke);border-radius:28px;padding:34px 40px 26px;background:radial-gradient(ellipse at 85% 20%,var(--h1) 0,var(--h2) 45%,var(--h4) 95%);overflow:hidden}
+@media(max-width:1100px){.lhead .wrap{margin-inline:24px}}@media(max-width:700px){.lhead .wrap{padding:22px 18px 18px;border-radius:20px;margin-inline:15px}}
+.lhead h1{font-weight:850;letter-spacing:-.05em;font-size:clamp(28px,3.8vw,52px);line-height:1.02;max-width:24ch}
+.lhead{padding-top:28px!important}
+.tabs button.on,.seg button.on{color:#062a2a!important;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)!important}
+.chip.k{color:#062a2a;background:linear-gradient(110deg,#86efac,#5eead4 58%,#7dd3fc)}
+.ptabs button.on{color:#0b2a24!important;background:linear-gradient(110deg,#bef264,#6ee7b7 60%,#7dd3fc)!important}
+.crumb{font:700 11px 'JetBrains Mono',monospace;letter-spacing:1px;text-transform:uppercase}
+.lstage{background:#0d1020}
+table.t th{background:color-mix(in srgb,var(--lav) 14%,transparent)}
+.formula div{box-shadow:inset 0 -3px 0 var(--lav)}
+.tag.go{background:var(--grad);color:#062a2a}
+.kp b,.dread b,.vinfo b{font-family:'JetBrains Mono',monospace}
+</style>
+
+<style>
+footer.foot{padding:24px 0 35px;border-top:1px solid var(--stroke);color:var(--muted);font-size:12.5px;margin-top:20px}
+footer.foot .w{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+footer.foot button{background:none;border:0;color:var(--lav);font-weight:700;min-height:36px}
+#pdfHost{position:absolute;left:-10000px;top:0;width:794px;background:#fff;color:#111;font:13px/1.45 Inter,Arial,sans-serif}
+.pd{padding:28px 34px;width:794px;background:#fff;color:#111}
+.pd h1{font:800 18px Inter,Arial;margin:0 0 4px;color:#0b5e7a;letter-spacing:0}
+.pd h2{font:800 14px Inter,Arial;margin:14px 0 6px;color:#0b5e7a;letter-spacing:0}
+.pd p{margin:0 0 6px}
+.pd table{border-collapse:collapse;width:100%;margin:6px 0}
+.pd th,.pd td{border:1px solid #444;padding:5px 6px;text-align:center}
+.pd th{background:#e3f5f1}
+.pd .ln{border-bottom:1px solid #777;height:22px}
+.pd .hd{display:flex;justify-content:space-between;padding-bottom:8px;margin-bottom:10px;border-bottom:4px solid;border-image:linear-gradient(90deg,#5eead4,#60a5fa,#34d399,#38bdf8) 1}
+.pd .box{border:2px dashed #0ea5e9;padding:8px 10px;font:800 15px Inter,Arial;letter-spacing:.03em}
+.pd .pb{page-break-before:always}
+</style>
+<footer class="foot"><div class="w"><span>FIZICĂ/LAB · Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span><button onclick="window.scrollTo({top:0,behavior:'smooth'})">Înapoi la început ↑</button></div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/environments/RoomEnvironment.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',','):'–';
+const num=v=>{const x=parseFloat(String(v).replace(',','.').trim());return Number.isFinite(x)?x:NaN};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HAS3=!!(window.THREE&&THREE.OrbitControls&&THREE.RoomEnvironment);
+
+/* ================= tema și palete ================= */
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+try{const t=localStorage.getItem('lab-tema');if(t)root.dataset.theme=t}catch(e){}
+$('#themeBtn').onclick=()=>{root.dataset.theme=isDark()?'light':'dark';try{localStorage.setItem('lab-tema',root.dataset.theme)}catch(e){}dispatchEvent(new Event('lab-theme'))};
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>dispatchEvent(new Event('lab-theme')));
+const PALS={aurora:['#5eead4','#60a5fa','#34d399','#38bdf8','#a3e635'],solar:['#a3e635','#22d3ee','#34d399','#3b82f6','#86efac'],ocean:['#80ffc8','#69d7ff','#2dd4bf','#3b82f6','#72f9e9']};
+let palName='aurora';try{const p=localStorage.getItem('lab-pal');if(PALS[p])palName=p}catch(e){}
+const PAL=()=>PALS[palName];
+function setPal(n){palName=n;PAL().forEach((c,i)=>root.style.setProperty('--p'+i,c));$$('.sw').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===n)));try{localStorage.setItem('lab-pal',n)}catch(e){}dispatchEvent(new Event('lab-pal'))}
+$$('.sw').forEach(b=>b.onclick=()=>setPal(b.dataset.p));
+PAL().forEach((c,i)=>root.style.setProperty('--p'+i,c));$$('.sw').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===palName)));
+const palAt=t=>{const p=PAL(),x=(((t%1)+1)%1)*p.length,i=Math.floor(x);return new THREE.Color(p[i]).lerp(new THREE.Color(p[(i+1)%p.length]),x-i)};
+const pc=i=>new THREE.Color(PAL()[i]).getHex();
+/* ================= variante ================= */
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function hsh(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')}
+const G=9.81,LAB='VII4';
+function variant(v){const r=rng(7400+v*97);const lmm=300+Math.floor(r()*901),N=[10,15,20][Math.floor(r()*3)],th=6+Math.round(r()*6),m=[50,100,150,200][Math.floor(r()*4)];const l=lmm/1000,T=2*Math.PI*Math.sqrt(l/G)*(1+((th*Math.PI/180)**2)/16);return{v,lmm,l,N,th,m,T,nu:1/T,t:N*T,code:`${LAB}-${String(v).padStart(2,'0')}-${hsh(LAB+v)}`}}
+function parseVar(s){const m=/VII4-(\d{1,2})-([A-Z0-9]{3})/i.exec(s||'');if(!m)return null;const v=+m[1];return v>=1&&v<=50&&hsh(LAB+v)===m[2].toUpperCase()?v:null}
+
+/* ================= motor 3D comun ================= */
+const ease={outBack:k=>1+2.7*(k-1)**3+1.7*(k-1)**2,inOut:k=>k<.5?2*k*k:1-(-2*k+2)**2/2};
+let glowTex=null;
+function getGlow(){if(glowTex)return glowTex;const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);glowTex=new THREE.CanvasTexture(c);return glowTex}
+const GLOWS=[];
+function glow(color,size,op=1){const m=new THREE.SpriteMaterial({map:getGlow(),color,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:op});const s=new THREE.Sprite(m);s.scale.set(size,size,1);s.userData.op=op;GLOWS.push(s);return s}
+function label(text,color='#ffffff',h=0.07){const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.font='800 72px Sora, Manrope, sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor=color;x.shadowBlur=18;x.fillStyle=color;x.fillText(text,128,66);const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(h*2,h,1);return s}
+function bgTex(dark,kind){const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');let g=x.createLinearGradient(0,0,0,512);
+  if(dark){g.addColorStop(0,'#123247');g.addColorStop(.55,'#0d1f2e');g.addColorStop(1,'#07121a')}else{g.addColorStop(0,kind==='lab'?'#eef3ff':'#fdfcff');g.addColorStop(.6,'#e6e9ff');g.addColorStop(1,'#d4dafc')}
+  x.fillStyle=g;x.fillRect(0,0,512,512);
+  [[90,120,PAL()[0]],[430,90,PAL()[2]],[380,330,PAL()[1]],[120,380,PAL()[3]]].forEach(([px,py,col])=>{const r=x.createRadialGradient(px,py,0,px,py,230);r.addColorStop(0,col+(dark?'55':'4a'));r.addColorStop(1,col+'00');x.fillStyle=r;x.fillRect(0,0,512,512)});
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t}
+function mat(o){return new THREE.MeshStandardMaterial(o)}
+const METALS={aur:{color:0xffc94d,metalness:1,roughness:.18},cupru:{color:0xe0865a,metalness:1,roughness:.22},crom:{color:0xe8eef8,metalness:1,roughness:.06},neon:{color:0x062a2a,metalness:.3,roughness:.3,emissive:0x10b981,emissiveIntensity:1.6}};
+
+class Engine{
+  constructor(el,{pos,target,kind='hero',minD=1,maxD=7,alpha=false}){this.alpha=alpha;
+    this.el=el;this.kind=kind;
+    const r=this.r=new THREE.WebGLRenderer({antialias:true,alpha});r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.outputEncoding=THREE.sRGBEncoding;r.toneMapping=THREE.ACESFilmicToneMapping;r.toneMappingExposure=1.05;r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+    r.domElement.className='gl';el.prepend(r.domElement);
+    this.scene=new THREE.Scene();this.cam=new THREE.PerspectiveCamera(36,1,.01,60);this.cam.position.copy(pos);
+    const pm=new THREE.PMREMGenerator(r);this.scene.environment=pm.fromScene(new THREE.RoomEnvironment(),.04).texture;
+    const c=this.ctl=new THREE.OrbitControls(this.cam,r.domElement);c.enableDamping=true;c.dampingFactor=.08;c.target.copy(target);c.enablePan=false;c.minDistance=minD;c.maxDistance=maxD;c.maxPolarAngle=1.52;
+    this.frames=[];this.tw=null;this.vis=true;
+    new IntersectionObserver(e=>{this.vis=e[0].isIntersecting}).observe(el);
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(el);this.size();
+    this.theme();addEventListener('lab-theme',()=>this.theme());addEventListener('lab-pal',()=>{if(!this.alpha)this.scene.background=bgTex(isDark(),this.kind);(this.onPal||(()=>{}))()});
+    let last=performance.now();
+    const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!this.vis||!el.offsetParent)return;
+      if(this.tw){const k=Math.min(1,(now-this.tw.t0)/this.tw.dur),e=ease.inOut(k);this.cam.position.lerpVectors(this.tw.p0,this.tw.p1,e);c.target.lerpVectors(this.tw.q0,this.tw.q1,e);if(k>=1)this.tw=null}
+      this.frames.forEach(f=>f(dt,now/1000));c.update();r.render(this.scene,this.cam)};
+    requestAnimationFrame(loop);
+  }
+  size(){const w=this.el.clientWidth,h=this.el.clientHeight;if(!w||!h)return;this.r.setSize(w,h,false);this.cam.aspect=w/h;this.cam.updateProjectionMatrix()}
+  fly(pos,target,dur=1100){this.tw={t0:performance.now(),dur,p0:this.cam.position.clone(),p1:pos.clone(),q0:this.ctl.target.clone(),q1:target.clone()}}
+  theme(){const d=isDark();this.scene.background=this.alpha?null:bgTex(d,this.kind);this.scene.fog=this.alpha?new THREE.Fog(d?0x181a36:0xeceafb,7,16):new THREE.Fog(d?0x0b0f1e:0xe6e9ff,8,22);this.r.toneMappingExposure=d?1.0:1.12;this.scene.traverse(o=>{if(!o.material)return;(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>{if('envMapIntensity' in m)m.envMapIntensity=(m.userData.env??1)*(d?.4:1)})});GLOWS.forEach(s=>{s.material.opacity=s.userData.op*(d?1:.55)});(this.onTheme||(()=>{}))(d)}
+  ray(e,objs){const r=this.r.domElement.getBoundingClientRect(),v=new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);const rc=new THREE.Raycaster();rc.setFromCamera(v,this.cam);return{rc,hit:objs?rc.intersectObjects(objs,true):[]}}
+}
+function lights(scene,shadowSize=2.5){
+  scene.add(new THREE.HemisphereLight(0xdfe6ff,0x0c2a2a,.55));
+  const d=new THREE.DirectionalLight(0xffffff,1.5);d.position.set(2.5,5,3);d.castShadow=true;d.shadow.mapSize.set(2048,2048);d.shadow.bias=-.0004;const s=d.shadow.camera;s.left=s.bottom=-shadowSize;s.right=s.top=shadowSize;s.near=.5;s.far=14;scene.add(d);
+  const p1=new THREE.PointLight(PAL()[0],2.2,7),p2=new THREE.PointLight(PAL()[2],2.2,7);scene.add(p1,p2);addEventListener('lab-pal',()=>{p1.color.set(PAL()[0]);p2.color.set(PAL()[2])});return{d,p1,p2};
+}
+function cyl(r1,r2,h,m,seg=32){const g=new THREE.CylinderGeometry(r1,r2,h,seg);const o=new THREE.Mesh(g,m);o.castShadow=true;o.receiveShadow=true;return o}
+function rodBetween(a,b,r,m){const v=new THREE.Vector3().subVectors(b,a),o=cyl(r,r,v.length(),m,20);o.position.copy(a).addScaledVector(v,.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.clone().normalize());return o}
+
+/* ================= SCENA DE PE PAGINA DE TITLU ================= */
+const ICONS={pend:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 3h18M12 3l5 12"/><circle cx="17.5" cy="17" r="3" fill="#fff"/></svg>',
+ spr:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M5 2h14M12 2v2l-5 2 10 3-10 3 10 3-5 2v1"/><rect x="8" y="18" width="8" height="5" rx="1" fill="#fff"/></svg>',
+ lens:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2c3 6 3 14 0 20-3-6-3-14 0-20z"/><path d="M1 8h11l11 6M1 16h11"/></svg>',
+ atom:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="2" fill="#fff"/></svg>',
+ circ:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="8" r="5"/><path d="M10 13v3h4v-3M4 20h16M4 20V8M20 20V8"/></svg>'};
+
+function buildHero(){
+  const st=$('#stage');
+  const E=new Engine(st,{pos:new THREE.Vector3(2.1,1.7,4.6),target:new THREE.Vector3(0,1,0),kind:'hero',minD:1.2,maxD:8,alpha:true});
+  E.ctl.enableZoom=false;
+  const S=E.scene;const L=lights(S,3);
+  E.ctl.autoRotate=true;E.ctl.autoRotateSpeed=.5;E.ctl.addEventListener('start',()=>{E.ctl.autoRotate=false});
+  const floorM=mat({color:0x0b0d22,metalness:.5,roughness:.32});floorM.userData.env=.5;
+  const floor=new THREE.Mesh(new THREE.CircleGeometry(9,96),floorM);floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;S.add(floor);
+  let grid=null;const mkGrid=()=>{if(grid){S.remove(grid);grid.geometry.dispose()}grid=new THREE.PolarGridHelper(5,24,10,96,PAL()[1],PAL()[0]);grid.material.transparent=true;grid.material.opacity=isDark()?.22:.32;grid.position.y=.002;S.add(grid)};mkGrid();
+  const pedM=mat({color:0x12142c,metalness:.7,roughness:.25});const ped=cyl(1.25,1.35,.12,pedM,96);ped.position.y=.06;S.add(ped);
+  const ringM=new THREE.MeshBasicMaterial({color:PAL()[0]});const ring=new THREE.Mesh(new THREE.TorusGeometry(1.29,.012,12,160),ringM);ring.rotation.x=Math.PI/2;ring.position.y=.121;S.add(ring);
+  const ringG=new THREE.Mesh(new THREE.TorusGeometry(1.29,.05,12,160),new THREE.MeshBasicMaterial({color:PAL()[0],transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));ringG.rotation.x=Math.PI/2;ringG.position.y=.121;S.add(ringG);
+  const N=700,pg=new THREE.BufferGeometry(),pp=new Float32Array(N*3),pcl=new Float32Array(N*3);
+  for(let i=0;i<N;i++){const r=1.8+Math.random()*5,a=Math.random()*6.283,y=Math.random()*4.5;pp.set([Math.cos(a)*r,y,Math.sin(a)*r],i*3)}
+  const recolor=()=>{const c=new THREE.Color();for(let i=0;i<N;i++){c.set(PAL()[i%5]);pcl.set([c.r,c.g,c.b],i*3)}pg.attributes.color.needsUpdate=true};
+  pg.setAttribute('position',new THREE.BufferAttribute(pp,3));pg.setAttribute('color',new THREE.BufferAttribute(pcl,3));recolor();
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.04,vertexColors:true,transparent:true,opacity:.85,blending:THREE.AdditiveBlending,depthWrite:false,map:getGlow()}));S.add(pts);
+  const wave=new THREE.Mesh(new THREE.TorusGeometry(1,.02,8,120),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));wave.rotation.x=Math.PI/2;wave.position.y=.13;S.add(wave);let waveT=9;
+  E.onTheme=d=>{floorM.color.set(d?0x0b0d22:0xf3f1fc);floorM.metalness=d?.5:.12;floorM.roughness=d?.32:.55;pedM.color.set(d?0x12142c:0xffffff);pedM.metalness=d?.7:.25;if(grid)grid.material.opacity=d?.22:.32;pts.material.opacity=d?.85:.6;pts.material.blending=d?THREE.AdditiveBlending:THREE.NormalBlending;pts.material.needsUpdate=true};
+  const DEMOS=[demoPend(E),demoSpring(E),demoLens(E),demoAtom(E),demoCirc(E)];
+  DEMOS.forEach(d=>{d.g.visible=false;d.p0=JSON.parse(JSON.stringify(d.p));S.add(d.g)});
+  E.onPal=()=>{recolor();mkGrid();if(cur&&cur.onPal)cur.onPal()};
+  let cur=null,out=null,paused=false,ci=0;
+  $('#modes').innerHTML=DEMOS.map((d,i)=>`<button class="mode" data-i="${i}" aria-pressed="false">${d.name}</button>`).join('');
+  function panel(d){
+    $('#hParams').innerHTML=d.params.map(p=>p.opts?`<div><label class="clab" for="hp-${p.k}">${p.lab}</label><select id="hp-${p.k}" data-k="${p.k}">${p.opts.map(o=>`<option value="${o[0]}" ${o[0]===d.p[p.k]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`:
+      `<div><label class="clab" for="hp-${p.k}"><span>${p.lab}</span><output id="o-${p.k}"></output></label><input type="range" id="hp-${p.k}" data-k="${p.k}" min="${p.min}" max="${p.max}" step="${p.st}" value="${d.p[p.k]}"></div>`).join('');
+    const outs=()=>d.params.forEach(p=>{if(!p.opts)$('#o-'+p.k).textContent=p.f(d.p[p.k])});outs();
+    $$('#hParams [data-k]').forEach(el=>el.addEventListener('input',()=>{const k=el.dataset.k;d.p[k]=el.tagName==='SELECT'?el.value:+el.value;outs();d.set(k)}));
+  }
+  function show(i,force){
+    const d=DEMOS[i];if(d===cur&&!force)return;
+    if(cur&&cur!==d)out={d:cur,t0:performance.now()};
+    cur=d;ci=i;d.g.visible=true;d.g.scale.setScalar(.001);d.t0=performance.now();d.enter&&d.enter();
+    $$('#modes .mode').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+    $('#mTag').textContent=`0${i+1} / ${d.name.toUpperCase()}`;$('#mTitle').textContent=d.title;
+    panel(d);E.fly(d.cam[0],d.cam[1]);waveT=0;
+  }
+  $$('#modes .mode').forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  const zoom=f=>{const v=E.cam.position.clone().sub(E.ctl.target);E.cam.position.copy(E.ctl.target).add(v.setLength(Math.min(8,Math.max(1.2,v.length()*f))))};
+  $('#zIn').onclick=()=>zoom(.85);$('#zOut').onclick=()=>zoom(1.18);
+  E.r.domElement.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(e.deltaY>0?1.08:.93)},{passive:false});
+  $('#hPause').onclick=()=>{paused=!paused;$('#hPause').textContent=paused?'▶':'Ⅱ';$('#hPause').setAttribute('aria-label',paused?'Redare':'Pauză');if(paused)E.ctl.autoRotate=false};
+  $('#hReset').onclick=()=>{cur.p=JSON.parse(JSON.stringify(cur.p0));paused=false;$('#hPause').textContent='Ⅱ';show(ci,true)};
+  let roT=0;
+  E.frames.push((dt,t)=>{
+    L.p1.position.set(Math.cos(t*.5)*2.4,2.2,Math.sin(t*.5)*2.4);L.p2.position.set(Math.cos(t*.5+3.14)*2.4,1.4,Math.sin(t*.5+3.14)*2.4);
+    if(!paused)pts.rotation.y+=dt*.03;
+    const rc=palAt(t*.06);ringM.color.copy(rc);ringG.material.color.copy(rc);wave.material.color.copy(rc);
+    if(waveT<1.2){waveT+=dt;const k=waveT/1.2;wave.scale.setScalar(1+k*3.5);wave.material.opacity=(1-k)*.9}else wave.material.opacity=0;
+    if(out){const k=Math.min(1,(performance.now()-out.t0)/450);out.d.g.scale.setScalar(Math.max(.001,1-ease.inOut(k)));out.d.g.rotation.y=k*2.2;if(k>=1){out.d.g.visible=false;out.d.g.rotation.y=0;out=null}}
+    if(cur){const k=Math.min(1,(performance.now()-cur.t0)/800);cur.g.scale.setScalar(Math.max(.001,ease.outBack(k)));if(!paused)cur.tick(dt,t);
+      if((roT+=dt)>.15){roT=0;$('#hRead').innerHTML=cur.info().map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')}}
+  });
+  let dragD=null;
+  E.r.domElement.addEventListener('pointerdown',e=>{if(!cur||!cur.drag)return;const{rc,hit}=E.ray(e,cur.drag.objs());if(hit.length){dragD=cur;E.ctl.enabled=false;E.r.domElement.setPointerCapture(e.pointerId);cur.drag.start(rc)}});
+  E.r.domElement.addEventListener('pointermove',e=>{if(dragD){dragD.drag.move(E.ray(e).rc)}else if(cur&&cur.drag){E.r.domElement.style.cursor=E.ray(e,cur.drag.objs()).hit.length?'grab':''}});
+  const up=()=>{if(dragD){dragD.drag.end();dragD=null;E.ctl.enabled=true}};
+  E.r.domElement.addEventListener('pointerup',up);E.r.domElement.addEventListener('pointercancel',up);
+  show(0);E.theme();
+}
+
+/* ---- pendulul (titlu) ---- */
+function gantry(g,h,w){const m=mat({color:0xcfd6e6,metalness:1,roughness:.15});[-w/2,w/2].forEach(x=>{const p=cyl(.025,.03,h,m,24);p.position.set(x,.12+h/2,0);g.add(p);const f=cyl(.09,.11,.03,m,32);f.position.set(x,.135,0);g.add(f)});const bar=rodBetween(new THREE.Vector3(-w/2-.04,.12+h,0),new THREE.Vector3(w/2+.04,.12+h,0),.028,m);g.add(bar);return .12+h}
+function demoPend(E){
+  const g=new THREE.Group(),d={name:'Pendul',ic:'pend',k:'#f59e0b',g,title:'Pendulul gravitațional',desc:'Trageți bila în lateral și eliberați-o. Schimbați lungimea, masa și materialul.',
+    cam:[new THREE.Vector3(2.1,1.7,4.6),new THREE.Vector3(0,1.0,0)],p:{l:1.1,a:22,m:.3,mat:'aur'}};
+  const py=gantry(g,1.8,1.3)-.03;
+  const pv=new THREE.Group();pv.position.set(0,py,0);g.add(pv);
+  const thr=cyl(.0035,.0035,1,mat({color:0xf5f5ff,roughness:.6}),8);thr.geometry.translate(0,-.5,0);pv.add(thr);
+  const bobM=mat(METALS.aur),bob=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),bobM);bob.castShadow=true;pv.add(bob);
+  const bg=glow(0x10b981,.6,.9);pv.add(bg);
+  const TN=180,tg=new THREE.BufferGeometry(),tp=new Float32Array(TN*3),tc=new Float32Array(TN*3);tg.setAttribute('position',new THREE.BufferAttribute(tp,3));tg.setAttribute('color',new THREE.BufferAttribute(tc,3));
+  const trail=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}));g.add(trail);
+  let th=0,w=0,tt=0,lc=null,Tm=null,n=0;const col=new THREE.Color();
+  const geo=()=>{const R=.05+.07*Math.cbrt(d.p.m);thr.scale.y=d.p.l-R;bob.scale.setScalar(R);bob.position.y=-d.p.l;bg.position.y=-d.p.l;bg.scale.setScalar(R*9)};
+  const matSet=()=>{const M=METALS[d.p.mat];bobM.color.set(M.color);bobM.metalness=M.metalness;bobM.roughness=M.roughness;bobM.emissive.set(M.emissive||0);bobM.emissiveIntensity=M.emissiveIntensity||0;bg.visible=d.p.mat==='neon'};
+  const rel=a=>{th=a;w=0;lc=null;Tm=null;n=0;for(let i=0;i<TN;i++){tp[i*3+1]=-9}};
+  d.params=[{k:'l',lab:'Lungimea firului',min:.4,max:1.5,st:.01,f:v=>fmt(v)+' m'},{k:'a',lab:'Unghiul de lansare',min:5,max:60,st:1,f:v=>v+'°'},{k:'m',lab:'Masa bilei',min:.05,max:1,st:.05,f:v=>fmt(v*1000,0)+' g'},{k:'mat',lab:'Materialul bilei',opts:[['aur','Alamă aurie'],['cupru','Cupru'],['crom','Oțel cromat'],['neon','Sticlă neon']]}];
+  d.act=[['Lansează',()=>rel(d.p.a*Math.PI/180)],['Oprește',()=>rel(0)]];
+  d.set=k=>{geo();if(k==='mat')matSet();if(k==='l'||k==='a')rel(d.p.a*Math.PI/180)};
+  d.enter=()=>{geo();matSet();rel(d.p.a*Math.PI/180)};
+  let drag=false;const plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hp=new THREE.Vector3();
+  d.drag={objs:()=>[bob],start:()=>{drag=true},move:rc=>{if(rc.ray.intersectPlane(plane,hp)){const a=Math.atan2(hp.x,py-hp.y);th=Math.max(-1.2,Math.min(1.2,a));w=0}},end:()=>{drag=false;rel(th)}};
+  d.tick=dt=>{
+    if(!drag){const st=Math.ceil(dt/.004),h=dt/st,L=d.p.l,f=(a,b)=>-(G/L)*Math.sin(a)-.03*b;
+      for(let i=0;i<st;i++){const a=th,b=w,k1a=b,k1b=f(a,b),k2a=b+h/2*k1b,k2b=f(a+h/2*k1a,b+h/2*k1b),k3a=b+h/2*k2b,k3b=f(a+h/2*k2a,b+h/2*k2b),k4a=b+h*k3b,k4b=f(a+h*k3a,b+h*k3b);th=a+h/6*(k1a+2*k2a+2*k3a+k4a);w=b+h/6*(k1b+2*k2b+2*k3b+k4b);tt+=h;if(a<0&&th>=0&&w>0){if(lc!==null){n++;Tm=tt-lc}lc=tt}}}
+    pv.rotation.z=th;
+    tp.copyWithin(3,0,(TN-1)*3);tc.copyWithin(3,0,(TN-1)*3);tp[0]=Math.sin(th)*d.p.l;tp[1]=py-Math.cos(th)*d.p.l;tp[2]=0;col.copy(palAt(performance.now()/4000));tc[0]=col.r;tc[1]=col.g;tc[2]=col.b;
+    for(let i=TN-1;i>0;i--){const k=1-i/TN;tc[i*3]*=.985+.0*k;tc[i*3+1]*=.985;tc[i*3+2]*=.985}
+    tg.attributes.position.needsUpdate=true;tg.attributes.color.needsUpdate=true;tg.setDrawRange(0,TN);
+  };
+  d.info=()=>[['Perioada măsurată',Tm?fmt(Tm)+' s':'…'],['Frecvența',Tm?fmt(1/Tm)+' Hz':'…'],['Oscilații',n],['Unghi acum',fmt(Math.abs(th)*180/Math.PI,0)+'°']];
+  return d;
+}
+/* ---- resortul ---- */
+class Helix extends THREE.Curve{constructor(n,R){super();this.n=n;this.R=R}getPoint(t,o=new THREE.Vector3()){const a=6.2832*this.n*t;return o.set(this.R*Math.cos(a),-t,this.R*Math.sin(a))}}
+function demoSpring(E){
+  const g=new THREE.Group(),d={name:'Resort',ic:'spr',k:'#22d3ee',g,title:'Pendulul elastic',desc:'Corpul oscilează pe resort. Schimbați rigiditatea și masa și urmăriți perioada.',
+    cam:[new THREE.Vector3(1.7,1.6,3.9),new THREE.Vector3(0,1.05,0)],p:{k:40,m:.4,A:.1}};
+  const top=gantry(g,1.8,.9)-.03;
+  const sM=mat({color:0x9be9ff,metalness:.9,roughness:.2,emissive:0x0891b2,emissiveIntensity:.5});
+  const spring=new THREE.Mesh(new THREE.TubeGeometry(new Helix(14,.075),700,.009,10),sM);spring.castShadow=true;spring.position.y=top;g.add(spring);
+  const wM=mat({color:0xff8a5b,metalness:1,roughness:.2}),wt=cyl(.1,.1,1,wM,48);g.add(wt);
+  const hook=new THREE.Mesh(new THREE.TorusGeometry(.025,.006,8,24),sM);g.add(hook);
+  const sg=glow(0x22d3ee,.9,.6);g.add(sg);
+  // riglă verticală de fundal
+  const rul=new THREE.Mesh(new THREE.BoxGeometry(.05,1.4,.01),mat({color:0xffd34d,metalness:.2,roughness:.5}));rul.position.set(.35,top-.72,-.05);rul.castShadow=true;g.add(rul);
+  let t=0,ph=0,x=0;
+  const e=()=>d.p.m*G/d.p.k;
+  d.params=[{k:'k',lab:'Constanta elastică k',min:15,max:150,st:1,f:v=>v+' N/m'},{k:'m',lab:'Masa corpului',min:.1,max:1,st:.05,f:v=>fmt(v*1000,0)+' g'},{k:'A',lab:'Amplitudinea',min:.02,max:.16,st:.01,f:v=>fmt(v*100,0)+' cm'}];
+  d.act=[['Lansează',()=>{t=0}],['Oprește',()=>{t=1e6}]];
+  d.set=()=>{t=0};d.enter=()=>{t=0};
+  d.tick=dt=>{t+=dt;const om=Math.sqrt(d.p.k/d.p.m);x=t>9e5?0:d.p.A*Math.cos(om*t)*Math.exp(-.08*t);const L=.32+e()+x,h=.05+.1*Math.cbrt(d.p.m);
+    spring.scale.y=L;hook.position.set(0,top-L-.02,0);wt.scale.set(1,h,1);wt.position.y=top-L-.04-h/2;sg.position.y=top-L/2;sg.scale.setScalar(.6+Math.abs(x)*4);sM.emissiveIntensity=.35+Math.abs(x)*5};
+  d.info=()=>{const T=2*Math.PI*Math.sqrt(d.p.m/d.p.k);return[['Perioada',fmt(T)+' s'],['Frecvența',fmt(1/T)+' Hz'],['Alungirea statică',fmt(e()*100,1)+' cm'],['Deplasarea',fmt(x*100,1)+' cm']]};
+  return d;
+}
+/* ---- lentila ---- */
+function demoLens(E){
+  const g=new THREE.Group(),d={name:'Lentilă',ic:'lens',k:'#0ea5e9',g,title:'Lentila convergentă',desc:'Mutați obiectul și schimbați distanța focală: razele construiesc imaginea în timp real.',
+    cam:[new THREE.Vector3(-.1,1.5,4.3),new THREE.Vector3(-.35,.92,0)],p:{f:.3,d:.75,h:.18}};
+  const Y=1.0,XE=1.55,cm=mat({color:0xcfd6e6,metalness:1,roughness:.15});
+  const rail=new THREE.Mesh(new THREE.BoxGeometry(3.3,.04,.12),cm);rail.position.set(0,.42,0);rail.castShadow=rail.receiveShadow=true;g.add(rail);
+  [-1.05,1.05].forEach(x=>{const s=cyl(.03,.04,.3,cm);s.position.set(x,.27,0);g.add(s)});
+  const pts=[];const R=.24,T=.07;for(let i=0;i<=24;i++){const r=R*i/24;pts.push(new THREE.Vector2(Math.max(.0001,r),T/2*(1-(r/R)**2)+.004))}for(let i=24;i>=0;i--){const r=R*i/24;pts.push(new THREE.Vector2(Math.max(.0001,r),-(T/2*(1-(r/R)**2)+.004)))}
+  const lens=new THREE.Mesh(new THREE.LatheGeometry(pts,96),new THREE.MeshPhysicalMaterial({color:0xcdeeff,metalness:0,roughness:.04,transmission:.92,transparent:true,clearcoat:1}));lens.rotation.z=-Math.PI/2;lens.position.y=Y;g.add(lens);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R+.005,.008,10,96),cm);rim.rotation.y=Math.PI/2;rim.position.y=Y;g.add(rim);
+  const lp=cyl(.012,.012,Y-R-.44,cm);lp.position.set(0,.44+(Y-R-.44)/2,0);g.add(lp);
+  const ax=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-1.6,Y,0),new THREE.Vector3(1.6,Y,0)]),new THREE.LineDashedMaterial({color:0x7dd3fc,dashSize:.04,gapSize:.03,transparent:true,opacity:.7}));ax.computeLineDistances();g.add(ax);
+  function arrow(color){const a=new THREE.Group(),m=new THREE.MeshStandardMaterial({color,emissive:color,emissiveIntensity:1.3,roughness:.3});const s=cyl(.009,.009,1,m,12);s.geometry.translate(0,.5,0);const c=new THREE.Mesh(new THREE.ConeGeometry(.028,.06,20),m);a.add(s,c);a.userData={s,c};return a}
+  const setA=(a,h)=>{const H=Math.abs(h);a.userData.s.scale.y=Math.max(.001,H-.06);a.userData.c.position.y=H-.03;a.scale.y=h<0?-1:1};
+  const obj=arrow(0xf97316),img=arrow(0x06b6d4);g.add(obj,img);
+  const op=cyl(.01,.01,1,cm);g.add(op);
+  const scrB=new THREE.Mesh(new THREE.BoxGeometry(.02,.7,.5),new THREE.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.14,roughness:.2}));g.add(scrB);
+  const marks=new THREE.Group();g.add(marks);
+  const rays=new THREE.Group();g.add(rays);let photons=[];
+  function tube(points,color,dashed){const grp=new THREE.Group();if(dashed){const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineDashedMaterial({color,dashSize:.03,gapSize:.025,transparent:true,opacity:.9}));l.computeLineDistances();grp.add(l);return grp}
+    for(let i=0;i<points.length-1;i++){const a=points[i],b=points[i+1];grp.add(rodBetween(a,b,.0045,new THREE.MeshBasicMaterial({color})));const gl=rodBetween(a,b,.016,new THREE.MeshBasicMaterial({color,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));gl.castShadow=false;grp.add(gl)}
+    grp.traverse(o=>{o.castShadow=false});return grp}
+  const clipY=(x0,y0,x1,y1)=>{const lim=.62;if(Math.abs(y1)<=lim)return[x1,y1];const s=(y1-y0)/(x1-x0);const yt=Math.sign(y1)*lim;return[x0+(yt-y0)/s,yt]};
+  let info={};
+  function rebuild(){
+    rays.children.slice().forEach(c=>{rays.remove(c);c.traverse(o=>{o.geometry&&o.geometry.dispose()})});marks.clear();photons.forEach(p=>g.remove(p.s));photons=[];
+    const {f,d:dd,h}=d.p;
+    obj.position.set(-dd,Y,0);setA(obj,h);op.position.set(-dd,.44+(Y-.44)/2,0);op.scale.y=Y-.44;
+    [[f,"F'"],[-f,'F'],[2*f,"2F'"],[-2*f,'2F']].forEach(([x,t],i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(i<2?.016:.011,16,12),new THREE.MeshBasicMaterial({color:i<2?0xfacc15:0x94a3b8}));s.position.set(x,Y,0);marks.add(s);if(i<2){const gg=glow(0xfacc15,.14,.9);gg.position.copy(s.position);marks.add(gg)}const lb=label(t,i<2?'#facc15':'#cbd5e1',.06);lb.position.set(x,Y-.07,0);marks.add(lb)});
+    const V=(x,y)=>new THREE.Vector3(x,Y+y,0);
+    const inf=Math.abs(dd-f)<.01;const dp=inf?Infinity:dd*f/(dd-f),hp=inf?0:-h*dp/dd;info={dp,hp};
+    const paths=[];
+    { const e=clipY(0,h,XE,h+(-h/f)*XE);paths.push({p:[V(-dd,h),V(0,h),V(e[0],e[1])],c:pc(0),s:-h/f,y0:h}) }
+    { const s=-h/dd,e=clipY(0,0,XE,s*XE);paths.push({p:[V(-dd,h),V(0,0),V(e[0],e[1])],c:pc(2),s,y0:0}) }
+    { const yL=-h*f/(dd-f);if(Math.abs(yL)<R*1.15){paths.push({p:[V(-dd,h),V(0,yL),V(XE,yL)],c:pc(4),s:0,y0:yL})} }
+    paths.forEach(P=>{rays.add(tube(P.p,P.c));const s=glow(P.c,.12,1);g.add(s);photons.push({s,p:P.p,u:Math.random()})});
+    if(!inf&&dp<0&&dp>-1.6){paths.forEach(P=>rays.add(tube([V(0,P.y0),V(dp,hp)],P.c,true)))}
+    const real=!inf&&dp>0&&dp<XE&&Math.abs(hp)<.62,virt=!inf&&dp<0&&dp>-1.6&&Math.abs(hp)<.62;
+    img.visible=real||virt;if(img.visible){img.position.set(dp,Y,0);setA(img,hp);img.children.forEach(c=>{c.material.transparent=true;c.material.opacity=virt?.45:1})}
+    scrB.visible=real;scrB.position.set(dp,Y,0);
+  }
+  d.params=[{k:'d',lab:'Distanța obiect–lentilă d',min:.12,max:1.3,st:.01,f:v=>fmt(v*100,0)+' cm'},{k:'f',lab:'Distanța focală F',min:.15,max:.45,st:.01,f:v=>fmt(v*100,0)+' cm'},{k:'h',lab:'Înălțimea obiectului',min:.08,max:.26,st:.01,f:v=>fmt(v*100,0)+' cm'}];
+  d.set=rebuild;d.enter=rebuild;d.onPal=rebuild;
+  const dragP=new THREE.Plane(new THREE.Vector3(0,0,1),0),hv=new THREE.Vector3();
+  d.drag={objs:()=>[obj],start:()=>{},move:rc=>{if(rc.ray.intersectPlane(dragP,hv)){d.p.d=Math.max(.12,Math.min(1.3,-hv.x));const el=$('#hParams [data-k="d"]');if(el){el.value=d.p.d;el.dispatchEvent(new Event('input'))}}},end:()=>{}};
+  d.tick=dt=>{photons.forEach(P=>{P.u=(P.u+dt*.45)%1;const segs=P.p.length-1,x=P.u*segs,i=Math.min(segs-1,Math.floor(x));P.s.position.lerpVectors(P.p[i],P.p[i+1],x-i)})};
+  d.info=()=>{const{dp,hp}=info,dd=d.p.d;if(!Number.isFinite(dp))return[['Imaginea','la infinit'],['Obiectul','în focar'],['d',fmt(dd*100,0)+' cm'],['F',fmt(d.p.f*100,0)+' cm']];
+    const G2=Math.abs(hp/d.p.h);return[["Distanța imaginii",fmt(Math.abs(dp)*100,0)+' cm'],['Mărirea',fmt(G2,2)+'×'],['Imaginea',dp>0?'reală':'virtuală'],['Aspect',(dp>0?'răsturnată':'dreaptă')+', '+(G2>1.02?'mărită':G2<.98?'micșorată':'egală')]]};
+  return d;
+}
+/* ---- atomul (liceu) ---- */
+function demoAtom(E){
+  const g=new THREE.Group(),d={name:'Atom',ic:'atom',k:'#10b981',g,title:'Modelul planetar al atomului',desc:'Pentru liceu. Alegeți elementul: nucleul și electronii se construiesc din nou.',
+    cam:[new THREE.Vector3(.4,1.5,3.4),new THREE.Vector3(0,1.0,0)],p:{Z:6,v:1}};
+  const NAMES=[['H','Hidrogen'],['He','Heliu'],['Li','Litiu'],['Be','Beriliu'],['B','Bor'],['C','Carbon'],['N','Azot'],['O','Oxigen'],['F','Fluor'],['Ne','Neon']],NEU=[0,2,4,5,6,6,7,8,10,10];
+  const core=new THREE.Group();core.position.y=1.05;g.add(core);let els=[];
+  const pM=mat({color:0xff3d6e,metalness:.3,roughness:.25,emissive:0xff1f5a,emissiveIntensity:.6}),nM=mat({color:0x7dd3fc,metalness:.6,roughness:.25});
+  const eM=new THREE.MeshBasicMaterial({color:0x67e8f9});
+  function rebuild(){core.clear();eM.color.set(PAL()[0]);els=[];const Z=d.p.Z,A=Z+NEU[Z-1],R=.045*Math.cbrt(A);
+    const ord=Array.from({length:A},(_,i)=>i).sort(()=>Math.random()-.5);
+    for(let i=0;i<A;i++){const y=1-2*(i+.5)/A,r=Math.sqrt(1-y*y),a=i*2.39996;const s=new THREE.Mesh(new THREE.SphereGeometry(.045,24,16),ord[i]<Z?pM:nM);s.position.set(Math.cos(a)*r*R,y*R,Math.sin(a)*r*R);s.castShadow=true;core.add(s)}
+    core.add(glow(0xff3d6e,.55,.8));
+    const r0=rng(Z*31);
+    for(let i=0;i<Z;i++){const sh=i<2?0:1,rad=sh?.78:.45,pl=new THREE.Group();pl.rotation.set(r0()*Math.PI,r0()*Math.PI,0);core.add(pl);
+      const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,.0035,6,128),new THREE.MeshBasicMaterial({color:sh?pc(2):pc(1),transparent:true,opacity:.55}));pl.add(ring);
+      const e=new THREE.Mesh(new THREE.SphereGeometry(.028,16,12),eM);const eg=glow(pc(0),.22,1);e.add(eg);pl.add(e);els.push({e,rad,ph:r0()*6.28,sp:sh?1.4:2.2})}}
+  d.params=[{k:'Z',lab:'Numărul de electroni Z',min:1,max:10,st:1,f:v=>`${v} · ${NAMES[v-1][1]}`},{k:'v',lab:'Viteza animației',min:.2,max:3,st:.1,f:v=>fmt(v,1)+'×'}];
+  d.set=k=>{if(k==='Z')rebuild()};d.enter=rebuild;d.onPal=rebuild;
+  d.tick=(dt,t)=>{els.forEach(o=>{o.ph+=dt*o.sp*d.p.v;o.e.position.set(Math.cos(o.ph)*o.rad,Math.sin(o.ph)*o.rad,0)});core.rotation.y+=dt*.15*d.p.v};
+  d.info=()=>{const Z=d.p.Z;return[['Elementul',NAMES[Z-1][0]+' · '+NAMES[Z-1][1]],['Nucleoni A',Z+NEU[Z-1]],['Straturi',Z<=2?String(Z):'2, '+(Z-2)],['Protoni / neutroni',Z+' / '+NEU[Z-1]]]};
+  return d;
+}
+/* ---- circuitul ---- */
+function demoCirc(E){
+  const g=new THREE.Group(),d={name:'Circuit',ic:'circ',k:'#84cc16',g,title:'Circuitul electric simplu',desc:'Schimbați tensiunea sursei și rezistența reostatului: becul și curentul de electroni reacționează.',
+    cam:[new THREE.Vector3(.3,2.1,2.7),new THREE.Vector3(0,.25,0)],p:{U:6,R:8}};
+  const board=new THREE.Mesh(new THREE.BoxGeometry(2,.04,1.3),mat({color:0x021816,metalness:.2,roughness:.85}));board.position.y=.14;board.receiveShadow=true;g.add(board);
+  const pts=[],W=.72,H=.42,rr=.1;const corner=(cx,cz,a0)=>{for(let i=0;i<=8;i++){const a=a0+i/8*Math.PI/2;pts.push(new THREE.Vector3(cx+Math.cos(a)*rr,.2,cz+Math.sin(a)*rr))}};
+  corner(W-rr,H-rr,0);corner(-W+rr,H-rr,Math.PI/2);corner(-W+rr,-H+rr,Math.PI);corner(W-rr,-H+rr,Math.PI*1.5);
+  const path=new THREE.CatmullRomCurve3(pts,true,'catmullrom',.1);
+  const wire=new THREE.Mesh(new THREE.TubeGeometry(path,300,.014,10,true),mat({color:0xe0865a,metalness:1,roughness:.25}));wire.castShadow=true;g.add(wire);
+  const bat=new THREE.Group();const b1=cyl(.075,.075,.34,mat({color:0x1f2937,metalness:.4,roughness:.35}),40),b2=cyl(.077,.077,.09,mat({color:0xf97316,metalness:.5,roughness:.3}),40),b3=cyl(.03,.03,.03,mat({color:0xd1d5db,metalness:1,roughness:.2}));b2.position.y=.12;b3.position.y=.185;bat.add(b1,b2,b3);bat.rotation.x=Math.PI/2;bat.position.set(-W,.27,0);g.add(bat);
+  const pl=label('+','#f97316',.08);pl.position.set(-W,.45,.2);g.add(pl);
+  const res=new THREE.Group();const r1=cyl(.045,.045,.26,mat({color:0xe8d8b0,roughness:.6}),32);res.add(r1);[[-.07,0xb45309],[-.03,0x111111],[.01,0xdc2626],[.08,0xfacc15]].forEach(([y,c])=>{const b=cyl(.047,.047,.02,mat({color:c,roughness:.5}));b.position.y=y;res.add(b)});res.rotation.z=Math.PI/2;res.position.set(0,.2,-H);g.add(res);
+  const sock=cyl(.06,.07,.1,mat({color:0x9ca3af,metalness:1,roughness:.25}));sock.position.set(W,.27,0);g.add(sock);
+  const bulb=new THREE.Mesh(new THREE.SphereGeometry(.15,48,32),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.9,transparent:true,clearcoat:1}));bulb.position.set(W,.46,0);g.add(bulb);
+  const filM=new THREE.MeshStandardMaterial({color:0xffe9a8,emissive:0xffb020,emissiveIntensity:2});const fil=new THREE.Mesh(new THREE.TorusGeometry(.035,.005,8,40),filM);fil.position.copy(bulb.position);g.add(fil);
+  const bl=new THREE.PointLight(0xffc04d,2,3);bl.position.copy(bulb.position);g.add(bl);const bg=glow(0xffc04d,1,1);bg.position.copy(bulb.position);g.add(bg);
+  const eG=new THREE.SphereGeometry(.013,10,8),eM=new THREE.MeshBasicMaterial({color:0x7dd3fc}),es=[];for(let i=0;i<46;i++){const m=new THREE.Mesh(eG,eM);m.userData.u=i/46;g.add(m);es.push(m)}
+  const RB=12;let I=0,P=0;
+  d.params=[{k:'U',lab:'Tensiunea sursei U',min:1.5,max:12,st:.5,f:v=>fmt(v,1)+' V'},{k:'R',lab:'Rezistența reostatului',min:0,max:40,st:1,f:v=>v+' Ω'}];
+  d.set=()=>{};d.enter=()=>{};
+  d.tick=dt=>{I=d.p.U/(d.p.R+RB);P=I*I*RB;const b=Math.min(1.6,P/3);filM.emissiveIntensity=.2+b*3;bl.intensity=b*3.2;bg.scale.setScalar(.2+b*1.3);bg.material.opacity=Math.min(1,b)*(isDark()?1:.6);
+    es.forEach(m=>{m.userData.u=(m.userData.u-dt*I*.35+1)%1;m.position.copy(path.getPointAt(m.userData.u));m.position.y+=.0})};
+  d.info=()=>[['Intensitatea I',fmt(I,2)+' A'],['Puterea becului',fmt(P,2)+' W'],['Tensiunea pe bec',fmt(I*RB,1)+' V'],['Rezistența becului',RB+' Ω']];
+  return d;
+}
+
+/* ================= STANDUL 3D AL LUCRĂRII ================= */
+function woodTex(){const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#8a5a36');g.addColorStop(1,'#6e4428');x.fillStyle=g;x.fillRect(0,0,1024,512);const r=rng(5);for(let i=0;i<160;i++){x.strokeStyle=`rgba(${40+r()*40},${20+r()*20},10,${.08+r()*.18})`;x.lineWidth=1+r()*3;x.beginPath();const y=r()*512;x.moveTo(0,y);for(let k=0;k<=1024;k+=64)x.lineTo(k,y+Math.sin(k/120+i)*6+r()*4);x.stroke()}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t}
+function rulerTex(mm){const H=4096,c=document.createElement('canvas');c.width=160;c.height=H;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,160,0);g.addColorStop(0,'#ffe37a');g.addColorStop(1,'#ffcc33');x.fillStyle=g;x.fillRect(0,0,160,H);x.fillStyle='#2a1d00';x.strokeStyle='#2a1d00';const k=H/mm;
+  for(let i=0;i<=mm;i++){const y=i*k,len=i%10===0?70:i%5===0?46:26;x.lineWidth=i%10===0?2.4:1.4;x.beginPath();x.moveTo(0,y);x.lineTo(len,y);x.stroke();if(i%10===0&&i>0){x.font=`${i%100===0?'800 30px':'700 22px'} Manrope, Arial`;x.fillText(i/10,80,y+9)}}
+  const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t}
+class PendLab{
+  constructor(el,o){
+    this.o=o;this.l=o.l;this.g=G;this.th=0;this.w=0;this.gam=.012;this.speed=1;this.t=0;this.n=0;this.lc=null;this.Tm=null;this.drag=false;this.hist=[];
+    const py=this.py=o.pivotY;
+    const tgt=new THREE.Vector3(0,py*.55,0),dist=(py+.3)/2/Math.tan(18*Math.PI/180)*.95;
+    this.home=[new THREE.Vector3(.0,py*.6,dist),tgt];
+    const E=this.E=new Engine(el,{pos:new THREE.Vector3(dist*.45,py*.75,dist*.9),target:tgt,kind:'lab',minD:.12,maxD:dist*1.6});
+    E.ctl.minAzimuthAngle=-1.1;E.ctl.maxAzimuthAngle=1.1;E.ctl.maxPolarAngle=1.55;E.fly(this.home[0],this.home[1],1600);
+    const S=E.scene;const L=lights(S,py+.5);L.d.position.set(1.5,py+2.5,2.5);L.p1.position.set(-1,py,1.2);L.p2.position.set(1.2,py*.5,1);L.p1.intensity=L.p2.intensity=1.2;
+    const wood=woodTex();wood.repeat.set(2,1);
+    const table=new THREE.Mesh(new THREE.BoxGeometry(2.6,.06,1.3),mat({map:wood,roughness:.55,metalness:.05}));table.position.y=-.03;table.receiveShadow=true;S.add(table);
+    const wallM=new THREE.MeshLambertMaterial({color:0x0a0d2a});const wall=new THREE.Mesh(new THREE.PlaneGeometry(10,7),wallM);wall.position.set(0,2.5,-.8);wall.receiveShadow=true;S.add(wall);
+    const tiles=new THREE.GridHelper(8,32,0x14b8a6,0x3b82f6);tiles.rotation.x=Math.PI/2;tiles.position.set(0,2.5,-.79);tiles.material.transparent=true;tiles.material.opacity=.15;S.add(tiles);this.tiles=tiles;
+    const neon=new THREE.Mesh(new THREE.BoxGeometry(2.4,.012,.012),new THREE.MeshBasicMaterial({color:pc(2)}));neon.position.set(0,py+.45,-.78);S.add(neon);const ng=glow(pc(2),1,.6);ng.scale.set(3,.4,1);ng.position.copy(neon.position);S.add(ng);
+    const dk=mat({color:0x2d3355,metalness:.85,roughness:.3}),ch=mat({color:0xdfe5ef,metalness:1,roughness:.12});
+    const base=new THREE.Mesh(new THREE.BoxGeometry(.38,.035,.26),dk);base.position.set(-.3,.018,0);base.castShadow=base.receiveShadow=true;S.add(base);
+    const rod=cyl(.011,.011,py+.12,ch,24);rod.position.set(-.3,(py+.12)/2,0);S.add(rod);
+    const boss=new THREE.Mesh(new THREE.BoxGeometry(.05,.05,.05),dk);boss.position.set(-.3,py,0);boss.castShadow=true;S.add(boss);
+    S.add(rodBetween(new THREE.Vector3(-.3,py,0),new THREE.Vector3(.02,py,0),.0075,ch));
+    const clamp=new THREE.Mesh(new THREE.BoxGeometry(.03,.025,.025),dk);clamp.position.set(0,py,0);S.add(clamp);
+    // rigla
+    const rl=o.lmax+.1,rmm=Math.round(rl*1000);const rul=new THREE.Mesh(new THREE.BoxGeometry(.034,rl,.004),[mat({color:0xffd34d,roughness:.5}),mat({color:0xffd34d,roughness:.5}),mat({color:0xffd34d,roughness:.5}),mat({color:0xffd34d,roughness:.5}),mat({map:rulerTex(rmm),roughness:.45}),mat({color:0xffd34d})]);
+    rul.position.set(.045,py-rl/2,.012);rul.castShadow=true;S.add(rul);
+    // pendul
+    const pv=this.pv=new THREE.Group();pv.position.set(0,py,0);S.add(pv);
+    const thr=this.thr=cyl(.0011,.0011,1,mat({color:0x111111,roughness:.8}),6);thr.geometry.translate(0,-.5,0);pv.add(thr);
+    this.bobR=o.bobR||.0125;
+    const bob=this.bob=new THREE.Mesh(new THREE.SphereGeometry(1,48,32),mat({color:0xffc94d,metalness:1,roughness:.2}));bob.castShadow=true;pv.add(bob);
+    const hit=this.hit=new THREE.Mesh(new THREE.SphereGeometry(.07,12,8),new THREE.MeshBasicMaterial({visible:false}));pv.add(hit);
+    if(o.trace){const TN=200;this.TN=TN;const tg=new THREE.BufferGeometry();this.tp=new Float32Array(TN*3);this.tc=new Float32Array(TN*3);tg.setAttribute('position',new THREE.BufferAttribute(this.tp,3));tg.setAttribute('color',new THREE.BufferAttribute(this.tc,3));this.tg=tg;this.trail=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));S.add(this.trail);this.bg=glow(0x10b981,.15,.8);pv.add(this.bg)}
+    if(!o.trace){const sg=glow(0xffc94d,.07,.55);this.sg=sg;pv.add(sg)}
+    this.geo();
+    E.onTheme=d=>{wallM.color.set(d?0x0a0d2a:0xe9ecfb);tiles.material.opacity=d?.15:.25};E.theme();
+    const plane=new THREE.Plane(new THREE.Vector3(0,0,1),0),hp=new THREE.Vector3(),cv=E.r.domElement;
+    cv.addEventListener('pointerdown',e=>{if(E.ray(e,[hit,bob]).hit.length){this.drag=true;E.ctl.enabled=false;cv.setPointerCapture(e.pointerId);this.w=0}});
+    cv.addEventListener('pointermove',e=>{if(this.drag){if(E.ray(e).rc.ray.intersectPlane(plane,hp)){const lim=(o.maxA||25)*Math.PI/180;this.th=Math.max(-lim,Math.min(lim,Math.atan2(hp.x,py-hp.y)))}}else cv.style.cursor=E.ray(e,[hit,bob]).hit.length?'grab':''});
+    const up=()=>{if(this.drag){this.drag=false;E.ctl.enabled=true;this.release(this.th)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    this.ang=label('',  '#ffffff',.05);this.ang.visible=false;S.add(this.ang);
+    E.frames.push(dt=>{if(!this.drag)this.step(dt*this.speed);pv.rotation.z=this.th;
+      if(this.drag){const d=Math.abs(this.th*180/Math.PI);this.setAng(`${d.toFixed(0)}°`,d>15);this.ang.visible=true;this.ang.position.set(Math.sin(this.th)*this.l*.5+.08,py-this.l*.45,.05)}else this.ang.visible=false;
+      if(this.trail){const tp=this.tp,tc=this.tc,TN=this.TN;tp.copyWithin(3,0,(TN-1)*3);tc.copyWithin(3,0,(TN-1)*3);tp[0]=Math.sin(this.th)*this.l;tp[1]=py-Math.cos(this.th)*this.l;tp[2]=.001;const c=palAt(performance.now()/5000);const on=o.trace();tc[0]=on?c.r:0;tc[1]=on?c.g:0;tc[2]=on?c.b:0;for(let i=1;i<TN;i++){tc[i*3]*=.985;tc[i*3+1]*=.985;tc[i*3+2]*=.985}this.tg.attributes.position.needsUpdate=true;this.tg.attributes.color.needsUpdate=true;this.bg.visible=on}
+      o.onFrame&&o.onFrame()});
+  }
+  setAng(t,warn){if(this._at===t+warn)return;this._at=t+warn;const c=document.createElement('canvas');c.width=256;c.height=128;const x=c.getContext('2d');x.font='800 60px Sora, Manrope, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=warn?'#fb7185':'#ffffff';x.shadowColor=warn?'#fb7185':'#22d3ee';x.shadowBlur=16;x.fillText(t,128,64);this.ang.material.map&&this.ang.material.map.dispose();this.ang.material.map=new THREE.CanvasTexture(c);this.ang.material.needsUpdate=true}
+  geo(){const R=this.bobR;this.thr.scale.y=this.l-R;this.bob.position.y=-this.l;this.bob.scale.setScalar(R);this.hit.position.y=-this.l;if(this.bg){this.bg.position.y=-this.l;this.bg.scale.setScalar(R*14)}if(this.sg)this.sg.position.y=-this.l}
+  setL(l){this.l=l;this.geo();this.stop()}
+  acc(a,b){return-(this.g/this.l)*Math.sin(a)-this.gam*b}
+  step(dt){if(dt<=0)return;const n=Math.ceil(dt/.004),h=dt/n;for(let i=0;i<n;i++){const a=this.th,b=this.w,k1a=b,k1b=this.acc(a,b),k2a=b+h/2*k1b,k2b=this.acc(a+h/2*k1a,b+h/2*k1b),k3a=b+h/2*k2b,k3b=this.acc(a+h/2*k2a,b+h/2*k2b),k4a=b+h*k3b,k4b=this.acc(a+h*k3a,b+h*k3b);
+    this.th=a+h/6*(k1a+2*k2a+2*k3a+k4a);this.w=b+h/6*(k1b+2*k2b+2*k3b+k4b);this.t+=h;
+    if(a<0&&this.th>=0&&this.w>0&&Math.abs(this.w)>1e-3){const tc=this.t-h*this.th/(this.th-a);if(this.lc!==null){this.n++;this.Tm=tc-this.lc}this.lc=tc}}
+    if(this.o.graph){this.hist.push([this.t,this.th]);while(this.hist.length&&this.t-this.hist[0][0]>8)this.hist.shift()}}
+  rest(){return!this.drag&&Math.abs(this.th)<.0015&&Math.abs(this.w)<.003}
+  stop(){this.th=0;this.w=0;this.n=0;this.lc=null;this.Tm=null;this.hist=[]}
+  release(th){this.th=th;this.w=0;this.n=0;this.lc=null;this.Tm=null;this.hist=[]}
+  front(){this.E.fly(this.home[0],this.home[1])}
+}
+
+/* ---- lupa ---- */
+function drawLoupe(sim){
+  const cv=$('#cvL'),c=cv.getContext('2d'),W=cv.width,H=cv.height,cx=W/2,cy=H/2;
+  c.clearRect(0,0,W,H);c.save();c.beginPath();c.arc(cx,cy,W/2,0,7);c.clip();
+  const bgG=c.createRadialGradient(cx,cy,10,cx,cy,W/2);bgG.addColorStop(0,'#f8f9ff');bgG.addColorStop(1,'#cfd5f5');c.fillStyle=bgG;c.fillRect(0,0,W,H);
+  if(!sim.rest()){c.fillStyle='#0f2a35';c.font='800 30px Sora, Manrope, sans-serif';c.textAlign='center';c.fillText('Opriți bila',cx,cy-6);c.font='700 22px Manrope, sans-serif';c.fillText('pentru măsurare',cx,cy+26);}
+  else{const z=8,Lmm=sim.l*1000,R=sim.bobR*1000*z,rx=cx+30;
+    c.fillStyle='#ffd34d';c.fillRect(rx,0,W-rx,H);c.strokeStyle='#2a1d00';c.fillStyle='#2a1d00';
+    for(let mm=Math.floor(Lmm-H/2/z)-1;mm<=Lmm+H/2/z+1;mm++){const y=cy+(mm-Lmm)*z,len=mm%10===0?44:mm%5===0?30:18;c.lineWidth=mm%10===0?3:1.6;c.beginPath();c.moveTo(rx,y);c.lineTo(rx+len,y);c.stroke();if(mm%10===0){c.font='800 26px Manrope, Arial';c.textAlign='left';c.fillText(mm/10,rx+52,y+9)}}
+    c.strokeStyle='#111';c.lineWidth=3;c.beginPath();c.moveTo(cx-60,0);c.lineTo(cx-60,cy-R);c.stroke();
+    const gr=c.createRadialGradient(cx-60-R/3,cy-R/3,4,cx-60,cy,R);gr.addColorStop(0,'#fff6cf');gr.addColorStop(.45,'#ffc33a');gr.addColorStop(1,'#8a5800');c.fillStyle=gr;c.beginPath();c.arc(cx-60,cy,R,0,7);c.fill()}
+  const sh=c.createLinearGradient(0,0,W,H);sh.addColorStop(0,'rgba(255,255,255,.45)');sh.addColorStop(.35,'rgba(255,255,255,0)');c.fillStyle=sh;c.fillRect(0,0,W,H);
+  c.restore();
+}
+
+/* ================= laborator virtual: logica ================= */
+let V=variant(1),SL=null,DL=null;
+const vnum=$('#vNum');vnum.innerHTML=Array.from({length:50},(_,i)=>`<option value="${i+1}">Varianta ${i+1}</option>`).join('');
+const sw={run:false,acc:0,t0:0,now(){return this.acc+(this.run?(performance.now()-this.t0)/1000:0)},
+  toggle(){if(this.run){this.acc=this.now();this.run=false}else{this.t0=performance.now();this.run=true}this.ui()},
+  reset(){this.run=false;this.acc=0;this.ui()},
+  ui(){$('#swGo').textContent=this.run?'Oprește':'Pornește';$('#swGo').style.setProperty('--b',this.run?'#10b981':'#10b981');$('#swSt').textContent=this.run?'RUN':'STOP'}};
+function setVar(v){V=variant(v);vnum.value=v;$('#vCode').value=V.code;if(SL){SL.o.lmax=V.l+.12;SL.setL(V.l)}
+  $('#vInfo').innerHTML=`<div>Cod<b>${V.code}</b></div><div>Oscilații N<b>${V.N}</b></div><div>Unghi recomandat<b>${V.th}°</b></div><div>Masa bilei<b>${V.m} g</b></div>`;
+  ['t1','t2','t3','T1','T2','T3','d1','d2','d3','lm','Tm','dm','nu'].forEach(id=>{$('#'+id).value='';$('#'+id).className=''});$('#fb').innerHTML='';$('#repBox').classList.add('hide');sw.reset()}
+vnum.onchange=e=>setVar(+e.target.value);
+$('#vCode').onchange=e=>{const v=parseVar(e.target.value);if(v)setVar(v);else $('#fb').innerHTML='<li class="r">Codul nu este valid. Verificați-l sau alegeți numărul variantei.</li>'};
+const swShow=()=>{const t=Math.floor(sw.now()*100)/100,m=Math.floor(t/60),s=t-m*60;$('#swD').textContent=`${String(m).padStart(2,'0')}:${s.toFixed(2).padStart(5,'0')}`;requestAnimationFrame(swShow)};swShow();
+$('#swGo').onclick=()=>sw.toggle();$('#swRs').onclick=()=>sw.reset();
+$('#swRec').onclick=()=>{const t=Math.floor(sw.now()*100)/100;if(sw.run||t<=0){$('#fb').innerHTML='<li class="r">Opriți cronometrul înainte de a înregistra timpul.</li>';return}const f=['t1','t2','t3'].find(id=>!$('#'+id).value);if(!f){$('#fb').innerHTML='<li class="r">Toate cele 3 măsurări sunt completate. Ștergeți una ca s-o refaceți.</li>';return}$('#'+f).value=fmt(t);$('#fb').innerHTML='';sw.reset()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('#t-virt').classList.contains('hide')&&!$('#v-lucrare-vii-4').classList.contains('hide')&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();sw.toggle()}});
+$('#sDev').onclick=()=>SL&&SL.release(V.th*Math.PI/180*(Math.random()<.5?-1:1));
+$('#sStop').onclick=()=>SL&&SL.stop();$('#sCam').onclick=()=>SL&&SL.front();
+$('#sCnt').onchange=e=>$('#cntO').classList.toggle('hide',!e.target.checked);
+
+function mark(id,ok){$('#'+id).className=ok?'ok':'no';return ok}
+$('#chk').onclick=()=>{
+  const fb=[],t=[1,2,3].map(i=>num($('#t'+i).value));
+  if(t.some(x=>!(x>0))){$('#fb').innerHTML='<li class="r">Completați toți cei trei timpi t.</li>';return}
+  const Ti=t.map(x=>x/V.N),Tm=(Ti[0]+Ti[1]+Ti[2])/3,dT=Ti.map(x=>Math.abs(Tm-x)),dm=(dT[0]+dT[1]+dT[2])/3;
+  let ok=true;[1,2,3].forEach(i=>{ok=mark('T'+i,Math.abs(num($('#T'+i).value)-Ti[i-1])<=.006)&&ok;ok=mark('d'+i,Math.abs(num($('#d'+i).value)-dT[i-1])<=.006)&&ok});
+  ok=mark('Tm',Math.abs(num($('#Tm').value)-Tm)<=.006)&&ok;ok=mark('dm',Math.abs(num($('#dm').value)-dm)<=.006)&&ok;ok=mark('nu',Math.abs(num($('#nu').value)-1/Tm)<=.012)&&ok;
+  const okl=mark('lm',Math.abs(num($('#lm').value)-V.l)<=.002);
+  fb.push(ok?['g','Calculele sunt corecte.']:['r','Unele calcule nu corespund datelor din tabel (căsuțele roșii). Recalculați cu 2 zecimale.']);
+  fb.push(okl?['g','Lungimea pendulului este măsurată corect.']:['r','Lungimea nu este măsurată corect. Măsurați până la centrul bilei, în metri.']);
+  const e=Math.abs(Tm-V.T)/V.T*100;
+  fb.push(e<=3?['g','Măsurările sunt precise.']:e<=8?['g','Măsurările sunt acceptabile; porniți și opriți cronometrul mai atent.']:['r','Timpii diferă mult de valoarea reală. Verificați dacă ați numărat corect oscilațiile.']);
+  $('#fb').innerHTML=fb.map(([c,s])=>`<li class="${c}">${s}</li>`).join('');
+};
+function repCode(){const t=[1,2,3].map(i=>Math.round(num($('#t'+i).value)*100));if(t.some(x=>!(x>0)))return null;const lmm=Math.round(num($('#lm').value)*1000)||0;const body=['R74',V.v.toString(36),lmm.toString(36),V.N.toString(36),...t.map(x=>x.toString(36))].join('-').toUpperCase();return body+'-'+hsh(body)}
+function decodeRep(s){const m=/R74(-[A-Z0-9]+){6}-[A-Z0-9]{3}/i.exec(s||'');if(!m)return null;const parts=m[0].toUpperCase().split('-');const ck=parts.pop();if(hsh(parts.join('-'))!==ck)return null;const[,v,l,N,a,b,c]=parts.map(p=>parseInt(p,36));return{v,lmm:l,N,t:[a,b,c].map(x=>x/100)}}
+
+/* ================= PDF ================= */
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg){
+  const host=$('#pdfHost');host.innerHTML=html;msg.textContent='Se pregătește PDF-ul…';
+  try{if(!window.html2pdf)throw new Error('lib');
+    const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();
+    if(dl){await dl.save({filename:name,data:blob});msg.textContent='PDF salvat.'}
+    else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent='PDF descărcat.'}
+  }catch(e){msg.textContent=e&&e.code==='declined'?'Descărcarea a fost anulată.':'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.'}
+  host.innerHTML='';
+}
+const pdHead=sub=>`<div class="hd"><div><h1>Lucrarea de laborator nr. 4</h1><div>Determinarea perioadei și a frecvenței oscilațiilor pendulului gravitațional</div></div><div style="text-align:right">Fizică. Astronomie<br>Clasa a VII-a<br>${sub}</div></div>`;
+const lines=n=>Array.from({length:n},()=>'<div class="ln"></div>').join('');
+$('#pdfReal').onclick=()=>makePdf(`<div class="pd">${pdHead('Laborator real')}
+<p>Numele, prenumele: ____________________________ Clasa: ______ Data: __________</p>
+<h2>Scopul lucrării</h2><p>Determinarea experimentală a perioadei și a frecvenței oscilațiilor unui pendul gravitațional.</p>
+<h2>Materiale</h2><p>Stativ cu clemă, fir inextensibil, bilă metalică, riglă cu diviziuni milimetrice, cronometru.</p>
+<h2>Formule</h2><p>T = t / N;  ν = N / t = 1 / T;  ΔT<sub>i</sub> = |T<sub>med</sub> − T<sub>i</sub>|;  ΔT<sub>med</sub> = (ΔT<sub>1</sub> + ΔT<sub>2</sub> + ΔT<sub>3</sub>) / 3</p>
+<h2>Mersul lucrării</h2><p>1. Fixați firul în clemă și agățați bila. 2. Măsurați lungimea l până la centrul bilei. 3. Deviați bila cu un unghi mic și lăsați-o liber. 4. Măsurați timpul t pentru N oscilații complete. 5. Repetați de 3 ori. 6. Completați tabelul și calculați.</p>
+<h2>Tabelul măsurărilor</h2><table><tr><th>Nr.</th><th>l, m</th><th>N</th><th>t, s</th><th>T<sub>i</sub>, s</th><th>ΔT<sub>i</sub>, s</th></tr>${[1,2,3].map(i=>`<tr><td>${i}</td><td style="height:30px"></td><td></td><td></td><td></td><td></td></tr>`).join('')}<tr><td colspan="4" style="text-align:left"><b>Valori medii</b></td><td style="height:30px">T<sub>med</sub> =</td><td>ΔT<sub>med</sub> =</td></tr></table>
+<h2>Calcule</h2>${lines(6)}
+<h2>Rezultatul</h2><p>T = ( ________ ± ________ ) s;    ν = ________ Hz</p>
+<h2>Concluzia</h2>${lines(3)}
+<div class="pb"></div>${pdHead('Sarcini suplimentare')}
+<h2>A. Depinde perioada de lungimea firului?</h2><p>Repetați măsurarea pentru alte două lungimi și completați tabelul.</p>
+<table><tr><th>l, m</th><th>N</th><th>t, s</th><th>T, s</th><th>ν, Hz</th></tr>${[1,2,3].map(()=>'<tr><td style="height:30px"></td><td></td><td></td><td></td><td></td></tr>').join('')}</table>
+<p>Ce observați când lungimea crește?</p>${lines(2)}
+<h2>B. Depinde perioada de masa bilei?</h2><p>Înlocuiți bila cu una de altă masă, păstrând lungimea. Notați datele.</p>
+<table><tr><th>m, g</th><th>N</th><th>t, s</th><th>T, s</th></tr>${[1,2].map(()=>'<tr><td style="height:30px"></td><td></td><td></td><td></td></tr>').join('')}</table>${lines(2)}
+<h2>C. Întrebări de reflecție</h2>
+<p>1. De ce măsurăm timpul pentru N oscilații și nu pentru una singură?</p>${lines(2)}
+<p>2. Cum se modifică perioada dacă lungimea firului crește de 4 ori?</p>${lines(2)}
+<p>3. Numiți două surse de erori și cum pot fi micșorate.</p>${lines(3)}
+<p>4. Un pendul face 30 de oscilații în 45 s. Calculați perioada și frecvența.</p>${lines(3)}
+<h2>D. Autoevaluare</h2><table><tr><th style="text-align:left">Am reușit să…</th><th>Da</th><th>Parțial</th><th>Nu</th></tr>${['măsor corect lungimea pendulului','număr corect oscilațiile','calculez perioada și frecvența','calculez eroarea absolută'].map(s=>`<tr><td style="text-align:left">${s}</td><td></td><td></td><td></td></tr>`).join('')}</table>
+</div>`,'Fisa_LL4_pendul_clasa7.pdf',$('#msgReal'));
+$('#rep').onclick=()=>{
+  const code=repCode();if(!code){$('#fb').innerHTML='<li class="r">Pentru raport sunt necesari cei trei timpi t.</li>';return}
+  $('#repCode').textContent=code;$('#repBox').classList.remove('hide');const g=id=>esc($('#'+id).value||'');
+  makePdf(`<div class="pd">${pdHead('Laborator virtual')}
+<p><b>Elev:</b> ${g('stName')||'______________________'}    <b>Clasa:</b> ${g('stClass')||'______'}    <b>Data:</b> ${new Date().toLocaleDateString('ro-RO')}</p>
+<p><b>Codul variantei:</b> ${V.code}    <b>N =</b> ${V.N} oscilații    <b>Masa bilei:</b> ${V.m} g</p>
+<h2>Tabelul măsurărilor</h2><table><tr><th>Nr.</th><th>l, m</th><th>N</th><th>t, s</th><th>T<sub>i</sub>, s</th><th>ΔT<sub>i</sub>, s</th></tr>
+${[1,2,3].map(i=>`<tr><td>${i}</td>${i===1?`<td rowspan="3">${g('lm')}</td><td rowspan="3">${V.N}</td>`:''}<td>${g('t'+i)}</td><td>${g('T'+i)}</td><td>${g('d'+i)}</td></tr>`).join('')}
+<tr><td colspan="4" style="text-align:left"><b>Valori medii</b></td><td>${g('Tm')}</td><td>${g('dm')}</td></tr></table>
+<h2>Rezultatul</h2><p>T = (${g('Tm')||'____'} ± ${g('dm')||'____'}) s;    ν = ${g('nu')||'____'} Hz</p>
+<h2>Concluzia</h2><p>${g('concl')||'<span style="color:#888">(necompletată)</span>'}</p>${g('concl')?'':lines(3)}
+<h2>Codul raportului</h2><div class="box">${code}</div>
+<p style="margin-top:8px;color:#555">Profesorul introduce acest cod în regimul de profesor. Codul conține varianta și timpii măsurați; dacă este modificat, devine invalid.</p>
+<h2>Întrebări de reflecție</h2>
+<p>1. De ce măsurăm timpul pentru N oscilații și nu pentru una singură?</p>${lines(2)}
+<p>2. Numiți două surse de erori în lucrarea virtuală și comparați-le cu cele din laboratorul real.</p>${lines(3)}
+<p>3. Cum se modifică perioada dacă lungimea firului crește de 4 ori?</p>${lines(2)}
+</div>`,`Raport_LL4_${V.code}.pdf`,$('#msgRep'));
+};
+
+/* ================= regim profesor ================= */
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+$('#pwGo').onclick=()=>{if($('#pw').value.trim()==='profesor'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo()}else $('#pwMsg').textContent='Parola nu este corectă.'};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const upd=()=>{if(!DL)return;const l=+$('#rL').value;if(l!==DL.l)DL.setL(l);DL.g=+$('#rG').value;DL.speed=+$('#rS').value;DL.bobR=.008+.006*Math.cbrt(+$('#rM').value/100);DL.geo()};
+const outs=()=>{$('#oL').textContent=fmt(+$('#rL').value)+' m';$('#oA').textContent=$('#rA').value+'°';$('#oM').textContent=$('#rM').value+' g'};outs();
+['rL','rA','rM','rG','rS'].forEach(id=>$('#'+id).addEventListener('input',()=>{outs();upd();if(id==='rG'&&DL)DL.stop()}));
+$('#dGo').onclick=()=>{upd();DL&&DL.release(+$('#rA').value*Math.PI/180)};$('#dStop').onclick=()=>DL&&DL.stop();
+function initDemo(){if(DL||!HAS3)return;DL=new PendLab($('#demoStage'),{l:1,lmax:2,pivotY:2.25,maxA:60,graph:true,trace:()=>$('#rTr').checked,bobR:.014});upd()}
+const cg=$('#cvG'),gx=cg.getContext('2d');let gW=0,gH=0;
+new ResizeObserver(()=>{const r=cg.getBoundingClientRect(),d=devicePixelRatio||1;gW=r.width;gH=r.height;cg.width=gW*d;cg.height=gH*d;gx.setTransform(d,0,0,d,0,0)}).observe(cg);
+const gloop=()=>{requestAnimationFrame(gloop);if(!DL||!cg.offsetParent)return;gx.clearRect(0,0,gW,gH);const mid=gH/2,ink=getComputedStyle(document.body).color;gx.strokeStyle='rgba(140,150,220,.35)';gx.beginPath();gx.moveTo(30,mid);gx.lineTo(gW-8,mid);gx.stroke();gx.fillStyle=ink;gx.font='700 13px Manrope';gx.fillText('Deviația bilei în timp (ultimele 8 s)',34,20);
+  const h=DL.hist;if(h.length>1){const t1=h[h.length-1][0],am=Math.max(.05,...h.map(p=>Math.abs(p[1])));const gr=gx.createLinearGradient(0,0,gW,0);['#22d3ee','#3b82f6','#14b8a6','#10b981','#84cc16'].forEach((c,i)=>gr.addColorStop(i/4,c));gx.strokeStyle=gr;gx.lineWidth=3;gx.shadowColor='#10b981';gx.shadowBlur=10;gx.beginPath();h.forEach((p,i)=>{const x=gW-8-(t1-p[0])/8*(gW-40),y=mid-p[1]/am*(mid-26);i?gx.lineTo(x,y):gx.moveTo(x,y)});gx.stroke();gx.shadowBlur=0}
+  $('#dN').textContent=DL.n;$('#dT').textContent=DL.Tm?fmt(DL.Tm)+' s':'–';$('#dF').textContent=DL.Tm?fmt(1/DL.Tm)+' Hz':'–'};gloop();
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr><th>Nr.</th><th>Cod</th><th>l, m</th><th>N</th><th>Unghi</th><th>m, g</th><th>t pentru N, s</th><th>T, s</th><th>ν, Hz</th></tr>'+ALL.map(v=>`<tr><td>${v.v}</td><td class="num">${v.code}</td><td class="num">${fmt(v.l,3)}</td><td>${v.N}</td><td>${v.th}°</td><td>${v.m}</td><td class="num">${fmt(v.t)}</td><td class="num">${fmt(v.T)}</td><td class="num">${fmt(v.nu)}</td></tr>`).join('')}
+$('#cpKey').onclick=async()=>{const txt=['Nr\tCod\tl,m\tN\tUnghi\tm,g\tt,s\tT,s\tnu,Hz',...ALL.map(v=>[v.v,v.code,fmt(v.l,3),v.N,v.th,v.m,fmt(v.t),fmt(v.T),fmt(v.nu)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent='Tabelul a fost copiat; îl puteți lipi în Excel sau Google Sheets.'}catch(e){$('#msgKey').textContent='Copierea nu este permisă în această vizualizare.'}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="pd">${pdHead('Cheia variantelor (profesor)')}<table style="font-size:11.5px"><tr><th>Nr.</th><th>Cod</th><th>l, m</th><th>N</th><th>Unghi</th><th>m, g</th><th>t pentru N, s</th><th>T, s</th><th>ν, Hz</th></tr>${ALL.map(v=>`<tr><td>${v.v}</td><td>${v.code}</td><td>${fmt(v.l,3)}</td><td>${v.N}</td><td>${v.th}°</td><td>${v.m}</td><td>${fmt(v.t)}</td><td>${fmt(v.T)}</td><td>${fmt(v.nu)}</td></tr>`).join('')}</table><p style="color:#555">Toleranțe recomandate: l ± 0,002 m; T: până la 3% foarte bine, 3–8% acceptabil, peste 8% de refăcut (de obicei oscilații numărate greșit).</p></div>`,'Cheia_LL4_pendul_clasa7.pdf',$('#msgKey'));
+let verRows=[];
+$('#verEx').onclick=()=>{const mk=(name,v,dt,dl)=>{const x=variant(v);const t=[0,1,2].map(i=>Math.round((x.t+dt[i])*100));const body=['R74',v.toString(36),(x.lmm+dl).toString(36),x.N.toString(36),...t.map(y=>y.toString(36))].join('-').toUpperCase();return`${name}: ${body}-${hsh(body)}`};
+  $('#verIn').value=[mk('Popescu Ana',7,[.12,-.08,.15],1),mk('Rusu Mihai',23,[.3,.21,-.1],-1),mk('Ceban Elena',41,[-9.5,-9.2,-9.8],4)].join('\n')};
+$('#verGo').onclick=()=>{
+  verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.lastIndexOf(':');const name=i>0?s.slice(0,i).trim():'–';const r=decodeRep(s);if(!r)return{name,bad:true};const x=variant(r.v),Tm=(r.t[0]+r.t[1]+r.t[2])/3/r.N,e=Math.abs(Tm-x.T)/x.T*100;return{name,v:r.v,lmm:r.lmm,ok:Math.abs(r.lmm-x.lmm)<=2,t:r.t,Tm,T:x.T,e,verdict:e<=3?'Foarte bine':e<=8?'Acceptabil':'De refăcut'}});
+  $('#verT').innerHTML='<tr><th>Elev</th><th>Varianta</th><th>l măsurat, m</th><th>t<sub>1</sub>; t<sub>2</sub>; t<sub>3</sub>, s</th><th>T elev, s</th><th>T corect, s</th><th>Abatere</th><th>Apreciere</th></tr>'+
+    verRows.map(r=>r.bad?`<tr><td class="l">${esc(r.name)}</td><td colspan="7" class="v-no">Cod invalid sau modificat</td></tr>`:`<tr><td class="l">${esc(r.name)}</td><td>${r.v}</td><td class="num ${r.ok?'v-ok':'v-no'}">${fmt(r.lmm/1000,3)}</td><td class="num">${r.t.map(x=>fmt(x)).join('; ')}</td><td class="num">${fmt(r.Tm)}</td><td class="num">${fmt(r.T)}</td><td class="num">${fmt(r.e,1)}%</td><td class="${r.e<=8?'v-ok':'v-no'}">${r.verdict}</td></tr>`).join('');
+  $('#msgVer').textContent=verRows.length?`${verRows.length} rapoarte verificate.`:'Nu ați introdus niciun cod.'};
+$('#verCp').onclick=async()=>{const txt=['Elev\tVarianta\tl,m\tT elev,s\tT corect,s\tAbatere %\tApreciere',...verRows.filter(r=>!r.bad).map(r=>[r.name,r.v,fmt(r.lmm/1000,3),fmt(r.Tm),fmt(r.T),fmt(r.e,1),r.verdict].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent='Rezultatele au fost copiate.'}catch(e){$('#msgVer').textContent='Copierea nu este permisă în această vizualizare.'}};
+
+/* ================= conturi (previzualizare) ================= */
+$('#lgP').onclick=()=>{$('#lgP').classList.add('on');$('#lgE').classList.remove('on');$('#fP').classList.remove('hide');$('#fE').classList.add('hide')};
+$('#lgE').onclick=()=>{$('#lgE').classList.add('on');$('#lgP').classList.remove('on');$('#fE').classList.remove('hide');$('#fP').classList.add('hide')};
+const SAMPLE=[['Bivol Andrei',3,1.9,'Predat'],['Ceban Elena',41,9.6,'De refăcut'],['Ciobanu Ion',12,2.2,'Predat'],['Popescu Ana',7,.8,'Predat'],['Rusu Mihai',23,1.4,'Predat'],['Țurcanu Daria',35,null,'În lucru']];
+$('#accT').innerHTML='<tr><th>Elev</th><th>Varianta</th><th>T corect, s</th><th>Abatere</th><th style="width:28%">Precizie</th><th>Stare</th></tr>'+SAMPLE.map(([n,v,e,s])=>{const x=variant(v);return`<tr><td class="l">${n}</td><td class="num">${x.code}</td><td class="num">${fmt(x.T)}</td><td class="num">${e==null?'–':fmt(e,1)+'%'}</td><td><div class="bar"><i style="width:${e==null?0:Math.max(8,100-e*9)}%;${e>8?'background:linear-gradient(90deg,#f97316,#10b981)':''}"></i></div></td><td>${s}</td></tr>`}).join('');
+
+
+/* ================= catalogul lucrărilor ================= */
+const COL={VI:['#6ee7b7','#60a5fa'],VII:['#7dd3fc','#34d399'],VIII:['#5eead4','#fcd34d'],IX:['#38bdf8','#a3e635'],R:['#2dd4bf','#93c5fd'],U:['#86efac','#67e8f9']};
+const CC={VI:['#022c22','#059669','#6ee7b7','#fde68a'],VII:['#042f2e','#0d9488','#5eead4','#bae6fd'],VIII:['#0b1d4d','#1d4ed8','#93c5fd','#a7f3d0'],IX:['#082f49','#0284c7','#7dd3fc','#d9f99d'],X:['#083344','#0e7490','#67e8f9','#fde68a'],XI:['#172554','#2563eb','#bfdbfe','#5eead4'],XII:['#052e16','#15803d','#86efac','#bae6fd']};
+const L=(g,n,f,t,d,art,ready,href)=>({g,n,f,t,d,art,ready,href});
+const LABS=[
+ L('VI',1,'Mărimi fizice. Măsurări','Măsurarea volumului lichidelor și a corpurilor neregulate','Citește gradațiile cilindrului și află volumul unui corp neregulat prin dezlocuirea apei.','cyl',true,'lucrari/cl6-ll1.html'),
+ L('VI',2,'Mărimi fizice. Măsurări','Determinarea experimentală a densității unei substanțe','Măsoară masa și volumul, apoi calculează densitatea și recunoaște substanța.','dens'),
+ L('VI',3,'Fenomene mecanice','Determinarea vitezei medii a unui corp','Măsoară distanța și timpul mișcării și calculează viteza medie.','speed'),
+ L('VII',1,'Interacțiuni','Determinarea constantei elastice a unui resort','Încarcă resortul cu mase diferite, măsoară alungirea și află constanta elastică.','spring'),
+ L('VII',2,'Presiuni. Statica fluidelor','Densitatea unei substanțe necunoscute prin legea lui Arhimede','Cântărește corpul în aer și în apă și află densitatea substanței.','arch'),
+ L('VII',3,'Lucrul, puterea, energia','Lucrul mecanic: ridicare verticală și pe plan înclinat','Ridică același corp în două moduri și compară lucrul mecanic efectuat.','incline'),
+ L('VII',4,'Oscilații și unde mecanice','Perioada și frecvența oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend',true),
+ L('VIII',1,'Fenomene termice','Compararea cantităților de căldură la încălzire și răcire','Încălzește și răcește apa, măsoară temperaturile și compară cantitățile de căldură.','heat'),
+ L('VIII',2,'Câmpul gravitațional','Intensitatea câmpului gravitațional cu pendulul','Determină intensitatea câmpului gravitațional din perioada pendulului.','pend'),
+ L('VIII',3,'Electrocinetică','Influența rezistenței asupra intensității curentului','Schimbă rezistența din circuit și urmărește cum variază intensitatea curentului.','circuit'),
+ L('VIII',4,'Electrocinetică','Determinarea puterii unui bec electric','Măsoară tensiunea și intensitatea și calculează puterea becului.','bulb'),
+ L('IX',1,'Câmpul electromagnetic','Investigarea forței de atracție a electromagnetului','Află cum depinde forța electromagnetului de curent și de numărul de spire.','magnet'),
+ L('IX',2,'Fenomene optice','Determinarea indicelui de refracție al unei substanțe','Urmărește raza prin sticlă, măsoară unghiurile și calculează indicele de refracție.','refr'),
+ L('IX',3,'Fenomene optice','Determinarea distanței focale a unei lentile convergente','Obține imaginea clară pe ecran și determină distanța focală a lentilei.','lens'),
+ L('R',1,'X · Cinematica','Verificarea unei formule a mișcării uniform variate','Verifică experimental o formulă a mișcării rectilinii uniform variate.','speed'),
+ L('R',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline'),
+ L('R',3,'X · Lucrul și energia','Lucrul forței elastice și variația energiei cinetice','Compară lucrul forței de elasticitate cu variația energiei cinetice.','spring'),
+ L('R',4,'X · Statica','Verificarea condiției de echilibru de rotație','Verifică regula momentelor pentru o pârghie în echilibru.','lever'),
+ L('R',5,'X · Oscilații','Pendulul elastic și constanta elastică a resortului','Studiază oscilațiile pendulului elastic și află constanta resortului.','spring'),
+ L('R',6,'XI · Gazul ideal','Verificarea ecuației de stare a gazului ideal','Măsoară presiunea, volumul și temperatura și verifică ecuația de stare.','gas'),
+ L('R',7,'XI · Gazul ideal','Studiul unei transformări simple a gazului ideal','Studiază o transformare izotermă, izobară sau izocoră.','gas'),
+ L('R',8,'XI · Termodinamica','Ecuația calorimetrică la amestecarea lichidelor','Amestecă apă caldă și rece și verifică ecuația calorimetrică.','heat'),
+ L('R',9,'XI · Lichide și solide','Studiul unui fenomen superficial sau capilar','Observă urcarea lichidului în tuburi capilare de diametre diferite.','capil'),
+ L('R',10,'XI · Electrostatica','Capacitatea echivalentă a unei grupări de condensatoare','Grupează condensatoare și determină capacitatea echivalentă.','cap'),
+ L('R',11,'XI · Electrocinetica','Rezistența interioară și TEM a unei surse','Determină rezistența interioară și tensiunea electromotoare a sursei.','circuit'),
+ L('R',12,'XII · Electromagnetism','Câmpul magnetic al conductorilor parcurși de curent','Investighează câmpul magnetic al conductorilor cu curent.','magnet'),
+ L('R',13,'XII · Curent alternativ','Capacitatea unui condensator în curent alternativ','Determină capacitatea condensatorului din măsurări în curent alternativ.','cap'),
+ L('R',14,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet'),
+ L('R',15,'XII · Unde electromagnetice','Diametrul unui fir prin difracția luminii','Determină diametrul firului din tabloul de difracție.','wave'),
+ L('R',16,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave'),
+ L('R',17,'XII · Fizica nucleului','Studiul urmelor particulelor încărcate','Analizează urmele particulelor încărcate după fotografii.','tracks'),
+ L('U',1,'X · Cinematica','Studiul mișcării rectilinii uniform variate','Studiază mișcarea rectilinie uniform variată a unui corp.','speed'),
+ L('U',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline'),
+ L('U',3,'X · Statica','Verificarea condiției de echilibru de rotație','Verifică regula momentelor pentru o pârghie în echilibru.','lever'),
+ L('U',4,'X · Lucrul și energia','Lucrul forței de greutate și variația energiei cinetice','Compară lucrul forței de greutate cu variația energiei cinetice.','incline'),
+ L('U',5,'X · Oscilații','Pendulul elastic și constanta elastică a resortului','Studiază pendulul elastic și află constanta resortului.','spring'),
+ L('U',6,'XI · Gazul ideal','Transformările simple ale gazului ideal','Studiază o transformare izotermă, izobară sau izocoră.','gas'),
+ L('U',7,'XI · Termodinamica','Determinarea căldurii specifice a unei substanțe','Determină căldura specifică a unei substanțe prin metoda calorimetrică.','heat'),
+ L('U',8,'XI · Electrostatica','Studiul experimental al unui condensator plan','Studiază cum depinde capacitatea de distanța dintre armături.','cap'),
+ L('U',9,'XI · Electrocinetica','Rezistența internă a unei surse de curent','Determină rezistența internă a unei surse de curent.','circuit'),
+ L('U',10,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet'),
+ L('U',11,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave')
+];
+
+/* ---- fișele rapide: scop, materiale, formulă, pași, dificultate (1 ușor, 2 mediu, 3 avansat) ---- */
+const FISA={
+ VI1:{d:1,s:'Măsurarea volumului lichidelor cu cilindrul gradat și determinarea volumului unui corp solid neregulat prin metoda dezlocuirii apei.',m:['Cilindru gradat','Apă','Corpuri solide neregulate (piatră, bucată de metal)','Fir subțire'],f:'V = V₂ − V₁',n:'V₁ – volumul apei, V₂ – volumul apei cu corpul; 1 mL = 1 cm³',p:['Determină valoarea unei diviziuni a cilindrului gradat.','Toarnă apă și citește volumul V₁ la nivelul de jos al meniscului, privind orizontal.','Scufundă complet corpul legat cu firul, citește V₂ și calculează volumul corpului.']},
+ VI2:{d:1,s:'Determinarea densității unei substanțe prin măsurarea masei și a volumului unui corp confecționat din ea.',m:['Balanță cu set de mase','Riglă cu diviziuni milimetrice','Cilindru gradat cu apă','Corpuri de formă regulată și neregulată'],f:'ρ = m / V',n:'ρ – densitatea (kg/m³ sau g/cm³), m – masa, V – volumul',p:['Măsoară masa corpului cu balanța.','Află volumul: V = L · l · h pentru paralelipiped sau prin dezlocuire pentru corpul neregulat.','Calculează densitatea și compară-o cu tabelul pentru a recunoaște substanța.']},
+ VI3:{d:1,s:'Determinarea vitezei medii a unui corp (bilă sau cărucior) din măsurarea distanței parcurse și a duratei mișcării.',m:['Jgheab sau plan cu marcaje','Bilă sau cărucior','Ruletă sau riglă de 1 m','Cronometru'],f:'v_m = d / t',n:'v_m – viteza medie (m/s), d – distanța (m), t – durata (s)',p:['Marchează pe plan distanța d și măsoar-o cu ruleta.','Lansează corpul și cronometrează durata t; repetă de trei ori.','Calculează viteza medie pentru fiecare probă și valoarea medie.']},
+ VII1:{d:1,s:'Determinarea constantei elastice a unui resort prin măsurarea alungirii produse de corpuri cu masă cunoscută.',m:['Stativ cu clemă','Resort','Set de corpuri cu masă cunoscută (50 g, 100 g)','Riglă cu diviziuni milimetrice'],f:'k = F / Δl',n:'F = m · g (g ≈ 9,8 N/kg), Δl = l − l₀ (m), k în N/m',p:['Măsoară lungimea inițială l₀ a resortului neîncărcat.','Atârnă pe rând corpurile și măsoară de fiecare dată lungimea l.','Calculează alungirea Δl, forța F și constanta k; află valoarea medie.']},
+ VII2:{d:2,s:'Determinarea densității unei substanțe necunoscute din greutatea corpului în aer și în apă, aplicând legea lui Arhimede.',m:['Dinamometru','Vas cu apă','Corp din substanța necunoscută','Fir subțire'],f:'F_A = G − G_ap',n:'V = F_A / (ρ_apă · g); ρ = m / V, unde m = G / g',p:['Măsoară greutatea G a corpului în aer cu dinamometrul.','Scufundă complet corpul în apă și citește greutatea aparentă G_ap.','Calculează forța arhimedică, volumul corpului și densitatea; identifică substanța.']},
+ VII3:{d:2,s:'Compararea lucrului mecanic efectuat la ridicarea aceluiași corp la aceeași înălțime: vertical și pe un plan înclinat.',m:['Plan înclinat','Dinamometru','Corp sau cărucior','Riglă sau ruletă'],f:'L = F · d',n:'L₁ = G · h (vertical), L₂ = F · l (pe plan înclinat), L în J',p:['Măsoară greutatea G a corpului și înălțimea h a planului.','Trage uniform corpul pe plan, citește forța F și măsoară lungimea planului l.','Calculează L₁ și L₂ și compară-le; explică de ce L₂ este mai mare.']},
+ VII4:{d:1,s:'Determinarea experimentală a perioadei și a frecvenței oscilațiilor unui pendul gravitațional.',m:['Stativ cu clemă','Fir inextensibil (circa 1 m)','Bilă metalică','Riglă cu diviziuni milimetrice','Cronometru'],f:'T = t / N',n:'ν = N / t = 1 / T; T în s, ν în Hz',p:['Măsoară lungimea pendulului până la centrul bilei.','Deviază bila cu un unghi mic și măsoară timpul t pentru N oscilații complete.','Repetă de trei ori; calculează T, ν și eroarea absolută.']},
+ VIII1:{d:2,s:'Compararea cantității de căldură primite de apa rece cu cea cedată de apa caldă la amestecare.',m:['Calorimetru sau pahar izolat','Apă caldă și apă rece','Termometru','Cilindru gradat sau cântar'],f:'Q = c · m · Δt',n:'c_apă = 4200 J/(kg·°C); Q_cedat ≈ Q_primit',p:['Măsoară masele și temperaturile inițiale ale apei calde și reci.','Amestecă apa și citește temperatura de echilibru θ.','Calculează Q_primit și Q_cedat, compară-le și explică diferența.']},
+ VIII2:{d:2,s:'Determinarea intensității câmpului gravitațional din perioada oscilațiilor unui pendul gravitațional.',m:['Stativ înalt','Fir inextensibil și bilă','Ruletă','Cronometru'],f:'g = 4π² · l / T²',n:'l – lungimea pendulului (m), T – perioada (s), g în N/kg',p:['Măsoară lungimea l a pendulului până la centrul bilei.','Măsoară timpul pentru 20 de oscilații de mică amplitudine și calculează T.','Calculează g și compară-l cu valoarea tabelară 9,8 N/kg.']},
+ VIII3:{d:2,s:'Studiul dependenței intensității curentului electric de rezistența porțiunii de circuit, la tensiune constantă.',m:['Sursă de curent','Rezistori sau reostat','Ampermetru și voltmetru','Întrerupător și conductoare'],f:'I = U / R',n:'I – intensitatea (A), U – tensiunea (V), R – rezistența (Ω)',p:['Montează circuitul: ampermetrul în serie, voltmetrul în paralel cu rezistorul.','Păstrează tensiunea constantă, schimbă rezistența și notează intensitatea.','Construiește graficul I(R) și formulează concluzia.']},
+ VIII4:{d:1,s:'Determinarea puterii unui bec electric din măsurarea tensiunii și a intensității curentului.',m:['Sursă de curent','Bec în dulie','Ampermetru și voltmetru','Întrerupător și conductoare'],f:'P = U · I',n:'P – puterea (W), U – tensiunea (V), I – intensitatea (A)',p:['Montează circuitul cu becul, ampermetrul în serie și voltmetrul în paralel.','Închide circuitul și citește U și I pentru câteva valori ale tensiunii.','Calculează puterea becului și compară-o cu valoarea înscrisă pe el.']},
+ IX1:{d:2,s:'Investigarea dependenței forței de atracție a electromagnetului de intensitatea curentului și de numărul de spire.',m:['Bobină cu miez de fier','Sursă de curent și reostat','Ampermetru','Agrafe de oțel sau dinamometru'],f:'F crește cu I și cu N',n:'I – intensitatea curentului, N – numărul de spire',p:['Montează circuitul cu bobina, reostatul și ampermetrul.','Mărește treptat intensitatea și numără agrafele atrase (sau citește forța).','Repetă pentru alt număr de spire și formulează concluzia.']},
+ IX2:{d:2,s:'Determinarea indicelui de refracție al sticlei din măsurarea unghiurilor de incidență și de refracție.',m:['Lamă de sticlă cu fețe plan-paralele','Sursă de lumină îngustă (laser de mică putere) sau ace','Raportor','Coală de hârtie'],f:'n = sin α / sin β',n:'α – unghiul de incidență, β – unghiul de refracție',p:['Așază lama pe hârtie și trasează-i conturul.','Trimite raza sub un unghi α, marchează raza refractată și măsoară β.','Repetă pentru trei unghiuri, calculează n și valoarea medie.']},
+ IX3:{d:2,s:'Determinarea distanței focale a unei lentile convergente din distanțele obiect–lentilă și lentilă–imagine.',m:['Lentilă convergentă','Sursă de lumină (lumânare sau bec)','Ecran','Riglă sau banc optic'],f:'1/F = 1/d + 1/f',n:'d – distanța obiect–lentilă, f – distanța lentilă–imagine, F – distanța focală',p:['Așază sursa, lentila și ecranul pe aceeași axă.','Mută ecranul până obții imaginea clară; măsoară d și f.','Repetă pentru trei poziții și calculează distanța focală medie.']},
+ R1:{d:3,s:'Verificarea experimentală a formulei distanței în mișcarea rectilinie uniform variată fără viteză inițială.',m:['Jgheab înclinat','Bilă metalică','Ruletă','Cronometru'],f:'d = a · t² / 2',n:'d₁ : d₂ = t₁² : t₂² (pornire din repaus)',p:['Lansează bila din repaus și măsoară timpul pentru două distanțe.','Repetă de trei ori pentru fiecare distanță și calculează valorile medii.','Compară rapoartele d₁/d₂ și t₁²/t₂²; estimează accelerația.']},
+ R2:{d:2,s:'Determinarea coeficientului de frecare la alunecarea unui corp pe o suprafață orizontală.',m:['Dinamometru','Corp paralelipipedic din lemn','Set de mase','Suprafață orizontală'],f:'μ = F_fr / N',n:'la mișcare uniformă F_tr = F_fr; N = m · g',p:['Măsoară greutatea corpului cu dinamometrul.','Trage corpul uniform pe suprafață și citește forța de tracțiune.','Repetă cu mase adăugate și calculează μ mediu.']},
+ R3:{d:3,s:'Compararea lucrului forței de elasticitate cu variația energiei cinetice a unui corp lansat de un resort.',m:['Resort cu constanta k cunoscută','Cărucior','Riglă','Cronometru sau senzor de mișcare'],f:'k · x² / 2 = m · v² / 2',n:'x – comprimarea resortului, v – viteza căruciorului',p:['Comprimă resortul cu x și lansează căruciorul.','Măsoară viteza căruciorului imediat după lansare.','Calculează lucrul forței elastice și energia cinetică; compară-le.']},
+ R4:{d:2,s:'Verificarea condiției de echilibru de rotație (regula momentelor) pentru o pârghie.',m:['Pârghie cu diviziuni','Set de mase','Dinamometru','Stativ'],f:'F₁ · d₁ = F₂ · d₂',n:'d – brațul forței (m), M = F · d (N·m)',p:['Echilibrează pârghia fără încărcătură.','Atârnă mase de ambele părți până la echilibru; măsoară forțele și brațele.','Calculează momentele și verifică egalitatea lor.']},
+ R5:{d:2,s:'Determinarea constantei elastice a resortului din perioada oscilațiilor pendulului elastic.',m:['Stativ','Resort','Set de mase','Cronometru'],f:'k = 4π² · m / T²',n:'T = 2π√(m / k)',p:['Atârnă de resort un corp cu masa m.','Măsoară timpul pentru 20 de oscilații și calculează perioada.','Repetă pentru alte mase și calculează k mediu.']},
+ R6:{d:3,s:'Verificarea ecuației de stare a gazului ideal pentru o masă constantă de aer.',m:['Seringă cu manometru','Termometru','Vas cu apă caldă și rece'],f:'p · V / T = const',n:'T în kelvini: T = t + 273',p:['Notează presiunea, volumul și temperatura aerului din seringă.','Schimbă temperatura și volumul și notează noile valori.','Calculează p·V/T pentru fiecare stare și compară rezultatele.']},
+ R7:{d:2,s:'Studiul unei transformări simple (izoterme) a unei mase constante de gaz.',m:['Seringă gradată etanșă','Manometru','Termometru'],f:'p₁ · V₁ = p₂ · V₂',n:'T = const (transformare izotermă)',p:['Fixează volumul inițial și citește presiunea.','Comprimă lent aerul și notează perechile (p, V) pentru 5 poziții.','Verifică constanța produsului p·V și construiește graficul p(V).']},
+ R8:{d:2,s:'Verificarea ecuației calorimetrice la amestecarea apei calde cu apa rece.',m:['Calorimetru','Termometru','Cântar','Apă caldă și rece'],f:'Q_cedat = Q_primit',n:'m₁ · c · (t₁ − θ) = m₂ · c · (θ − t₂)',p:['Măsoară masele și temperaturile inițiale.','Amestecă apa în calorimetru și citește temperatura de echilibru θ.','Calculează θ teoretic și compară-l cu cel măsurat.']},
+ R9:{d:2,s:'Observarea și măsurarea ascensiunii lichidului în tuburi capilare de diametre diferite.',m:['Tuburi capilare de diametre diferite','Vas cu apă colorată','Riglă','Lupă'],f:'h = 2σ / (ρ · g · r)',n:'σ – coeficientul tensiunii superficiale, r – raza tubului',p:['Introdu tuburile vertical în apă.','Măsoară înălțimea h a coloanei în fiecare tub.','Verifică dacă h · r este constant și estimează σ.']},
+ R10:{d:2,s:'Determinarea capacității echivalente a condensatoarelor grupate în serie și în paralel.',m:['Condensatoare cu capacitate cunoscută','Multimetru cu funcție de capacimetru','Placă de montaj și conductoare'],f:'C_p = C₁ + C₂;  1/C_s = 1/C₁ + 1/C₂',n:'C în farazi (F, µF)',p:['Măsoară capacitatea fiecărui condensator.','Grupează-le în paralel și în serie și măsoară capacitatea echivalentă.','Compară valorile măsurate cu cele calculate.']},
+ R11:{d:3,s:'Determinarea tensiunii electromotoare și a rezistenței interioare a unei surse de curent.',m:['Sursă de curent (baterie)','Reostat','Ampermetru și voltmetru','Întrerupător'],f:'U = ℰ − I · r',n:'ℰ – tensiunea electromotoare (V), r – rezistența interioară (Ω)',p:['Montează circuitul cu reostatul, ampermetrul și voltmetrul.','Schimbă rezistența reostatului și notează perechile (I, U).','Construiește graficul U(I) și determină ℰ și r.']},
+ R12:{d:3,s:'Investigarea inducției câmpului magnetic al unui conductor rectiliniu parcurs de curent.',m:['Conductor rectiliniu lung','Sursă de curent și reostat','Ampermetru','Senzor de câmp magnetic sau busolă'],f:'B = μ₀ · I / (2π · r)',n:'μ₀ = 4π · 10⁻⁷ T·m/A, r – distanța până la conductor',p:['Stabilește un curent constant prin conductor.','Măsoară inducția B la diferite distanțe r.','Construiește graficul B(1/r) și verifică formula.']},
+ R13:{d:3,s:'Determinarea capacității unui condensator din măsurări în curent alternativ.',m:['Generator de curent alternativ (50 Hz)','Condensator','Ampermetru și voltmetru de c.a.'],f:'C = I / (2π · ν · U)',n:'X_C = 1 / (2π · ν · C)',p:['Montează condensatorul în circuitul de curent alternativ.','Măsoară tensiunea U și intensitatea I.','Calculează reactanța capacitivă și capacitatea.']},
+ R14:{d:2,s:'Studiul funcționării transformatorului și determinarea raportului de transformare.',m:['Transformator demontabil cu bobine','Sursă de curent alternativ','Două voltmetre'],f:'U₁ / U₂ = N₁ / N₂ = k',n:'k – raportul de transformare',p:['Montează bobinele pe miez și conectează primarul la sursă.','Măsoară U₁ și U₂ pentru diferite numere de spire.','Compară raportul tensiunilor cu raportul numerelor de spire.']},
+ R15:{d:3,s:'Determinarea diametrului unui fir subțire din tabloul de difracție a luminii laser.',m:['Laser de mică putere','Fir subțire (păr, sârmă)','Ecran','Ruletă'],f:'d = λ · L / Δx',n:'L – distanța fir–ecran, Δx – distanța dintre minimele vecine',p:['Iluminează firul cu laserul și obține tabloul pe ecran.','Măsoară distanța L și distanța dintre mai multe minime.','Calculează Δx și diametrul firului.']},
+ R16:{d:3,s:'Determinarea lungimii de undă a luminii cu rețeaua de difracție.',m:['Rețea de difracție cu perioadă cunoscută','Sursă de lumină sau laser','Ecran cu riglă'],f:'d · sin φ = k · λ',n:'d – perioada rețelei, k – ordinul maximului',p:['Așază rețeaua perpendicular pe fascicul și obține maximele pe ecran.','Măsoară distanța până la maximul de ordinul k și distanța până la ecran.','Calculează sin φ și lungimea de undă.']},
+ R17:{d:3,s:'Studiul urmelor particulelor încărcate în câmp magnetic, după fotografii din camera cu ceață.',m:['Fotografii ale urmelor','Hârtie de calc','Riglă și raportor'],f:'r = m · v / (q · B)',n:'r – raza de curbură a urmei',p:['Copiază urma pe hârtie de calc.','Determină raza de curbură prin construcția a două coarde.','Compară sarcinile și impulsurile particulelor după raze.']},
+};
+['1:R1','2:R2','3:R4','5:R5','6:R7','10:R14','11:R16'].forEach(x=>{const[a,b]=x.split(':');FISA['U'+a]={...FISA[b],d:Math.max(1,FISA[b].d-1)}});
+FISA.U4={d:2,s:'Compararea lucrului forței de greutate cu variația energiei cinetice a unui corp care coboară.',m:['Plan înclinat sau jgheab','Bilă sau cărucior','Riglă','Cronometru'],f:'m · g · h = m · v² / 2',n:'h – înălțimea coborâtă, v – viteza la bază',p:['Măsoară înălțimea h a planului.','Lansează corpul din repaus și determină viteza la bază.','Compară lucrul forței de greutate cu energia cinetică.']};
+FISA.U7={d:2,s:'Determinarea căldurii specifice a unei substanțe prin metoda calorimetrică.',m:['Calorimetru','Corp metalic','Termometru','Cântar','Apă caldă'],f:'c = Q / (m · Δt)',n:'Q_cedat = Q_primit',p:['Măsoară masa corpului și a apei din calorimetru.','Încălzește corpul, introdu-l în apă și citește temperatura de echilibru.','Calculează căldura specifică și compară cu tabelul.']};
+FISA.U8={d:2,s:'Studiul dependenței capacității condensatorului plan de distanța dintre armături.',m:['Condensator plan demontabil','Capacimetru','Plăci izolatoare','Riglă'],f:'C = ε₀ · ε · S / d',n:'S – aria armăturii, d – distanța dintre armături',p:['Măsoară aria armăturilor.','Schimbă distanța dintre armături și măsoară capacitatea.','Construiește graficul C(1/d) și formulează concluzia.']};
+FISA.U9={...FISA.R11,d:2};
+
+
+/* ---- simulări online echivalente (PhET, Universitatea Colorado) ---- */
+const SN={'density':'Density','forces-and-motion-basics':'Forces and Motion: Basics','hookes-law':"Hooke's Law",'buoyancy':'Buoyancy','energy-skate-park-basics':'Energy Skate Park: Basics','pendulum-lab':'Pendulum Lab','energy-forms-and-changes':'Energy Forms and Changes','circuit-construction-kit-dc':'Circuit Construction Kit: DC','magnets-and-electromagnets':'Magnets and Electromagnets','bending-light':'Bending Light','geometric-optics':'Geometric Optics','masses-and-springs':'Masses and Springs','balancing-act':'Balancing Act','gas-properties':'Gas Properties','gases-intro':'Gases Intro','states-of-matter':'States of Matter','circuit-construction-kit-ac':'Circuit Construction Kit: AC','faradays-electromagnetic-lab':"Faraday's Electromagnetic Lab",'wave-interference':'Wave Interference','rutherford-scattering':'Rutherford Scattering','capacitor-lab-basics':'Capacitor Lab: Basics'};
+const SIM={VI1:['density',1,'ecranul „Experiment”: volumul prin dezlocuirea apei'],VI2:['density',1,'masă, volum și densitate pentru diferite materiale'],VI3:['forces-and-motion-basics',0,'ecranul „Mișcare”: viteza unui corp'],
+ VII1:['hookes-law',1,'alungirea resortului și constanta elastică'],VII2:['buoyancy',1,'forța arhimedică și densitatea'],VII3:['energy-skate-park-basics',0,'energia la ridicarea unui corp'],VII4:['pendulum-lab',1,'perioada pendulului, cu cronometru'],
+ VIII1:['energy-forms-and-changes',1,'încălzirea și răcirea apei'],VIII2:['pendulum-lab',1,'pendulul pe alte planete: află g'],VIII3:['circuit-construction-kit-dc',1,'circuit cu rezistori, ampermetru și voltmetru'],VIII4:['circuit-construction-kit-dc',1,'bec, ampermetru și voltmetru'],
+ IX1:['magnets-and-electromagnets',1,'ecranul „Electromagnet”'],IX2:['bending-light',1,'refracția și unghiurile'],IX3:['geometric-optics',1,'lentila convergentă, obiect și imagine'],
+ R1:['forces-and-motion-basics',0,'ecranul „Accelerație”'],R2:['forces-and-motion-basics',1,'ecranul „Frecare”'],R3:['masses-and-springs',0,'ecranul „Energie”'],R4:['balancing-act',1,'echilibrul pârghiei'],R5:['masses-and-springs',1,'perioada pendulului elastic'],
+ R6:['gas-properties',1,'presiune, volum, temperatură'],R7:['gas-properties',1,'transformările simple'],R8:['energy-forms-and-changes',0,'schimbul de căldură'],R9:['states-of-matter',0,'forțele dintre molecule'],R10:['circuit-construction-kit-ac',1,'condensatoare în serie și în paralel'],
+ R11:['circuit-construction-kit-dc',1,'rezistența interioară a bateriei'],R12:['faradays-electromagnetic-lab',0,'câmpul magnetic al curentului'],R13:['circuit-construction-kit-ac',1,'condensatorul în curent alternativ'],R14:['faradays-electromagnetic-lab',1,'ecranul „Transformator”'],
+ R15:['wave-interference',0,'ecranul „Difracție”'],R16:['wave-interference',1,'ecranul „Fante”'],R17:['rutherford-scattering',0,'traiectoriile particulelor încărcate'],
+ U1:['forces-and-motion-basics',0,'ecranul „Accelerație”'],U2:['forces-and-motion-basics',1,'ecranul „Frecare”'],U3:['balancing-act',1,'echilibrul pârghiei'],U4:['energy-skate-park-basics',1,'energia potențială și cinetică'],U5:['masses-and-springs',1,'perioada pendulului elastic'],
+ U6:['gases-intro',1,'ecranul „Legi”'],U7:['energy-forms-and-changes',0,'încălzirea corpurilor'],U8:['capacitor-lab-basics',1,'capacitatea condensatorului plan'],U9:['circuit-construction-kit-dc',1,'rezistența interioară a bateriei'],U10:['faradays-electromagnetic-lab',1,'ecranul „Transformator”'],U11:['wave-interference',1,'ecranul „Fante”']};
+const simOf=l=>{const x=SIM[l.g+l.n];return x?{url:`https://phet.colorado.edu/ro/simulations/${x[0]}`,name:SN[x[0]],exact:!!x[1],note:x[2]}:null};
+const GNAME={VI:'Clasa a VI-a',VII:'Clasa a VII-a',VIII:'Clasa a VIII-a',IX:'Clasa a IX-a',R:'Liceu, profil real',U:'Liceu, profil umanist'};
+/* ---- ilustrațiile cardurilor (canvas 2D) ---- */
+const TAU=Math.PI*2;
+function rgba(h,a=1){const n=parseInt(h.slice(1),16);return`rgba(${n>>16&255},${n>>8&255},${n&255},${Math.max(0,Math.min(1,a))})`}
+function gl2(c,x,y,r,col,a=.8){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(col,a));g.addColorStop(.2,rgba(col,a*.5));g.addColorStop(.55,rgba(col,a*.15));g.addColorStop(1,rgba(col,0));c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)}
+function ln(c,x1,y1,x2,y2,col,w=1){c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function el2(c,x,y,rx,ry,f,s,w=1){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=w;c.stroke()}}
+function pg2(c,p,f,s){c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();if(f){c.fillStyle=f;c.fill()}if(s){c.strokeStyle=s;c.lineWidth=1;c.stroke()}}
+function metal(c,x,y,r,col){const g=c.createRadialGradient(x-r*.34,y-r*.4,r*.07,x,y,r);g.addColorStop(0,'#ffffff');g.addColorStop(.17,col);g.addColorStop(.45,'#81889c');g.addColorStop(.7,'#242c43');g.addColorStop(.85,'#8e91b2');g.addColorStop(1,'#121524');el2(c,x,y,r,r,g,rgba(col,.6))}
+function glowLine(c,x1,y1,x2,y2,col){[[14,.08],[5,.3],[1.8,.95]].forEach(([w,a])=>ln(c,x1,y1,x2,y2,rgba(col,a),w))}
+const ART={
+ cyl(c,a,b){el2(c,0,52,40,9,'#273e55',rgba(a,.8));pg2(c,[[-28,-66],[28,-66],[28,47],[-28,47]],'#8fd8f41a',rgba(a,.6));const lq=c.createLinearGradient(-28,0,28,0);lq.addColorStop(0,rgba(a,.65));lq.addColorStop(.5,rgba(b,.45));lq.addColorStop(1,rgba(a,.55));c.fillStyle=lq;c.fillRect(-28,-6,56,53);el2(c,0,-6,28,6,rgba(a,.55),rgba(a,.9));pg2(c,[[-4,12],[13,6],[21,21],[15,39],[-6,42],[-19,24]],'#7e778b',rgba(a,.5));pg2(c,[[-4,12],[13,6],[7,25],[-19,24]],'#b7b6bc');ln(c,-4,-80,-1,10,'#dfe7ff',1);for(let i=0;i<16;i++)ln(c,i%5===0?10:17,-58+i*6.5,27,-58+i*6.5,'#dffaffb0',i%5===0?1.2:.7);ln(c,-21,-58,-21,42,'#eaffff90',2);gl2(c,0,-6,40,a,.15)},
+ dens(c,a,b){pg2(c,[[-80,30],[-30,12],[10,28],[-38,48]],'#7cc9c0',rgba(a,.8));pg2(c,[[-80,-18],[-30,-36],[10,-20],[-38,0]],'#cdeff0',rgba(a,.6));pg2(c,[[-80,-18],[-38,0],[-38,48],[-80,30]],'#3f6a72',rgba(a,.6));pg2(c,[[-38,0],[10,-20],[10,28],[-38,48]],'#303952',rgba(a,.5));metal(c,50,18,32,b);gl2(c,50,-4,50,b,.12);c.fillStyle=rgba(a,.95);c.font='800 22px Inter, sans-serif';c.fillText('ρ = m / V',-40,-56)},
+ speed(c,a,b){pg2(c,[[-118,40],[110,26],[118,36],[-110,52]],'#2a3550',rgba(a,.5));for(let i=0;i<6;i++)ln(c,-110+i*12,6+i*.5,-60+i*10,4,rgba(a,.15+i*.1),2);pg2(c,[[-28,-4],[28,-8],[30,22],[-26,26]],'#c7d2ee',rgba(a,.7));pg2(c,[[-28,-4],[28,-8],[22,-18],[-30,-14]],'#e9eeff');metal(c,-16,30,8,a);metal(c,20,27,8,a);c.beginPath();c.arc(82,-38,22,0,TAU);c.strokeStyle=rgba(b,.9);c.lineWidth=3;c.stroke();ln(c,82,-38,92,-52,rgba(b,1),2.5);ln(c,82,-62,82,-68,rgba(b,1),4);gl2(c,82,-38,40,b,.2)},
+ spring(c,a,b){c.fillStyle='#8ea5b1';c.fillRect(-34,-70,68,8);let last=null;for(let i=0;i<=240;i++){const t=i/240*TAU*8,x=Math.cos(t)*22,y=-62+i/240*88+Math.sin(t)*3;if(last){ln(c,last[0],last[1],x,y,Math.sin(t)>0?rgba(a,.95):rgba(b,.6),Math.sin(t)>0?3.2:2.6)}last=[x,y]}ln(c,20,26,0,32,'#9be7d8',2);pg2(c,[[-16,32],[16,32],[16,58],[-16,58]],'#ff9e7a',rgba(b,.6));gl2(c,0,0,70,a,.12)},
+ arch(c,a,b){c.fillStyle='#8ea5b1';c.fillRect(-70,-74,90,7);pg2(c,[[-36,-67],[-24,-67],[-24,-20],[-36,-20]],'#d9e2ff',rgba(a,.7));for(let i=0;i<6;i++)ln(c,-36,-60+i*7,-24,-60+i*7,'#55607d',1);ln(c,-30,-20,-30,6,'#cfd6ee',1.5);pg2(c,[[-40,6],[-20,6],[-20,30],[-40,30]],'#9aa3c7',rgba(a,.8));pg2(c,[[-78,-6],[18,-6],[18,58],[-78,58]],'#8fd8f412',rgba(a,.55));const lq=c.createLinearGradient(0,0,0,58);lq.addColorStop(0,rgba(a,.55));lq.addColorStop(1,rgba(b,.4));c.fillStyle=lq;c.fillRect(-78,12,96,46);el2(c,-30,12,48,4,rgba(a,.6));metal(c,70,10,26,b);c.fillStyle=rgba(b,.95);c.font='800 18px Inter, sans-serif';c.fillText('F',62,-28);gl2(c,-30,30,60,a,.12)},
+ incline(c,a,b){pg2(c,[[-112,50],[100,50],[100,-46]],'#2c3a58',rgba(a,.7));pg2(c,[[-112,50],[100,-46],[100,-40],[-104,54]],rgba(a,.25));const s=-96/212,x0=-10,y0=50+(x0+112)*s;c.save();c.translate(x0,y0);c.rotate(Math.atan(s));pg2(c,[[-20,-26],[20,-26],[20,0],[-20,0]],'#ffc393',rgba(b,.8));c.restore();c.save();c.translate(x0,y0-14);c.rotate(Math.atan(s));glowLine(c,20,0,70,0,b);pg2(c,[[70,-7],[84,0],[70,7]],rgba(b,1));c.restore();c.setLineDash([4,5]);ln(c,100,-46,100,50,rgba(a,.6),1);c.setLineDash([]);c.fillStyle=rgba(a,.95);c.font='800 16px Inter, sans-serif';c.fillText('h',106,6)},
+ pend(c,a,b){pg2(c,[[-42,-70],[42,-70],[52,-61],[-30,-61]],'#adb4d8',rgba(a,.5));ln(c,0,-61,40,42,'#d9def8',2);ln(c,0,-61,-38,40,rgba(b,.35),1);gl2(c,40,42,40,a,.22);metal(c,40,42,18,a);c.setLineDash([4,6]);c.beginPath();c.arc(0,-61,108,1.18,1.96);c.strokeStyle=rgba(b,.6);c.lineWidth=1.1;c.stroke();c.setLineDash([])},
+ heat(c,a,b){pg2(c,[[-50,-30],[30,-30],[26,46],[-46,46]],'#8fd8f414',rgba(a,.6));const lq=c.createLinearGradient(0,-8,0,46);lq.addColorStop(0,rgba(b,.6));lq.addColorStop(1,rgba(a,.5));c.fillStyle=lq;c.fillRect(-48,-8,76,54);el2(c,-10,-8,38,5,rgba(b,.6));pg2(c,[[4,-78],[14,-78],[14,26],[4,26]],'#e9eeff',rgba(a,.8));el2(c,9,32,9,9,'#ff6b6b');ln(c,9,-30,9,28,'#ff6b6b',4);for(let i=0;i<8;i++)ln(c,14,-70+i*10,19,-70+i*10,'#dfe7ff',1);[[-28,62],[-10,58],[8,62]].forEach(([x,y])=>{gl2(c,x,y,24,'#38bdf8',.5);pg2(c,[[x-8,y+6],[x,y-16],[x+8,y+6]],'#bef264')});ln(c,-60,52,40,52,'#8ea5b1',3)},
+ circuit(c,a,b){pg2(c,[[-100,-28],[28,-54],[106,-4],[-20,50]],'#253c4d',rgba(a,.7));pg2(c,[[-100,-28],[-20,50],[-20,58],[-100,-20]],'#1a2638');pg2(c,[[-20,50],[106,-4],[106,4],[-20,58]],'#141c2c');for(let i=0;i<8;i++){const x=-84+i*15;ln(c,x,-25+i*4,x+48,4+i*4,rgba(a,.25+i*.07),1.2)}for(let i=0;i<4;i++){const x=-58+i*33,y=i%2?-8:11;pg2(c,[[x-12,y-7],[x+10,y-12],[x+19,y-3],[x-4,y+3]],'#bbcdd2',rgba(a,.6));pg2(c,[[x-12,y-7],[x-4,y+3],[x-4,y+10],[x-12,y+1]],'#536b70')}gl2(c,20,1,35,b,.5);metal(c,20,1,8,b)},
+ bulb(c,a,b){gl2(c,0,-14,110,b,.45);gl2(c,0,-14,50,'#fff3c4',.7);el2(c,0,-14,34,34,'rgba(255,255,255,.12)',rgba(a,.9),2);c.beginPath();for(let i=0;i<=8;i++){const x=-14+i*3.5,y=-14+(i%2?-6:6);i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle='#fff6cf';c.lineWidth=2.4;c.stroke();ln(c,-14,-14,-8,22,'#cfd6ee',1.4);ln(c,14,-14,8,22,'#cfd6ee',1.4);pg2(c,[[-14,22],[14,22],[12,48],[-12,48]],'#9aa3c7',rgba(a,.6));for(let i=0;i<4;i++)ln(c,-14,28+i*5,14,26+i*5,'#5a6382',1.5)},
+ magnet(c,a,b){for(let k=1;k<=3;k++){c.setLineDash([3,6]);el2(c,0,0,70+k*16,22+k*12,null,rgba(b,.45-k*.1),1.2);c.setLineDash([])}pg2(c,[[-70,-12],[70,-12],[70,12],[-70,12]],'#7d8aa8',rgba(a,.6));for(let i=0;i<14;i++){const x=-46+i*7;el2(c,x,0,3,16,null,i%2?rgba(a,.95):'#e0865a',2.2)}c.fillStyle=rgba(a,1);c.font='800 16px Inter, sans-serif';c.fillText('N',-90,6);c.fillStyle=rgba(b,1);c.fillText('S',80,6);gl2(c,0,0,80,a,.12)},
+ refr(c,a,b){pg2(c,[[-70,-16],[70,-16],[70,40],[-70,40]],'rgba(170,220,255,.14)',rgba(a,.8));c.setLineDash([4,5]);ln(c,-10,-76,-10,72,'#c5c3ffad',1);c.setLineDash([]);glowLine(c,-90,-76,-10,-16,a);glowLine(c,-10,-16,18,40,b);glowLine(c,18,40,98,100,a);gl2(c,-10,-16,30,a,.5);c.beginPath();c.arc(-10,-16,24,-Math.PI*.75,-Math.PI*.5);c.strokeStyle='#ffcf82cc';c.lineWidth=1.4;c.stroke()},
+ lens(c,a,b){c.setLineDash([4,6]);ln(c,-120,0,120,0,rgba(a,.4),1);c.setLineDash([]);[-40,0,40].forEach((y,i)=>{glowLine(c,-120,y,0,y,i===1?b:a);glowLine(c,0,y,70,0,i===1?b:a)});c.beginPath();c.moveTo(0,-62);c.quadraticCurveTo(20,0,0,62);c.quadraticCurveTo(-20,0,0,-62);const g=c.createLinearGradient(-12,0,12,0);g.addColorStop(0,'rgba(190,230,255,.15)');g.addColorStop(.5,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(190,230,255,.15)');c.fillStyle=g;c.fill();c.strokeStyle=rgba(a,.9);c.lineWidth=1.4;c.stroke();gl2(c,70,0,40,b,.6);c.fillStyle=rgba(b,1);c.font='800 15px Inter, sans-serif';c.fillText('F',66,24)},
+ lever(c,a,b){pg2(c,[[-16,50],[16,50],[0,4]],'#9aa3c7',rgba(a,.7));c.save();c.translate(0,4);c.rotate(-.04);pg2(c,[[-110,-5],[110,-5],[110,3],[-110,3]],'#dfe4f7',rgba(a,.7));for(let i=-10;i<=10;i+=2)ln(c,i*10,-5,i*10,-10,'#55607d',1);c.restore();ln(c,-80,8,-80,30,'#cfd6ee',1.4);metal(c,-80,40,12,a);ln(c,60,0,60,24,'#cfd6ee',1.4);metal(c,60,34,16,b);gl2(c,0,10,80,a,.1)},
+ gas(c,a,b){pg2(c,[[-44,-60],[44,-60],[44,52],[-44,52]],'#8fd8f412',rgba(a,.7));pg2(c,[[-42,-30],[42,-30],[42,-20],[-42,-20]],'#b8c0dc',rgba(b,.8));ln(c,0,-30,0,-80,'#cfd6ee',4);const r=rng(9);for(let i=0;i<34;i++){const x=-38+r()*76,y=-14+r()*62;gl2(c,x,y,8,i%2?a:b,.6);el2(c,x,y,2.2,2.2,'#fff')}c.beginPath();c.arc(80,-30,22,0,TAU);c.strokeStyle=rgba(b,.9);c.lineWidth=2.5;c.stroke();ln(c,80,-30,92,-42,rgba(b,1),2);ln(c,58,-30,44,-30,'#cfd6ee',3)},
+ cap(c,a,b){pg2(c,[[-40,-56],[-30,-62],[-30,54],[-40,60]],'#c9d2f0',rgba(a,.9));pg2(c,[[30,-56],[40,-62],[40,54],[30,60]],'#c9d2f0',rgba(b,.9));for(let i=0;i<6;i++){const y=-44+i*18;glowLine(c,-26,y,24,y,i%2?a:b);pg2(c,[[22,y-4],[28,y],[22,y+4]],rgba(b,1))}c.fillStyle=rgba(a,1);c.font='800 22px Inter, sans-serif';c.fillText('+',-64,6);c.fillStyle=rgba(b,1);c.fillText('−',52,6)},
+ wave(c,a,b){glowLine(c,-120,0,-50,0,a);pg2(c,[[-52,-60],[-46,-60],[-46,-4],[-52,-4]],'#9aa3c7');pg2(c,[[-52,4],[-46,4],[-46,60],[-52,60]],'#9aa3c7');for(let k=-8;k<=8;k++){const y=k*7,I=k===0?1:Math.pow(Math.sin(k*.9)/(k*.9),2);gl2(c,96,y,10+I*14,k%2?a:b,.15+I*.8);ln(c,-46,0,96,y,rgba(a,.05+I*.12),1)}pg2(c,[[100,-66],[106,-66],[106,66],[100,66]],'#e9eeff30',rgba(b,.6))},
+ tracks(c,a,b){for(let k=0;k<6;k++){c.beginPath();let x=-10+k*4,y=70,ang=-Math.PI/2+(k-2.5)*.25,r=1;for(let i=0;i<120;i++){x+=Math.cos(ang)*2;y+=Math.sin(ang)*2;ang+=(k%2?1:-1)*(.01+i*.0009*(k+1));i?c.lineTo(x,y):c.moveTo(x,y)}c.strokeStyle=rgba(k%2?a:b,.9);c.lineWidth=1.6;c.shadowColor=k%2?a:b;c.shadowBlur=10;c.stroke();c.shadowBlur=0}gl2(c,-4,70,40,a,.4)},
+ capil(c,a,b){pg2(c,[[-90,30],[90,30],[90,56],[-90,56]],rgba(a,.45),rgba(a,.8));[[-50,10,-40],[0,6,-10],[40,3,14]].forEach(([x,w,top])=>{pg2(c,[[x-w,-70],[x+w,-70],[x+w,40],[x-w,40]],'#8fd8f415',rgba(b,.8));c.fillStyle=rgba(a,.75);c.fillRect(x-w,top,w*2,70-top);gl2(c,x,top,16,a,.5)})}
+};
+function cardArt(c,W,H,lab){
+  const K=CC[lab.g==='R'||lab.g==='U'?lab.f.split(' · ')[0]:lab.g],a=K[2],b=K[3];c.clearRect(0,0,W,H);const bg=c.createLinearGradient(0,0,W,H);bg.addColorStop(0,K[0]);bg.addColorStop(.6,K[0]);bg.addColorStop(1,K[1]);c.fillStyle=bg;c.fillRect(0,0,W,H);
+  const cx=W*.52,cy=H*.52,sc=Math.min(W/360,H/185);gl2(c,cx-50*sc,cy+40*sc,130*sc,a,.22);gl2(c,cx+72*sc,cy-43*sc,150*sc,b,.19);
+  const r=rng(lab.n*7+lab.g.length*31);for(let i=0;i<70;i++){c.fillStyle=rgba(i%2?a:b,r()*.4);c.fillRect(r()*W,r()*H,.8+r()*1.4,.8+r()*1.4)}
+  c.save();c.translate(cx,cy);c.scale(sc,sc);
+  const g=c.createRadialGradient(0,58,5,0,58,100);g.addColorStop(0,rgba(a,.22));g.addColorStop(1,rgba(a,0));el2(c,0,60,118,24,g);el2(c,0,58,100,17,null,rgba(a,.26));el2(c,0,58,76,13,null,rgba(b,.23));for(let i=-3;i<=3;i++)ln(c,i*24,49,i*38,84,rgba(a,.12),.7);
+  (ART[lab.art]||ART.pend)(c,a,b);c.restore();
+}
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const CLS=[['VI','Măsurări. Mișcare'],['VII','Interacțiuni. Oscilații'],['VIII','Căldură. Curent electric'],['IX','Electromagnetism. Optică'],['X','Mecanica'],['XI','Gaze. Electricitate'],['XII','Câmpuri. Unde. Nucleu']];
+const clsOf=l=>l.g==='R'||l.g==='U'?l.f.split(' · ')[0]:l.g;
+const fiOf=l=>FISA[l.g+l.n]||FISA.VII4;
+const DIFN=['','Ușor','Mediu','Avansat'],DIFC=['','#34d399','#fbbf24','#fb7185'];
+let grade='all',prof='all';
+function gsel(){
+  $('#gsel').innerHTML=CLS.map(([k,t])=>`<button class="gc" data-k="${k}" style="--k:${CC[k][1]};--kd:${CC[k][0]}" aria-pressed="${grade===k}"><span class="gt"><b>Clasa a ${k}-a</b><em>${LABS.filter(l=>clsOf(l)===k).length}</em></span><small>${t}</small></button>`).join('');
+  $$('#gsel .gc').forEach(b=>b.onclick=()=>{grade=grade===b.dataset.k?'all':b.dataset.k;prof='all';gsel();cards()});
+  $('#prof').classList.toggle('hide',!['X','XI','XII'].includes(grade));
+  $$('#prof button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===prof)));
+  $('#gbadge').textContent=grade==='all'?'Toate clasele (VI–XII)':`Clasa a ${grade}-a`;
+}
+$$('#prof button').forEach(b=>b.onclick=()=>{prof=b.dataset.p;gsel();cards()});
+function cards(){
+  const q=norm($('#hq').value.trim());
+  const vis=LABS.filter(l=>{const F=fiOf(l);return(grade==='all'||clsOf(l)===grade)&&(prof==='all'||l.g===prof)&&norm([l.t,l.f,l.d,GNAME[l.g],clsOf(l),F.f,F.s,...F.m].join(' ')).includes(q)});
+  $('#count').textContent=`${vis.length} ${vis.length===1?'lucrare':'lucrări'} din ${LABS.length}`;const box=$('#cards');box.innerHTML='';
+  if(!vis.length){box.innerHTML='<div class="empty">Nicio lucrare găsită. Încearcă alt termen sau <button class="rst" id="rst2">resetează filtrele</button></div>';$('#rst2').onclick=()=>$('#rstF').click();return}
+  vis.forEach(l=>{const K=CC[clsOf(l)],F=fiOf(l),lic=l.g==='R'||l.g==='U';const card=document.createElement('article');card.className='lc';card.style.setProperty('--c',K[2]);card.style.setProperty('--k',K[1]);card.style.setProperty('--cc',isDark()?K[2]:K[1]);
+    const art=document.createElement('div');art.className='art';const cv=document.createElement('canvas');cv.width=720;cv.height=370;cv.setAttribute('aria-hidden','true');cardArt(cv.getContext('2d'),720,370,l);
+    const nm=document.createElement('span');nm.className='nm';nm.textContent=`CLASA ${clsOf(l)}${lic?(l.g==='R'?' · REAL':' · UMANIST'):''} / NR. ${lic?l.n:l.n}`;
+    const st=document.createElement('span');st.className='st'+(l.ready?' ok':'');st.textContent=l.ready?'● Disponibilă':(lic?'În curând':'În pregătire');art.append(cv,nm,st);
+    const body=document.createElement('div');body.className='cb';
+    const row=document.createElement('div');row.className='mrow';const m=document.createElement('div');m.className='meta';m.textContent=`${GNAME[l.g]} · ${l.f}`;
+    const df=document.createElement('span');df.className='dif';df.style.setProperty('--d',DIFC[F.d]);df.textContent=DIFN[F.d];row.append(m,df);
+    const h=document.createElement('h3');h.textContent=l.t;const p=document.createElement('p');p.textContent=l.d;
+    const S=simOf(l);let sm=null;if(S){sm=document.createElement('a');sm.className='simlink';sm.href=S.url;sm.target='_blank';sm.rel='noopener';sm.innerHTML='<span class="pl">▶</span>';const tx=document.createElement('span');tx.textContent=`${S.exact?'Simulare PhET':'Simulare apropiată PhET'}: ${S.name}`;sm.append(tx,document.createTextNode(' ↗'))}
+    const ft=document.createElement('div');ft.className='cbot';const du=document.createElement('span');du.textContent=F.f;du.style.fontFamily="'JetBrains Mono',monospace";
+    const bts=document.createElement('div');bts.className='bts';const bf=document.createElement('button');bf.textContent='Deschide fișa ›';bf.onclick=()=>openFisa(l);bts.append(bf);
+    if(l.ready){const bg=document.createElement('button');bg.textContent='Începe ↗';bg.onclick=()=>{if(l.href)location.href=l.href;else location.hash='lucrare-vii-4'};bts.append(bg)}
+    ft.append(du,bts);body.append(row,h,p,ft);card.append(art,body);box.append(card)});
+}
+let curF=null;
+function openFisa(l){const F=fiOf(l);curF={l,F};
+  $('#fM').textContent=`${GNAME[l.g]} • ${l.f} • 45 min • ${DIFN[F.d]}`;$('#fT').textContent=l.t;$('#fS').textContent=F.s;
+  $('#fMat').innerHTML='';F.m.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('#fMat').append(li)});
+  $('#fF').textContent=F.f;$('#fN').textContent=F.n;
+  $('#fP').innerHTML='';F.p.forEach(x=>{const li=document.createElement('li');li.textContent=x;$('#fP').append(li)});
+  $('#fW').textContent=l.ready?'Lucrarea este disponibilă: fișă PDF, laborator virtual 3D cu 50 de variante și regim de profesor.':'Lucrarea este în pregătire: va avea fișă PDF, laborator virtual 3D cu 50 de variante și regim de profesor, ca lucrarea model.';
+  const S=simOf(l);$('#fSimW').classList.toggle('hide',!S);if(S){$('#fSim').href=S.url;$('#fSim').textContent=`▶ ${S.name} (PhET) ↗`;$('#fSimN').textContent=(S.exact?'Simulare echivalentă: ':'Simulare apropiată (nu reproduce exact lucrarea): ')+S.note+'. Se deschide într-o filă nouă, pe site-ul PhET al Universității Colorado.'}
+  $('#fGo').classList.toggle('hide',!l.ready);$('#fGo').href=l.href||'#lucrare-vii-4';$('#fOk').style.opacity=0;$('#fisa').showModal()}
+const closeF=()=>$('#fisa').close();
+$('#fX').onclick=closeF;$('#fClose').onclick=closeF;$('#fGo').addEventListener('click',closeF);
+$('#fisa').addEventListener('click',e=>{if(e.target.id==='fisa')closeF()});
+$('#fCp').onclick=async()=>{if(!curF)return;const{l,F}=curF;const txt=[`FIȘĂ DE LABORATOR — ${l.t}`,`${GNAME[l.g]} | ${l.f} | Durata: 45 min`,`\n1. Scopul lucrării:\n${F.s}`,`\n2. Materiale necesare:\n- ${F.m.join('\n- ')}`,`\n3. Formula de calcul:\n${F.f} (${F.n})`,`\n4. Mod de lucru:\n${F.p.map((x,i)=>`${i+1}. ${x}`).join('\n')}`,...(simOf(l)?[`\n5. Simulare online: ${simOf(l).name} — ${simOf(l).url}`]:[])].join('\n');
+  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){try{const t=document.createElement('textarea');t.value=txt;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e2){}}
+  $('#fOk').textContent=ok?'✓ Fișa a fost copiată':'Copierea nu este permisă aici';$('#fOk').style.opacity=1;setTimeout(()=>$('#fOk').style.opacity=0,2500)};
+$('#rstF').onclick=()=>{grade='all';prof='all';$('#hq').value='';gsel();cards()};
+let hqT;$('#hq').addEventListener('input',()=>{if((location.hash.slice(1)||'acasa')!=='acasa')location.hash='acasa';cards();clearTimeout(hqT);hqT=setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth',block:'start'}),450)});
+gsel();cards();addEventListener('lab-theme',cards);
+try{const q0=sessionStorage.getItem('lab-q');if(q0){sessionStorage.removeItem('lab-q');$('#hq').value=q0;cards();setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth'}),400)}}catch(e){}
+$('#goCat').onclick=()=>$('#catalog').scrollIntoView({behavior:'smooth'});
+
+/* ================= navigare + pornire ================= */
+function initLab(){if(SL||!HAS3)return;SL=new PendLab($('#labStage'),{l:V.l,lmax:V.l+.12,pivotY:1.45,maxA:25,onFrame:()=>{drawLoupe(SL);if($('#sCnt').checked)$('#cntO').textContent='Oscilații: '+SL.n}});}
+function route(){const h=location.hash.slice(1)||'acasa',v=['acasa','lucrare-vii-4','cont'].includes(h)?h:'acasa';$$('.view').forEach(s=>s.classList.toggle('hide',s.id!=='v-'+v));$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));window.scrollTo(0,0);if(v==='lucrare-vii-4'&&!$('#t-virt').classList.contains('hide'))initLab()}
+addEventListener('hashchange',route);route();
+const tt=$('#toTop');const ttU=()=>tt.classList.toggle('on',scrollY>400);addEventListener('scroll',ttU,{passive:true});ttU();tt.onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$$('.tabs button').forEach(b=>b.onclick=()=>{$$('.tabs button').forEach(x=>x.classList.toggle('on',x===b));$$('.tab').forEach(t=>t.classList.toggle('hide',t.id!=='t-'+b.dataset.t));if(b.dataset.t==='virt')initLab()});
+setVar(1);
+if(!HAS3){$('#labStage').insertAdjacentHTML('beforeend','<div class="nogl">Simulatorul 3D are nevoie de biblioteca three.js.</div>')}
+}
+
+</script>
+</body>
+</html>
