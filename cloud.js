@@ -5,7 +5,7 @@ const FB_CONFIG=null;
 const ADMINS=['godser@gmail.com','godovaniucana@gmail.com'];
 const MAX_TEACHERS=20;
 /* lucrările care pot fi atribuite: codurile variantelor se calculează la fel ca în pagina lucrării */
-const LABS_ACC={VI1:{url:'lucrari/cl6-ll1.html',pre:'VI1',salt:'fl-vi1-',max:29},VI2:{url:'lucrari/cl6-ll2.html',pre:'VI2',salt:'fl-vi2-',max:29},VI3:{url:'lucrari/cl6-ll3.html',pre:'VI3',salt:'fl-vi3-',max:29},A64:{url:'lucrari/cv6-ll4.html',pre:'A64',salt:'fl-a64-',max:25}};
+const LABS_ACC={VI1:{url:'lucrari/cl6-ll1.html',sk:'fizlab-ll61',pre:'VI1',salt:'fl-vi1-',max:29},VI2:{url:'lucrari/cl6-ll2.html',sk:'fizlab-ll62',pre:'VI2',salt:'fl-vi2-',max:29},VI3:{url:'lucrari/cl6-ll3.html',sk:'fizlab-ll63',pre:'VI3',salt:'fl-vi3-',max:29},A64:{url:'lucrari/cv6-ll4.html',sk:'fizlab-lc64',pre:'A64',salt:'fl-a64-',max:25}};
 const FLC=(()=>{
   const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
   const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
@@ -102,6 +102,8 @@ const FLC=(()=>{
   let ready=null,role='none',tdoc=null;
   async function boot(){const u=await B.init();role='none';tdoc=null;
     if(u){if(isAdminEmail(u.email))role='admin';tdoc=await B.getTeacher(u.uid).catch(()=>null);if(role!=='admin')role=tdoc?(tdoc.status==='approved'?'teacher':tdoc.status==='rejected'?'rejected':'pending'):'new'}
+    try{if(u&&(role==='teacher'||role==='admin'))localStorage.setItem('fl-acc-who',JSON.stringify({n:(tdoc&&tdoc.name)||u.name||u.email,r:role[0]}));else localStorage.removeItem('fl-acc-who')}catch(e){}
+    if(FL.accBtn)FL.accBtn();
     return{user:u,role,tdoc}}
   const api={mode:B.mode,B,codesOf,stKey,isAdminEmail,LABS:LABS_ACC,MAX:MAX_TEACHERS,
     ready:()=>ready||(ready=boot()),
@@ -111,21 +113,21 @@ const FLC=(()=>{
     async google(){await api.ready();await B.signInGoogle();return api.refresh()},
     async register(email,pw,name,school){await api.ready();if(String(pw).length<6)throw E('passShort');const u=await B.signUp(email,pw,name);await B.saveTeacher(u.uid,{name,school,email:norm(email),status:isAdminEmail(email)?'approved':'pending',created:Date.now()});return api.refresh()},
     async completeProfile(name,school){const u=B.user();await B.saveTeacher(u.uid,{name,school,email:norm(u.email),status:isAdminEmail(u.email)?'approved':'pending',created:Date.now()});return api.refresh()},
-    async logout(){await B.signOut();setSt(null);ready=null;role='none';tdoc=null},
+    async logout(){await B.signOut();setSt(null);ready=null;role='none';tdoc=null;try{localStorage.removeItem('fl-acc-who')}catch(e){}if(FL.accBtn)FL.accBtn()},
     /* ---- elevul ---- */
     student:getSt,
     async studentLogin(name,pin,code){await api.ready();if(!norm(name)||!/^\d{4}$/.test(String(pin).trim()))throw E('fill');const key=stKey(name,pin);let s=await B.getStud(key);
       if(!s){if(!code)throw E('needCode');const c=await B.classByCode(code);if(!c)throw E('badCode');await B.addStudent(c.id,key,String(name).trim().replace(/\s+/g,' '));s={cid:c.id,name:String(name).trim()}}
       else if(code){const c=await B.classByCode(code);if(c&&c.id!==s.cid)throw E('pinTaken')}
-      const c=await B.getClass(s.cid);if(!c)throw E('noClass');const st={key,cid:s.cid,name:s.name,cls:c.name,teacher:c.tname||''};setSt(st);return st},
-    studentLogout(){setSt(null)},
+      const c=await B.getClass(s.cid);if(!c)throw E('noClass');const st={key,cid:s.cid,name:s.name,cls:c.name,teacher:c.tname||''};setSt(st);if(FL.accBtn)FL.accBtn();return st},
+    studentLogout(){setSt(null);if(FL.accBtn)FL.accBtn()},
     async myLabs(){const st=getSt();if(!st)return[];await api.ready();const A=await B.assigns(st.cid),out=[];
       for(const a of A){if(!LABS_ACC[a.lab])continue;let code=a.codes&&a.codes[st.key];
         if(!code){const used=new Set(Object.values(a.codes||{})),free=codesOf(a.lab).filter(c=>!used.has(c));code=shuffle(free.length?free:codesOf(a.lab))[0];await B.setCode(st.cid,a.lab,st.key,code).catch(()=>{})}
         const sub=await B.getSub(st.cid,st.key+'_'+a.lab).catch(()=>null);out.push({...a,code,sub})}
       return out.sort((x,y)=>(x.created||0)-(y.created||0))},
-    async submit(lab,rep,P,D,acc){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now();
-      if(!s)s={key:st.key,name:st.name,lab,first:{rep,P,D,t:now},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now};await B.putSub(st.cid,id,s)},
+    async submit(lab,rep,P,D,acc,snap,vcode){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);const now=Date.now();
+      snap=snap?JSON.stringify(snap):null;if(!s)s={key:st.key,name:st.name,lab,vcode:vcode||'',first:{rep,P,D,t:now,snap},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now,snap};await B.putSub(st.cid,id,s)},
     /* ---- profesorul ---- */
     async createClass(name){const u=B.user();return B.createClass({name,teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
     async assign(cid,lab,due){const S=await B.students(cid),pool=shuffle(codesOf(lab)),codes={};S.forEach((s,i)=>codes[s.key]=pool[i%50]);await B.setAssign(cid,{lab,due:due||'',created:Date.now(),codes})}};
@@ -133,6 +135,10 @@ const FLC=(()=>{
 
 /* ---------- legătura cu paginile lucrărilor ---------- */
 (()=>{if(!document.getElementById('profIn'))return;
+  const q=new URLSearchParams(location.search),el=q.get('elev')||'';
+  if(el.startsWith('vz')){const V={ro:'Vizualizarea profesorului: lucrarea elevului',ru:'Просмотр учителя: работа ученика',en:'Teacher view: the student’s work'},W={ro:{f:'prima trimitere',l:'ultima trimitere'},ru:{f:'первая отправка',l:'последняя отправка'},en:{f:'first submission',l:'last submission'}};
+    const d=document.createElement('div');d.className='vzb';const put=()=>{const L=FL.lang;d.innerHTML=`👁 <b>${V[L]||V.ro}</b> · ${FL.esc(q.get('nume')||'')} · ${(W[L]||W.ro)[el[2]==='l'?'l':'f']}${q.get('t')?' · '+new Date(+q.get('t')).toLocaleString(L==='en'?'en-GB':L):''}`};put();addEventListener('lab-lang',put);
+    const m=document.querySelector('main');m&&m.insertBefore(d,m.firstChild)}
   const L={ro:['🙈 Ascunde datele','👁 Arată datele'],ru:['🙈 Скрыть данные','👁 Показать данные'],en:['🙈 Hide data','👁 Show data']};
   const pi=document.getElementById('profIn'),b=document.createElement('button');b.className='btn alt';b.id='boardB';b.style.cssText='float:right;min-height:42px;margin-right:8px';
   const lbl=()=>{b.textContent=(L[FL.lang]||L.ro)[document.body.classList.contains('board')?1:0]};lbl();

@@ -195,3 +195,10 @@ table.t td.l{text-align:left}table.t td.num{font-family:'JetBrains Mono',monospa
 
 /* tabla: profesorul ascunde datele când demonstrează în fața clasei */
 body.board .bd,body.board #p-key,body.board #p-ver,body.board #p-dist,body.board .dread,body.board #keyT{filter:blur(8px);pointer-events:none;user-select:none}
+
+/* butonul de conectare din antet */
+.accb{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:11px;font-weight:800;font-size:14px;text-decoration:none;color:#fff;background:linear-gradient(135deg,var(--blue),#0ea5e9);box-shadow:0 6px 16px -8px rgba(37,99,235,.7);white-space:nowrap}
+.accb:hover{filter:brightness(1.08)}
+.accb.in{width:40px;padding:0;justify-content:center;border-radius:50%;font:900 14px 'JetBrains Mono',monospace;letter-spacing:.5px}
+@media(max-width:480px){.accb{height:36px;padding:0 10px}.accb span{display:none}.accb.in{width:36px}}
+.vzb{position:sticky;top:0;z-index:30;background:#fff7ed;color:#9a3412;border-bottom:2px solid #fb923c;padding:10px 20px;font-size:15px;text-align:center}:root[data-theme=dark] .vzb{background:#3b1d0a;color:#fed7aa}
