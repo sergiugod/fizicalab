@@ -206,7 +206,7 @@
       </div>
       <div class="glass card full dark2">
         <div class="sech"><span class="num" style="background:var(--green)">7</span><h3 data-tx="finH"></h3></div>
-        <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><span class="pmsg" id="msgRep"></span></div>
+        <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
         <ul class="fb" id="fb"></ul>
         <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" data-tx="conclNote"></p></div>
         <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
@@ -280,7 +280,7 @@
 /* ===== textele lucrării VI-1 în trei limbi ===== */
 const TX={
 ro:{
- chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.', chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
  firstRec:(a,n)=>`Primul rezultat a fost înregistrat: <b>${a} din 29 p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
  notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
  qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',det:'Detalii',
@@ -361,7 +361,7 @@ ro:{
   ['Ce mărime fizică arată cât loc ocupă un corp în spațiu?',['Volumul','Masa','Temperatura','Viteza'],0]],
 },
 ru:{
- chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.', chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
  firstRec:(a,n)=>`Первый результат записан: <b>${a} из 29 б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
  notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
  qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',det:'Подробно',
@@ -442,7 +442,7 @@ ru:{
   ['Какая физическая величина показывает, сколько места тело занимает в пространстве?',['Объём','Масса','Температура','Скорость'],0]],
 },
 en:{
- chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.', chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
  firstRec:(a,n)=>`Your first result has been recorded: <b>${a} of 29 p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
  notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
  qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',det:'Details',
@@ -868,6 +868,10 @@ $('#pdfReal').onclick=()=>makePdf(sheetHtml(T('pdfReal'),null,null,null,null).re
 $('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
   const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
   makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code,qr),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+/* reluarea lucrării: se șterge tot, rămân varianta și primul rezultat înregistrat */
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
+  $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
 $('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
 function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
   let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);
