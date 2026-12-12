@@ -31,7 +31,7 @@ const FLC=(()=>{
     const setU=u=>{user=u;try{u?localStorage.setItem(AK,JSON.stringify(u)):localStorage.removeItem(AK)}catch(e){}};
     return{mode:'local',
       async init(){return user},user:()=>user,
-      async signInGoogle(){throw E('noGoogle')},
+      async signInGoogle(email,name){email=norm(email);if(!email)throw E('fillT');const d=ld();let u=d.users[email];if(!u){u={uid:rid(),email,name:name||''};d.users[email]=u;sv(d)}setU({uid:u.uid,email:u.email,name:u.name||name||''});return user},
       async signInEmail(email,pw){const d=ld(),u=d.users[norm(email)];if(!u||u.pw!==h8('pw:'+pw))throw E('badLogin');setU({uid:u.uid,email:u.email,name:u.name||''});return user},
       async signUp(email,pw,name){const d=ld();if(d.users[norm(email)])throw E('exists');const u={uid:rid(),email:norm(email),pw:h8('pw:'+pw),name};d.users[norm(email)]=u;sv(d);setU({uid:u.uid,email:u.email,name});return user},
       async signOut(){setU(null)},
@@ -110,7 +110,7 @@ const FLC=(()=>{
     async refresh(){ready=boot();return ready},
     role:()=>role,tdoc:()=>tdoc,user:()=>B.user(),
     async login(email,pw){await api.ready();await B.signInEmail(email,pw);return api.refresh()},
-    async google(){await api.ready();await B.signInGoogle();return api.refresh()},
+    async google(email,name){await api.ready();await B.signInGoogle(email,name);return api.refresh()},
     async register(email,pw,name,school){await api.ready();if(String(pw).length<6)throw E('passShort');const u=await B.signUp(email,pw,name);await B.saveTeacher(u.uid,{name,school,email:norm(email),status:isAdminEmail(email)?'approved':'pending',created:Date.now()});return api.refresh()},
     async completeProfile(name,school){const u=B.user();await B.saveTeacher(u.uid,{name,school,email:norm(u.email),status:isAdminEmail(u.email)?'approved':'pending',created:Date.now()});return api.refresh()},
     async logout(){await B.signOut();setSt(null);ready=null;role='none';tdoc=null;try{localStorage.removeItem('fl-acc-who')}catch(e){}if(FL.accBtn)FL.accBtn()},
