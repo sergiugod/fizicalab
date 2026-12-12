@@ -108,7 +108,7 @@ const TEX={
  VI1:String.raw`V = V_2 - V_1`,VI2:String.raw`\rho = \dfrac{m}{V}`,VI3:String.raw`𝓋_{\text{m}} = \dfrac{d_{\text{t}}}{t_{\text{t}}}`,
  VII1:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII2:`F_{\\text{A}} = \\rho_{\\text{f}}${D_}g${D_}V_{\\text{d}}`,VII3:`L = F${D_}d`,VII4:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,
  VIII1:`Q = c${D_}m${D_}\\Delta t`,VIII2:`g = \\dfrac{4\\pi^2${D_}l}{T^2}`,VIII3:String.raw`I = \dfrac{U}{R}`,VIII4:`P = U${D_}I`,
- IX1:String.raw`F \nearrow \text{ când } I \nearrow,\ N \nearrow`,IX2:String.raw`n = \dfrac{\sin\alpha}{\sin\beta}`,IX3:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`,
+ IX1:String.raw`F\ \text{crește când cresc}\ I\ \text{și}\ N`,IX2:String.raw`n = \dfrac{\sin\alpha}{\sin\beta}`,IX3:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`,
  R1:`d = \\dfrac{a${D_}t^2}{2}`,R2:String.raw`\mu = \dfrac{F_{\text{fr}}}{N}`,R3:`\\dfrac{k${D_}x^2}{2} = \\dfrac{m${D_}𝓋^2}{2}`,R4:`F_1${D_}d_1 = F_2${D_}d_2`,R5:`k = \\dfrac{4\\pi^2${D_}m}{T^2}`,
  R6:`\\dfrac{p${D_}V}{T} = \\text{const}`,R7:`p_1${D_}V_1 = p_2${D_}V_2`,R8:String.raw`Q_{\text{ced}} = Q_{\text{prim}}`,R9:`h = \\dfrac{2\\sigma}{\\rho${D_}g${D_}r}`,R10:String.raw`C_{\text{p}} = C_1 + C_2`,
  R11:`U = \\mathcal{E} - I${D_}r`,R12:`B = \\dfrac{\\mu_0${D_}I}{2\\pi${D_}r}`,R13:`C = \\dfrac{I}{2\\pi${D_}\\nu${D_}U}`,R14:String.raw`\dfrac{U_1}{U_2} = \dfrac{N_1}{N_2} = k`,
@@ -116,7 +116,7 @@ const TEX={
  U4:`m${D_}g${D_}h = \\dfrac{m${D_}𝓋^2}{2}`,U7:`c = \\dfrac{Q}{m${D_}\\Delta t}`,U8:`C = \\dfrac{\\varepsilon_0${D_}\\varepsilon${D_}S}{d}`};
 ['1:R1','2:R2','3:R4','5:R5','6:R7','9:R11','10:R14','11:R16'].forEach(x=>{const[a,b]=x.split(':');if(!TEX['U'+a])TEX['U'+a]=TEX[b]});
 TEX.U1=String.raw`𝓋 = 𝓋_0 + a${D_}t`;TEX.U6=`p${D_}V = \\text{const}`;
-const TEXL={ru:{IX1:String.raw`F \nearrow \text{ при } I \nearrow,\ N \nearrow`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{IX1:String.raw`F \nearrow \text{ as } I \nearrow,\ N \nearrow`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
+const TEXL={ru:{IX1:String.raw`F\ \text{растёт с ростом}\ I\ \text{и}\ N`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{IX1:String.raw`F\ \text{increases with}\ I\ \text{and}\ N`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
 const texOf=(k,L)=>(TEXL[L]&&TEXL[L][k])||TEX[k]||'';
 /* ---- notele fișelor: simbolurile cu indici și semnul „·” fără spații ---- */
 const NRO={

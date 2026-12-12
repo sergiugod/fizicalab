@@ -40,12 +40,12 @@
 .btns{display:flex;gap:10px;flex-wrap:wrap}
 .facts{display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:#c3d3f0}
 .facts span{display:flex;gap:7px;align-items:center}.facts span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan)}
-.fchip{position:absolute;z-index:3;background:rgba(255,255,255,.96);color:#0d1b3d;border-radius:14px;padding:8px 12px;box-shadow:0 16px 32px -14px rgba(0,0,0,.6);display:flex;align-items:center;gap:10px;animation:fl 6s ease-in-out infinite}
+.fchip{position:absolute;z-index:3;background:rgba(255,255,255,.9);color:#0d1b3d;border-radius:11px;padding:4px 9px 4px 5px;box-shadow:0 10px 22px -12px rgba(0,0,0,.6);display:flex;align-items:center;gap:7px;animation:fl 6s ease-in-out infinite;backdrop-filter:blur(4px)}
 .fchip:nth-child(2n){animation-delay:-3s}
 @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.fchip small{display:block;font:800 9.5px Inter;letter-spacing:1.3px;text-transform:uppercase;color:#4d5d7a}
-.fchip .katex{font-size:1.2em}
-.fchip i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;flex:none}
+.fchip small{display:block;font:800 8px Inter;letter-spacing:1.1px;text-transform:uppercase;color:#4d5d7a;line-height:1.2}
+.fchip .katex{font-size:.88em}
+.fchip i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;font-size:12px;flex:none}
 .chips2{position:absolute;inset:0;z-index:3;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.fchip{animation:none}}
 @media(max-width:980px){.hero .w{grid-template-columns:1fr;padding-bottom:40px}.chips2{display:none}.hero .ov{background:linear-gradient(180deg,rgba(8,20,54,.92),rgba(10,26,68,.85))}}
@@ -143,12 +143,12 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
 <section class="hero">
   <div class="ph" role="img" aria-label="Masă de laborator de fizică cu pendul, circuit electric, resort și cilindru gradat"></div><div class="ov"></div>
   <div class="chips2" aria-hidden="true">
-    <div class="fchip" style="left:58%;top:12%"><i style="background:var(--orange)">V</i><div><small data-h="ch.0">Volumul</small><span data-tex="V = V_2 - V_1"></span></div></div>
-    <div class="fchip" style="right:5%;top:20%"><i style="background:var(--purple)">ρ</i><div><small data-h="ch.1">Densitatea</small><span data-tex="\rho = \dfrac{m}{V}"></span></div></div>
-    <div class="fchip" style="left:64%;top:46%"><i style="background:var(--teal)">T</i><div><small data-h="ch.2">Pendulul</small><span data-tex="T = \dfrac{t}{N}"></span></div></div>
-    <div class="fchip" style="right:8%;top:56%"><i style="background:var(--blue)">I</i><div><small data-h="ch.3">Legea lui Ohm</small><span data-tex="I = \dfrac{U}{R}"></span></div></div>
-    <div class="fchip" style="left:56%;bottom:16%"><i style="background:#0ea5e9">k</i><div><small data-h="ch.4">Resortul</small><span data-tex="F_{\text{el}} = k{\cdot}\Delta l"></span></div></div>
-    <div class="fchip" style="right:4%;bottom:12%"><i style="background:#e11d48">n</i><div><small data-h="ch.5">Refracția</small><span data-tex="n = \dfrac{\sin\alpha}{\sin\beta}"></span></div></div>
+    <div class="fchip" style="left:55%;top:5%"><i style="background:var(--orange)">V</i><div><small data-h="ch.0">Volumul</small><span data-tex="V = V_2 - V_1"></span></div></div>
+    <div class="fchip" style="right:2%;top:5%"><i style="background:var(--purple)">ρ</i><div><small data-h="ch.1">Densitatea</small><span data-tex="\rho = \dfrac{m}{V}"></span></div></div>
+    <div class="fchip" style="right:2%;top:33%"><i style="background:var(--teal)">T</i><div><small data-h="ch.2">Pendulul</small><span data-tex="T = \dfrac{t}{N}"></span></div></div>
+    <div class="fchip" style="right:2%;top:61%"><i style="background:var(--blue)">I</i><div><small data-h="ch.3">Legea lui Ohm</small><span data-tex="I = \dfrac{U}{R}"></span></div></div>
+    <div class="fchip" style="left:55%;bottom:7%"><i style="background:#0ea5e9">k</i><div><small data-h="ch.4">Resortul</small><span data-tex="F_{\text{el}} = k{\cdot}\Delta l"></span></div></div>
+    <div class="fchip" style="left:76%;bottom:4%"><i style="background:#e11d48">n</i><div><small data-h="ch.5">Refracția</small><span data-tex="n = \dfrac{\sin\alpha}{\sin\beta}"></span></div></div>
   </div>
   <div class="w"><div>
     <div class="tp"><img src="img/logo-simbol-dark.png" alt=""><b>Fizica<span>Lab</span></b><span class="pill"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="#7ee0f5" stroke-width="2"><path d="M1 6c2.5-6 5-6 7.5 0s5 6 7.5 0 4-4 5-2"/></svg><span data-h="pill">Fizică. Astronomie · VI–XII</span></span></div>

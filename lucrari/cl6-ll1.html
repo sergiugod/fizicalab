@@ -67,6 +67,25 @@
 .acctag.on{display:block}
 #p-dist textarea,#verIn{width:100%}
 .vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VOLUMUL</em></div><div class="wrap">
@@ -109,8 +128,18 @@
         <p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p>
       </div>
     </div>
-  </div></div>
+  </div>
 
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">V₀</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div>
+      <div class="figx"><svg viewBox="0 0 300 140" font-family="Inter,Arial" font-size="12"><rect x="40" y="10" width="110" height="122" rx="8" fill="#f3f9ff" stroke="#7d9cc4"/><g stroke="#0d1b3d"><path d="M54 24h56M54 124h56" stroke-width="2"/><path d="M54 34h28M54 44h28M54 54h28M54 64h28M54 84h28M54 94h28M54 104h28M54 114h28"/><path d="M54 74h40" stroke-width="1.4"/></g><g font-weight="800" fill="#0d1b3d"><text x="116" y="28">50</text><text x="116" y="128">40</text></g><path d="M162 24q10 0 10 8v34q0 6 8 8q-8 2-8 8v34q0 8-10 8" fill="none" stroke="#f06d1a" stroke-width="2"/><text x="188" y="78" font-weight="800" fill="#f06d1a" font-style="italic">n = 10</text><g font-weight="800" fill="#1d5fd0" font-style="italic"><text x="188" y="28">V<tspan baseline-shift="sub" font-size="9" font-style="normal">b</tspan> = 50</text><text x="188" y="130">V<tspan baseline-shift="sub" font-size="9" font-style="normal">a</tspan> = 40</text></g></svg></div>
+      <div class="fbox"><span data-tex="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n} = \dfrac{50 - 40}{10} = 1\ \text{mL}" data-tex-ru="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n} = \dfrac{50 - 40}{10} = 1\ \text{мл}"></span></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">◡</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div>
+      <div class="figx"><svg viewBox="0 0 300 140" font-family="Inter,Arial" font-size="12"><rect x="120" y="8" width="96" height="128" rx="6" fill="#f3f9ff" stroke="#7d9cc4"/><path d="M122 64Q168 92 214 64L214 134L122 134Z" fill="#9be3f3"/><path d="M122 64Q168 92 214 64" fill="none" stroke="#0e6f8f" stroke-width="2"/><g stroke="#0d1b3d"><path d="M132 36h40M132 78h40M132 120h40" stroke-width="1.6"/><path d="M132 57h22M132 99h22"/></g><path d="M60 78H222" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4"/><g transform="translate(36 78)"><ellipse rx="16" ry="10" fill="#fff" stroke="#16a34a" stroke-width="2"/><circle r="5" fill="#16a34a"/></g><path d="M60 26L222 66" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/><g transform="translate(40 22)"><ellipse rx="13" ry="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle r="4" fill="#dc2626"/></g><path d="M60 128L222 88" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/><g transform="translate(40 130)"><ellipse rx="13" ry="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle r="4" fill="#dc2626"/></g><text x="226" y="82" font-weight="800" fill="#16a34a" data-svgtx="here">✓</text></svg></div>
+      <p class="okx"><span data-tx="fok"></span></p><p class="nox"><span data-tx="fno"></span></p></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="fc.2.0"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
   <!-- ================= LABORATOR VIRTUAL ================= -->
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
@@ -141,39 +170,46 @@
 
     <div class="ws">
       <div class="glass card">
-        <h3 data-tx="measH"></h3><p class="hint" data-tx="measP"></p>
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
         <div class="mrow"><label><span data-tx="va"></span><input id="Va" inputmode="decimal"></label><label><span data-tx="vb"></span><input id="Vb" inputmode="decimal"></label><label><span data-tx="nd"></span><input id="nd" inputmode="decimal"></label></div>
         <div class="mrow" style="margin-top:10px"><label>V₀, <span data-u="mL">mL</span><input id="V0" inputmode="decimal"></label><label>V₁, <span data-u="mL">mL</span><input id="V1" inputmode="decimal"></label><label>V₂, <span data-u="mL">mL</span><input id="V2" inputmode="decimal"></label></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
       </div>
       <div class="glass card">
-        <h3 data-tx="calcH"></h3>
+        <div class="sech"><span class="num">2</span><h3 data-tx="calcH"></h3></div>
         <div class="eq"><span class="lb" data-tx="calc.0"></span><span data-tex="V_0 = (V_{\text{b}} - V_{\text{a}})/n ="></span> (<input id="c1a" inputmode="decimal"> − <input id="c1b" inputmode="decimal">)/<input id="c1n" inputmode="decimal"> = <input id="c1r" inputmode="decimal"> <span data-u="mL">mL</span></div>
         <div class="eq"><span class="lb" data-tx="calc.1"></span><span data-tex="V = V_2 - V_1 ="></span> <input id="c2a" inputmode="decimal"> − <input id="c2b" inputmode="decimal"> = <input id="c2r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
         <div class="eq"><span class="lb" data-tx="calc.2"></span><span data-tex="\Delta V = V_0/2 ="></span> <input id="c3a" inputmode="decimal">/2 = <input id="c3r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
         <div class="eq"><span class="lb" data-tx="calc.3"></span><span data-tex="V^* ="></span> ( <input id="c4a" inputmode="decimal" class="wide"> ± <input id="c4b" inputmode="decimal"> ) <span data-u="cm3">cm³</span></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hCalc"></span></div>
       </div>
       <div class="glass card full">
-        <h3 data-tx="tabFill"></h3><p class="hint" data-tx="tabP"></p>
+        <div class="sech"><span class="num">3</span><h3 data-tx="tabFill"></h3></div><p class="hint" data-tx="tabP"></p>
         <div class="scroll"><table class="t tt"><tr><th data-tx="nr"></th><th>V₀, <span data-u="mL">mL</span></th><th>V₁, <span data-u="mL">mL</span></th><th>V₂, <span data-u="mL">mL</span></th><th>V, <span data-u="cm3">cm³</span></th><th>ΔV, <span data-u="cm3">cm³</span></th></tr>
           <tr><td>1.</td><td><input id="t0" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="t4" inputmode="decimal"></td></tr></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hTab"></span></div>
       </div>
-      <div class="glass card">
-        <h3 data-tx="conclH"></h3><p class="hint" data-tx="conclP"></p>
-        <div id="conclL"></div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <div id="conclL" class="cgrid"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
       </div>
-      <div class="glass card">
-        <h3 data-tx="quizH"></h3><p class="hint" data-tx="quizP"></p>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--purple)">5</span><h3 data-tx="quizH"></h3></div><p class="hint" data-tx="quizP"></p>
         <div class="qz" id="quiz"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hQuiz"></span></div>
       </div>
-      <div class="glass card">
-        <h3 data-tx="exH"></h3><p class="hint" data-tx="exP"></p>
-        <div id="exL"></div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">6</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
+        <div id="exL" class="exgrid"></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
       </div>
-      <div class="glass card">
-        <h3 data-tx="finH"></h3>
-        <div class="figbar" style="margin-top:4px"><button class="btn alt" id="chk" data-tx="finCheck"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><span class="pmsg" id="msgRep"></span></div>
+      <div class="glass card full dark2">
+        <div class="sech"><span class="num" style="background:var(--green)">7</span><h3 data-tx="finH"></h3></div>
+        <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><span class="pmsg" id="msgRep"></span></div>
         <ul class="fb" id="fb"></ul>
-        <div id="repBox" class="hide"><div class="th" style="margin-top:6px;font-weight:700" data-tx="finCode"></div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div></div>
+        <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" data-tx="conclNote"></p></div>
+        <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
         <p class="note2" data-tx="finNote"></p>
       </div>
     </div>
@@ -224,6 +260,7 @@
           <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div>
         </div>
         <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div>
+        <div id="detBox" class="glass card hide" style="margin-top:14px"></div>
       </div>
     </div>
   </div></div>
@@ -236,12 +273,24 @@
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <div id="pdfHost" aria-hidden="true"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="../common.js"></script>
 <script>
 /* ===== textele lucrării VI-1 în trei limbi ===== */
 const TX={
 ro:{
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
+ firstRec:(a,n)=>`Primul rezultat a fost înregistrat: <b>${a} din 29 p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',det:'Detalii',
+ it:{meas:['V<sub>a</sub>, V<sub>b</sub> și n citite corect','Valoarea diviziunii V₀','Volumul apei V₁','Volumul V₂ (corp scufundat complet)'],calc:['V₀: valorile în formulă','V₀: rezultatul','V: valorile în formulă','V: rezultatul','ΔV: valoarea lui V₀','ΔV: rezultatul','V*: valoarea lui V','V*: eroarea ΔV'],tab:['V₀','V₁','V₂','V','ΔV'],q:'Întrebarea',e:'Exercițiul',sec:'Partea',item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},
+ hintL:'Indicație',hMeas:'V<sub>a</sub> și V<sub>b</sub> se iau de pe gradațiile numerotate; n este numărul de intervale dintre ele, nu numărul liniuțelor. Citiți nivelul la partea de jos a meniscului.',
+ hCalc:'Înlocuiți în formule valorile măsurate de voi și scrieți rezultatul cu unitatea de măsură.',hTab:'Treceți în tabel exact valorile din calcule; 1 mL = 1 cm³.',
+ hConcl:'Răspundeți în propoziții complete, folosind termenii: volum, cilindru gradat, dezlocuire, diviziune, eroare.',hQuiz:'La fiecare întrebare este un singur răspuns corect.',hEx:'Scrieți doar numărul, cu virgulă zecimală; unitatea de măsură este dată.',
+ fc:[['Valoarea unei diviziuni','Două valori scrise pe scală și numărul de diviziuni dintre ele'],['Citirea corectă','Nivelul se citește la partea de jos a meniscului'],['Rețineți','']],
+ fok:'Ochiul la nivelul lichidului, privim orizontal.',fno:'Privit de sus sau de jos, citirea iese greșită.',here:'aici citim',
+ ret:['Corpul se scufundă complet și nu se lasă să cadă brusc pe fund.','Apa nu trebuie să se verse din cilindru.','V₂ nu este volumul corpului: V₂ este volumul apei împreună cu corpul.','1 L = 1000 mL = 1 dm³; 1 mL = 1 cm³.'],
  doc:'Volumul corpurilor · Clasa a VI-a',tileT:'LUCRAREA',tileS:'VOLUMUL',
  crumb:'<a href="../index.html#acasa">Acasă</a> › Gimnaziu › Clasa a VI-a › Mărimi fizice. Măsurări',
  h1:'Lucrarea de laborator nr. 1. <span class="gtext">Măsurarea volumului</span> lichidelor și a corpurilor solide neregulate',
@@ -291,7 +340,7 @@ ro:{
  distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
  keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
  verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Punctele pentru concluzii (din 5) le acordați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
- hd:{code:'Cod',cyl:'Cilindru',body:'Corpul',v1:'V₁',v2:'V₂',vb:'V corp',dv:'ΔV',quiz:'Răspunsuri teoretice',ex:'Exerciții',student:'Elev',meas:'Măsurări /4',tab:'Tabel /5',calc:'Calcule /8',q:'Întrebări /6',e:'Exerciții /6',auto:'Automat /29',concl:'Concluzii /5',total:'Total /34',grade:'Nota (cu concluzii 5 p)'},
+ hd:{code:'Cod',cyl:'Cilindru',body:'Corpul',v1:'V₁',v2:'V₂',vb:'V corp',dv:'ΔV',quiz:'Răspunsuri teoretice',ex:'Exerciții',student:'Elev',meas:'Măsurări /4',tab:'Tabel /5',calc:'Calcule /8',q:'Întrebări /6',e:'Exerciții /6',auto:'Automat /29',concl:'Concluzii /5',total:'Total /34',grade:'Nota (cu concluzii 5 p)',first:'Prima verificare /29',tries:'Verificări',det:'Detalii'},
  invalid:'Cod invalid sau modificat',
  pdfTitle:'Lucrarea de laborator nr. 1',pdfSub:'Măsurarea volumului lichidelor și determinarea volumului corpurilor solide neregulate prin metoda dezlocuirii',pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
  student:'Elevul',teacher:'Profesorul',total:'Total',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
@@ -312,6 +361,17 @@ ro:{
   ['Ce mărime fizică arată cât loc ocupă un corp în spațiu?',['Volumul','Masa','Temperatura','Viteza'],0]],
 },
 ru:{
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
+ firstRec:(a,n)=>`Первый результат записан: <b>${a} из 29 б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',det:'Подробно',
+ it:{meas:['V<sub>a</sub>, V<sub>b</sub> и n прочитаны верно','Цена деления V₀','Объём воды V₁','Объём V₂ (тело погружено полностью)'],calc:['V₀: значения в формуле','V₀: результат','V: значения в формуле','V: результат','ΔV: значение V₀','ΔV: результат','V*: значение V','V*: погрешность ΔV'],tab:['V₀','V₁','V₂','V','ΔV'],q:'Вопрос',e:'Упражнение',sec:'Часть',item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},
+ hintL:'Подсказка',hMeas:'V<sub>a</sub> и V<sub>b</sub> берут с пронумерованных отметок; n — число промежутков между ними, а не число штрихов. Уровень читают по нижнему краю мениска.',
+ hCalc:'Подставьте в формулы свои измеренные значения и запишите результат с единицей измерения.',hTab:'Перенесите в таблицу точно значения из вычислений; 1 мл = 1 см³.',
+ hConcl:'Отвечайте полными предложениями, используя термины: объём, мензурка, вытеснение, цена деления, погрешность.',hQuiz:'В каждом вопросе один правильный ответ.',hEx:'Запишите только число, с десятичной запятой; единица измерения дана.',
+ fc:[['Цена деления','Два числа на шкале и число делений между ними'],['Правильное чтение','Уровень читают по нижнему краю мениска'],['Запомните','']],
+ fok:'Глаз на уровне жидкости, смотрим горизонтально.',fno:'Если смотреть сверху или снизу, отсчёт будет неверным.',here:'читаем здесь',
+ ret:['Тело погружают полностью и не роняют резко на дно.','Вода не должна выливаться из мензурки.','V₂ — это не объём тела: V₂ — объём воды вместе с телом.','1 л = 1000 мл = 1 дм³; 1 мл = 1 см³.'],
  doc:'Объём тел · 6 класс',tileT:'РАБОТА',tileS:'ОБЪЁМ',
  crumb:'<a href="../index.html#acasa">Главная</a> › Гимназия › 6 класс › Физические величины. Измерения',
  h1:'Лабораторная работа № 1. <span class="gtext">Измерение объёма</span> жидкостей и твёрдых тел неправильной формы',
@@ -361,7 +421,7 @@ ru:{
  distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
  keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
  verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Баллы за выводы (из 5) ставите вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
- hd:{code:'Код',cyl:'Мензурка',body:'Тело',v1:'V₁',v2:'V₂',vb:'V тела',dv:'ΔV',quiz:'Теоретические ответы',ex:'Упражнения',student:'Ученик',meas:'Измерения /4',tab:'Таблица /5',calc:'Вычисления /8',q:'Вопросы /6',e:'Упражнения /6',auto:'Авто /29',concl:'Выводы /5',total:'Итого /34',grade:'Оценка (с выводами 5 б.)'},
+ hd:{code:'Код',cyl:'Мензурка',body:'Тело',v1:'V₁',v2:'V₂',vb:'V тела',dv:'ΔV',quiz:'Теоретические ответы',ex:'Упражнения',student:'Ученик',meas:'Измерения /4',tab:'Таблица /5',calc:'Вычисления /8',q:'Вопросы /6',e:'Упражнения /6',auto:'Авто /29',concl:'Выводы /5',total:'Итого /34',grade:'Оценка (с выводами 5 б.)',first:'Первая проверка /29',tries:'Проверок',det:'Подробно'},
  invalid:'Код недействителен или изменён',
  pdfTitle:'Лабораторная работа № 1',pdfSub:'Измерение объёма жидкостей и определение объёма твёрдых тел неправильной формы методом вытеснения',pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
  student:'Ученик',teacher:'Учитель',total:'Итого',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
@@ -382,6 +442,17 @@ ru:{
   ['Какая физическая величина показывает, сколько места тело занимает в пространстве?',['Объём','Масса','Температура','Скорость'],0]],
 },
 en:{
+ chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
+ firstRec:(a,n)=>`Your first result has been recorded: <b>${a} of 29 p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',det:'Details',
+ it:{meas:['V<sub>a</sub>, V<sub>b</sub> and n read correctly','Division value V₀','Water volume V₁','Volume V₂ (body fully immersed)'],calc:['V₀: values in the formula','V₀: result','V: values in the formula','V: result','ΔV: value of V₀','ΔV: result','V*: value of V','V*: error ΔV'],tab:['V₀','V₁','V₂','V','ΔV'],q:'Question',e:'Exercise',sec:'Part',item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},
+ hintL:'Hint',hMeas:'Take V<sub>a</sub> and V<sub>b</sub> from numbered marks; n is the number of intervals between them, not the number of lines. Read the level at the bottom of the meniscus.',
+ hCalc:'Put your own measured values into the formulas and write the result with its unit.',hTab:'Copy exactly the values from the calculations into the table; 1 mL = 1 cm³.',
+ hConcl:'Answer in full sentences, using the terms: volume, graduated cylinder, displacement, division, error.',hQuiz:'Each question has exactly one correct answer.',hEx:'Write only the number; the unit is given.',
+ fc:[['Value of one division','Two numbers on the scale and the number of divisions between them'],['Correct reading','Read the level at the bottom of the meniscus'],['Remember','']],
+ fok:'Eye at liquid level, look horizontally.',fno:'Looking from above or below gives a wrong reading.',here:'read here',
+ ret:['Immerse the body completely and do not drop it onto the bottom.','No water must spill from the cylinder.','V₂ is not the volume of the body: V₂ is the volume of the water together with the body.','1 L = 1000 mL = 1 dm³; 1 mL = 1 cm³.'],
  doc:'Volume of bodies · Grade 6',tileT:'LAB',tileS:'VOLUME',
  crumb:'<a href="../index.html#acasa">Home</a> › Lower secondary › Grade 6 › Physical quantities. Measurements',
  h1:'Laboratory work no. 1. <span class="gtext">Measuring the volume</span> of liquids and irregular solid bodies',
@@ -431,7 +502,7 @@ en:{
  distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
  keyCopy:'Copy the table',keyPdf:'Key as PDF',
  verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You award the conclusion points (out of 5).',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
- hd:{code:'Code',cyl:'Cylinder',body:'Body',v1:'V₁',v2:'V₂',vb:'V body',dv:'ΔV',quiz:'Theory answers',ex:'Exercises',student:'Student',meas:'Measurements /4',tab:'Table /5',calc:'Calculations /8',q:'Questions /6',e:'Exercises /6',auto:'Automatic /29',concl:'Conclusions /5',total:'Total /34',grade:'Mark (with 5 p conclusions)'},
+ hd:{code:'Code',cyl:'Cylinder',body:'Body',v1:'V₁',v2:'V₂',vb:'V body',dv:'ΔV',quiz:'Theory answers',ex:'Exercises',student:'Student',meas:'Measurements /4',tab:'Table /5',calc:'Calculations /8',q:'Questions /6',e:'Exercises /6',auto:'Automatic /29',concl:'Conclusions /5',total:'Total /34',grade:'Mark (with 5 p conclusions)',first:'First check /29',tries:'Checks',det:'Details'},
  invalid:'Invalid or altered code',
  pdfTitle:'Laboratory work no. 1',pdfSub:'Measuring the volume of liquids and determining the volume of irregular solid bodies by the displacement method',pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
  student:'Student',teacher:'Teacher',total:'Total',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
@@ -555,8 +626,8 @@ class Lab{
   draw(t){
     const c=this.c;if(!this.C)return;const G=this.geo();
     if(G.W<80||G.H<120)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,t,false);
-    const lv=this.level(),R=Math.min(112,G.W*.17),lx=G.W-R-22,ly=R+26,pd=this.C.div/this.C.A*G.k,pl=this.C.lab/this.C.A*G.k,Z=Math.max(1.6,Math.min(5,14/pd,R/(.62*pl)));
-    const fx=G.cx+G.ri*.45,fy=G.yZ-lv.L*G.k;
+    const lv=this.level(),R=Math.min(124,G.W*.19),lx=G.W-R-22,ly=R+26,pd=this.C.div/this.C.A*G.k,pl=this.C.lab/this.C.A*G.k,full=(2*R*.9)/(2*(G.ri+.16*G.k)+6),Z=Math.max(1.15,Math.min(5,14/pd,R/(.62*pl),full));
+    const fx=G.cx,fy=G.yZ-lv.L*G.k;
     c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,G,t,true);c.restore();
     c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
     const gl=c.createLinearGradient(lx-R,ly-R,lx+R,ly+R);gl.addColorStop(0,'rgba(255,255,255,.35)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.beginPath();c.arc(lx,ly,R,0,7);c.fill();
@@ -663,6 +734,8 @@ function applyTx(){
   document.title=T('doc')+' · FizicaLab';
   $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
   $$('[data-u]').forEach(e=>e.textContent=U(e.dataset.u==='cm3'?'cm3':'mL'));
+  $('#retL').innerHTML=T('ret').map(x=>`<li><span>${x}</span></li>`).join('');
+  $$('[data-svgtx]').forEach(e=>e.textContent=T(e.dataset.svgtx));
   $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v==='model'));
   $$('[data-tx]').forEach(e=>{const v=T(e.dataset.tx);if(v!=null)e.innerHTML=v});
   $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
@@ -680,27 +753,39 @@ function applyTx(){
 let dCylV='1',dBodyV='0';
 function renderQuiz(){$('#quiz').innerHTML=V.qs.map((q,k)=>{const Q=T('quiz')[q.i];return`<fieldset><legend>${k+1}. ${Q[0]}</legend>${q.perm.map((o,j)=>`<label><input type="radio" name="q${k}" value="${o}"${st.q[k]===o?' checked':''}> <span>${'abcd'[j]}) ${Q[1][o]}</span></label>`).join('')}</fieldset>`}).join('');
   $$('#quiz input').forEach(r=>r.onchange=()=>{st.q[+r.name.slice(1)]=+r.value;r.closest('fieldset').classList.remove('miss');save()})}
-function renderEx(){const keep=[0,1,2].map(i=>$('#e'+i)?$('#e'+i).value:'');$('#exL').innerHTML=V.ex.map((x,i)=>`<div class="exi"><div>${i+1}. ${T('ex')[i](...x.args.map(a=>FL.fmt(a)))}</div><div class="mrow"><label><span>${T('answer')}, ${T('exU')[i]}</span><input id="e${i}" inputmode="decimal"></label></div></div>`).join('');[0,1,2].map(i=>$('#e'+i).value=keep[i])}
+function renderEx(){const keep=[0,1,2].map(i=>$('#e'+i)?$('#e'+i).value:'');$('#exL').innerHTML=V.ex.map((x,i)=>`<div class="exi"><div class="exn"><b>${i+1}</b><span>${T('ex')[i](...x.args.map(a=>FL.fmt(a)))}</span></div><div class="mrow"><label><span>${T('answer')}:</span><input id="e${i}" inputmode="decimal"><span>${T('exU')[i]}</span></label></div></div>`).join('');[0,1,2].map(i=>$('#e'+i).value=keep[i])}
 function renderConcl(){const el=$('#conclL');if(!el.children.length){el.innerHTML=[0,1,2,3,4].map(i=>`<label class="cq"><span id="cqL${i}"></span><textarea id="cc${i}" rows="2"></textarea></label>`).join('');[0,1,2,3,4].forEach(i=>$('#cc'+i).addEventListener('input',e=>{st.cc[i]=e.target.value;save()}))}
   [0,1,2,3,4].forEach(i=>{$('#cqL'+i).textContent=`${i+1}. ${T('concl')[i]}`;$('#cc'+i).value=st.cc[i]||''})}
 addEventListener('lab-lang',applyTx);
 
 /* ================= verificarea completării (fără corectitudine) ================= */
-$('#chk').onclick=()=>{const miss=[];
+function missing(show){const miss=[];
   FIELDS.forEach(id=>{const e=$('#'+id);if(!e.value.trim()){e.classList.add('miss');miss.push(id)}});
   [0,1,2,3,4].forEach(i=>{const e=$('#cc'+i);if(!e.value.trim()){e.classList.add('miss');miss.push('cc'+i)}});
   $$('#quiz fieldset').forEach((f,k)=>{if(st.q[k]==null){f.classList.add('miss');miss.push('q'+k)}});
-  const li=[];if(!S.poured||!st.imm)li.push(['r',T('needPour')]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);
-  $('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')};
+  if(show){const li=[];if(!S.poured||!st.imm)li.push(['r',T('needPour')]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+/* primul rezultat se înregistrează: nu se mai schimbă după corectări */
+const FKEY=()=>'fizlab-ll61-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false);
+  if(m){$('#fb').innerHTML=`<li class="r">${T('notComplete')(m)}</li>`+(!S.poured||!st.imm?`<li class="r">${T('needPour')}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const sc=score(decodeRep(repCode()));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,P:sc.P,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  const h=T('hd'),P=sc.P;
+  $('#res5').innerHTML=[[h.meas,P.meas],[h.tab,P.tab],[h.calc,P.calc],[h.q,P.q],[h.e,P.e]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')+`<div class="tot">${h.auto}<b>${P.auto}</b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
 
 /* ================= codul raportului ================= */
 function repCode(){
   const vals=FIELDS.map(id=>{const x=num($('#'+id).value);return Number.isFinite(x)?Math.round(x*(SCALE[id]||10)).toString(36):''});
   let q=0;for(let k=5;k>=0;k--)q=q*5+(st.q[k]==null?4:st.q[k]);
-  const body=['R61',V.v.toString(36),...vals,q.toString(36),st.imm?'1':'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
-function decodeRep(s){const m=/R61(\.[A-Z0-9-]*){28}\.[A-Z0-9]{3}/i.exec((s||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const f=getFirst();
+  const body=['R61',V.v.toString(36),...vals,q.toString(36),st.imm?'1':'0',f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+function decodeRep(s){const m=/R61(\.[A-Z0-9-]*){30}\.[A-Z0-9]{3}/i.exec((s||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
   const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={};FIELDS.forEach((id,i)=>{const x=p[2+i];f[id]=x===''?NaN:parseInt(x,36)/(SCALE[id]||10)});
-  let q=parseInt(p[2+FIELDS.length],36);const qa=[];for(let k=0;k<6;k++){const d=q%5;q=Math.floor(q/5);qa.push(d===4?null:d)}return{v,f,qa,imm:p[3+FIELDS.length]==='1'}}
+  let q=parseInt(p[2+FIELDS.length],36);const qa=[];for(let k=0;k<6;k++){const d=q%5;q=Math.floor(q/5);qa.push(d===4?null:d)}const fa=p[4+FIELDS.length];return{v,f,qa,imm:p[3+FIELDS.length]==='1',first:fa===''?null:parseInt(fa,36),tries:parseInt(p[5+FIELDS.length]||'0',36)}}
 const eq=(a,b,t=.011)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
 function score(r){const x=variant(r.v),C=x.C,f=r.f,tol=C.div/2+.05;
   const isLab=y=>Number.isFinite(y)&&Math.abs(y/C.lab-Math.round(y/C.lab))<1e-6&&y>=0&&y<=C.cap;
@@ -711,6 +796,9 @@ function score(r){const x=variant(r.v),C=x.C,f=r.f,tol=C.div/2+.05;
   const ex=x.ex.map((e,i)=>eq(f['e'+i],e.ans,i===2?1e-6:.011));
   const s=a=>a.filter(Boolean).length;const P={meas:s(meas),tab:s(tab),calc:s(calc),q:s(qz),e:2*s(ex)};P.auto=P.meas+P.tab+P.calc+P.q+P.e;return{x,P,meas,calc,tab,qz,ex}}
 
+/* ================= cod QR ================= */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(4,8)}catch(e){return null}}
 /* ================= PDF ================= */
 let dlNs;
 async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
@@ -726,7 +814,7 @@ const val=(s,w)=>s?`<span style="display:inline-block;min-width:${w}px;border-bo
 function miniCyl(C,Vw){const cv=document.createElement('canvas');cv.width=150;cv.height=330;const c=cv.getContext('2d');const L=new Lab(cv,{headless:true,demo:true,light:true});L.C=C;L.B=BODIES[0];L.Vb=0.1;L.g={w:.1,h:.1};L.S=makeShape(1,.1,.1);L.Vw=Vw;L.Vbk=0;L.bkCap=100;L.W=150;L.H=330;
   const k=(330-60-40)/(C.H+3.4),cx=75,yB=330-30,yZ=yB-.9*k,Gz={W:150,H:330,yB,k,cx,yZ,ri:C.d/2*k*1.6,yTop:yZ-(C.H+2)*k};
   L.body=()=>{};L.zBody=()=>999;L.scene(c,Gz,0,false);return cv.toDataURL('image/png')}
-function sheetHtml(sub,F,x,code,rep){
+function sheetHtml(sub,F,x,code,rep,qr){
   // F – valorile elevului (sau null pentru fișa goală), x – varianta (sau null)
   const g=id=>F?F[id]:'';const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,3,4,5,6].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
   const EX=x?x.ex:[{args:[20,40,10]},{args:[60,78]},{args:[45]}];
@@ -751,7 +839,7 @@ function sheetHtml(sub,F,x,code,rep){
 <div class="av"><h2>${T('baremH')}</h2><table style="font-size:12px"><tr><th style="text-align:left">${FL.lang==='en'?'Part':FL.lang==='ru'?'Этап':'Etapa'}</th><th>max</th><th>${T('puncte')}</th></tr>${rows.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td><td style="width:70px"></td></tr>`).join('')}<tr><td style="text-align:left"><b>${T('total')}</b></td><td><b>34</b></td><td></td></tr></table>
 <table style="font-size:12px"><tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr></table>
 <p style="margin-top:6px">${T('total')}: _______ &nbsp;&nbsp; ${T('nota')}: _______ &nbsp;&nbsp; ${T('teacher')}: ____________________</p></div>
-${rep?`<h2>${T('finCode')}</h2><div class="box">${rep}</div>`:''}
+${rep?`<h2>${T('finCode')}</h2><table style="border:0"><tr><td style="border:0;text-align:left;vertical-align:top"><div class="box">${rep}</div><p style="margin-top:6px;color:#555">${T('qrL')}</p></td>${qr?`<td style="border:0;width:130px"><img src="${qr}" style="width:120px;height:120px"></td>`:''}</tr></table>`:''}
 </div>`}
 function extraPage(){const ex=[[CYL[1],37],[CYL[3],126],[CYL[4],85]],L=FL.lang;
   const tA=L==='ru'?'А. Прочитайте объём воды в каждой мензурке':L==='en'?'A. Read the water volume in each cylinder':'A. Citiți volumul apei din fiecare cilindru';
@@ -777,16 +865,20 @@ ${pr.map((p,i)=>`<div class="av">${i?'':`<h2>${tC}</h2>`}<p><b>${i+1}.</b> ${p}<
 ${pd.map((p,i)=>`<div class="av">${i?'':`<h2>${tD}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
 <div class="av"><h2>${tE}</h2><p>${pE}</p><table><tr><th>${T('bodyV')}</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>V, m³</th></tr>${[[40,47],[55,73],[120,152],[30,32.5]].map(([a,b],i)=>`<tr><td>${i+1}</td><td>${FL.fmt(a)}</td><td>${FL.fmt(b)}</td><td></td><td></td></tr>`).join('')}</table></div>`}
 $('#pdfReal').onclick=()=>makePdf(sheetHtml(T('pdfReal'),null,null,null,null).replace(/<\/div>$/,extraPage()+'</div>'),`Fisa_LL1_volum_cl6_${FL.lang}.pdf`,$('#msgReal'));
-$('#rep').onclick=()=>{$('#chk').click();const code=repCode();$('#repCode').textContent=code;$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
   const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
-  makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+  makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code,qr),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
 $('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
-function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=(db.subs||[]).filter(s=>!(s.elev===ACC&&s.lab===LAB));let P0=null;try{P0=score(decodeRep(code)).P}catch(e){}db.subs.push({elev:ACC,lab:LAB,rep:code,t:Date.now(),P:P0});localStorage.setItem('fizlab-db',JSON.stringify(db))}catch(e){}}
+function saveSub(code){try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
+  let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);
+  if(!sub){sub={elev:ACC,lab:LAB,first:{rep:code,P:sc.P,D:detRows(r,sc),t:Date.now()},n:0};db.subs.push(sub)}
+  sub.n=(sub.n||0)+1;sub.last={rep:code,P:sc.P,t:Date.now()};sub.t=sub.first.t;sub.P=sub.first.P;sub.rep=sub.first.rep;
+  localStorage.setItem('fizlab-db',JSON.stringify(db))}catch(e){}}
 
 /* ================= regim profesor ================= */
 const PWH='6f2b128a934608a2';
 let D=null;
-$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo()}else $('#pwMsg').textContent=T('wrong')};
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo();openRep()}else $('#pwMsg').textContent=T('wrong')};
 $('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
 $$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
 function demoSet(){dCylV=$('#dCyl').value;dBodyV=$('#dBody').value;const C=CYL[+dCylV];const vm=r1(vmax(C));$('#dB').max=vm;if(+$('#dB').value>vm)$('#dB').value=vm;$('#dW').max=r1(C.cap*.95);if(+$('#dW').value>C.cap*.95)$('#dW').value=r1(C.cap*.5);
@@ -815,16 +907,29 @@ let verRows=[];
 $('#verEx').onclick=()=>{const mk=(n,v,good)=>{const x=variant(v),C=x.C,a=C.lab,b=C.lab*2,nn=(b-a)/C.div,V1=r1(x.Vp+(good?0:C.div)),V2=x.V2;
     const f={Va:a,Vb:b,nd:nn,V0:C.div,V1,V2,c1a:b,c1b:a,c1n:nn,c1r:C.div,c2a:V2,c2b:V1,c2r:r1(V2-V1),c3a:C.div,c3r:C.div/2,c4a:r1(V2-V1),c4b:good?C.div/2:C.div,t0:C.div,t1:V1,t2:V2,t3:r1(V2-V1),t4:C.div/2,e0:x.ex[0].ans,e1:good?x.ex[1].ans:x.ex[1].ans+1,e2:x.ex[2].ans};
     const vals=FIELDS.map(id=>Math.round(f[id]*(SCALE[id]||10)).toString(36));let q=0;for(let k=5;k>=0;k--)q=q*5+(good||k%2?0:1);
-    const body=['R61',v.toString(36),...vals,q.toString(36),'1'].join('.').toUpperCase();return`${n}: ${body}.${hsh(body)}`};
+    const body=['R61',v.toString(36),...vals,q.toString(36),'1',good?'T':'M','1'].join('.').toUpperCase();return`${n}: ${body}.${hsh(body)}`};
   $('#verIn').value=[mk('Popescu Ana',7,true),mk('Rusu Mihai',23,false)].join('\n')};
 $('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),name=i>0&&i<s.indexOf('R61')?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),cc:0}});renderVer()};
+/* nota se pune după primul rezultat înregistrat, dacă există */
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
 function renderVer(){const h=T('hd');
-  $('#verT').innerHTML=`<tr><th>${h.student}</th><th>${h.code}</th><th>V₁ / V₂</th><th>${h.meas}</th><th>${h.tab}</th><th>${h.calc}</th><th>${h.q}</th><th>${h.e}</th><th>${h.auto}</th><th>${h.concl}</th><th>${h.total}</th><th>${T('nota')}</th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="11" class="v-no">${T('invalid')}</td></tr>`:
-    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td><td class="num ${w.sc.meas[2]&&w.sc.meas[3]?'v-ok':'v-no'}">${fmt(w.r.f.V1)} / ${fmt(w.r.f.V2)}</td><td class="num">${w.sc.P.meas}</td><td class="num">${w.sc.P.tab}</td><td class="num">${w.sc.P.calc}</td><td class="num">${w.sc.P.q}</td><td class="num">${w.sc.P.e}</td><td class="num"><b>${w.sc.P.auto}</b></td><td><input data-i="${i}" inputmode="numeric" value="${w.cc}"></td><td class="num" id="vt${i}"><b>${w.sc.P.auto+w.cc}</b></td><td class="num" id="vn${i}"><b>${notaFor(w.sc.P.auto+w.cc)}</b></td></tr>`).join('');
-  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i];w.cc=Math.max(0,Math.min(5,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${w.sc.P.auto+w.cc}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(w.sc.P.auto+w.cc)}</b>`});
+  $('#verT').innerHTML=`<tr><th>${h.student}</th><th>${h.code}</th><th>V₁ / V₂</th><th>${h.meas}</th><th>${h.tab}</th><th>${h.calc}</th><th>${h.q}</th><th>${h.e}</th><th>${h.auto}</th><th>${h.first}</th><th>${h.tries}</th><th>${h.concl}</th><th>${h.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="14" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td><td class="num ${w.sc.meas[2]&&w.sc.meas[3]?'v-ok':'v-no'}">${fmt(w.r.f.V1)} / ${fmt(w.r.f.V2)}</td><td class="num">${w.sc.P.meas}</td><td class="num">${w.sc.P.tab}</td><td class="num">${w.sc.P.calc}</td><td class="num">${w.sc.P.q}</td><td class="num">${w.sc.P.e}</td><td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td><td><input data-i="${i}" inputmode="numeric" value="${w.cc}"></td><td class="num" id="vt${i}"><b>${base(w)+w.cc}</b></td><td class="num" id="vn${i}"><b>${notaFor(base(w)+w.cc)}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${h.det}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i];w.cc=Math.max(0,Math.min(5,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${base(w)+w.cc}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(base(w)+w.cc)}</b>`});
   $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
-$('#verCp').onclick=async()=>{const h=T('hd');const txt=[[h.student,h.code,h.meas,h.tab,h.calc,h.q,h.e,h.concl,h.total,T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,w.sc.P.meas,w.sc.P.tab,w.sc.P.calc,w.sc.P.q,w.sc.P.e,w.cc,w.sc.P.auto+w.cc,notaFor(w.sc.P.auto+w.cc)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
-window.FL61={decodeRep,score,variant,CODE,S,repCode,get V(){return V},st};
+$('#verCp').onclick=async()=>{const h=T('hd');const txt=[[h.student,h.code,h.meas,h.tab,h.calc,h.q,h.e,h.concl,h.total,T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,w.sc.P.meas,w.sc.P.tab,w.sc.P.calc,w.sc.P.q,w.sc.P.e,w.cc,base(w)+w.cc,notaFor(base(w)+w.cc)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+function detRows(r,sc){const x=sc.x,f=r.f,I=T('it'),C=x.C,rows=[];const v=y=>Number.isFinite(y)?FL.fmt(y):'–';
+  const add=(sec,lab,ans,ok,cor,pts)=>rows.push([sec,lab,ans,ok,cor,pts]);const h=T('hd');
+  [[`${v(f.Va)}; ${v(f.Vb)}; ${v(f.nd)}`,'×'+C.lab],[v(f.V0),v(C.div)],[v(f.V1),v(x.Vp)+' ± '+v(C.div/2)],[v(f.V2),v(x.V2)+' ± '+v(C.div/2)]].forEach(([a,c],i)=>add(h.meas,I.meas[i],a,sc.meas[i],c,sc.meas[i]?1:0));
+  const cv=[[f.c1a,f.c1b,f.c1n],[f.c1r],[f.c2a,f.c2b],[f.c2r],[f.c3a],[f.c3r],[f.c4a],[f.c4b]];
+  cv.forEach((a,i)=>add(h.calc,I.calc[i],a.map(v).join('; '),sc.calc[i],'',sc.calc[i]?1:0));
+  ['t0','t1','t2','t3','t4'].forEach((k,i)=>add(h.tab,I.tab[i],v(f[k]),sc.tab[i],'',sc.tab[i]?1:0));
+  x.qs.forEach((q,k)=>{const a=r.qa[k];add(h.q,`${I.q} ${k+1}`,a==null?'–':'abcd'[q.perm.indexOf(a)],sc.qz[k],'abcd'[q.perm.indexOf(0)],sc.qz[k]?1:0)});
+  x.ex.forEach((e,i)=>add(h.e,`${I.e} ${i+1}`,v(f['e'+i]),sc.ex[i],v(e.ans),sc.ex[i]?2:0));return rows}
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,pts])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${pts}</td></tr>`}).join('')+'</table></div>'}
+window.FL61={decodeRep,score,variant,CODE,S,repCode,detRows,get V(){return V},st};
 
 /* ================= file ================= */
 function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t))}
@@ -832,7 +937,10 @@ $$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 ['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
 applyTx();pickStart();
 if(P.get('cod')||ACC)showTab('virt');
-try{if(sessionStorage.getItem('fl-prof')==='1'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo()}}catch(e){}
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+if(REP){showTab('prof');$('#pw').focus()}
+try{if(sessionStorage.getItem('fl-prof')==='1'){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo();openRep()}}catch(e){}
 }
 
 </script>

@@ -8,6 +8,8 @@ const tex=(el,s)=>{try{katex.render(s,el,{throwOnError:false,strict:'ignore'})}c
 const CC={VI:['#1d5fd0','linear-gradient(150deg,#16b0d4,#1d5fd0)','#1d5fd0'],VII:['#0d9488','linear-gradient(150deg,#14b8a6,#0d9488)','#0d9488'],VIII:['#f06d1a','linear-gradient(150deg,#fb923c,#f06d1a)','#d9590f'],IX:['#6c4ad6','linear-gradient(150deg,#8b5cf6,#6c4ad6)','#6c4ad6'],X:['#13306b','linear-gradient(150deg,#1e3a8a,#0b1d4a)','#2c4fa3'],XI:['#0284c7','linear-gradient(150deg,#0ea5e9,#0369a1)','#0284c7'],XII:['#be123c','linear-gradient(150deg,#e11d48,#9f1239)','#be123c']};
 const CLS=[['VI','Măsurări. Mișcare'],['VII','Interacțiuni. Oscilații'],['VIII','Căldură. Curent electric'],['IX','Electromagnetism. Optică'],['X','Mecanica'],['XI','Gaze. Electricitate'],['XII','Câmpuri. Unde. Nucleu']];
 const clsOf=l=>l.g==='R'||l.g==='U'?l.f.split(' · ')[0]:l.g;
+/* numărul lucrării în cadrul clasei: la liceu fiecare clasă începe de la 1 */
+const dnum=l=>{if(l.g!=='R'&&l.g!=='U')return l.n;const c=clsOf(l);return LABS.filter(x=>x.g===l.g&&clsOf(x)===c&&x.n<=l.n).length};
 const fiOf=l=>FISA[l.g+l.n]||FISA.VII4;
 const gname=g=>L()==='ro'?GNAME[g]:HT[L()].GN[g];
 const fmapL=t=>{const i=L()==='ru'?0:1;const p=t.split(' · ');return p.length>1?p[0]+' · '+(FMAP[p[1]]?FMAP[p[1]][i]:p[1]):(FMAP[t]?FMAP[t][i]:t)};
@@ -40,7 +42,7 @@ function cards(){
   const dk=FL.isDark();
   vis.forEach(l0=>{const l=tl(l0),K=CC[clsOf(l)],lic=l.g==='R'||l.g==='U';
     const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
-    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
+    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${dnum(l0)}</b></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
       <div class="cb"><div class="meta"></div><h3></h3><p></p><div class="fx"></div><div class="acts"><button class="op">${H('open')}</button>${l.ready?`<button class="go">${H('start')}</button>`:''}</div></div>`;
     a.querySelector('.meta').textContent=`${gname(l.g)} · ${l.f}`;a.querySelector('h3').textContent=l.t;a.querySelector('p').textContent=l.d;
     tex(a.querySelector('.fx'),texOf(l0.g+l0.n,L()));
