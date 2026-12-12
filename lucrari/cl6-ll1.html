@@ -529,6 +529,34 @@ const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(l
 
 </script>
 <script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
@@ -803,7 +831,7 @@ function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.
 /* ================= PDF ================= */
 let dlNs;
 async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
-async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=uconv(html);msg.textContent=T('prep');
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')||(FL.lang==='ru'?'Дополнительные упражнения':FL.lang==='en'?'Extra exercises':'Exerciții suplimentare')));msg.textContent=T('prep');
   try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
     const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
   }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
@@ -842,6 +870,20 @@ function sheetHtml(sub,F,x,code,rep,qr){
 <p style="margin-top:6px">${T('total')}: _______ &nbsp;&nbsp; ${T('nota')}: _______ &nbsp;&nbsp; ${T('teacher')}: ____________________</p></div>
 ${rep?`<h2>${T('finCode')}</h2><table style="border:0"><tr><td style="border:0;text-align:left;vertical-align:top"><div class="box">${rep}</div><p style="margin-top:6px;color:#555">${T('qrL')}</p></td>${qr?`<td style="border:0;width:130px"><img src="${qr}" style="width:120px;height:120px"></td>`:''}</tr></table>`:''}
 </div>`}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('hd.code'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+/* fișa în stilul autorului: cel mult 2 pagini */
+function sheetPS(sub,F,x,code,rep,qr){const g=id=>F?F[id]:'',v=(id,w)=>SH.v(g(id),w),B=T('barem').map(r=>r[1]);
+  const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,3,4,5,6].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
+  const EX=x?x.ex:[{args:[20,40,10]},{args:[60,78]},{args:[45]}];
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. ${T('pdfSub')}`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:`${T('teor.1')} 1 mL = 1 cm³. <span class="f">V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n</span> (1); <span class="f">V = V₂ − V₁</span> (2); <span class="f">ΔV = V₀/2</span> (3); <span class="f">V* = (V ± ΔV) cm³</span> (4).`,
+   mers:T('mers'),nota:NOTA_LBL,rep,qr,secs:[
+   {t:T('measH').replace(/\s*\(.*\)/,''),pts:B[0],h:`<p>V<sub>a</sub> = ${v('Va',50)} mL; &nbsp; V<sub>b</sub> = ${v('Vb',50)} mL; &nbsp; n = ${v('nd',40)}; &nbsp; V₀ = ${v('V0',44)} mL; &nbsp; V₁ = ${v('V1')} mL; &nbsp; V₂ = ${v('V2')} mL</p>`},
+   {t:T('calcH'),pts:B[2],h:`<p>V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n = (${v('c1a',44)} − ${v('c1b',44)})/${v('c1n',36)} = ${v('c1r',48)} mL; &nbsp; V = V₂ − V₁ = ${v('c2a',48)} − ${v('c2b',48)} = ${v('c2r')} cm³</p><p>ΔV = V₀/2 = ${v('c3a',44)}/2 = ${v('c3r',48)} cm³; &nbsp; V* = (${v('c4a',56)} ± ${v('c4b',44)}) cm³</p>`},
+   {t:T('tabH'),pts:B[1],h:`<table><tr><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr>${['t0','t1','t2','t3','t4'].map(id=>`<td>${g(id)}</td>`).join('')}</tr></table>`},
+   {t:T('conclH'),pts:B[3],h:T('concl').map((q,i)=>`<p class="q">${i+1}. ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #888">${FL.esc(F.cc[i])}</p>`:SH.lines(1)}`).join('')},
+   {t:T('quizH'),pts:B[4],h:Q.map((q,k)=>`<p class="q">${k+1}. ${q.Q[0]} ${q.perm.map((o,j)=>`<span class="o">${F&&F.qa&&F.qa[k]===o?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`).join('')}</p>`).join('')},
+   {t:T('exH'),pts:B[5],h:EX.map((e,i)=>`<p class="q">${i+1}. ${T('ex')[i](...e.args.map(a=>FL.fmt(a)))} ${T('answer')}: ${v('e'+i,60)} ${T('exU')[i]}</p>`).join('')}]})}
 function extraPage(){const ex=[[CYL[1],37],[CYL[3],126],[CYL[4],85]],L=FL.lang;
   const tA=L==='ru'?'А. Прочитайте объём воды в каждой мензурке':L==='en'?'A. Read the water volume in each cylinder':'A. Citiți volumul apei din fiecare cilindru';
   const pA=L==='ru'?'Для каждой мензурки определите цену деления и объём воды (по нижнему краю мениска).':L==='en'?'For each cylinder find the division value and the water volume (bottom of the meniscus).':'Pentru fiecare cilindru determinați valoarea unei diviziuni și volumul apei (la partea de jos a meniscului).';
@@ -865,10 +907,10 @@ function extraPage(){const ex=[[CYL[1],37],[CYL[3],126],[CYL[4],85]],L=FL.lang;
 ${pr.map((p,i)=>`<div class="av">${i?'':`<h2>${tC}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
 ${pd.map((p,i)=>`<div class="av">${i?'':`<h2>${tD}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
 <div class="av"><h2>${tE}</h2><p>${pE}</p><table><tr><th>${T('bodyV')}</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>V, m³</th></tr>${[[40,47],[55,73],[120,152],[30,32.5]].map(([a,b],i)=>`<tr><td>${i+1}</td><td>${FL.fmt(a)}</td><td>${FL.fmt(b)}</td><td></td><td></td></tr>`).join('')}</table></div>`}
-$('#pdfReal').onclick=()=>makePdf(sheetHtml(T('pdfReal'),null,null,null,null).replace(/<\/div>$/,extraPage()+'</div>'),`Fisa_LL1_volum_cl6_${FL.lang}.pdf`,$('#msgReal'));
+$('#pdfReal').onclick=()=>makePdf(sheetPS(T('pdfReal'),null,null,null,null),`Fisa_LL1_volum_cl6_${FL.lang}.pdf`,$('#msgReal'),SH.fromOld(extraPage()));
 $('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
   const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
-  makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code,qr),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+  makePdf(sheetPS(T('pdfVirt'),F,V,V.code,code,qr),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
 /* reluarea lucrării: se șterge tot, rămân varianta și primul rezultat înregistrat */
 let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
   setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';

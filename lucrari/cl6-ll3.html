@@ -555,6 +555,34 @@ const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(l
 
 </script>
 <script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
@@ -786,7 +814,7 @@ const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(
 function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
 let dlNs;
 async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
-async function makePdf(html,name,msg){const host=$('#pdfHost');host.innerHTML=uconv(html);msg.textContent=T('prep');
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
   try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
     const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
   }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
@@ -824,6 +852,29 @@ function sheetHtml(sub,F,x,code,rep,qr){
 <p style="margin-top:6px">${T('total')}: _______ &nbsp;&nbsp; ${T('nota')}: _______ &nbsp;&nbsp; ${T('teacher')}: ____________________</p></div>
 ${rep?`<h2>${T('finCode')}</h2><table style="border:0"><tr><td style="border:0;text-align:left;vertical-align:top"><div class="box" style="word-break:break-all">${rep}</div><p style="margin-top:6px;color:#555">${T('qrL')}</p></td>${qr?`<td style="border:0;width:150px"><img src="${qr}" style="width:140px;height:140px"></td>`:''}</tr></table>`:''}
 </div>`}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('hd.code'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+/* fișa în stilul autorului: cel mult 2 pagini */
+function sheetPS(sub,F,x,code,rep,qr){const g=id=>F?F[id]:'',v=(id,w)=>SH.v(g(id),w),L=T('calc'),pn=T('porN'),B=T('barem');
+  const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,5,7,9].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
+  const EX=x?x.ex:[{args:[4.8,4]},{args:[54]},{args:[5,12]},{args:[40,8,60,12]}];
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. ${T('pdfSub')}`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:`${T('teor.0')} <span class="f">𝓋<sub>m</sub> = d<sub>t</sub>/t<sub>t</sub></span> (1), unde d<sub>t</sub> = d₁ + d₂. ${T('teor.1')} <span class="f">𝓋₁ = d₁/t₁</span> (2), <span class="f">𝓋₂ = d₂/t₂</span> (3).`,
+   mers:T('mers'),nota:NOTA_LBL,rep,qr,secs:[
+   {t:T('measH').replace(/\s*\(.*\)/,''),pts:B[0][1],h:`<p>${T('dv')} ${v('dv',50)}; &nbsp; d₁ = ${v('d1')} m; &nbsp; d₂ = ${v('d2')} m</p><table><tr><th>${T('tr')}</th><th>1</th><th>2</th><th>3</th><th>${T('mean')}</th></tr><tr><td>t₁, s</td><td>${g('a1')}</td><td>${g('a2')}</td><td>${g('a3')}</td><td>${g('k1')}</td></tr><tr><td>t<sub>t</sub>, s</td><td>${g('b1')}</td><td>${g('b2')}</td><td>${g('b3')}</td><td>${g('k2')}</td></tr></table>`},
+   {t:T('calcH'),pts:B[1][1]+B[2][1],h:`<p>t₂ = t<sub>t</sub> − t₁ = ${v('k3a',44)} − ${v('k3b',44)} = ${v('kt2')} s; &nbsp; 𝓋₁ = d₁/t₁ = ${v('k4d',44)}/${v('k4t',44)} = ${v('kv1')} m/s</p>
+<p>𝓋₂ = d₂/t₂ = ${v('k5d',44)}/${v('k5t',44)} = ${v('kv2')} m/s; &nbsp; 𝓋<sub>m</sub> = (d₁ + d₂)/t<sub>t</sub> = (${v('k6a',40)} + ${v('k6b',40)})/${v('k6t',40)} = ${v('kvm')} m/s</p>
+<p>𝓋<sub>m</sub> = 3,6·𝓋<sub>m</sub> = ${v('kvk')} km/h; &nbsp; (𝓋₁ + 𝓋₂)/2 = ${v('kva')} m/s</p>`},
+   {t:T('tabH'),pts:B[3][1],h:`<table><tr><th class="l">${T('por')}</th><th>d, m</th><th>t, s</th><th>𝓋, m/s</th></tr>${[1,2,3].map(i=>`<tr><td class="l">${pn[i-1]}</td><td>${g('p'+i+'d')}</td><td>${g('p'+i+'t')}</td><td>${g('p'+i+'v')}</td></tr>`).join('')}</table>`},
+   {t:T('conclH').replace(/^\d+\.\s*/,'4. '),pts:B[4][1],h:T('concl').map((q,i)=>`<p class="q">${i+1}. ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #888">${FL.esc(F.cc[i])}</p>`:SH.lines(1)}`).join('')},
+   {t:T('quizH'),pts:B[5][1],h:Q.map((q,k)=>`<p class="q">${k+1}. ${q.Q[0]} ${q.perm.map((o,j)=>`<span class="o">${F&&F.qa&&F.qa[k]===o?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`).join('')}</p>`).join('')},
+   {t:T('exH'),pts:B[6][1],h:EX.map((e,i)=>`<p class="q">${i+1}. ${T('ex')[i](...e.args.map(a=>FL.fmt(a)))} ${T('answer')}: ${v('e'+i,60)} ${T('exU')[i]}</p>`).join('')}]})}
+function extrasPS(){const L=FL.lang,f=a=>L==='en'?a.replace(',','.'):a;
+  const rowsA=[[150,30],[2400,120],[36,4],[900,60],[12,8],[5000,250]];
+  const conv=[['54 km/h','m/s'],['20 m/s','km/h'],['90 km/h','m/s'],['1,5 m/s','km/h'],['3,6 km/h','m/s'],['30 m/s','km/h']].map(([a,u])=>`<td>${f(a)} = ________ ${u}</td>`);
+  return[`<p class="lb">${T('xA')}</p><table><tr><th>d, m</th>${rowsA.map(r=>`<td>${r[0]}</td>`).join('')}</tr><tr><th>t, s</th>${rowsA.map(r=>`<td>${r[1]}</td>`).join('')}</tr><tr><th>𝓋, m/s</th>${rowsA.map(()=>'<td></td>').join('')}</tr><tr><th>𝓋, km/h</th>${rowsA.map(()=>'<td></td>').join('')}</tr></table>`,
+   `<p class="lb">${T('xB')}</p><table><tr>${conv.slice(0,3).join('')}</tr><tr>${conv.slice(3).join('')}</tr></table>`,
+   ...T('xCp').map((p,i)=>`${i?'':`<p class="lb">${T('xC')}</p>`}<p class="q">${i+1}. ${p}</p>${SH.lines(1)}`),
+   ...T('xDp').map((p,i)=>`${i?'':`<p class="lb">${T('xD')}</p>`}<p class="q">${i+1}. ${p}</p>${SH.lines(1)}`)]}
 function extraPage(){const L=FL.lang,f=a=>L==='en'?a.replace(',','.'):a;
   const rowsA=[[150,30],[2400,120],[36,4],[900,60],[12,8],[5000,250]];
   const conv=[['54 km/h','m/s'],['20 m/s','km/h'],['90 km/h','m/s'],['1,5 m/s','km/h'],['3,6 km/h','m/s'],['30 m/s','km/h']].map(([a,u])=>`<td>${f(a)} = __________ ${u}</td>`);
@@ -832,10 +883,10 @@ function extraPage(){const L=FL.lang,f=a=>L==='en'?a.replace(',','.'):a;
 <div class="av"><h2>${T('xB')}</h2><table><tr>${conv.slice(0,3).join('')}</tr><tr>${conv.slice(3).join('')}</tr></table></div>
 ${T('xCp').map((p,i)=>`<div class="av">${i?'':`<h2>${T('xC')}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
 ${T('xDp').map((p,i)=>`<div class="av">${i?'':`<h2>${T('xD')}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}`}
-$('#pdfReal').onclick=()=>makePdf(sheetHtml(T('pdfReal'),null,null,null,null).replace(/<\/div>$/,extraPage()+'</div>'),`Fisa_LL3_viteza_medie_cl6_${FL.lang}.pdf`,$('#msgReal'));
+$('#pdfReal').onclick=()=>makePdf(sheetPS(T('pdfReal'),null,null,null,null),`Fisa_LL3_viteza_medie_cl6_${FL.lang}.pdf`,$('#msgReal'),extrasPS());
 $('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
   const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
-  makePdf(sheetHtml(T('pdfVirt'),F,V,V.code,code,qr),`LL3_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+  makePdf(sheetPS(T('pdfVirt'),F,V,V.code,code,qr),`LL3_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
 let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
   setVar(V.v);Tr.back();$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
   $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};

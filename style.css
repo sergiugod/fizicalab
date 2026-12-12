@@ -171,3 +171,24 @@ table.t td.l{text-align:left}table.t td.num{font-family:'JetBrains Mono',monospa
 .demo{background:rgba(255,255,255,.06);color:#e3ecfb}
 .ccb{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);border-radius:7px;padding:2px 7px;font:800 10.5px Inter;letter-spacing:.5px;color:var(--ink);text-decoration:none}.ccb b{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--card);font-size:10px}
 .det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+/* fișa elevului în stilul fișelor autorului: simplă, alb-negru, cel mult 2 pagini */
+.ps{box-sizing:border-box;padding:6px 10px;width:748px;background:#fff;color:#000;font:12.5px/1.34 Calibri,Carlito,'Segoe UI',Arial,sans-serif}
+.ps .h1{display:flex;justify-content:space-between;gap:12px;font-size:13.5px}
+.ps .h1 b{font-size:14.5px}
+.ps .h2{display:flex;justify-content:space-between;gap:12px;margin:3px 0 6px}
+.ps p{margin:0 0 3px;text-align:justify}
+.ps .lb{font-weight:700}
+.ps h4{margin:7px 0 3px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ps .pb{display:inline-flex;border:1px solid #000;font-size:12px;font-weight:400;flex:none}.ps .pb b{font-weight:400;padding:0 6px;border-right:1px solid #000}.ps .pb i{width:30px}
+.ps table{border-collapse:collapse;width:100%;margin:3px 0 4px}
+.ps th,.ps td{border:1px solid #000;padding:2px 5px;text-align:center;font-weight:400;height:20px;color:#000;background:#fff}
+.ps th{font-style:italic}
+.ps td.l,.ps th.l{text-align:left}
+.ps ol{margin:0 0 3px;padding-left:18px}.ps li{margin:0}
+.ps .ln{border-bottom:1px solid #888;height:19px}
+.ps .q{margin:2px 0;text-align:left}.ps .q .o{display:inline-block;margin-right:14px}
+.ps .f{font-family:'Cambria Math',Cambria,'Times New Roman',serif;font-style:italic;white-space:nowrap}
+.ps .v{display:inline-block;min-width:54px;border-bottom:1px solid #000;text-align:center;font-weight:700;padding:0 3px}
+.ps .rep{display:flex;gap:10px;align-items:center;margin-top:6px;border:1px dashed #000;padding:5px 8px;font:11px Consolas,monospace;word-break:break-all}
+.ps .nt td,.ps .nt th{height:17px;padding:1px 4px;font-size:11.5px}
+.ps .xt{border-top:1.5px solid #000;margin-top:8px;padding-top:2px;font-weight:700}
