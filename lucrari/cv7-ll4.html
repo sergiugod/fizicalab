@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Densitatea prin legea lui Arhimede · Clasa a VII-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="../cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{height:clamp(520px,78vh,680px)}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:72px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tA input{width:100%;min-width:70px;text-align:center}
+.tA td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
+.dens{font-size:13.5px}.dens td,.dens th{padding:4px 8px}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.exr input,.exr select{width:100%}
+#q2f,#sub{min-height:40px;max-width:100%}
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>4</strong><em data-tx="tileS">ARHIMEDE</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p><p data-tx="teor.1"></p>
+      <div class="formula"><div data-tex="P - P' = F_{\text{A}} = \rho_{\text{l}}\,V_{\text{c}}\,g \quad (1)" data-tex-ru="P - P' = F_{\text{А}} = \rho_{\text{ж}}\,V_{\text{т}}\,g \quad (1)"></div></div>
+      <p data-tx="teor.2"></p>
+      <div class="formula"><div data-tex="\rho_{\text{c}} = \rho_{\text{l}}\cdot\dfrac{P}{P - P'} \quad (2)" data-tex-ru="\rho_{\text{т}} = \rho_{\text{ж}}\cdot\dfrac{P}{P - P'} \quad (2)"></div></div>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">P</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx" style="position:relative;height:300px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">P′</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:300px"><canvas id="cvF2" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim"><canvas id="cvA" aria-label="Dinamometru și pahar cu apă"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card" style="display:grid;gap:10px">
+          <h3 style="margin:0" data-tx="ctlH"></h3>
+          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="bodyL"></div>
+          <div class="bsel" id="bsel"><button data-b="0" aria-pressed="true" data-tx="none"></button><button data-b="1" aria-pressed="false">1</button><button data-b="2" aria-pressed="false">2</button><button data-b="3" aria-pressed="false">3</button></div>
+          <label class="pr"><span data-tx="posL"></span><input type="range" id="pos" min="0" max="1000" value="0"></label>
+          <p class="note2" style="margin:0" data-tx="posHint"></p>
+        </div>
+        <div class="glass card" id="kitId"></div>
+      </div>
+    </div>
+
+    <div class="ws">
+      <div class="glass card full">
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="scroll"><table class="t tA">
+          <tr><th data-tx="tN"></th><th data-tx="tP"></th><th data-tx="tQ"></th><th data-tx="tRl"></th><th data-tx="tRc"></th></tr>
+          <tr><td>1</td><td><input id="P1" inputmode="decimal"></td><td><input id="Q1" inputmode="decimal"></td><td class="fix">1000</td><td><input id="r1" inputmode="decimal"></td></tr>
+          <tr><td>2</td><td><input id="P2" inputmode="decimal"></td><td><input id="Q2" inputmode="decimal"></td><td class="fix">1000</td><td><input id="r2" inputmode="decimal"></td></tr>
+          <tr><td>3</td><td><input id="P3" inputmode="decimal"></td><td><input id="Q3" inputmode="decimal"></td><td class="fix">1000</td><td><input id="r3" inputmode="decimal"></td></tr>
+          <tr><td colspan="4" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="rm" inputmode="decimal"></td></tr>
+        </table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">2</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
+        <div class="exr">
+          <label><span><span data-tx="fa"></span> (1)</span><input id="fa1" inputmode="decimal"></label>
+          <label><span><span data-tx="fa"></span> (2)</span><input id="fa2" inputmode="decimal"></label>
+          <label><span><span data-tx="fa"></span> (3)</span><input id="fa3" inputmode="decimal"></label>
+          <label><span data-tx="subL"></span><select id="sub" data-opts="subO"></select></label>
+        </div>
+        <div class="th" style="font-weight:800;color:var(--mut);font-size:13px;margin:12px 0 4px" data-tx="subT"></div>
+        <div class="scroll"><table class="t dens" id="densT"></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <label class="cq"><textarea id="cc0" rows="3"></textarea></label>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
+        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
+        <label class="cq"><span>2. <span data-tx="q.1"></span></span><select id="q2f" data-opts="q2o"></select></label>
+      </div>
+      <div class="glass card full dark2" id="kitFin"></div>
+    </div>
+  </div></div>
+
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+    <div class="sim"><canvas id="cvD"></canvas></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="glass card ctl">
+        <label class="pr"><span><span data-tx="dRho"></span> <output id="oRho"></output></span><input type="range" id="dRho" min="1100" max="8000" step="100" value="2700"></label>
+        <label class="pr"><span><span data-tx="dV"></span> <output id="oV"></output></span><input type="range" id="dV" min="40" max="300" step="10" value="120"></label>
+        <label class="pr"><span data-tx="dLiq"></span><select id="dLiq"></select></label>
+        <label class="pr"><span data-tx="posL"></span><input type="range" id="dPos" min="0" max="1000" value="0"></label>
+      </div>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+    </div>
+  </template>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
+<script>
+/* ===== Curriculumul actual · Clasa a VII-a · LL nr. 4 (din ll72) ===== */
+/* ===== Clasa a VII-a · LL nr. 2 (curriculumul actual: nr. 4) · densitatea unui corp prin legea lui Arhimede ===== */
+const SUBS={ro:['plexiglas','policlorură de vinil (PVC)','cărămidă','porțelan','aluminiu','oțel'],ru:['оргстекло','поливинилхлорид (ПВХ)','кирпич','фарфор','алюминий','сталь'],en:['acrylic (plexiglass)','PVC','brick','porcelain','aluminium','steel']};
+const TX72_src={
+ro:{doc:'Densitatea unui corp prin legea lui Arhimede · Clasa a VII-a',tileS:'ARHIMEDE',
+ crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a VII-a › Presiuni. Statica fluidelor',
+ h1:'Lucrarea de laborator nr. 2. <span class="gtext">Densitatea unei substanțe</span> prin legea lui Arhimede',
+ chips:['Clasa a VII-a','Curriculumul actual: LL nr. 4','50 de variante','Barem: 22 de puncte'],
+ scop:'Aplicarea legii lui Arhimede la determinarea densității unui corp din substanță necunoscută.',
+ mat:'Dinamometru (0–5 N, valoarea diviziunii 0,1 N), pahar cu apă, trei corpuri din aceeași substanță, prevăzute cu cârlige.',
+ teor:['Greutatea corpului se determină suspendându-l de dinamometru, după stabilirea echilibrului. Dacă corpul se află în aer, dinamometrul indică greutatea <i>P</i>; scufundându-l în apă, dinamometrul indică o greutate mai mică <i>P</i>′.','Diferența lor este egală cu modulul forței arhimedice care acționează din partea lichidului asupra corpului:','Cunoscând greutatea corpului, <i>P</i> = <i>ρ</i><sub>c</sub><i>V</i><sub>c</sub><i>g</i>, eliminăm volumul și obținem formula de calcul (2):'],
+ teorS:'Dinamometrul indică greutatea corpului în aer <i>P</i>, iar în apă – o greutate mai mică <i>P</i>′. Diferența lor este forța arhimedică: <i>P</i> − <i>P</i>′ = <i>F</i><sub>A</sub> = <i>ρ</i><sub>l</sub><i>V</i><sub>c</sub><i>g</i> (1). Deoarece <i>P</i> = <i>ρ</i><sub>c</sub><i>V</i><sub>c</sub><i>g</i>, rezultă <i>ρ</i><sub>c</sub> = <i>ρ</i><sub>l</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), unde <i>ρ</i><sub>l</sub> = 1000 kg/m³ (apa).',
+ mers:['Suspendați corpul de dinamometru și determinați greutatea <i>P</i> atunci când acesta se află în aer.','Scufundați încet corpul suspendat și, la scufundarea completă, înregistrați <i>P</i>′.','Calculați densitatea corpului conform relației (2).','Repetați pașii 1–3 de două ori, suspendând de fiecare dată alt corp de dinamometru.','Scrieți rezultatele în tabel și formulați concluziile necesare.'],
+ barem:[['Măsurări și tabelul (P, P′, ρ<sub>c</sub>, valoarea medie)',10],['Exemple de calcul (F<sub>A</sub> și substanța)',4],['Concluzii',4],['Întrebarea 1',2],['Întrebarea 2',2]],
+ tparts:[['Concluzii',4],['Întrebarea 1',2]],
+ hd:{meas:'Măsurări',calc:'Calcule ρ',ex:'Exemple',q2:'Întrebarea 2'},
+ tN:'Nr.',tP:'<i>P</i>, N',tQ:'<i>P</i>′, N',tRl:'<i>ρ</i><sub>l</sub>, kg/m³',tRc:'<i>ρ</i><sub>c</sub>, kg/m³',tMed:'Valori medii',
+ fc:[['În aer','Dinamometrul arată greutatea P'],['În apă','Arată P′ < P; diferența este F<sub>A</sub>']],
+ retL:['Citiți dinamometrul doar după ce acul s-a oprit.','Corpul trebuie scufundat complet și să nu atingă fundul sau pereții vasului.','F<sub>A</sub> = P − P′ nu depinde de substanța corpului, ci de volumul lui și de lichid.','ρ<sub>apă</sub> = 1000 kg/m³ = 1 g/cm³.'],
+ ctlH:'Experimentul',bodyL:'Corpul suspendat',bodyN:'Corpul',none:'Niciunul',posL:'Coborârea dinamometrului',posHint:'Coborâți încet dinamometrul, până când corpul este acoperit complet de apă.',
+ lupa:'Lupă: scala dinamometrului',
+ simHint:'Alegeți un corp și citiți greutatea în aer. Apoi coborâți dinamometrul până când corpul intră complet în apă și citiți din nou. Valoarea diviziunii este 0,1 N; puteți citi și jumătate de diviziune (0,05 N).',
+ measH:'1. Tabelul măsurărilor și determinărilor',measP:'Pentru fiecare corp: greutatea în aer P, greutatea în apă P′ și densitatea ρ<sub>c</sub> = ρ<sub>l</sub>·P/(P − P′). Apoi valoarea medie a densității.',
+ exH:'2. Exemple de calcul',exP:'Calculați forța arhimedică pentru fiecare corp și identificați substanța după tabelul densităților.',
+ fa:'<i>F</i><sub>A</sub> = <i>P</i> − <i>P</i>′, N',subL:'Substanța corpurilor (după ρ<sub>med</sub>)',subT:'Densitățile unor substanțe, kg/m³',
+ conclH:'3. Concluzii',conclP:'Ce ați determinat, ce valoare ați obținut și de ce greutatea corpului în apă este mai mică decât în aer?',
+ qH:'4. Întrebări și exerciții',q:['Cum se poate determina prin metoda din lucrare densitatea unui lichid, dacă se cunoaște densitatea corpului?','Alegeți formula pentru determinarea densității lichidului.'],
+ q2o:['ρ<sub>l</sub> = ρ<sub>c</sub>·(P − P′)/P','ρ<sub>l</sub> = ρ<sub>c</sub>·P/(P − P′)','ρ<sub>l</sub> = ρ<sub>c</sub>·P′/P','ρ<sub>l</sub> = (P − P′)/(ρ<sub>c</sub>·P)'],
+ hMeas:'Așteptați ca acul să se oprească. Rotunjiți citirea la 0,05 N. Corpul trebuie să fie complet în apă, dar să nu atingă fundul paharului.',hEx:'Comparați ρ<sub>med</sub> cu valorile din tabel și alegeți substanța cu densitatea cea mai apropiată.',hConcl:'Folosiți termenii: greutate, forță arhimedică, volum, densitate.',
+ it:{P:'Greutatea în aer P',Q:'Greutatea în apă P′',r:'Densitatea ρ<sub>c</sub>',rm:'Densitatea medie',fa:'Forța arhimedică F<sub>A</sub>',sub:'Substanța',q2:'Formula densității lichidului',body:'corpul'},
+ keyNote:'Citirile includ eroarea de zero a dinamometrului din varianta respectivă; la verificare se acceptă ±0,06 N.',
+ kh:{sub:'Substanța',rho:'ρ, kg/m³',P:'P, N',Q:'P′, N',fa:'F<sub>A</sub>, N'},
+ dRho:'Densitatea corpului',dV:'Volumul corpului',dLiq:'Lichidul',liq:['apă','apă sărată','ulei'],dIdeas:'Idei: arătați că F<sub>A</sub> crește pe măsură ce corpul intră în apă și nu se mai schimbă după scufundarea completă; comparați lichidele; comparați corpuri cu aceeași greutate și volume diferite.',
+ pdfTitle:'Lucrarea de laborator nr. 2',pdfSub:'Determinarea densității unei substanțe necunoscute prin legea lui Arhimede',
+ xs:[['A. Calculați','<table><tr><td>P = 2,7 N; P′ = 1,7 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>c</sub> = ______ kg/m³</td></tr><tr><td>P = 7,8 N; P′ = 6,8 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>c</sub> = ______ kg/m³</td></tr></table>'],
+  ['B. Probleme','<p class="q">1. Un corp cu volumul 200 cm³ este scufundat complet în apă. Ce forță arhimedică acționează asupra lui? (g = 9,8 N/kg)</p><div class="ln"></div><div class="ln"></div><p class="q">2. Greutatea unui corp în aer este 4,5 N, iar în apă 3,0 N. Aflați volumul corpului și densitatea substanței.</p><div class="ln"></div><div class="ln"></div>'],
+  ['C. Gândește','<p class="q">1. De ce corpul nu trebuie să atingă fundul vasului în timpul măsurării?</p><div class="ln"></div><p class="q">2. Cum se va schimba indicația dinamometrului dacă vom scufunda corpul în apă sărată? De ce?</p><div class="ln"></div>'],['D. Completați tabelul (g = 9,8 N/kg, ρ<sub>apă</sub> = 1000 kg/m³)','<table><tr><th>P, N</th><th>P′, N</th><th>F<sub>A</sub>, N</th><th>V, cm³</th><th>ρ<sub>c</sub>, kg/m³</th></tr><tr><td>3,9</td><td>3,4</td><td></td><td></td><td></td></tr><tr><td>2,4</td><td>1,4</td><td></td><td></td><td></td></tr><tr><td>1,8</td><td>0,3</td><td></td><td></td><td></td></tr></table>'],['E. Probleme','<p class="q">3. Un corp de aluminiu (ρ = 2700 kg/m³) are greutatea în aer 5,4 N. Ce va indica dinamometrul dacă corpul este scufundat complet în apă?</p><div class="ln"></div><div class="ln"></div><p class="q">4. Același corp, scufundat într-un lichid necunoscut, întinde dinamometrul cu forța 3,8 N. Aflați densitatea lichidului.</p><div class="ln"></div><div class="ln"></div>'],['F. Adevărat sau fals?','<p class="q">1. Forța arhimedică depinde de densitatea corpului. ____ &nbsp; 2. Cu cât volumul corpului scufundat este mai mare, cu atât F<sub>A</sub> este mai mare. ____</p><p class="q">3. În apă sărată F<sub>A</sub> este mai mare decât în apă dulce. ____ &nbsp; 4. Un corp scufundat la o adâncime mai mare are F<sub>A</sub> mai mare. ____</p>']]},
+ru:{doc:'Плотность тела по закону Архимеда · 7 класс',tileS:'АРХИМЕД',
+ crumb:'<a href="../index.html">Главная</a> › Гимназия › 7 класс › Давление. Статика жидкостей',
+ h1:'Лабораторная работа № 2. <span class="gtext">Плотность вещества</span> по закону Архимеда',
+ chips:['7 класс','Действующий куррикулум: ЛР № 4','50 вариантов','Баллы: 22'],
+ scop:'Применение закона Архимеда для определения плотности тела из неизвестного вещества.',
+ mat:'Динамометр (0–5 Н, цена деления 0,1 Н), стакан с водой, три тела из одного вещества с крючками.',
+ teor:['Вес тела определяют, подвесив его к динамометру после установления равновесия. Если тело в воздухе, динамометр показывает вес <i>P</i>; при погружении в воду — меньший вес <i>P</i>′.','Их разность равна модулю архимедовой силы, действующей на тело со стороны жидкости:','Зная вес тела, <i>P</i> = <i>ρ</i><sub>т</sub><i>V</i><sub>т</sub><i>g</i>, исключаем объём и получаем расчётную формулу (2):'],
+ teorS:'Динамометр показывает вес тела в воздухе <i>P</i>, а в воде — меньший вес <i>P</i>′. Их разность — архимедова сила: <i>P</i> − <i>P</i>′ = <i>F</i><sub>А</sub> = <i>ρ</i><sub>ж</sub><i>V</i><sub>т</sub><i>g</i> (1). Так как <i>P</i> = <i>ρ</i><sub>т</sub><i>V</i><sub>т</sub><i>g</i>, получаем <i>ρ</i><sub>т</sub> = <i>ρ</i><sub>ж</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), где <i>ρ</i><sub>ж</sub> = 1000 кг/м³ (вода).',
+ mers:['Подвесьте тело к динамометру и определите вес <i>P</i>, когда тело находится в воздухе.','Медленно погрузите подвешенное тело и при полном погружении запишите <i>P</i>′.','Вычислите плотность тела по формуле (2).','Повторите шаги 1–3 ещё два раза, подвешивая каждый раз другое тело.','Запишите результаты в таблицу и сформулируйте выводы.'],
+ barem:[['Измерения и таблица (P, P′, ρ<sub>т</sub>, среднее значение)',10],['Примеры вычислений (F<sub>А</sub> и вещество)',4],['Выводы',4],['Вопрос 1',2],['Вопрос 2',2]],
+ tparts:[['Выводы',4],['Вопрос 1',2]],
+ hd:{meas:'Измерения',calc:'Расчёт ρ',ex:'Примеры',q2:'Вопрос 2'},
+ tN:'№',tP:'<i>P</i>, Н',tQ:'<i>P</i>′, Н',tRl:'<i>ρ</i><sub>ж</sub>, кг/м³',tRc:'<i>ρ</i><sub>т</sub>, кг/м³',tMed:'Средние значения',
+ fc:[['В воздухе','Динамометр показывает вес P'],['В воде','Показывает P′ < P; разность — F<sub>А</sub>']],
+ retL:['Снимайте показание только после того, как стрелка остановится.','Тело должно быть полностью погружено и не касаться дна и стенок сосуда.','F<sub>А</sub> = P − P′ зависит не от вещества тела, а от его объёма и от жидкости.','ρ<sub>воды</sub> = 1000 кг/м³ = 1 г/см³.'],
+ ctlH:'Опыт',bodyL:'Подвешенное тело',bodyN:'Тело',none:'Нет',posL:'Опускание динамометра',posHint:'Медленно опускайте динамометр, пока тело полностью не скроется под водой.',
+ lupa:'Лупа: шкала динамометра',
+ simHint:'Выберите тело и снимите вес в воздухе. Затем опустите динамометр, пока тело полностью не погрузится в воду, и снимите показание снова. Цена деления 0,1 Н; можно читать и половину деления (0,05 Н).',
+ measH:'1. Таблица измерений и вычислений',measP:'Для каждого тела: вес в воздухе P, вес в воде P′ и плотность ρ<sub>т</sub> = ρ<sub>ж</sub>·P/(P − P′). Затем среднее значение плотности.',
+ exH:'2. Примеры вычислений',exP:'Вычислите архимедову силу для каждого тела и определите вещество по таблице плотностей.',
+ fa:'<i>F</i><sub>А</sub> = <i>P</i> − <i>P</i>′, Н',subL:'Вещество тел (по ρ<sub>ср</sub>)',subT:'Плотности некоторых веществ, кг/м³',
+ conclH:'3. Выводы',conclP:'Что вы определили, какое значение получили и почему вес тела в воде меньше, чем в воздухе?',
+ qH:'4. Вопросы и упражнения',q:['Как методом этой работы определить плотность жидкости, если известна плотность тела?','Выберите формулу для определения плотности жидкости.'],
+ q2o:['ρ<sub>ж</sub> = ρ<sub>т</sub>·(P − P′)/P','ρ<sub>ж</sub> = ρ<sub>т</sub>·P/(P − P′)','ρ<sub>ж</sub> = ρ<sub>т</sub>·P′/P','ρ<sub>ж</sub> = (P − P′)/(ρ<sub>т</sub>·P)'],
+ hMeas:'Дождитесь, пока стрелка остановится. Округляйте показание до 0,05 Н. Тело должно быть полностью в воде, но не касаться дна стакана.',hEx:'Сравните ρ<sub>ср</sub> со значениями из таблицы и выберите вещество с ближайшей плотностью.',hConcl:'Используйте термины: вес, архимедова сила, объём, плотность.',
+ it:{P:'Вес в воздухе P',Q:'Вес в воде P′',r:'Плотность ρ<sub>т</sub>',rm:'Средняя плотность',fa:'Архимедова сила F<sub>А</sub>',sub:'Вещество',q2:'Формула плотности жидкости',body:'тело'},
+ keyNote:'Показания учитывают ошибку нуля динамометра в данном варианте; при проверке допускается ±0,06 Н.',
+ kh:{sub:'Вещество',rho:'ρ, кг/м³',P:'P, Н',Q:'P′, Н',fa:'F<sub>А</sub>, Н'},
+ dRho:'Плотность тела',dV:'Объём тела',dLiq:'Жидкость',liq:['вода','солёная вода','масло'],dIdeas:'Идеи: покажите, что F<sub>А</sub> растёт по мере погружения тела и не меняется после полного погружения; сравните жидкости; сравните тела одного веса и разного объёма.',
+ pdfTitle:'Лабораторная работа № 2',pdfSub:'Определение плотности неизвестного вещества по закону Архимеда',
+ xs:[['А. Вычислите','<table><tr><td>P = 2,7 Н; P′ = 1,7 Н; F<sub>А</sub> = ______ Н</td><td>ρ<sub>т</sub> = ______ кг/м³</td></tr><tr><td>P = 7,8 Н; P′ = 6,8 Н; F<sub>А</sub> = ______ Н</td><td>ρ<sub>т</sub> = ______ кг/м³</td></tr></table>'],
+  ['Б. Задачи','<p class="q">1. Тело объёмом 200 см³ полностью погружено в воду. Какая архимедова сила действует на него? (g = 9,8 Н/кг)</p><div class="ln"></div><div class="ln"></div><p class="q">2. Вес тела в воздухе 4,5 Н, а в воде 3,0 Н. Найдите объём тела и плотность вещества.</p><div class="ln"></div><div class="ln"></div>'],
+  ['В. Подумайте','<p class="q">1. Почему при измерении тело не должно касаться дна сосуда?</p><div class="ln"></div><p class="q">2. Как изменится показание динамометра, если погрузить тело в солёную воду? Почему?</p><div class="ln"></div>'],['Г. Заполните таблицу (g = 9,8 Н/кг, ρ<sub>воды</sub> = 1000 кг/м³)','<table><tr><th>P, Н</th><th>P′, Н</th><th>F<sub>А</sub>, Н</th><th>V, см³</th><th>ρ<sub>т</sub>, кг/м³</th></tr><tr><td>3,9</td><td>3,4</td><td></td><td></td><td></td></tr><tr><td>2,4</td><td>1,4</td><td></td><td></td><td></td></tr><tr><td>1,8</td><td>0,3</td><td></td><td></td><td></td></tr></table>'],['Д. Задачи','<p class="q">3. Алюминиевое тело (ρ = 2700 кг/м³) весит в воздухе 5,4 Н. Что покажет динамометр, если тело полностью погрузить в воду?</p><div class="ln"></div><div class="ln"></div><p class="q">4. То же тело, погружённое в неизвестную жидкость, растягивает динамометр с силой 3,8 Н. Найдите плотность жидкости.</p><div class="ln"></div><div class="ln"></div>'],['Е. Верно или неверно?','<p class="q">1. Архимедова сила зависит от плотности тела. ____ &nbsp; 2. Чем больше объём погружённого тела, тем больше F<sub>А</sub>. ____</p><p class="q">3. В солёной воде F<sub>А</sub> больше, чем в пресной. ____ &nbsp; 4. Тело, погружённое глубже, испытывает большую F<sub>А</sub>. ____</p>']]},
+en:{doc:'Density of a body by Archimedes’ principle · Grade 7',tileS:'ARCHIMEDES',
+ crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 7 › Pressure. Fluid statics',
+ h1:'Laboratory work no. 2. <span class="gtext">Density of a substance</span> by Archimedes’ principle',
+ chips:['Grade 7','Current curriculum: lab no. 4','50 variants','Score: 22 points'],
+ scop:'To apply Archimedes’ principle to find the density of a body made of an unknown substance.',
+ mat:'Spring balance (0–5 N, scale division 0.1 N), glass of water, three bodies made of the same substance, with hooks.',
+ teor:['The weight of a body is found by hanging it from the spring balance once it is at rest. In air the balance shows the weight <i>P</i>; when the body is lowered into water it shows a smaller weight <i>P</i>′.','Their difference equals the buoyant (Archimedes) force exerted by the liquid on the body:','Since the weight of the body is <i>P</i> = <i>ρ</i><sub>b</sub><i>V</i><sub>b</sub><i>g</i>, eliminating the volume gives the working formula (2):'],
+ teorS:'The spring balance shows the weight of the body in air <i>P</i> and a smaller weight <i>P</i>′ in water. Their difference is the buoyant force: <i>P</i> − <i>P</i>′ = <i>F</i><sub>A</sub> = <i>ρ</i><sub>l</sub><i>V</i><sub>b</sub><i>g</i> (1). Since <i>P</i> = <i>ρ</i><sub>b</sub><i>V</i><sub>b</sub><i>g</i>, we get <i>ρ</i><sub>b</sub> = <i>ρ</i><sub>l</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), where <i>ρ</i><sub>l</sub> = 1000 kg/m³ (water).',
+ mers:['Hang the body from the spring balance and read its weight <i>P</i> in air.','Slowly lower the hanging body into the water and, when it is fully immersed, record <i>P</i>′.','Calculate the density of the body using formula (2).','Repeat steps 1–3 twice, each time hanging another body from the balance.','Write the results in the table and draw your conclusions.'],
+ barem:[['Measurements and table (P, P′, ρ<sub>b</sub>, mean value)',10],['Sample calculations (F<sub>A</sub> and the substance)',4],['Conclusions',4],['Question 1',2],['Question 2',2]],
+ tparts:[['Conclusions',4],['Question 1',2]],
+ hd:{meas:'Measurements',calc:'ρ calculations',ex:'Samples',q2:'Question 2'},
+ tN:'No.',tP:'<i>P</i>, N',tQ:'<i>P</i>′, N',tRl:'<i>ρ</i><sub>l</sub>, kg/m³',tRc:'<i>ρ</i><sub>b</sub>, kg/m³',tMed:'Mean values',
+ fc:[['In air','The balance shows the weight P'],['In water','It shows P′ < P; the difference is F<sub>A</sub>']],
+ retL:['Read the balance only after the pointer has stopped.','The body must be fully immersed and must not touch the bottom or the walls.','F<sub>A</sub> = P − P′ does not depend on the substance of the body, only on its volume and on the liquid.','ρ<sub>water</sub> = 1000 kg/m³ = 1 g/cm³.'],
+ ctlH:'Experiment',bodyL:'Hanging body',bodyN:'Body',none:'None',posL:'Lowering the spring balance',posHint:'Lower the balance slowly until the body is completely under water.',
+ lupa:'Magnifier: spring balance scale',
+ simHint:'Choose a body and read its weight in air. Then lower the balance until the body is completely in the water and read it again. One division is 0.1 N; you can also read half a division (0.05 N).',
+ measH:'1. Table of measurements and results',measP:'For each body: the weight in air P, the weight in water P′ and the density ρ<sub>b</sub> = ρ<sub>l</sub>·P/(P − P′). Then the mean density.',
+ exH:'2. Sample calculations',exP:'Calculate the buoyant force for each body and identify the substance using the density table.',
+ fa:'<i>F</i><sub>A</sub> = <i>P</i> − <i>P</i>′, N',subL:'Substance of the bodies (from ρ<sub>mean</sub>)',subT:'Densities of some substances, kg/m³',
+ conclH:'3. Conclusions',conclP:'What did you determine, what value did you get, and why is the weight of the body smaller in water than in air?',
+ qH:'4. Questions and exercises',q:['How could the method of this lab be used to find the density of a liquid if the density of the body is known?','Choose the formula for the density of the liquid.'],
+ q2o:['ρ<sub>l</sub> = ρ<sub>b</sub>·(P − P′)/P','ρ<sub>l</sub> = ρ<sub>b</sub>·P/(P − P′)','ρ<sub>l</sub> = ρ<sub>b</sub>·P′/P','ρ<sub>l</sub> = (P − P′)/(ρ<sub>b</sub>·P)'],
+ hMeas:'Wait for the pointer to stop. Round the reading to 0.05 N. The body must be fully in the water but must not touch the bottom of the glass.',hEx:'Compare ρ<sub>mean</sub> with the values in the table and choose the substance with the closest density.',hConcl:'Use the terms: weight, buoyant force, volume, density.',
+ it:{P:'Weight in air P',Q:'Weight in water P′',r:'Density ρ<sub>b</sub>',rm:'Mean density',fa:'Buoyant force F<sub>A</sub>',sub:'Substance',q2:'Formula for the liquid density',body:'body'},
+ keyNote:'The readings include the zero error of the spring balance in each variant; ±0.06 N is accepted when checking.',
+ kh:{sub:'Substance',rho:'ρ, kg/m³',P:'P, N',Q:'P′, N',fa:'F<sub>A</sub>, N'},
+ dRho:'Density of the body',dV:'Volume of the body',dLiq:'Liquid',liq:['water','salt water','oil'],dIdeas:'Ideas: show that F<sub>A</sub> grows as the body enters the water and stops changing once it is fully immersed; compare liquids; compare bodies of equal weight and different volume.',
+ pdfTitle:'Laboratory work no. 2',pdfSub:'Determining the density of an unknown substance by Archimedes’ principle',
+ xs:[['A. Calculate','<table><tr><td>P = 2.7 N; P′ = 1.7 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>b</sub> = ______ kg/m³</td></tr><tr><td>P = 7.8 N; P′ = 6.8 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>b</sub> = ______ kg/m³</td></tr></table>'],
+  ['B. Problems','<p class="q">1. A body with a volume of 200 cm³ is fully immersed in water. What buoyant force acts on it? (g = 9.8 N/kg)</p><div class="ln"></div><div class="ln"></div><p class="q">2. A body weighs 4.5 N in air and 3.0 N in water. Find the volume of the body and the density of the substance.</p><div class="ln"></div><div class="ln"></div>'],
+  ['C. Think','<p class="q">1. Why must the body not touch the bottom of the vessel during the measurement?</p><div class="ln"></div><p class="q">2. How would the reading change if the body were lowered into salt water? Why?</p><div class="ln"></div>'],['D. Complete the table (g = 9.8 N/kg, ρ<sub>water</sub> = 1000 kg/m³)','<table><tr><th>P, N</th><th>P′, N</th><th>F<sub>A</sub>, N</th><th>V, cm³</th><th>ρ<sub>b</sub>, kg/m³</th></tr><tr><td>3.9</td><td>3.4</td><td></td><td></td><td></td></tr><tr><td>2.4</td><td>1.4</td><td></td><td></td><td></td></tr><tr><td>1.8</td><td>0.3</td><td></td><td></td><td></td></tr></table>'],['E. Problems','<p class="q">3. An aluminium body (ρ = 2700 kg/m³) weighs 5.4 N in air. What will the spring balance show when the body is fully immersed in water?</p><div class="ln"></div><div class="ln"></div><p class="q">4. The same body, immersed in an unknown liquid, stretches the balance with a force of 3.8 N. Find the density of the liquid.</p><div class="ln"></div><div class="ln"></div>'],['F. True or false?','<p class="q">1. The buoyant force depends on the density of the body. ____ &nbsp; 2. The larger the immersed volume, the larger F<sub>A</sub>. ____</p><p class="q">3. F<sub>A</sub> is larger in salt water than in fresh water. ____ &nbsp; 4. A body immersed deeper experiences a larger F<sub>A</sub>. ____</p>']]}};
+
+const TX72o={"ro":{"doc":"Densitatea unui corp prin legea lui Arhimede · Clasa a VII-a","tileS":"ARHIMEDE","crumb":"<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VII-a","h1":"Lucrarea de laborator nr. 4. <span class=\"gtext\">Densitatea unei substanțe</span> prin legea lui Arhimede","chips":["Clasa a VII-a","Curriculumul actual","50 de variante","Barem: 22 de puncte"],"scop":"Aplicarea legii lui Arhimede la determinarea densității unui corp din substanță necunoscută.","mat":"Dinamometru (0–5 N, valoarea diviziunii 0,1 N), pahar cu apă, trei corpuri din aceeași substanță, prevăzute cu cârlige.","teor":["Greutatea corpului se determină suspendându-l de dinamometru, după stabilirea echilibrului. Dacă corpul se află în aer, dinamometrul indică greutatea <i>P</i>; scufundându-l în apă, dinamometrul indică o greutate mai mică <i>P</i>′.","Diferența lor este egală cu modulul forței arhimedice care acționează din partea lichidului asupra corpului:","Cunoscând greutatea corpului, <i>P</i> = <i>ρ</i><sub>c</sub><i>V</i><sub>c</sub><i>g</i>, eliminăm volumul și obținem formula de calcul (2):"],"teorS":"Dinamometrul indică greutatea corpului în aer <i>P</i>, iar în apă – o greutate mai mică <i>P</i>′. Diferența lor este forța arhimedică: <i>P</i> − <i>P</i>′ = <i>F</i><sub>A</sub> = <i>ρ</i><sub>l</sub><i>V</i><sub>c</sub><i>g</i> (1). Deoarece <i>P</i> = <i>ρ</i><sub>c</sub><i>V</i><sub>c</sub><i>g</i>, rezultă <i>ρ</i><sub>c</sub> = <i>ρ</i><sub>l</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), unde <i>ρ</i><sub>l</sub> = 1000 kg/m³ (apa).","mers":["Suspendați corpul de dinamometru și determinați greutatea <i>P</i> atunci când acesta se află în aer.","Scufundați încet corpul suspendat și, la scufundarea completă, înregistrați <i>P</i>′.","Calculați densitatea corpului conform relației (2).","Repetați pașii 1–3 de două ori, suspendând de fiecare dată alt corp de dinamometru.","Scrieți rezultatele în tabel și formulați concluziile necesare."],"barem":[["Măsurări și tabelul (P, P′, ρ<sub>c</sub>, valoarea medie)",10],["Exemple de calcul (F<sub>A</sub> și substanța)",4],["Concluzii",4],["Întrebarea 1",2],["Întrebarea 2",2]],"tparts":[["Concluzii",4],["Întrebarea 1",2]],"hd":{"meas":"Măsurări","calc":"Calcule ρ","ex":"Exemple","q2":"Întrebarea 2"},"tN":"Nr.","tP":"<i>P</i>, N","tQ":"<i>P</i>′, N","tRl":"<i>ρ</i><sub>l</sub>, kg/m³","tRc":"<i>ρ</i><sub>c</sub>, kg/m³","tMed":"Valori medii","fc":[["În aer","Dinamometrul arată greutatea P"],["În apă","Arată P′ < P; diferența este F<sub>A</sub>"]],"retL":["Citiți dinamometrul doar după ce acul s-a oprit.","Corpul trebuie scufundat complet și să nu atingă fundul sau pereții vasului.","F<sub>A</sub> = P − P′ nu depinde de substanța corpului, ci de volumul lui și de lichid.","ρ<sub>apă</sub> = 1000 kg/m³ = 1 g/cm³."],"ctlH":"Experimentul","bodyL":"Corpul suspendat","bodyN":"Corpul","none":"Niciunul","posL":"Coborârea dinamometrului","posHint":"Coborâți încet dinamometrul, până când corpul este acoperit complet de apă.","lupa":"Lupă: scala dinamometrului","simHint":"Alegeți un corp și citiți greutatea în aer. Apoi coborâți dinamometrul până când corpul intră complet în apă și citiți din nou. Valoarea diviziunii este 0,1 N; puteți citi și jumătate de diviziune (0,05 N).","measH":"1. Tabelul măsurărilor și determinărilor","measP":"Pentru fiecare corp: greutatea în aer P, greutatea în apă P′ și densitatea ρ<sub>c</sub> = ρ<sub>l</sub>·P/(P − P′). Apoi valoarea medie a densității.","exH":"2. Exemple de calcul","exP":"Calculați forța arhimedică pentru fiecare corp și identificați substanța după tabelul densităților.","fa":"<i>F</i><sub>A</sub> = <i>P</i> − <i>P</i>′, N","subL":"Substanța corpurilor (după ρ<sub>med</sub>)","subT":"Densitățile unor substanțe, kg/m³","conclH":"3. Concluzii","conclP":"Ce ați determinat, ce valoare ați obținut și de ce greutatea corpului în apă este mai mică decât în aer?","qH":"4. Întrebări și exerciții","q":["Cum se poate determina prin metoda din lucrare densitatea unui lichid, dacă se cunoaște densitatea corpului?","Alegeți formula pentru determinarea densității lichidului."],"q2o":["ρ<sub>l</sub> = ρ<sub>c</sub>·(P − P′)/P","ρ<sub>l</sub> = ρ<sub>c</sub>·P/(P − P′)","ρ<sub>l</sub> = ρ<sub>c</sub>·P′/P","ρ<sub>l</sub> = (P − P′)/(ρ<sub>c</sub>·P)"],"hMeas":"Așteptați ca acul să se oprească. Rotunjiți citirea la 0,05 N. Corpul trebuie să fie complet în apă, dar să nu atingă fundul paharului.","hEx":"Comparați ρ<sub>med</sub> cu valorile din tabel și alegeți substanța cu densitatea cea mai apropiată.","hConcl":"Folosiți termenii: greutate, forță arhimedică, volum, densitate.","it":{"P":"Greutatea în aer P","Q":"Greutatea în apă P′","r":"Densitatea ρ<sub>c</sub>","rm":"Densitatea medie","fa":"Forța arhimedică F<sub>A</sub>","sub":"Substanța","q2":"Formula densității lichidului","body":"corpul"},"keyNote":"Citirile includ eroarea de zero a dinamometrului din varianta respectivă; la verificare se acceptă ±0,06 N.","kh":{"sub":"Substanța","rho":"ρ, kg/m³","P":"P, N","Q":"P′, N","fa":"F<sub>A</sub>, N"},"dRho":"Densitatea corpului","dV":"Volumul corpului","dLiq":"Lichidul","liq":["apă","apă sărată","ulei"],"dIdeas":"Idei: arătați că F<sub>A</sub> crește pe măsură ce corpul intră în apă și nu se mai schimbă după scufundarea completă; comparați lichidele; comparați corpuri cu aceeași greutate și volume diferite.","pdfTitle":"Lucrarea de laborator nr. 4","pdfSub":"Determinarea densității unei substanțe necunoscute prin legea lui Arhimede","xs":[["A. Calculați","<table><tr><td>P = 2,7 N; P′ = 1,7 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>c</sub> = ______ kg/m³</td></tr><tr><td>P = 7,8 N; P′ = 6,8 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>c</sub> = ______ kg/m³</td></tr></table>"],["B. Probleme","<p class=\"q\">1. Un corp cu volumul 200 cm³ este scufundat complet în apă. Ce forță arhimedică acționează asupra lui? (g = 9,8 N/kg)</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Greutatea unui corp în aer este 4,5 N, iar în apă 3,0 N. Aflați volumul corpului și densitatea substanței.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["C. Gândește","<p class=\"q\">1. De ce corpul nu trebuie să atingă fundul vasului în timpul măsurării?</p><div class=\"ln\"></div><p class=\"q\">2. Cum se va schimba indicația dinamometrului dacă vom scufunda corpul în apă sărată? De ce?</p><div class=\"ln\"></div>"],["D. Completați tabelul (g = 9,8 N/kg, ρ<sub>apă</sub> = 1000 kg/m³)","<table><tr><th>P, N</th><th>P′, N</th><th>F<sub>A</sub>, N</th><th>V, cm³</th><th>ρ<sub>c</sub>, kg/m³</th></tr><tr><td>3,9</td><td>3,4</td><td></td><td></td><td></td></tr><tr><td>2,4</td><td>1,4</td><td></td><td></td><td></td></tr><tr><td>1,8</td><td>0,3</td><td></td><td></td><td></td></tr></table>"],["E. Probleme","<p class=\"q\">3. Un corp de aluminiu (ρ = 2700 kg/m³) are greutatea în aer 5,4 N. Ce va indica dinamometrul dacă corpul este scufundat complet în apă?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">4. Același corp, scufundat într-un lichid necunoscut, întinde dinamometrul cu forța 3,8 N. Aflați densitatea lichidului.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["F. Adevărat sau fals?","<p class=\"q\">1. Forța arhimedică depinde de densitatea corpului. ____ &nbsp; 2. Cu cât volumul corpului scufundat este mai mare, cu atât F<sub>A</sub> este mai mare. ____</p><p class=\"q\">3. În apă sărată F<sub>A</sub> este mai mare decât în apă dulce. ____ &nbsp; 4. Un corp scufundat la o adâncime mai mare are F<sub>A</sub> mai mare. ____</p>"]]},"ru":{"doc":"Плотность тела по закону Архимеда · 7 класс","tileS":"АРХИМЕД","crumb":"<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 7 класс","h1":"Лабораторная работа № 4. <span class=\"gtext\">Плотность вещества</span> по закону Архимеда","chips":["7 класс","Действующий куррикулум","50 вариантов","Баллы: 22"],"scop":"Применение закона Архимеда для определения плотности тела из неизвестного вещества.","mat":"Динамометр (0–5 Н, цена деления 0,1 Н), стакан с водой, три тела из одного вещества с крючками.","teor":["Вес тела определяют, подвесив его к динамометру после установления равновесия. Если тело в воздухе, динамометр показывает вес <i>P</i>; при погружении в воду — меньший вес <i>P</i>′.","Их разность равна модулю архимедовой силы, действующей на тело со стороны жидкости:","Зная вес тела, <i>P</i> = <i>ρ</i><sub>т</sub><i>V</i><sub>т</sub><i>g</i>, исключаем объём и получаем расчётную формулу (2):"],"teorS":"Динамометр показывает вес тела в воздухе <i>P</i>, а в воде — меньший вес <i>P</i>′. Их разность — архимедова сила: <i>P</i> − <i>P</i>′ = <i>F</i><sub>А</sub> = <i>ρ</i><sub>ж</sub><i>V</i><sub>т</sub><i>g</i> (1). Так как <i>P</i> = <i>ρ</i><sub>т</sub><i>V</i><sub>т</sub><i>g</i>, получаем <i>ρ</i><sub>т</sub> = <i>ρ</i><sub>ж</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), где <i>ρ</i><sub>ж</sub> = 1000 кг/м³ (вода).","mers":["Подвесьте тело к динамометру и определите вес <i>P</i>, когда тело находится в воздухе.","Медленно погрузите подвешенное тело и при полном погружении запишите <i>P</i>′.","Вычислите плотность тела по формуле (2).","Повторите шаги 1–3 ещё два раза, подвешивая каждый раз другое тело.","Запишите результаты в таблицу и сформулируйте выводы."],"barem":[["Измерения и таблица (P, P′, ρ<sub>т</sub>, среднее значение)",10],["Примеры вычислений (F<sub>А</sub> и вещество)",4],["Выводы",4],["Вопрос 1",2],["Вопрос 2",2]],"tparts":[["Выводы",4],["Вопрос 1",2]],"hd":{"meas":"Измерения","calc":"Расчёт ρ","ex":"Примеры","q2":"Вопрос 2"},"tN":"№","tP":"<i>P</i>, Н","tQ":"<i>P</i>′, Н","tRl":"<i>ρ</i><sub>ж</sub>, кг/м³","tRc":"<i>ρ</i><sub>т</sub>, кг/м³","tMed":"Средние значения","fc":[["В воздухе","Динамометр показывает вес P"],["В воде","Показывает P′ < P; разность — F<sub>А</sub>"]],"retL":["Снимайте показание только после того, как стрелка остановится.","Тело должно быть полностью погружено и не касаться дна и стенок сосуда.","F<sub>А</sub> = P − P′ зависит не от вещества тела, а от его объёма и от жидкости.","ρ<sub>воды</sub> = 1000 кг/м³ = 1 г/см³."],"ctlH":"Опыт","bodyL":"Подвешенное тело","bodyN":"Тело","none":"Нет","posL":"Опускание динамометра","posHint":"Медленно опускайте динамометр, пока тело полностью не скроется под водой.","lupa":"Лупа: шкала динамометра","simHint":"Выберите тело и снимите вес в воздухе. Затем опустите динамометр, пока тело полностью не погрузится в воду, и снимите показание снова. Цена деления 0,1 Н; можно читать и половину деления (0,05 Н).","measH":"1. Таблица измерений и вычислений","measP":"Для каждого тела: вес в воздухе P, вес в воде P′ и плотность ρ<sub>т</sub> = ρ<sub>ж</sub>·P/(P − P′). Затем среднее значение плотности.","exH":"2. Примеры вычислений","exP":"Вычислите архимедову силу для каждого тела и определите вещество по таблице плотностей.","fa":"<i>F</i><sub>А</sub> = <i>P</i> − <i>P</i>′, Н","subL":"Вещество тел (по ρ<sub>ср</sub>)","subT":"Плотности некоторых веществ, кг/м³","conclH":"3. Выводы","conclP":"Что вы определили, какое значение получили и почему вес тела в воде меньше, чем в воздухе?","qH":"4. Вопросы и упражнения","q":["Как методом этой работы определить плотность жидкости, если известна плотность тела?","Выберите формулу для определения плотности жидкости."],"q2o":["ρ<sub>ж</sub> = ρ<sub>т</sub>·(P − P′)/P","ρ<sub>ж</sub> = ρ<sub>т</sub>·P/(P − P′)","ρ<sub>ж</sub> = ρ<sub>т</sub>·P′/P","ρ<sub>ж</sub> = (P − P′)/(ρ<sub>т</sub>·P)"],"hMeas":"Дождитесь, пока стрелка остановится. Округляйте показание до 0,05 Н. Тело должно быть полностью в воде, но не касаться дна стакана.","hEx":"Сравните ρ<sub>ср</sub> со значениями из таблицы и выберите вещество с ближайшей плотностью.","hConcl":"Используйте термины: вес, архимедова сила, объём, плотность.","it":{"P":"Вес в воздухе P","Q":"Вес в воде P′","r":"Плотность ρ<sub>т</sub>","rm":"Средняя плотность","fa":"Архимедова сила F<sub>А</sub>","sub":"Вещество","q2":"Формула плотности жидкости","body":"тело"},"keyNote":"Показания учитывают ошибку нуля динамометра в данном варианте; при проверке допускается ±0,06 Н.","kh":{"sub":"Вещество","rho":"ρ, кг/м³","P":"P, Н","Q":"P′, Н","fa":"F<sub>А</sub>, Н"},"dRho":"Плотность тела","dV":"Объём тела","dLiq":"Жидкость","liq":["вода","солёная вода","масло"],"dIdeas":"Идеи: покажите, что F<sub>А</sub> растёт по мере погружения тела и не меняется после полного погружения; сравните жидкости; сравните тела одного веса и разного объёма.","pdfTitle":"Лабораторная работа № 4","pdfSub":"Определение плотности неизвестного вещества по закону Архимеда","xs":[["А. Вычислите","<table><tr><td>P = 2,7 Н; P′ = 1,7 Н; F<sub>А</sub> = ______ Н</td><td>ρ<sub>т</sub> = ______ кг/м³</td></tr><tr><td>P = 7,8 Н; P′ = 6,8 Н; F<sub>А</sub> = ______ Н</td><td>ρ<sub>т</sub> = ______ кг/м³</td></tr></table>"],["Б. Задачи","<p class=\"q\">1. Тело объёмом 200 см³ полностью погружено в воду. Какая архимедова сила действует на него? (g = 9,8 Н/кг)</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Вес тела в воздухе 4,5 Н, а в воде 3,0 Н. Найдите объём тела и плотность вещества.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["В. Подумайте","<p class=\"q\">1. Почему при измерении тело не должно касаться дна сосуда?</p><div class=\"ln\"></div><p class=\"q\">2. Как изменится показание динамометра, если погрузить тело в солёную воду? Почему?</p><div class=\"ln\"></div>"],["Г. Заполните таблицу (g = 9,8 Н/кг, ρ<sub>воды</sub> = 1000 кг/м³)","<table><tr><th>P, Н</th><th>P′, Н</th><th>F<sub>А</sub>, Н</th><th>V, см³</th><th>ρ<sub>т</sub>, кг/м³</th></tr><tr><td>3,9</td><td>3,4</td><td></td><td></td><td></td></tr><tr><td>2,4</td><td>1,4</td><td></td><td></td><td></td></tr><tr><td>1,8</td><td>0,3</td><td></td><td></td><td></td></tr></table>"],["Д. Задачи","<p class=\"q\">3. Алюминиевое тело (ρ = 2700 кг/м³) весит в воздухе 5,4 Н. Что покажет динамометр, если тело полностью погрузить в воду?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">4. То же тело, погружённое в неизвестную жидкость, растягивает динамометр с силой 3,8 Н. Найдите плотность жидкости.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["Е. Верно или неверно?","<p class=\"q\">1. Архимедова сила зависит от плотности тела. ____ &nbsp; 2. Чем больше объём погружённого тела, тем больше F<sub>А</sub>. ____</p><p class=\"q\">3. В солёной воде F<sub>А</sub> больше, чем в пресной. ____ &nbsp; 4. Тело, погружённое глубже, испытывает большую F<sub>А</sub>. ____</p>"]]},"en":{"doc":"Density of a body by Archimedes’ principle · Grade 7","tileS":"ARCHIMEDES","crumb":"<a href=\"../index.html\">Home</a> › Current curriculum › Grade 7","h1":"Laboratory work no. 4. <span class=\"gtext\">Density of a substance</span> by Archimedes’ principle","chips":["Grade 7","Current curriculum","50 variants","Score: 22 points"],"scop":"To apply Archimedes’ principle to find the density of a body made of an unknown substance.","mat":"Spring balance (0–5 N, scale division 0.1 N), glass of water, three bodies made of the same substance, with hooks.","teor":["The weight of a body is found by hanging it from the spring balance once it is at rest. In air the balance shows the weight <i>P</i>; when the body is lowered into water it shows a smaller weight <i>P</i>′.","Their difference equals the buoyant (Archimedes) force exerted by the liquid on the body:","Since the weight of the body is <i>P</i> = <i>ρ</i><sub>b</sub><i>V</i><sub>b</sub><i>g</i>, eliminating the volume gives the working formula (2):"],"teorS":"The spring balance shows the weight of the body in air <i>P</i> and a smaller weight <i>P</i>′ in water. Their difference is the buoyant force: <i>P</i> − <i>P</i>′ = <i>F</i><sub>A</sub> = <i>ρ</i><sub>l</sub><i>V</i><sub>b</sub><i>g</i> (1). Since <i>P</i> = <i>ρ</i><sub>b</sub><i>V</i><sub>b</sub><i>g</i>, we get <i>ρ</i><sub>b</sub> = <i>ρ</i><sub>l</sub>·<i>P</i>/(<i>P</i> − <i>P</i>′) (2), where <i>ρ</i><sub>l</sub> = 1000 kg/m³ (water).","mers":["Hang the body from the spring balance and read its weight <i>P</i> in air.","Slowly lower the hanging body into the water and, when it is fully immersed, record <i>P</i>′.","Calculate the density of the body using formula (2).","Repeat steps 1–3 twice, each time hanging another body from the balance.","Write the results in the table and draw your conclusions."],"barem":[["Measurements and table (P, P′, ρ<sub>b</sub>, mean value)",10],["Sample calculations (F<sub>A</sub> and the substance)",4],["Conclusions",4],["Question 1",2],["Question 2",2]],"tparts":[["Conclusions",4],["Question 1",2]],"hd":{"meas":"Measurements","calc":"ρ calculations","ex":"Samples","q2":"Question 2"},"tN":"No.","tP":"<i>P</i>, N","tQ":"<i>P</i>′, N","tRl":"<i>ρ</i><sub>l</sub>, kg/m³","tRc":"<i>ρ</i><sub>b</sub>, kg/m³","tMed":"Mean values","fc":[["In air","The balance shows the weight P"],["In water","It shows P′ < P; the difference is F<sub>A</sub>"]],"retL":["Read the balance only after the pointer has stopped.","The body must be fully immersed and must not touch the bottom or the walls.","F<sub>A</sub> = P − P′ does not depend on the substance of the body, only on its volume and on the liquid.","ρ<sub>water</sub> = 1000 kg/m³ = 1 g/cm³."],"ctlH":"Experiment","bodyL":"Hanging body","bodyN":"Body","none":"None","posL":"Lowering the spring balance","posHint":"Lower the balance slowly until the body is completely under water.","lupa":"Magnifier: spring balance scale","simHint":"Choose a body and read its weight in air. Then lower the balance until the body is completely in the water and read it again. One division is 0.1 N; you can also read half a division (0.05 N).","measH":"1. Table of measurements and results","measP":"For each body: the weight in air P, the weight in water P′ and the density ρ<sub>b</sub> = ρ<sub>l</sub>·P/(P − P′). Then the mean density.","exH":"2. Sample calculations","exP":"Calculate the buoyant force for each body and identify the substance using the density table.","fa":"<i>F</i><sub>A</sub> = <i>P</i> − <i>P</i>′, N","subL":"Substance of the bodies (from ρ<sub>mean</sub>)","subT":"Densities of some substances, kg/m³","conclH":"3. Conclusions","conclP":"What did you determine, what value did you get, and why is the weight of the body smaller in water than in air?","qH":"4. Questions and exercises","q":["How could the method of this lab be used to find the density of a liquid if the density of the body is known?","Choose the formula for the density of the liquid."],"q2o":["ρ<sub>l</sub> = ρ<sub>b</sub>·(P − P′)/P","ρ<sub>l</sub> = ρ<sub>b</sub>·P/(P − P′)","ρ<sub>l</sub> = ρ<sub>b</sub>·P′/P","ρ<sub>l</sub> = (P − P′)/(ρ<sub>b</sub>·P)"],"hMeas":"Wait for the pointer to stop. Round the reading to 0.05 N. The body must be fully in the water but must not touch the bottom of the glass.","hEx":"Compare ρ<sub>mean</sub> with the values in the table and choose the substance with the closest density.","hConcl":"Use the terms: weight, buoyant force, volume, density.","it":{"P":"Weight in air P","Q":"Weight in water P′","r":"Density ρ<sub>b</sub>","rm":"Mean density","fa":"Buoyant force F<sub>A</sub>","sub":"Substance","q2":"Formula for the liquid density","body":"body"},"keyNote":"The readings include the zero error of the spring balance in each variant; ±0.06 N is accepted when checking.","kh":{"sub":"Substance","rho":"ρ, kg/m³","P":"P, N","Q":"P′, N","fa":"F<sub>A</sub>, N"},"dRho":"Density of the body","dV":"Volume of the body","dLiq":"Liquid","liq":["water","salt water","oil"],"dIdeas":"Ideas: show that F<sub>A</sub> grows as the body enters the water and stops changing once it is fully immersed; compare liquids; compare bodies of equal weight and different volume.","pdfTitle":"Laboratory work no. 4","pdfSub":"Determining the density of an unknown substance by Archimedes’ principle","xs":[["A. Calculate","<table><tr><td>P = 2.7 N; P′ = 1.7 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>b</sub> = ______ kg/m³</td></tr><tr><td>P = 7.8 N; P′ = 6.8 N; F<sub>A</sub> = ______ N</td><td>ρ<sub>b</sub> = ______ kg/m³</td></tr></table>"],["B. Problems","<p class=\"q\">1. A body with a volume of 200 cm³ is fully immersed in water. What buoyant force acts on it? (g = 9.8 N/kg)</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. A body weighs 4.5 N in air and 3.0 N in water. Find the volume of the body and the density of the substance.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["C. Think","<p class=\"q\">1. Why must the body not touch the bottom of the vessel during the measurement?</p><div class=\"ln\"></div><p class=\"q\">2. How would the reading change if the body were lowered into salt water? Why?</p><div class=\"ln\"></div>"],["D. Complete the table (g = 9.8 N/kg, ρ<sub>water</sub> = 1000 kg/m³)","<table><tr><th>P, N</th><th>P′, N</th><th>F<sub>A</sub>, N</th><th>V, cm³</th><th>ρ<sub>b</sub>, kg/m³</th></tr><tr><td>3.9</td><td>3.4</td><td></td><td></td><td></td></tr><tr><td>2.4</td><td>1.4</td><td></td><td></td><td></td></tr><tr><td>1.8</td><td>0.3</td><td></td><td></td><td></td></tr></table>"],["E. Problems","<p class=\"q\">3. An aluminium body (ρ = 2700 kg/m³) weighs 5.4 N in air. What will the spring balance show when the body is fully immersed in water?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">4. The same body, immersed in an unknown liquid, stretches the balance with a force of 3.8 N. Find the density of the liquid.</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["F. True or false?","<p class=\"q\">1. The buoyant force depends on the density of the body. ____ &nbsp; 2. The larger the immersed volume, the larger F<sub>A</sub>. ____</p><p class=\"q\">3. F<sub>A</sub> is larger in salt water than in fresh water. ____ &nbsp; 4. A body immersed deeper experiences a larger F<sub>A</sub>. ____</p>"]]}};
+
+</script>
+<script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+{
+/* ===== Clasa a VII-a · LL nr. 2: densitatea unui corp prin legea lui Arhimede ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const G=9.8,RW=1000,DENS=[1200,1400,1800,2300,2700,7800],FMAX=5;
+const r2=x=>Math.round(x*100)/100,r05=x=>Math.round(x*20)/20;
+let K;const T=k=>K.T(k);
+const fmt=(x,d)=>FL.fmt(x,d);
+
+/* ================= scena: stativ, dinamometru, pahar cu apă ================= */
+class Arch{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.b=0;this.pos=0;this.F=0;this.vF=0;this.liq=RW;this.drag=false;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{this.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(p){this.p=p;this.b=0;this.F=p.z;this.vF=0}
+  hang(i){if(this.b===i)return;this.b=i;this.vF+=i?-2.5:2.5}
+  body(i){const V=this.p.V[i-1],d=Math.cbrt(4*V/(1.2*Math.PI));return{V,d,h:1.2*d,P:this.p.rho*G*V*1e-6}}
+  geo(){const W=this.W,H=this.H,yB=H-46,k=Math.min((H-60)/60,W/46);/* px pe cm */
+    const rx=W*.16,dx=W*.44,dw=3.2*k,L=13*k,armMin=16,span=Math.max(60,yB-armMin-12.5*k-1.62*L-4*k);
+    const armY=armMin+span*this.pos;
+    return{W,H,yB,k,rx,dx,dw,L,armY,span,dynTop:armY+1.6*k,y0:armY+4.8*k,bwI:9.5*k,bhI:13*k,bx:dx,water0:8.5*k,area:Math.PI*4.75*4.75}}
+  /* starea fizică: cât din corp e în apă, dacă stă pe fund, ce arată dinamometrul */
+  phys(g){const p=this.p,ext=F=>g.y0+Math.max(0,F)/FMAX*g.L+g.L+7.7*g.k;/* partea de sus a corpului pentru o forță dată */
+    const res={f:0,floor:false,FA:0,target:p.z,wY:g.yB-g.water0,hook:g.y0+Math.max(0,this.F)/FMAX*g.L+g.L+6.5*g.k};
+    if(!this.b)return res;
+    const B=this.body(this.b),floorY=g.yB-.4*g.k;let f=0,wY=res.wY,F=B.P+p.z;
+    for(let it=0;it<8;it++){const bot=ext(F)+B.h*g.k;wY=g.yB-g.water0-B.V*f/g.area*g.k;f=Math.max(0,Math.min(1,(bot-wY)/(B.h*g.k)));F=B.P-this.liq*G*B.V*1e-6*f+p.z}
+    let top=ext(this.F);const botEq=ext(F)+B.h*g.k;
+    if(botEq>floorY){res.floor=true;const ex=(botEq-floorY)/g.k;F=Math.max(p.z,F-ex*FMAX/(g.L/g.k));top=Math.min(top,floorY-B.h*g.k)}
+    res.f=f;res.FA=this.liq*G*B.V*1e-6*f;res.target=F;res.wY=wY;res.bt=top;res.B=B;return res}
+  step(dt){const g=this.geo();if(g.W<80)return;const ph=this.phys(g);const w=7,z=.22;const a=-w*w*(this.F-ph.target)-2*z*w*this.vF;this.vF+=a*dt;this.F+=this.vF*dt;
+    if(Math.abs(this.F-ph.target)<.0015&&Math.abs(this.vF)<.002){this.F=ph.target;this.vF=0}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo();
+    for(let i=1;i<=3;i++){const q=this.tablePos(g,i);if(q&&this.b!==i&&Math.abs(x-q.x)<q.w/2+6&&y>q.y-6&&y<g.yB){this.hang(i);this.o.onBody&&this.o.onBody(i);return}}
+    if(Math.abs(x-g.dx)<g.dw*1.4&&y<g.yB){this.drag=true;this.dy=y;this.dp=this.pos;this.cv.setPointerCapture(e.pointerId);e.preventDefault()}}
+  pm(e){if(!this.drag)return;const [,y]=this.xy(e),g=this.geo();this.pos=Math.max(0,Math.min(1,this.dp+(y-this.dy)/g.span));this.o.onPos&&this.o.onPos(this.pos)}
+  tablePos(g,i){if(this.b===i)return null;const B=this.body(i),k=g.k;const x=g.W*.66+(i-1)*(g.W*.105)+0;return{x,y:g.yB-B.h*k,w:B.d*k,h:B.h*k,B}}
+  cyl(c,x,yTop,w,h,n,wet){const col=this.p.col;const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,col[1]);gr.addColorStop(.45,col[0]);gr.addColorStop(1,col[2]);
+    c.fillStyle=gr;c.beginPath();c.roundRect(x-w/2,yTop,w,h,[3,3,w*.12,w*.12]);c.fill();c.fillStyle=col[0];c.beginPath();c.ellipse(x,yTop+2,w/2,Math.max(2,w*.12),0,0,7);c.fill();
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.beginPath();c.roundRect(x-w/2,yTop,w,h,[3,3,w*.12,w*.12]);c.stroke();
+    c.strokeStyle='#555';c.lineWidth=2;c.beginPath();c.arc(x,yTop-4,4,Math.PI,0);c.stroke();
+    if(n){c.fillStyle='rgba(255,255,255,.9)';c.beginPath();c.arc(x,yTop+h/2,9,0,7);c.fill();c.fillStyle='#111';c.font='800 12px Inter, sans-serif';c.textAlign='center';c.fillText(String(n),x,yTop+h/2+4);c.textAlign='left'}}
+  scene(c,g,zoom){const {W,H,yB,k,rx,dx,dw,L,armY,dynTop,y0}=g,dk=!zoom&&FL.isDark(),p=this.p,ph=this.ph||this.phys(g);
+    const wg=c.createLinearGradient(0,0,0,yB);wg.addColorStop(0,dk?'#173540':'#dcebea');wg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=wg;c.fillRect(-W,-H,W*3,yB+H);
+    if(!zoom){c.strokeStyle=dk?'rgba(150,220,230,.07)':'rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yB);c.stroke()}for(let y=0;y<yB;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+    const bg=c.createLinearGradient(0,yB,0,H);bg.addColorStop(0,dk?'#7b5634':'#b98552');bg.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=bg;c.fillRect(-W,yB,W*3,H);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-W,yB,W*3,2);
+    /* stativul */
+    c.fillStyle='#334155';c.fillRect(rx-34,yB-9,100,9);c.fillStyle='#94a3b8';c.fillRect(rx-4,14,8,yB-14);
+    c.fillStyle='#475569';c.fillRect(rx-9,armY-9,18,18);c.fillStyle='#64748b';c.fillRect(rx,armY-3,dx-rx+6,6);c.fillStyle='#1e293b';c.beginPath();c.arc(dx,armY+1,4,0,7);c.fill();
+    /* paharul cu apă */
+    const x0=g.bx-g.bwI/2,x1=g.bx+g.bwI/2,yb=yB-1,yt=yB-g.bhI,wY=ph.wY;
+    const wgr=c.createLinearGradient(x0,0,x1,0);const lc=this.liq>1050?['rgba(70,160,200,.62)','rgba(140,205,230,.45)']:this.liq<950?['rgba(214,170,40,.55)','rgba(240,205,90,.42)']:['rgba(40,150,190,.55)','rgba(110,200,225,.4)'];
+    wgr.addColorStop(0,lc[0]);wgr.addColorStop(.5,lc[1]);wgr.addColorStop(1,lc[0]);
+    /* corpul (în spatele apei) */
+    if(this.b&&ph.B){const B=ph.B;c.strokeStyle='#444';c.lineWidth=1.2;c.beginPath();c.moveTo(dx,ph.hook);c.lineTo(dx,ph.bt-4);c.stroke();this.cyl(c,dx,ph.bt,B.d*k,B.h*k,this.b)}
+    c.fillStyle=wgr;c.fillRect(x0+3,wY,g.bwI-6,yb-wY-3);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(x0+3,wY,g.bwI-6,zoom?.6:2);
+    const gl=c.createLinearGradient(x0,0,x1,0);gl.addColorStop(0,'rgba(255,255,255,.55)');gl.addColorStop(.1,'rgba(255,255,255,.12)');gl.addColorStop(.9,'rgba(255,255,255,.1)');gl.addColorStop(1,'rgba(60,110,130,.4)');
+    c.fillStyle=gl;c.beginPath();c.roundRect(x0,yt,g.bwI,g.bhI,[0,0,9,9]);c.fill();c.strokeStyle='rgba(40,90,110,.6)';c.lineWidth=1.4;c.stroke();
+    /* corpurile de pe masă */
+    for(let i=1;i<=3;i++){const q=this.tablePos(g,i);if(q)this.cyl(c,q.x,q.y,q.w,q.h,i)}
+    /* dinamometrul: carcasă, scală, resort, indicator, cârlig */
+    const F=Math.max(0,this.F),ptr=y0+F/FMAX*L;
+    c.strokeStyle='#333';c.lineWidth=2;c.beginPath();c.moveTo(dx,armY+3);c.lineTo(dx,dynTop+2);c.stroke();
+    c.fillStyle=dk?'#e8eef5':'#f8fafc';c.strokeStyle='#334155';c.lineWidth=1.5;c.beginPath();c.roundRect(dx-dw/2,dynTop,dw,L+8.5*k,6);c.fill();c.stroke();
+    c.fillStyle='#e2e8f0';c.fillRect(dx-dw*.12,dynTop+2,dw*.24,L+8*k);
+    c.strokeStyle='#64748b';c.lineWidth=1.3;c.beginPath();const turns=16;for(let i=0;i<=turns*8;i++){const t=i/(turns*8),yy=dynTop+4+t*(ptr-dynTop-4),xx=dx+Math.sin(t*turns*2*Math.PI)*dw*.1;i?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke();
+    c.strokeStyle='#0f172a';c.fillStyle='#0f172a';c.font=`700 ${zoom?3.2:Math.max(8,1.1*k)}px Inter, sans-serif`;c.textAlign='right';
+    for(let n=0;n<=FMAX*10;n++){const y=y0+n/(FMAX*10)*L,maj=n%10===0,mid=n%5===0;c.lineWidth=zoom?(maj?.35:.2):(maj?1.2:.7);const xl=dx+dw*.16;c.beginPath();c.moveTo(xl,y);c.lineTo(xl+(maj?dw*.3:mid?dw*.22:dw*.13),y);c.stroke();if(maj)c.fillText(String(n/10),dx-dw*.18,y+3*(zoom?.4:1))}
+    c.textAlign='left';c.font=`800 ${zoom?3:1.05*k}px Inter, sans-serif`;c.fillText(FL.lang==='ru'?'Н':'N',dx-dw*.42,dynTop+1.6*k);
+    c.fillStyle='#dc2626';c.beginPath();c.moveTo(dx-dw*.2,ptr);c.lineTo(dx+dw*.46,ptr-1.1);c.lineTo(dx+dw*.46,ptr+1.1);c.closePath();c.fill();c.fillRect(dx-dw*.22,ptr-2,dw*.06,4);
+    c.strokeStyle='#475569';c.lineWidth=2.4;c.beginPath();c.moveTo(dx,ptr);c.lineTo(dx,ph.hook-2);c.stroke();c.fillStyle='#94a3b8';c.fillRect(dx-dw*.18,dynTop+L+7.2*k,dw*.36,2.2);c.lineWidth=2;c.beginPath();c.arc(dx,ph.hook+1,3.2,-Math.PI/2,Math.PI*1.2);c.stroke();
+    c.textAlign='left'}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;this.ph=this.phys(g);c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    if(this.o.noLens)return;
+    const R=Math.min(88,g.W*.16),lx=g.W-R-22,ly=R+22,Z=4,F=Math.max(0,this.F),fy=g.y0+F/FMAX*g.L,fx=g.dx;
+    c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#f1f5f9';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lb=T('lupa'),tw=c.measureText(lb).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lb,lx-tw/2,ly+R+29);
+    if(this.o.show){const ph=this.ph,B=this.b?this.body(this.b):null;c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,214,74,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';const u=FL.lang==='ru'?'Н':'N';
+      c.fillText(`P  = ${B?fmt(B.P,2):'–'} ${u}`,22,34);c.fillText(`FA = ${B?fmt(ph.FA,2):'–'} ${u}`,22,54);c.fillText(`P′ = ${B?fmt(Math.max(0,B.P-ph.FA),2):'–'} ${u}`,22,74)}}
+}
+
+/* ================= variantele ================= */
+const COLS=[['#cfe8f5','#9cc7dd','#e8f6fd'],['#e5e7eb','#b8bec7','#f4f5f7'],['#c2593b','#8e3b25','#d9785a'],['#f4f1ea','#cfc8b8','#ffffff'],['#c9d1da','#8e99a6','#eef2f6'],['#8f98a3','#5d6670','#b6bec7']];
+function variant(v,r){const sub=Math.floor(r()*6),rho=Math.round(DENS[sub]*(1+(r()-.5)*.02)),z=Math.round((r()-.5)*4)/100;
+  const PT=[1.6+r()*.7,2.6+r()*.8,3.7+r()*.9],V=PT.map(P=>Math.round(P/(rho*G)*1e6));
+  const P=V.map(x=>rho*G*x*1e-6),Q=V.map((x,i)=>P[i]-RW*G*x*1e-6);
+  return{sub,rho,z,V,P,Q,Pd:P.map(x=>x+z),Qd:Q.map(x=>x+z),col:COLS[sub]}}
+
+/* ================= laboratorul ================= */
+let S=null,D=null,F1=null,F2=null;
+const FL2=[...['P1','Q1','r1','P2','Q2','r2','P3','Q3','r3'],'rm','fa1','fa2','fa3'];
+const FD={P1:2,Q1:2,P2:2,Q2:2,P3:2,Q3:2,r1:0,r2:0,r3:0,rm:0,fa1:2,fa2:2,fa3:2};
+function bodyBtns(i){$$('#bsel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b===i)))}
+const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const own=(P,Q)=>P-Q>0?RW*P/(P-Q):NaN;
+function score(r,x){const f=r.f,ok={P:[],Q:[],r:[],fa:[]};
+  for(let i=0;i<3;i++){ok.P[i]=eq(f['P'+(i+1)],x.Pd[i],.06);ok.Q[i]=eq(f['Q'+(i+1)],x.Qd[i],.06);const o=own(f['P'+(i+1)],f['Q'+(i+1)]);ok.r[i]=eq(f['r'+(i+1)],o,Math.max(.02*o,15));ok.fa[i]=eq(f['fa'+(i+1)],f['P'+(i+1)]-f['Q'+(i+1)],.011)}
+  const m=(f.r1+f.r2+f.r3)/3;ok.rm=eq(f.rm,m,Math.max(.01*m,10));ok.sub=r.s.sub===x.sub;ok.q2=r.s.q2f===0;
+  const s=a=>a.filter(Boolean).length;
+  return{ok,P:{meas:s(ok.P)+s(ok.Q),calc:s(ok.r)+(ok.rm?1:0),ex:s(ok.fa)+(ok.sub?1:0),q2:ok.q2?2:0}}}
+function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',u=FL.lang==='ru'?' Н':' N';
+  for(let i=0;i<3;i++){rows.push([h.meas,`${I.P}, ${I.body} ${i+1}`,v(f['P'+(i+1)],2),ok.P[i],v(x.Pd[i],2)+' ± 0,06'+u,ok.P[i]?1:0]);rows.push([h.meas,`${I.Q}, ${I.body} ${i+1}`,v(f['Q'+(i+1)],2),ok.Q[i],v(x.Qd[i],2)+' ± 0,06'+u,ok.Q[i]?1:0])}
+  for(let i=0;i<3;i++)rows.push([h.calc,`${I.r}, ${I.body} ${i+1}`,v(f['r'+(i+1)],0),ok.r[i],v(own(f['P'+(i+1)],f['Q'+(i+1)]),0),ok.r[i]?1:0]);
+  rows.push([h.calc,I.rm,v(f.rm,0),ok.rm,v((f.r1+f.r2+f.r3)/3,0),ok.rm?1:0]);
+  for(let i=0;i<3;i++)rows.push([h.ex,`${I.fa}, ${I.body} ${i+1}`,v(f['fa'+(i+1)],2),ok.fa[i],v(f['P'+(i+1)]-f['Q'+(i+1)],2),ok.fa[i]?1:0]);
+  rows.push([h.ex,I.sub,r.s.sub==null?'–':SUBS[FL.lang][r.s.sub],ok.sub,SUBS[FL.lang][x.sub],ok.sub?1:0]);
+  rows.push([h.q2,I.q2,r.s.q2f==null?'–':String(r.s.q2f+1),ok.q2,'1',ok.q2?2:0]);
+  return rows.map(q=>{q[1]=q[1].replace(/<sub>(.*?)<\/sub>/g,'$1');return q})}
+function sample(x,good){const f={};for(let i=0;i<3;i++){const P=r05(x.Pd[i]),Q=r05(x.Qd[i])+(good||i!==1?0:.25);f['P'+(i+1)]=P;f['Q'+(i+1)]=Q;f['r'+(i+1)]=Math.round(own(P,Q));f['fa'+(i+1)]=r2(P-Q)}
+  f.rm=Math.round((f.r1+f.r2+f.r3)/3)+(good?0:300);return{f,s:{sub:good?x.sub:(x.sub+1)%6,q2f:good?0:1}}}
+function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),u=FL.lang==='ru'?'Н':'N',rho=FL.lang==='ru'?'ρ<sub>т</sub>':FL.lang==='en'?'ρ<sub>b</sub>':'ρ<sub>c</sub>',med=FL.lang==='ru'?'ρ<sub>ср</sub>':FL.lang==='en'?'ρ<sub>mean</sub>':'ρ<sub>med</sub>',fa=FL.lang==='ru'?'F<sub>А</sub>':'F<sub>A</sub>';
+  const row=i=>`<tr><td>${i}</td><td>${g('P'+i)}</td><td>${g('Q'+i)}</td><td>1000</td><td>${g('r'+i)}</td></tr>`;
+  const dens=SUBS[FL.lang].map((n,i)=>`${n} – ${DENS[i]}`).join('; ');
+  return[{t:T('tabH'),pts:B[0][1],h:`<table><tr><th>${T('tN')}</th><th>${T('tP')}</th><th>${T('tQ')}</th><th>${T('tRl')}</th><th>${T('tRc')}</th></tr>${row(1)}${row(2)}${row(3)}<tr><td colspan="4" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('rm')}</td></tr></table>`},
+   {t:T('calcEx'),pts:B[1][1],h:`<p>${fa}<sub>1</sub> = ${SH.v(g('fa1'))} ${u}; &nbsp; ${fa}<sub>2</sub> = ${SH.v(g('fa2'))} ${u}; &nbsp; ${fa}<sub>3</sub> = ${SH.v(g('fa3'))} ${u}</p><p>${rho}<sub>1</sub> = ${SH.v(g('r1'),70)} kg/m³ &nbsp; ${med} = ${SH.v(g('rm'),70)} kg/m³ &nbsp; ${T('it.sub')}: ${SH.v(F&&F.s.sub,120)}</p><p style="font-size:11.5px">${T('subT')}: ${dens}.</p>`},
+   {t:T('concl'),pts:B[2][1],h:F&&F.x.cc0?`<p style="border-bottom:1px solid #888">${K.esc(F.x.cc0)}</p>`:SH.lines(3)},
+   {t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[3][1],h:F&&F.x.cc1?`<p style="border-bottom:1px solid #888">${K.esc(F.x.cc1)}</p>`:SH.lines(2)},
+   {t:`2. ${T('q.1')}`,pts:B[4][1],h:F&&F.s.q2f?`<p><b>${F.s.q2f}</b></p>`:SH.lines(1)}]}
+const MASSN=()=>FL.lang==='ru'?'Н':'N';
+K=KIT({LAB:'A74',salt:'fl-a74-',seed:7277,repP:'RA74',skey:'fizlab-lc74',file:'LL4_Arhimede_cl7',clsPh:'7 B',
+  TX:TX72o,variant,total:22,NOTA_LO:[[0,1],[2,2],[3,3],[5,4],[8,5],[11,6],[14,7],[18,8],[20,9],[22,10]],
+  fields:FL2.map(id=>({id,d:FD[id]})),sels:['sub','q2f'],texts:['cc0','cc1'],
+  cats:[['meas','hd.meas',6],['calc','hd.calc',4],['ex','hd.ex',4],['q2','hd.q2',2]],
+  phet:['buoyancy','Buoyancy'],uconv:h=>h.replace(/(?<=[\d>]\s?)N\b/g,'Н'),
+  score,detRows,sample,sheet,
+  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.sub,h.rho,...[1,2,3].flatMap(i=>[`${h.P} (${i})`,`${h.Q} (${i})`]),`${h.fa} (1)`,FL.lang==='ru'?'ρ<sub>ср</sub>':'ρ<sub>med</sub>']},
+  keyRow:x=>{const P=x.Pd.map(r05),Q=x.Qd.map(r05),rr=P.map((p,i)=>own(p,Q[i]));return[x.v,x.code,SUBS[FL.lang][x.sub],x.rho,...[0,1,2].flatMap(i=>[fmt(P[i],2),fmt(Q[i],2)]),fmt(P[0]-Q[0],2),Math.round((rr[0]+rr[1]+rr[2])/3)]},
+  setVar(V){S.set(V);S.pos=0;$('#pos').value=0;bodyBtns(0)},
+  stGet:()=>({b:S.b,pos:S.pos}),stSet:o=>{S.hang(o.b||0);S.pos=o.pos||0;$('#pos').value=Math.round(S.pos*1000);bodyBtns(S.b)},
+  applyTx(){$('#densT').innerHTML=`<tr>${SUBS[FL.lang].map(n=>`<th>${n}</th>`).join('')}</tr><tr>${DENS.map(d=>`<td class="num">${d}</td>`).join('')}</tr>`;
+    if($('#dLiq')){const v=$('#dLiq').value;$('#dLiq').innerHTML=T('liq').map((n,i)=>`<option value="${i}">${n}</option>`).join('');$('#dLiq').value=v||'0'}demoOut()},
+  initDemo(){if(D)return;D=new Arch($('#cvD'),{show:true});demoSet();['dRho','dV','dLiq','dPos'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dLiq').addEventListener('change',demoSet)}});
+Object.keys(TX72o).forEach(l=>TX72o[l].subO=SUBS[l]);
+function demoSet(){if(!D)return;const rho=+$('#dRho').value,V=+$('#dV').value;D.set({rho,z:0,V:[V,V,V],col:COLS[rho>7000?5:rho>2500?4:rho>2000?3:rho>1600?2:0]});D.liq=[1000,1100,900][+$('#dLiq').value||0];D.pos=+$('#dPos').value/1000;D.hang(1);demoOut()}
+function demoOut(){if(!$('#oRho'))return;$('#oRho').textContent=$('#dRho').value+' kg/m³';$('#oV').textContent=$('#dV').value+(FL.lang==='ru'?' см³':' cm³')}
+S=new Arch($('#cvA'),{onBody:i=>{bodyBtns(i);K.save()},onPos:p=>{$('#pos').value=Math.round(p*1000);K.save()}});
+$$('#bsel button').forEach(b=>b.onclick=()=>{S.hang(+b.dataset.b);bodyBtns(+b.dataset.b);K.save()});
+$('#pos').addEventListener('input',()=>{S.pos=+$('#pos').value/1000;K.save()});
+/* figurile din fișă: corpul în aer și în apă */
+function figs(){const x=K.variant(5);if(!F1){F1=new Arch($('#cvF1'),{noUI:true,noLens:true});F2=new Arch($('#cvF2'),{noUI:true,noLens:true})}
+  F1.set(x);F1.hang(2);F1.pos=0;F1.F=x.Pd[1];F2.set(x);F2.hang(2);F2.pos=.62;F2.F=x.Qd[1]}
+figs();
+window.FLA74={S,variant:K.variant,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode};
+K.start();
+}
+
+</script>
+</body>
+</html>
