@@ -14,7 +14,7 @@ const LABS=[
  L('VIII',4,'Electrocinetică','Determinarea puterii unui bec electric','Măsoară tensiunea și intensitatea și calculează puterea becului.','bulb',true,'lucrari/cl8-ll4.html'),
  L('IX',1,'Câmpul electromagnetic','Investigarea forței de atracție a electromagnetului','Află cum depinde forța electromagnetului de curent și de numărul de spire.','magnet',true,'lucrari/cl9-ll1.html'),
  L('IX',2,'Fenomene optice','Determinarea indicelui de refracție al unei substanțe','Urmărește raza prin sticlă, măsoară unghiurile și calculează indicele de refracție.','refr',true,'lucrari/cl9-ll2.html'),
- L('IX',3,'Fenomene optice','Determinarea distanței focale a unei lentile convergente','Obține imaginea clară pe ecran și determină distanța focală a lentilei.','lens'),
+ L('IX',3,'Fenomene optice','Determinarea distanței focale a unei lentile convergente','Obține imaginea clară pe ecran și determină distanța focală a lentilei.','lens',true,'lucrari/cl9-ll3.html'),
  L('R',1,'X · Cinematica','Verificarea unei formule a mișcării uniform variate','Verifică experimental o formulă a mișcării rectilinii uniform variate.','speed'),
  L('R',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline'),
  L('R',3,'X · Lucrul și energia','Lucrul forței elastice și variația energiei cinetice','Compară lucrul forței de elasticitate cu variația energiei cinetice.','spring'),

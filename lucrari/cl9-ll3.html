@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Distanța focală a lentilei convergente · Clasa a IX-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="../cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{height:clamp(520px,76vh,660px)}
+.tC input{width:100%;min-width:60px;text-align:center}
+.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.figx svg{max-height:250px}
+.qsel{min-height:40px;max-width:100%}
+
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>3</strong><em data-tx="tileS">LENTILA</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p>
+      <div class="formula"><div data-tex="\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}" data-tex-ru="\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}"></div></div>
+      <p data-tx="teor.1"></p>
+      <div class="formula"><div data-tex="F = \dfrac{d\cdot f}{d+f},\qquad D = \dfrac{1}{F}" data-tex-ru="F = \dfrac{d\cdot f}{d+f},\qquad D = \dfrac{1}{F}"></div></div>
+      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">F</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><line x1="10" y1="100" x2="310" y2="100" stroke="#334155"/><path d="M150 30 Q165 100 150 170 Q135 100 150 30Z" fill="#bae6fd" stroke="#0369a1"/><line x1="50" y1="100" x2="50" y2="60" stroke="#c2410c" stroke-width="4"/><path d="M50 56 l-6 10 h12z" fill="#c2410c"/><line x1="50" y1="60" x2="150" y2="60" stroke="#dc2626" stroke-width="1.5"/><line x1="150" y1="60" x2="275" y2="135" stroke="#dc2626" stroke-width="1.5"/><line x1="50" y1="60" x2="275" y2="135" stroke="#dc2626" stroke-width="1.5"/><line x1="275" y1="100" x2="275" y2="135" stroke="#1d4ed8" stroke-width="4"/><circle cx="210" cy="100" r="3"/><circle cx="90" cy="100" r="3"/><text x="85" y="118" font-size="12">F</text><text x="205" y="118" font-size="12">F</text><text x="90" y="190" font-size="13" font-style="italic">d</text><text x="205" y="190" font-size="13" font-style="italic">f</text><path d="M50 180 H150 M150 180 H275" stroke="#111" stroke-width="1"/></svg></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">D</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim"><canvas id="cvB" aria-label="Banc optic"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card" style="display:grid;gap:10px">
+          <h3 style="margin:0" data-tx="ctlH"></h3>
+          <label class="pr"><span data-tx="lensL"></span><input type="range" id="xl" min="120" max="600" value="300"></label>
+          <label class="pr"><span data-tx="scrL"></span><input type="range" id="xs" min="200" max="1000" value="700"></label>
+          <button class="btn primary" id="markB" data-tx="markB"></button>
+          <div class="th" style="font-size:13px;color:var(--mut)"><b data-tx="recL"></b> <span id="recD">–</span></div><div class="th" style="font-size:13px;color:var(--orange);font-weight:700" id="msg"></div>
+        </div>
+        <div class="glass card" id="kitId"></div>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="glass card full">
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="td"></th><th data-tx="tf"></th><th data-tx="tF"></th><th data-tx="tdF"></th><th data-tx="tD"></th><th data-tx="tdD"></th></tr><tr><td>1</td><td><input id="d1" inputmode="decimal"></td><td><input id="f1" inputmode="decimal"></td><td><input id="F1" inputmode="decimal"></td><td><input id="dF1" inputmode="decimal"></td><td><input id="D1" inputmode="decimal"></td><td><input id="dD1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="d2" inputmode="decimal"></td><td><input id="f2" inputmode="decimal"></td><td><input id="F2" inputmode="decimal"></td><td><input id="dF2" inputmode="decimal"></td><td><input id="D2" inputmode="decimal"></td><td><input id="dD2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="d3" inputmode="decimal"></td><td><input id="f3" inputmode="decimal"></td><td><input id="F3" inputmode="decimal"></td><td><input id="dF3" inputmode="decimal"></td><td><input id="D3" inputmode="decimal"></td><td><input id="dD3" inputmode="decimal"></td></tr><tr><td colspan="3" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="Fm" inputmode="decimal"></td><td><input id="dFm" inputmode="decimal"></td><td><input id="Dm" inputmode="decimal"></td><td><input id="dDm" inputmode="decimal"></td></tr></table></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">2</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
+        <div class="exr"><label><span data-tx="finF"></span><input id="Ff" inputmode="decimal"></label><label><span data-tx="findF"></span><input id="dFf" inputmode="decimal"></label><label><span data-tx="fineF"></span><input id="eF" inputmode="decimal"></label><label><span data-tx="finD"></span><input id="Df" inputmode="decimal"></label><label><span data-tx="findD"></span><input id="dDf" inputmode="decimal"></label><label><span data-tx="fineD"></span><input id="eD" inputmode="decimal"></label></div>
+
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
+        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
+        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
+
+      </div>
+      <div class="glass card full dark2" id="kitFin"></div>
+    </div>
+  </div></div>
+
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+    <div class="sim"><canvas id="cvD"></canvas></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="glass card ctl">
+        <label class="pr"><span><span data-tx="dF"></span> <output id="oF"></output></span><input type="range" id="dFs" min="5" max="25" value="12"></label>
+        <label class="pr"><span><span data-tx="dd"></span> <output id="od"></output></span><input type="range" id="dds" min="3" max="60" value="30"></label>
+      </div>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+    </div>
+  </template>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
+<script>
+/* ===== Clasa a IX-a · LL nr. 3: distanța focală a lentilei convergente ===== */
+const TX93={"ro": {"doc": "Distanța focală a lentilei convergente · Clasa a IX-a", "tileS": "LENTILA", "crumb": "<a href=\"../index.html\">Acasă</a> › Gimnaziu › Clasa a IX-a › Fenomene optice", "h1": "Lucrarea de laborator nr. 3. <span class=\"gtext\">Determinarea distanței focale</span> a unei lentile convergente", "chips": ["Clasa a IX-a", "Curriculumul nou", "50 de variante", "Barem: 30 de puncte"], "scop": "Să se determine distanța focală și convergența unei lentile convergente.", "mat": "Lentilă convergentă, sursă de lumină (obiect luminos), ecran, banc optic cu riglă.", "teor": ["Lentila convergentă adună razele paralele cu axa optică principală într-un punct numit focar. Distanța dintre centrul lentilei și focar este distanța focală <i>F</i>, iar inversul ei este convergența lentilei <i>D</i> (în dioptrii, m⁻¹). Dacă obiectul se află la distanța <i>d</i> de lentilă, iar imaginea clară pe ecran – la distanța <i>f</i>, atunci:", "De aici distanța focală și convergența:", "Erorile: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>med</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>med</sub>|, <i>ε</i> = Δ<i>F</i><sub>med</sub>/<i>F</i><sub>med</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (m⁻¹). Erori: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>med</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>med</sub>|, <i>ε</i> = Δ<i>F</i><sub>med</sub>/<i>F</i><sub>med</sub> · 100 %.", "mers": ["Așezați pe banc obiectul luminos (la diviziunea 0), lentila și ecranul pe aceeași axă.", "Fixați lentila la o anumită distanță d de obiect (mai mare decât distanța focală).", "Deplasați ecranul până obțineți imaginea clară a obiectului; citiți pe riglă distanța f dintre lentilă și ecran.", "Repetați pentru încă două poziții ale lentilei.", "Calculați F = d·f/(d + f), D = 1/F, valorile medii și erorile.", "Scrieți rezultatul final și formulați concluziile."], "barem": [["Măsurări și tabelul (d, f, F, D, valori medii)", 14], ["Erori (ΔF, ΔD)", 8], ["Rezultatul final", 4], ["Concluzii", 2], ["Întrebarea 1", 1], ["Întrebarea 2", 1]], "tparts": [["Concluzii", 2], ["Întrebarea 1", 1], ["Întrebarea 2", 1]], "hd": {"tab": "Măsurări", "err": "Erori", "fin": "Rezultat final"}, "tN": "Nr.", "td": "<i>d</i>, m", "tf": "<i>f</i>, m", "tF": "<i>F</i>, m", "tdF": "Δ<i>F</i>, m", "tD": "<i>D</i>, m⁻¹", "tdD": "Δ<i>D</i>, m⁻¹", "tMed": "Valori medii", "finF": "<i>F</i><sub>med</sub>, m", "findF": "Δ<i>F</i><sub>med</sub>, m", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>med</sub>, m⁻¹", "findD": "Δ<i>D</i><sub>med</sub>, m⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["Formula lentilei", "1/F = 1/d + 1/f"], ["Imaginea pe ecran", "Reală, răsturnată"]], "retL": ["Distanțele se exprimă în metri: 1 cm = 0,01 m.", "Imaginea clară apare doar dacă d > F.", "Dioptria: 1 dpt = 1 m⁻¹.", "Imaginea reală este răsturnată."], "ctlH": "Experimentul", "lensL": "Poziția lentilei", "scrL": "Poziția ecranului", "markB": "✓ Imaginea e clară – notez", "scrV": "Ecranul (vedere din față)", "lupaL": "Lupă: lentila", "lupaS": "Lupă: ecranul", "obj": "obiect", "recL": "Poziții notate ale lentilei (d):", "noSharp": "Imaginea nu este clară – deplasați ecranul.", "simHint": "Obiectul luminos este la diviziunea 0. Așezați lentila (cursorul sau trăgând de ea), apoi mutați ecranul până imaginea devine clară. Citiți pozițiile pe riglă cu lupele și apăsați „Notez”. Repetați pentru trei poziții ale lentilei.", "needL": "Notați imaginea clară pentru cel puțin trei poziții diferite ale lentilei (la cel puțin 3 cm una de alta).", "measH": "1. Tabelul măsurărilor", "measP": "d – distanța obiect–lentilă, f – distanța lentilă–ecran (în metri); F = d·f/(d + f); D = 1/F; erorile și valorile medii.", "resH": "2. Rezultatul final", "resP": "F = (F<sub>med</sub> ± ΔF<sub>med</sub>) m, ε<sub>F</sub>; D = (D<sub>med</sub> ± ΔD<sub>med</sub>) m⁻¹, ε<sub>D</sub>.", "conclH": "3. Concluzii", "conclP": "Ce distanță focală și ce convergență are lentila? Cum se schimbă f când lentila se apropie de obiect?", "qH": "4. Întrebări și exerciții", "q": ["Cum influențează distanța dintre sursă și lentilă precizia determinării distanței focale?", "Cum se poate verifica dacă focarele lentilei sunt situate simetric față de centrul acesteia?"], "hMeas": "Citiți pozițiile cu precizia de 1 mm. F – cu 3 zecimale (m), D – cu 2 zecimale.", "hConcl": "Folosiți termenii: lentilă convergentă, distanță focală, convergență, imagine reală.", "it": {"d": "Distanța d", "f": "Distanța f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>med</sub>", "Dm": "D<sub>med</sub>", "dFm": "ΔF<sub>med</sub>", "dDm": "ΔD<sub>med</sub>", "fF": "F = F<sub>med</sub> ± ΔF<sub>med</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>med</sub> ± ΔD<sub>med</sub>", "eD": "ε<sub>D</sub>", "row": "rândul"}, "keyNote": "d este ales de elev; se acceptă f ± (6 mm + 2 %) față de imaginea clară pentru d-ul elevului.", "kh": {"F": "F, m", "D": "D, m⁻¹", "f": "f pentru d = 0,25 / 0,35 / 0,45 m"}, "dF": "Distanța focală a lentilei", "dd": "Distanța obiect – lentilă", "dIdeas": "Idei: aduceți obiectul la 2F (imaginea egală cu obiectul), între F și 2F (imagine mărită) și în focar (imaginea dispare la infinit); pentru d < F imaginea pe ecran nu se obține.", "pdfTitle": "Lucrarea de laborator nr. 3", "pdfSub": "Determinarea distanței focale și a convergenței unei lentile convergente", "xs": [["A. Calculați", "<table><tr><td>F = 0,2 m; D = ______ m⁻¹</td><td>D = 4 m⁻¹; F = ______ m</td><td>d = 0,3 m; f = 0,6 m; F = ______ m</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. Obiectul se află la 40 cm de lentila cu F = 10 cm. La ce distanță se formează imaginea? Este ea mărită sau micșorată?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Ce convergență are o lupă cu distanța focală de 5 cm?</p><div class=\"ln\"></div>"], ["C. Construiți", "<p class=\"q\">Construiți imaginea unui obiect situat între F și 2F al lentilei convergente. Caracterizați imaginea.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. Lentila convergentă are convergența pozitivă. ____ &nbsp; 2. Când obiectul este în focar, imaginea este clară pe ecran. ____ &nbsp; 3. Imaginea reală se poate obține pe ecran. ____</p>"], ["E. Gândește", "<p class=\"q\">1. Unde se folosesc lentilele convergente? Dați trei exemple.</p><div class=\"ln\"></div><p class=\"q\">2. De ce cu o lupă se poate aprinde hârtia la soare?</p><div class=\"ln\"></div>"], ["F. Exprimați în SI", "<table><tr><td>25 cm = ______ m</td><td>8 mm = ______ m</td><td>D = 2,5 dpt ⇒ F = ______ cm</td></tr></table>"]]}, "ru": {"doc": "Фокусное расстояние собирающей линзы · 9 класс", "tileS": "ЛИНЗА", "crumb": "<a href=\"../index.html\">Главная</a> › Гимназия › 9 класс › Оптические явления", "h1": "Лабораторная работа № 3. <span class=\"gtext\">Определение фокусного расстояния</span> собирающей линзы", "chips": ["9 класс", "Новый куррикулум", "50 вариантов", "Баллы: 30"], "scop": "Определить фокусное расстояние и оптическую силу собирающей линзы.", "mat": "Собирающая линза, источник света (светящийся предмет), экран, оптическая скамья с линейкой.", "teor": ["Собирающая линза собирает лучи, параллельные главной оптической оси, в точке, называемой фокусом. Расстояние от центра линзы до фокуса — фокусное расстояние <i>F</i>, а обратная ему величина — оптическая сила линзы <i>D</i> (в диоптриях, м⁻¹). Если предмет находится на расстоянии <i>d</i> от линзы, а чёткое изображение на экране — на расстоянии <i>f</i>, то:", "Отсюда фокусное расстояние и оптическая сила:", "Погрешности: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>ср</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>ср</sub>|, <i>ε</i> = Δ<i>F</i><sub>ср</sub>/<i>F</i><sub>ср</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (м⁻¹). Погрешности: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>ср</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>ср</sub>|, <i>ε</i> = Δ<i>F</i><sub>ср</sub>/<i>F</i><sub>ср</sub> · 100 %.", "mers": ["Расположите на скамье светящийся предмет (у деления 0), линзу и экран на одной оси.", "Закрепите линзу на некотором расстоянии d от предмета (больше фокусного).", "Перемещайте экран до получения чёткого изображения; прочитайте по линейке расстояние f от линзы до экрана.", "Повторите для ещё двух положений линзы.", "Вычислите F = d·f/(d + f), D = 1/F, средние значения и погрешности.", "Запишите окончательный результат и выводы."], "barem": [["Измерения и таблица (d, f, F, D, средние)", 14], ["Погрешности (ΔF, ΔD)", 8], ["Окончательный результат", 4], ["Выводы", 2], ["Вопрос 1", 1], ["Вопрос 2", 1]], "tparts": [["Выводы", 2], ["Вопрос 1", 1], ["Вопрос 2", 1]], "hd": {"tab": "Измерения", "err": "Погрешности", "fin": "Результат"}, "tN": "№", "td": "<i>d</i>, м", "tf": "<i>f</i>, м", "tF": "<i>F</i>, м", "tdF": "Δ<i>F</i>, м", "tD": "<i>D</i>, м⁻¹", "tdD": "Δ<i>D</i>, м⁻¹", "tMed": "Средние значения", "finF": "<i>F</i><sub>ср</sub>, м", "findF": "Δ<i>F</i><sub>ср</sub>, м", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>ср</sub>, м⁻¹", "findD": "Δ<i>D</i><sub>ср</sub>, м⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["Формула линзы", "1/F = 1/d + 1/f"], ["Изображение на экране", "Действительное, перевёрнутое"]], "retL": ["Расстояния выражают в метрах: 1 см = 0,01 м.", "Чёткое изображение получается только при d > F.", "Диоптрия: 1 дптр = 1 м⁻¹.", "Действительное изображение перевёрнуто."], "ctlH": "Опыт", "lensL": "Положение линзы", "scrL": "Положение экрана", "markB": "✓ Изображение чёткое — записываю", "scrV": "Экран (вид спереди)", "lupaL": "Лупа: линза", "lupaS": "Лупа: экран", "obj": "предмет", "recL": "Записанные положения линзы (d):", "noSharp": "Изображение нечёткое — передвиньте экран.", "simHint": "Светящийся предмет стоит у деления 0. Установите линзу (ползунком или перетаскиванием), затем двигайте экран до чёткого изображения. Прочитайте положения по линейке с помощью луп и нажмите «Записываю». Повторите для трёх положений линзы.", "needL": "Запишите чёткое изображение не менее чем для трёх разных положений линзы (не ближе 3 см друг к другу).", "measH": "1. Таблица измерений", "measP": "d — расстояние предмет–линза, f — расстояние линза–экран (в метрах); F = d·f/(d + f); D = 1/F; погрешности и средние значения.", "resH": "2. Окончательный результат", "resP": "F = (F<sub>ср</sub> ± ΔF<sub>ср</sub>) м, ε<sub>F</sub>; D = (D<sub>ср</sub> ± ΔD<sub>ср</sub>) м⁻¹, ε<sub>D</sub>.", "conclH": "3. Выводы", "conclP": "Каковы фокусное расстояние и оптическая сила линзы? Как изменяется f при приближении линзы к предмету?", "qH": "4. Вопросы и упражнения", "q": ["Как расстояние между источником и линзой влияет на точность определения фокусного расстояния?", "Как проверить, что фокусы линзы расположены симметрично относительно её центра?"], "hMeas": "Читайте положения с точностью 1 мм. F — с 3 знаками (м), D — с 2 знаками.", "hConcl": "Используйте термины: собирающая линза, фокусное расстояние, оптическая сила, действительное изображение.", "it": {"d": "Расстояние d", "f": "Расстояние f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>ср</sub>", "Dm": "D<sub>ср</sub>", "dFm": "ΔF<sub>ср</sub>", "dDm": "ΔD<sub>ср</sub>", "fF": "F = F<sub>ср</sub> ± ΔF<sub>ср</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>ср</sub> ± ΔD<sub>ср</sub>", "eD": "ε<sub>D</sub>", "row": "строка"}, "keyNote": "d выбирает ученик; допускается f ± (6 мм + 2 %) от чёткого изображения для d ученика.", "kh": {"F": "F, м", "D": "D, м⁻¹", "f": "f при d = 0,25 / 0,35 / 0,45 м"}, "dF": "Фокусное расстояние линзы", "dd": "Расстояние предмет — линза", "dIdeas": "Идеи: поставьте предмет в 2F (изображение равно предмету), между F и 2F (увеличенное) и в фокус (изображение уходит в бесконечность); при d < F изображения на экране нет.", "pdfTitle": "Лабораторная работа № 3", "pdfSub": "Определение фокусного расстояния и оптической силы собирающей линзы", "xs": [["А. Вычислите", "<table><tr><td>F = 0,2 м; D = ______ м⁻¹</td><td>D = 4 м⁻¹; F = ______ м</td><td>d = 0,3 м; f = 0,6 м; F = ______ м</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Предмет находится на расстоянии 40 см от линзы с F = 10 см. На каком расстоянии получится изображение? Увеличенное оно или уменьшенное?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Какова оптическая сила лупы с фокусным расстоянием 5 см?</p><div class=\"ln\"></div>"], ["В. Постройте", "<p class=\"q\">Постройте изображение предмета, находящегося между F и 2F собирающей линзы. Охарактеризуйте изображение.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. Оптическая сила собирающей линзы положительна. ____ &nbsp; 2. Когда предмет в фокусе, изображение на экране чёткое. ____ &nbsp; 3. Действительное изображение можно получить на экране. ____</p>"], ["Д. Подумайте", "<p class=\"q\">1. Где применяют собирающие линзы? Приведите три примера.</p><div class=\"ln\"></div><p class=\"q\">2. Почему лупой можно зажечь бумагу на солнце?</p><div class=\"ln\"></div>"], ["Е. Выразите в СИ", "<table><tr><td>25 см = ______ м</td><td>8 мм = ______ м</td><td>D = 2,5 дптр ⇒ F = ______ см</td></tr></table>"]]}, "en": {"doc": "Focal length of a converging lens · Grade 9", "tileS": "THE LENS", "crumb": "<a href=\"../index.html\">Home</a> › Lower secondary › Grade 9 › Optical phenomena", "h1": "Laboratory work no. 3. <span class=\"gtext\">Determining the focal length</span> of a converging lens", "chips": ["Grade 9", "New curriculum", "50 variants", "Score: 30 points"], "scop": "To determine the focal length and the power of a converging lens.", "mat": "Converging lens, light source (luminous object), screen, optical bench with a ruler.", "teor": ["A converging lens brings rays parallel to the principal axis together at a point called the focus. The distance from the centre of the lens to the focus is the focal length <i>F</i>; its inverse is the power of the lens <i>D</i> (in dioptres, m⁻¹). If the object is at a distance <i>d</i> from the lens and the sharp image on the screen at a distance <i>f</i>, then:", "Hence the focal length and the power:", "Errors: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>mean</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>mean</sub>|, <i>ε</i> = Δ<i>F</i><sub>mean</sub>/<i>F</i><sub>mean</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (m⁻¹). Errors: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>mean</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>mean</sub>|, <i>ε</i> = Δ<i>F</i><sub>mean</sub>/<i>F</i><sub>mean</sub> · 100 %.", "mers": ["Place the luminous object (at the 0 mark), the lens and the screen on the bench, on the same axis.", "Fix the lens at some distance d from the object (greater than the focal length).", "Move the screen until the image is sharp; read on the ruler the distance f between the lens and the screen.", "Repeat for two more positions of the lens.", "Calculate F = d·f/(d + f), D = 1/F, the mean values and the errors.", "Write the final result and your conclusions."], "barem": [["Measurements and table (d, f, F, D, means)", 14], ["Errors (ΔF, ΔD)", 8], ["Final result", 4], ["Conclusions", 2], ["Question 1", 1], ["Question 2", 1]], "tparts": [["Conclusions", 2], ["Question 1", 1], ["Question 2", 1]], "hd": {"tab": "Measurements", "err": "Errors", "fin": "Final result"}, "tN": "No.", "td": "<i>d</i>, m", "tf": "<i>f</i>, m", "tF": "<i>F</i>, m", "tdF": "Δ<i>F</i>, m", "tD": "<i>D</i>, m⁻¹", "tdD": "Δ<i>D</i>, m⁻¹", "tMed": "Mean values", "finF": "<i>F</i><sub>mean</sub>, m", "findF": "Δ<i>F</i><sub>mean</sub>, m", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>mean</sub>, m⁻¹", "findD": "Δ<i>D</i><sub>mean</sub>, m⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["The lens formula", "1/F = 1/d + 1/f"], ["The image on the screen", "Real, inverted"]], "retL": ["Distances are written in metres: 1 cm = 0.01 m.", "A sharp image appears only if d > F.", "Dioptre: 1 D = 1 m⁻¹.", "A real image is inverted."], "ctlH": "Experiment", "lensL": "Lens position", "scrL": "Screen position", "markB": "✓ The image is sharp – record", "scrV": "The screen (front view)", "lupaL": "Magnifier: lens", "lupaS": "Magnifier: screen", "obj": "object", "recL": "Recorded lens positions (d):", "noSharp": "The image is not sharp – move the screen.", "simHint": "The luminous object is at the 0 mark. Place the lens (with the slider or by dragging it), then move the screen until the image is sharp. Read the positions on the ruler with the magnifiers and press “Record”. Repeat for three lens positions.", "needL": "Record a sharp image for at least three different lens positions (at least 3 cm apart).", "measH": "1. Table of measurements", "measP": "d – object–lens distance, f – lens–screen distance (in metres); F = d·f/(d + f); D = 1/F; the errors and mean values.", "resH": "2. Final result", "resP": "F = (F<sub>mean</sub> ± ΔF<sub>mean</sub>) m, ε<sub>F</sub>; D = (D<sub>mean</sub> ± ΔD<sub>mean</sub>) m⁻¹, ε<sub>D</sub>.", "conclH": "3. Conclusions", "conclP": "What are the focal length and the power of the lens? How does f change as the lens moves closer to the object?", "qH": "4. Questions and exercises", "q": ["How does the distance between the source and the lens affect the precision of the focal length?", "How can you check that the foci of the lens are symmetric about its centre?"], "hMeas": "Read the positions to 1 mm. F to 3 decimals (m), D to 2 decimals.", "hConcl": "Use the terms: converging lens, focal length, power, real image.", "it": {"d": "Distance d", "f": "Distance f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>mean</sub>", "Dm": "D<sub>mean</sub>", "dFm": "ΔF<sub>mean</sub>", "dDm": "ΔD<sub>mean</sub>", "fF": "F = F<sub>mean</sub> ± ΔF<sub>mean</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>mean</sub> ± ΔD<sub>mean</sub>", "eD": "ε<sub>D</sub>", "row": "row"}, "keyNote": "d is chosen by the student; f ± (6 mm + 2 %) from the sharp image for the student's d is accepted.", "kh": {"F": "F, m", "D": "D, m⁻¹", "f": "f for d = 0.25 / 0.35 / 0.45 m"}, "dF": "Focal length of the lens", "dd": "Object – lens distance", "dIdeas": "Ideas: put the object at 2F (image the same size), between F and 2F (magnified) and at the focus (the image goes to infinity); for d < F there is no image on the screen.", "pdfTitle": "Laboratory work no. 3", "pdfSub": "Determining the focal length and the power of a converging lens", "xs": [["A. Calculate", "<table><tr><td>F = 0.2 m; D = ______ m⁻¹</td><td>D = 4 m⁻¹; F = ______ m</td><td>d = 0.3 m; f = 0.6 m; F = ______ m</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. An object is 40 cm from a lens with F = 10 cm. Where is the image formed? Is it magnified or diminished?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. What is the power of a magnifying glass with a focal length of 5 cm?</p><div class=\"ln\"></div>"], ["C. Construct", "<p class=\"q\">Construct the image of an object placed between F and 2F of a converging lens. Describe the image.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. True or false?", "<p class=\"q\">1. A converging lens has a positive power. ____ &nbsp; 2. When the object is at the focus, the image on the screen is sharp. ____ &nbsp; 3. A real image can be formed on a screen. ____</p>"], ["E. Think", "<p class=\"q\">1. Where are converging lenses used? Give three examples.</p><div class=\"ln\"></div><p class=\"q\">2. Why can a magnifying glass set paper on fire in the sun?</p><div class=\"ln\"></div>"], ["F. Express in SI units", "<table><tr><td>25 cm = ______ m</td><td>8 mm = ______ m</td><td>D = 2.5 D ⇒ F = ______ cm</td></tr></table>"]]}};
+
+</script>
+<script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+{
+/* ===== Clasa a IX-a · LL nr. 3: distanța focală a unei lentile convergente (banc optic) ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let K;const T=k=>K.T(k);
+const fmt=(x,d)=>FL.fmt(x,d);
+/* distanța imaginii (m) pentru obiectul la d (m) și lentila cu F (m); null dacă d ≤ F */
+const fOf=(d,F)=>d>F*1.0005?d*F/(d-F):null;
+const tolF=f=>.006+.02*f;
+class Bench{
+  /* o:{T, show, noUI, noLens}; p:{F (m)}; pozițiile lentilei și ecranului în mm */
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.xL=300;this.xS=700;this.drag=null;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=null;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=0;const loop=now=>{requestAnimationFrame(loop);if(!this.p||!cv.offsetParent)return;if(now-last>40){last=now;this.draw()}};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  geo(){const W=this.W,H=this.H,x0=30,sx=(W-60)/1000;return{W,H,x0,sx,yR:H*.74,X:mm=>x0+mm*sx}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo();if(y<g.yR-140||y>g.yR+20)return;const dl=Math.abs(x-g.X(this.xL)),ds=Math.abs(x-g.X(this.xS));if(Math.min(dl,ds)<24){this.drag=dl<ds?'L':'S';this.cv.setPointerCapture(e.pointerId);e.preventDefault()}}
+  pm(e){if(!this.drag)return;const [x]=this.xy(e),g=this.geo(),mm=Math.round((x-g.x0)/g.sx);if(this.drag==='L')this.xL=Math.max(60,Math.min(this.xS-20,mm));else this.xS=Math.max(this.xL+20,Math.min(1000,mm));this.o.onMove&&this.o.onMove()}
+  fI(){return fOf(this.xL/1000,this.p.F)}
+  sharp(){const f=this.fI();return f!=null&&Math.abs((this.xS-this.xL)/1000-f)<=tolF(f)}
+  bench(c,g,dk,zoom){const yR=g.yR;c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(-g.W,yR-200,g.W*3,400);
+    c.fillStyle='#475569';c.fillRect(g.x0-10,yR,g.W-40,12);c.fillStyle='#fef3c7';c.fillRect(g.x0-4,yR+12,1000*g.sx+8,30);c.strokeStyle='#92400e';c.lineWidth=zoom?.25:1;c.strokeRect(g.x0-4,yR+12,1000*g.sx+8,30);
+    c.strokeStyle='#111';c.fillStyle='#111';for(let mm=0;mm<=1000;mm+=zoom?1:10){const x=g.X(mm),l=zoom?(mm%10===0?7:mm%5===0?5:3):(mm%100===0?16:mm%50===0?12:mm%10===0?8:4);c.lineWidth=zoom?(mm%10?.12:.25):(mm%100?.6:1.2);c.beginPath();c.moveTo(x,yR+12);c.lineTo(x,yR+12+l);c.stroke();
+      if(zoom?mm%10===0:mm%100===0){c.font=zoom?'700 3.2px Inter':'700 10px Inter';c.textAlign='center';c.fillText(String(mm/10),x+(zoom?.4:0),yR+(zoom?27.5:39));c.textAlign='left'}}
+    /* obiectul luminos la 0 */const xo=g.X(0);c.fillStyle='#334155';c.fillRect(xo-8,yR-70,16,70);c.fillStyle='#fde047';c.fillRect(xo-3,yR-110,6,40);c.beginPath();c.moveTo(xo-9,yR-104);c.lineTo(xo,yR-120);c.lineTo(xo+9,yR-104);c.fill();
+    /* razele */const f=this.fI(),xl=g.X(this.xL),xs=g.X(this.xS),yA=yR-80,h=34;c.strokeStyle='rgba(250,204,21,.55)';c.lineWidth=zoom?.3:1.2;
+    if(f!=null){const xi=g.X(this.xL+f*1000),m=f*1000/this.xL,yi=yA+h*m;[[yA-h+4,-26],[yA-h+4,0],[yA-h+4,26]].forEach(([y0,dy])=>{c.beginPath();c.moveTo(xo,yA-h+4);c.lineTo(xl,yA+dy);const t=(xs-xl)/(xi-xl);c.lineTo(xl+(xs-xl),yA+dy+(yi-(yA+dy))*t);c.stroke()})}
+    /* lentila */c.fillStyle='rgba(125,211,252,.55)';c.strokeStyle='#0369a1';c.lineWidth=zoom?.4:1.5;c.beginPath();c.ellipse(xl,yA,7,44,0,0,7);c.fill();c.stroke();c.fillStyle='#334155';c.fillRect(xl-3,yA+44,6,yR-yA-44);c.fillStyle='#1d4ed8';c.beginPath();c.moveTo(xl,yR+12);c.lineTo(xl-5,yR+4);c.lineTo(xl+5,yR+4);c.fill();
+    /* ecranul */c.fillStyle='#f8fafc';c.strokeStyle='#334155';c.fillRect(xs-3,yA-60,6,120);c.strokeRect(xs-3,yA-60,6,120);c.fillStyle='#334155';c.fillRect(xs-3,yA+60,6,yR-yA-60);c.fillStyle='#dc2626';c.beginPath();c.moveTo(xs,yR+12);c.lineTo(xs-5,yR+4);c.lineTo(xs+5,yR+4);c.fill();
+    if(this.o.T&&!zoom){c.fillStyle=dk?'#e2e8f0':'#334155';c.font='700 11px Inter';c.fillText(this.o.T('obj'),xo+12,yR-100)}}
+  /* vederea din față a ecranului: imaginea răsturnată, mărită f/d, încețoșată */
+  front(c,x,y,w,h,dk){c.fillStyle='#fdfcf7';c.fillRect(x,y,w,h);c.strokeStyle='#334155';c.lineWidth=2;c.strokeRect(x,y,w,h);const f=this.fI(),s=(this.xS-this.xL)/1000;
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
+    if(f==null){c.fillStyle='rgba(250,204,21,.25)';c.fillRect(x,y,w,h)}else{const d=this.xL/1000,m=f/d,blur=Math.abs(s-f)/f*25*1000*.02,mm=Math.min(2.4,Math.max(.2,m));
+      c.translate(x+w/2,y+h/2);c.filter=`blur(${Math.min(30,blur*2.2).toFixed(1)}px)`;c.rotate(Math.PI);const k=Math.min(h*.3,46*mm);c.fillStyle='#f59e0b';c.fillRect(-k*.12,-k,k*.24,k*1.6);c.beginPath();c.moveTo(-k*.4,-k*.7);c.lineTo(0,-k*1.25);c.lineTo(k*.4,-k*.7);c.fill();c.fillRect(k*.12,-k*.2,k*.45,k*.22);c.filter='none'}
+    c.restore();if(this.o.T){c.fillStyle=dk?'#e2e8f0':'#0b3b4f';c.font='700 11px Inter';c.fillText(this.o.T('scrV'),x,y-6)}}
+  lens(c,g,dk,mm,lx,ly,lab){const R=66,Z=6,px=g.X(mm),py=g.yR+19;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-px,-py);this.bench(c,g,dk,true);c.restore();
+    c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
+    c.fillStyle='rgba(6,42,42,.8)';c.font='700 11px Inter';const tw=c.measureText(lab).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+10,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lab,lx-tw/2,ly+R+24)}
+  draw(){const c=this.c,g=this.geo(),dk=FL.isDark();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(0,0,g.W,g.H);this.bench(c,g,dk,false);
+    const fw=Math.min(230,g.W*.34);this.front(c,g.W-fw-16,26,fw,fw*.75,dk);
+    if(!this.o.noLens){this.lens(c,g,dk,this.xL,90,120,this.o.T('lupaL'));this.lens(c,g,dk,this.xS,250,120,this.o.T('lupaS'))}
+    if(this.o.show){const f=this.fI();c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,360,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`F=${FL.fmt(this.p.F,3)} m d=${FL.fmt(this.xL/1000,3)} m f=${f==null?'—':FL.fmt(f,3)+' m'}`,20,g.H-16)}}
+}
+function variant(v,r){return{F:Math.round((.08+r()*.08)*1000)/1000}}
+const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const R3=[1,2,3],RC=['d','f','F','dF','D','dD'],DEC={d:3,f:3,F:3,dF:3,D:2,dD:2,Fm:3,dFm:3,Dm:2,dDm:2,Ff:3,dFf:3,eF:1,Df:2,dDf:2,eD:1};
+const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),'Fm','dFm','Dm','dDm','Ff','dFf','eF','Df','dDf','eD'];
+const mean=a=>(a[0]+a[1]+a[2])/3;
+function score(r,x){const f=r.f,ok={},ds=R3.map(i=>f['d'+i]);ok.dd=ds.every(d=>d>x.F*1.05&&d<.95)&&ds.every((u,j)=>ds.every((w,k)=>j===k||Math.abs(u-w)>=.03));
+  R3.forEach(i=>{const o={},d=f['d'+i],fe=fOf(d,x.F);o.d=ok.dd;o.f=ok.dd&&fe!=null&&eq(f['f'+i],fe,tolF(fe));o.fe=fe;const Fq=d*f['f'+i]/(d+f['f'+i]);o.F=eq(f['F'+i],Fq,.0015+.005*Fq);o.D=eq(f['D'+i],1/f['F'+i],.02+.005/f['F'+i]);
+    o.dF=eq(f['dF'+i],Math.abs(f['F'+i]-f.Fm),.0012);o.dD=eq(f['dD'+i],Math.abs(f['D'+i]-f.Dm),.03);ok[i]=o});
+  ok.Fm=eq(f.Fm,mean(R3.map(i=>f['F'+i])),.0012);ok.Dm=eq(f.Dm,mean(R3.map(i=>f['D'+i])),.03);ok.dFm=eq(f.dFm,mean(R3.map(i=>f['dF'+i])),.0012);ok.dDm=eq(f.dDm,mean(R3.map(i=>f['dD'+i])),.03);
+  ok.fF=eq(f.Ff,f.Fm,.0012)&&eq(f.dFf,f.dFm,.0012);ok.eF=eq(f.eF,f.dFf/f.Ff*100,.2);ok.fD=eq(f.Df,f.Dm,.03)&&eq(f.dDf,f.dDm,.03);ok.eD=eq(f.eD,f.dDf/f.Df*100,.2);
+  const s=k=>R3.filter(i=>ok[i][k]).length;
+  return{ok,P:{tab:s('d')+s('f')+s('F')+s('D')+(ok.Fm?1:0)+(ok.Dm?1:0),err:s('dF')+s('dD')+(ok.dFm?1:0)+(ok.dDm?1:0),fin:[ok.fF,ok.eF,ok.fD,ok.eD].filter(Boolean).length}}}
+function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1');
+  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`,d=f['d'+i],F=f['F'+i];rows.push([h.tab,I.d+rw,v(d,3),o.d,'> F; ≥ 3 cm',o.d?1:0],[h.tab,I.f+rw,v(f['f'+i],3),o.f,o.fe==null?'—':v(o.fe,3)+' ± '+v(tolF(o.fe),3),o.f?1:0],
+    [h.tab,I.F+rw,v(F,3),o.F,v(d*f['f'+i]/(d+f['f'+i]),3),o.F?1:0],[h.tab,I.D+rw,v(f['D'+i],2),o.D,v(1/F,2),o.D?1:0])});
+  rows.push([h.tab,st(I.Fm),v(f.Fm,3),ok.Fm,v(mean(R3.map(i=>f['F'+i])),3),ok.Fm?1:0],[h.tab,st(I.Dm),v(f.Dm,2),ok.Dm,v(mean(R3.map(i=>f['D'+i])),2),ok.Dm?1:0]);
+  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.err,I.dF+rw,v(f['dF'+i],3),o.dF,v(Math.abs(f['F'+i]-f.Fm),3),o.dF?1:0],[h.err,I.dD+rw,v(f['dD'+i],2),o.dD,v(Math.abs(f['D'+i]-f.Dm),2),o.dD?1:0])});
+  rows.push([h.err,st(I.dFm),v(f.dFm,3),ok.dFm,v(mean(R3.map(i=>f['dF'+i])),3),ok.dFm?1:0],[h.err,st(I.dDm),v(f.dDm,2),ok.dDm,v(mean(R3.map(i=>f['dD'+i])),2),ok.dDm?1:0]);
+  rows.push([h.fin,st(I.fF),`${v(f.Ff,3)} ± ${v(f.dFf,3)}`,ok.fF,`${v(f.Fm,3)} ± ${v(f.dFm,3)}`,ok.fF?1:0],[h.fin,st(I.eF),v(f.eF,1),ok.eF,v(f.dFf/f.Ff*100,1),ok.eF?1:0],
+    [h.fin,st(I.fD),`${v(f.Df,2)} ± ${v(f.dDf,2)}`,ok.fD,`${v(f.Dm,2)} ± ${v(f.dDm,2)}`,ok.fD?1:0],[h.fin,st(I.eD),v(f.eD,1),ok.eD,v(f.dDf/f.Df*100,1),ok.eD?1:0]);return rows}
+const rd=(x,d)=>Math.round(x*10**d)/10**d;
+function sample(x,good){const f={};[.25,.35,.45].forEach((d,j)=>{const i=j+1,fi=rd(fOf(d,x.F)+[.002,-.003,.004][j]+(good||i!==2?0:.05),3),F=rd(d*fi/(d+fi),3);Object.assign(f,{['d'+i]:d,['f'+i]:fi,['F'+i]:F,['D'+i]:rd(1/F,2)})});
+  f.Fm=rd(mean(R3.map(i=>f['F'+i])),3);f.Dm=rd(mean(R3.map(i=>f['D'+i])),2);R3.forEach(i=>{f['dF'+i]=rd(Math.abs(f['F'+i]-f.Fm),3);f['dD'+i]=rd(Math.abs(f['D'+i]-f.Dm),2)});
+  f.dFm=rd(mean(R3.map(i=>f['dF'+i])),3);f.dDm=rd(mean(R3.map(i=>f['dD'+i])),2);Object.assign(f,{Ff:f.Fm,dFf:f.dFm,eF:rd(f.dFm/f.Fm*100,1),Df:f.Dm,dDf:f.dDm,eD:rd(f.dDm/f.Dm*100,1)+(good?0:3)});return{f}}
+function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',m=ru?'м':'m',med=ru?'ср':FL.lang==='en'?'mean':'med';
+  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
+  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(id==='cc0'?2:1);
+  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1],h:`<table><tr>${['tN','td','tf','tF','tdF','tD','tdD'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${R3.map(row).join('')}<tr><td colspan="3" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('Fm')}</td><td>${g('dFm')}</td><td>${g('Dm')}</td><td>${g('dDm')}</td></tr></table>`},
+   {t:T('calcEx'),pts:B[1][1],h:`<p><i>F</i><sub>1</sub> = <i>d</i><sub>1</sub><i>f</i><sub>1</sub>/(<i>d</i><sub>1</sub> + <i>f</i><sub>1</sub>) = ${SH.v(g('F1'),60)} ${m}; &nbsp; <i>D</i><sub>1</sub> = 1/<i>F</i><sub>1</sub> = ${SH.v(g('D1'),60)} ${m}⁻¹; &nbsp; Δ<i>F</i><sub>1</sub> = ${SH.v(g('dF1'),60)} ${m}; &nbsp; Δ<i>D</i><sub>1</sub> = ${SH.v(g('dD1'),60)} ${m}⁻¹</p>`},
+   {t:T('final'),pts:B[2][1],h:`<p><i>F</i> = ( ${SH.v(g('Ff'),64)} ± ${SH.v(g('dFf'),60)} ) ${m}, &nbsp; <i>ε</i><sub>F</sub> = ${SH.v(g('eF'),50)} %</p><p><i>D</i> = ( ${SH.v(g('Df'),64)} ± ${SH.v(g('dDf'),60)} ) ${m}⁻¹, &nbsp; <i>ε</i><sub>D</sub> = ${SH.v(g('eD'),50)} %</p>`},
+   {t:T('concl'),pts:B[3][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[4][1],h:tx('cc1')},{t:`2. ${T('q.1')}`,pts:B[5][1],h:tx('cc2')}]}
+let S,D=null,F1,recs=[];
+const distinct=()=>{const a=[];recs.forEach(u=>{if(a.every(w=>Math.abs(u-w)>=30))a.push(u)});return a};
+K=KIT({LAB:'IX3',salt:'fl-ix3-',seed:9300,repP:'R93',skey:'fizlab-ll93',file:'LL3_distanta_focala_cl9',clsPh:'9 B',
+  TX:TX93,variant,total:30,NOTA_LO:[[0,1],[2,2],[3,3],[6,4],[8,5],[13,6],[18,7],[23,8],[27,9],[29,10]],
+  fields:IDS.map(id=>({id,d:DEC[id.replace(/\d$/,'')]??DEC[id]})),texts:['cc0','cc1','cc2'],
+  cats:[['tab','hd.tab',14],['err','hd.err',8],['fin','hd.fin',4]],
+  phet:['geometric-optics-basics','Geometric Optics: Basics'],uconv:h=>h.replace(/(?<=[\d>]\s?)m⁻¹/g,'м⁻¹').replace(/(?<=[\d>]\s?)m\b/g,'м'),
+  score,detRows,sample,sheet,need:()=>distinct().length>=3?null:T('needL'),
+  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.F,h.D,h.f]},
+  keyRow:x=>[x.v,x.code,fmt(x.F,3),fmt(1/x.F,2),[.25,.35,.45].map(d=>fmt(fOf(d,x.F),3)).join(' / ')],
+  setVar(V,keep){S.p=V;if(!keep){recs=[];S.xL=300;S.xS=700;sync()}recOut()},
+  stGet:()=>({recs,xL:S.xL,xS:S.xS}),stSet:o=>{recs=o.recs||[];S.xL=o.xL||300;S.xS=o.xS||700;sync();recOut()},
+  applyTx(){demoOut();recOut()},
+  initDemo(){if(D)return;D=new Bench($('#cvD'),{T,show:true,noLens:true,noUI:true});D.p={F:.12};['dFs','dds'].forEach(id=>$('#'+id).addEventListener('input',demoSet));demoSet()}});
+function demoSet(){if(!D)return;D.p.F=+$('#dFs').value/100;D.xL=+$('#dds').value*10;const f=D.fI();D.xS=f==null?1000:Math.min(1000,D.xL+f*1000);demoOut()}
+function demoOut(){if(!$('#oF'))return;$('#oF').textContent=$('#dFs').value+(FL.lang==='ru'?' см':' cm');$('#od').textContent=$('#dds').value+(FL.lang==='ru'?' см':' cm')}
+function recOut(){const e=$('#recD');if(e)e.textContent=recs.length?distinct().map(u=>FL.fmt(u/10,1)+(FL.lang==='ru'?' см':' cm')).join('; '):'–'}
+function sync(){$('#xl').value=S.xL;$('#xs').value=S.xS}
+S=new Bench($('#cvB'),{T,onMove:()=>{sync();$('#msg').textContent=''},onChange:()=>K.save()});S.p={F:.12};
+$('#xl').addEventListener('input',()=>{S.xL=Math.min(+$('#xl').value,S.xS-20);$('#msg').textContent='';K.save()});$('#xs').addEventListener('input',()=>{S.xS=Math.max(+$('#xs').value,S.xL+20);$('#msg').textContent='';K.save()});
+$('#markB').onclick=()=>{if(S.sharp()){recs.push(S.xL);if(recs.length>30)recs.shift();$('#msg').textContent='';recOut();K.save()}else $('#msg').textContent=T('noSharp')};
+F1=new Bench($('#cvF1'),{noLens:true,noUI:true});F1.p={F:.12};F1.xL=200;F1.xS=500;
+window.FL93={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
+K.start();
+}
+
+</script>
+</body>
+</html>
