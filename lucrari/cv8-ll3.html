@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Căldura specifică a unei substanțe · Clasa a VIII-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="../cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{height:clamp(520px,76vh,660px)}
+.tC input{width:100%;min-width:60px;text-align:center}
+.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.figx svg{max-height:250px}
+.qsel{min-height:40px;max-width:100%}
+.bsel button{font-size:12.5px}
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>3</strong><em data-tx="tileS">CĂLDURA</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p>
+      <div class="formula"><div data-tex="Q_{\text{cedat}} = Q_{\text{primit}}" data-tex-ru="Q_{\text{отд}} = Q_{\text{пол}}"></div></div>
+      <p data-tx="teor.1"></p>
+      <div class="formula"><div data-tex="c_1 = \dfrac{c_2\,m_2\,(t_2 - t)}{m_1\,(t - t_1)}" data-tex-ru="c_1 = \dfrac{c_2\,m_2\,(t_2 - t)}{m_1\,(t - t_1)}"></div></div>
+      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">c</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><rect x="100" y="40" width="120" height="140" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="3"/><rect x="114" y="54" width="92" height="114" rx="6" fill="#fecaca" stroke="#334155"/><rect x="146" y="100" width="28" height="44" rx="3" fill="#94a3b8" stroke="#334155"/><line x1="160" y1="10" x2="160" y2="100" stroke="#111"/><rect x="186" y="20" width="8" height="120" rx="4" fill="#fff" stroke="#555"/><circle cx="190" cy="140" r="6" fill="#dc2626"/><text x="20" y="110" font-size="14" font-style="italic">c₁ = ?</text></svg></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">t</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim"><canvas id="cvH" aria-label="Calorimetru"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card" style="display:grid;gap:10px">
+          <h3 style="margin:0" data-tx="ctlH"></h3>
+          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="thL"></div>
+          <div class="bsel" id="thsel"><button data-w="0" aria-pressed="true" data-tx="thO.0"></button><button data-w="1" aria-pressed="false" data-tx="thO.1"></button></div>
+          <div class="figbar" style="margin:0"><button class="btn alt" id="bal1" data-tx="bal1"></button><button class="btn alt" id="bal2" data-tx="bal2"></button></div>
+          <div class="figbar" style="margin:0"><button class="btn warm" id="inB" data-tx="inB"></button><button class="btn primary" id="mixB" data-tx="mixB"></button></div>
+          <button class="btn alt" id="resB" data-tx="resB"></button>
+        </div>
+        <div class="glass card" id="kitId"></div>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="glass card full">
+        <div class="sech"><span class="num">1</span><h3 data-tx="dtH"></h3></div><p class="hint" data-tx="dtP"></p>
+        <div class="exr"><label><span data-tx="tdt"></span><input id="dt" inputmode="decimal"></label></div>
+
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">2</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="exr"><label><span data-tx="tm1"></span><input id="m1" inputmode="decimal"></label><label><span data-tx="tm2"></span><input id="m2" inputmode="decimal"></label><label><span data-tx="tt1"></span><input id="t1" inputmode="decimal"></label><label><span data-tx="tt2"></span><input id="t2" inputmode="decimal"></label><label><span data-tx="tt"></span><input id="t" inputmode="decimal"></label></div>
+        <div class="exr"><label><span data-tx="tc"></span><input id="c1" inputmode="decimal"></label><label><span data-tx="te"></span><input id="e" inputmode="decimal"></label><label><span data-tx="tdc"></span><input id="dc" inputmode="decimal"></label></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">3</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
+        <div class="exr"><label><span data-tx="finc"></span><input id="cf" inputmode="decimal"></label><label><span data-tx="findc"></span><input id="dcf" inputmode="decimal"></label></div>
+
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--orange)">5</span><h3 data-tx="qH"></h3></div>
+        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
+        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
+
+      </div>
+      <div class="glass card full dark2" id="kitFin"></div>
+    </div>
+  </div></div>
+
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+    <div class="sim"><canvas id="cvD"></canvas></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="glass card ctl">
+        <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="dS"></div>
+        <div class="bsel" id="dsel"><button data-i="0" aria-pressed="true" data-tx="dSo.0"></button><button data-i="1" aria-pressed="false" data-tx="dSo.1"></button><button data-i="2" aria-pressed="false" data-tx="dSo.2"></button><button data-i="3" aria-pressed="false" data-tx="dSo.3"></button></div>
+      </div>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+    </div>
+  </template>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
+<script>
+/* ===== Curriculumul actual · Clasa a VIII-a · LL nr. 3: căldura specifică ===== */
+const TX83o={"ro": {"doc": "Căldura specifică a unei substanțe · Clasa a VIII-a", "tileS": "CĂLDURA SPECIFICĂ", "crumb": "<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VIII-a", "h1": "Lucrarea de laborator nr. 3. <span class=\"gtext\">Determinarea căldurii specifice</span> a unei substanțe", "chips": ["Clasa a VIII-a", "Curriculumul actual", "50 de variante", "Barem: 25 de puncte"], "scop": "Să se determine căldura specifică a unui corp prin metoda calorimetrică.", "mat": "Calorimetru, corp calorimetric, termometru, apă fierbinte, balanță electronică.", "teor": ["La punerea în contact termic a două corpuri între acestea are loc un schimb de căldură: corpul mai cald cedează, iar cel mai rece primește căldură, până când temperaturile lor se egalează (echilibrul termic). Dacă schimbul de căldură are loc într-un sistem izolat (calorimetru), atunci:", "Corpul calorimetric cu căldura specifică necunoscută <i>c</i><sub>1</sub>, masa <i>m</i><sub>1</sub> și temperatura <i>t</i><sub>1</sub> este introdus în apa din calorimetru cu masa <i>m</i><sub>2</sub>, temperatura <i>t</i><sub>2</sub> (<i>t</i><sub>2</sub> > <i>t</i><sub>1</sub>) și căldura specifică <i>c</i><sub>2</sub> = 4185 J/(kg·°C). Temperatura de echilibru este <i>t</i>. Căldura specifică necunoscută:", "Erorile: Δ<i>t</i> = ½ div; Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>, unde <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|."], "teorS": "<i>Q</i><sub>cedat</sub> = <i>Q</i><sub>primit</sub>; <i>c</i><sub>1</sub> = <i>c</i><sub>2</sub><i>m</i><sub>2</sub>(<i>t</i><sub>2</sub> − <i>t</i>)/[<i>m</i><sub>1</sub>(<i>t</i> − <i>t</i><sub>1</sub>)], <i>c</i><sub>2</sub> = 4185 J/(kg·°C). Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>; <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|.", "mers": ["Determinați masa corpului calorimetric m<sub>1</sub>, folosind balanța electronică.", "Determinați masa apei fierbinți din calorimetru m<sub>2</sub>.", "Măsurați temperatura apei fierbinți t<sub>2</sub> și temperatura corpului calorimetric t<sub>1</sub> folosind termometrul.", "Puneți corpul calorimetric în vasul cu apă fierbinte, amestecați până la echilibrul termic (1–2 min) și determinați temperatura de echilibru t.", "Completați tabelul, scrieți exemplele de calcul și formulați concluziile."], "barem": [["Eroarea Δt", 1], ["Tabelul (m<sub>1</sub>, m<sub>2</sub>, t<sub>1</sub>, t<sub>2</sub>, t, c<sub>1</sub>)", 8], ["Exemple de calcul (ε, Δc<sub>1</sub>)", 6], ["Rezultatul final", 2], ["Concluzii", 2], ["Întrebarea 1", 2], ["Întrebarea 2", 4]], "tparts": [["Concluzii", 2], ["Întrebarea 1", 2], ["Întrebarea 2", 4]], "hd": {"dt": "Eroarea Δt", "tab": "Tabelul", "calc": "Calcule", "fin": "Rezultat final"}, "tdt": "Δ<i>t</i> = ½ div, °C", "tm1": "<i>m</i><sub>1</sub>, kg", "tm2": "<i>m</i><sub>2</sub>, kg", "tt1": "<i>t</i><sub>1</sub>, °C", "tt2": "<i>t</i><sub>2</sub>, °C", "tt": "<i>t</i>, °C", "tc": "<i>c</i><sub>1</sub>, J/(kg·°C)", "tdc": "Δ<i>c</i><sub>1</sub>, J/(kg·°C)", "te": "<i>ε</i><sub>c</sub>, %", "fc": [["Calorimetrul", "Corpul rece în apa fierbinte"], ["Bilanțul termic", "Q<sub>cedat</sub> = Q<sub>primit</sub>"]], "retL": ["Masele se exprimă în kilograme: 1 g = 0,001 kg.", "Δm = 0,1 g = 0,0001 kg (precizia balanței).", "Temperatura de echilibru – cea mai mare valoare stabilă după introducerea corpului.", "Comparați c<sub>1</sub> cu tabelul: aluminiu 920, oțel 460, alamă 380, cupru 380 J/(kg·°C)."], "ctlH": "Experimentul", "thL": "Termometrul este:", "thO": ["lângă corp (aer)", "în apa din calorimetru"], "bal1": "⚖ Cântărește corpul", "bal2": "⚖ Cântărește apa", "inB": "↘ Introdu corpul în apă", "mixB": "↻ Amestecă", "resB": "↺ Ia-o de la capăt", "lupa": "Lupă: termometrul", "body": "corpul", "simHint": "Cântăriți corpul și apa, măsurați temperatura corpului (termometrul în aer, lângă corp) și a apei fierbinți. Introduceți apoi corpul în calorimetru, amestecați și înregistrați temperatura de echilibru t.", "needL": "Cântăriți corpul și apa, măsurați t<sub>1</sub> și t<sub>2</sub>, apoi introduceți corpul în apă și urmăriți termometrul până la echilibru.", "dtH": "1. Eroarea termometrului", "dtP": "Valoarea diviziunii termometrului este 1 °C.", "measH": "2. Tabelul măsurărilor și determinărilor", "measP": "Masele în kg, temperaturile în °C; c<sub>1</sub> = c<sub>2</sub>m<sub>2</sub>(t<sub>2</sub> − t)/[m<sub>1</sub>(t − t<sub>1</sub>)]; Δc<sub>1</sub> = c<sub>1</sub>·ε. Luați Δm = 0,0001 kg.", "resH": "3. Rezultatul final", "resP": "c<sub>1 final</sub> = (c<sub>1</sub> ± Δc<sub>1</sub>) J/(kg·°C).", "finc": "<i>c</i><sub>1</sub>, J/(kg·°C)", "findc": "Δ<i>c</i><sub>1</sub>, J/(kg·°C)", "conclH": "4. Concluzii", "conclP": "Ce valoare are căldura specifică? Din ce substanță ar putea fi corpul? De ce rezultatul diferă de valoarea din tabel?", "qH": "5. Întrebări și exerciții", "q": ["Cum pot fi micșorate erorile determinării căldurii specifice?", "Se poate determina prin această metodă căldura specifică a lichidului dacă se cunoaște căldura specifică a corpului calorimetric? Scrieți relația de calcul."], "hMeas": "Balanța arată masa în grame (o zecimală). Termometrul are diviziuni de 1 °C; citiți și jumătate de diviziune. c<sub>1</sub> și Δc<sub>1</sub> – rotunjite la unități, ε – cu o zecimală.", "hConcl": "Folosiți termenii: căldură specifică, echilibru termic, bilanț termic, pierderi de căldură.", "it": {"dt": "Δt", "m1": "Masa m<sub>1</sub>", "m2": "Masa m<sub>2</sub>", "t1": "Temperatura t<sub>1</sub>", "t2": "Temperatura t<sub>2</sub>", "t": "Temperatura t", "c": "c<sub>1</sub>", "e": "ε", "dc": "Δc<sub>1</sub>", "fc": "c<sub>1</sub> ± Δc<sub>1</sub>"}, "keyNote": "t<sub>1</sub> – temperatura camerei; se acceptă m ± 0,0006 kg, t ± 0,6 °C.", "kh": {"c": "c real, J/(kg·°C)", "m": "m<sub>1</sub> / m<sub>2</sub>, g", "t": "t<sub>1</sub> / t<sub>2</sub> / t, °C"}, "dS": "Substanța corpului", "dSo": ["aluminiu (920)", "oțel (460)", "alamă (380)", "plumb (140)"], "dIdeas": "Idei: introduceți corpuri cu aceeași masă din substanțe diferite – care răcește mai mult apa? De ce?", "pdfTitle": "Lucrarea de laborator nr. 3", "pdfSub": "Determinarea căldurii specifice a unui corp prin metoda calorimetrică", "xs": [["A. Calculați", "<table><tr><td>m = 0,2 kg; c = 920 J/(kg·°C); Δt = 50 °C; Q = ______ J</td><td>Q = 4600 J; m = 0,5 kg; Δt = 20 °C; c = ______ J/(kg·°C)</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. Un corp de oțel cu masa 0,4 kg, încălzit până la 100 °C, a fost introdus în 0,5 kg de apă la 20 °C. Aflați temperatura de echilibru (c<sub>oțel</sub> = 460 J/(kg·°C)).</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Ce cantitate de căldură este necesară pentru a încălzi 2 kg de aluminiu de la 20 °C la 120 °C?</p><div class=\"ln\"></div>"], ["C. Gândește", "<p class=\"q\">1. De ce apa se folosește în sistemele de încălzire?</p><div class=\"ln\"></div><p class=\"q\">2. De ce nisipul se încălzește mai repede decât apa la soare?</p><div class=\"ln\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. Căldura specifică a apei este una dintre cele mai mari. ____ &nbsp; 2. 1 kJ = 1000 J. ____ &nbsp; 3. La echilibru termic temperaturile corpurilor sunt egale. ____</p>"], ["E. Exprimați în SI", "<table><tr><td>85 g = ______ kg</td><td>0,4 kJ = ______ J</td><td>120 g = ______ kg</td></tr></table>"]]}, "ru": {"doc": "Удельная теплоёмкость вещества · 8 класс", "tileS": "ТЕПЛОЁМКОСТЬ", "crumb": "<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 8 класс", "h1": "Лабораторная работа № 3. <span class=\"gtext\">Определение удельной теплоёмкости</span> вещества", "chips": ["8 класс", "Действующий куррикулум", "50 вариантов", "Баллы: 25"], "scop": "Определить удельную теплоёмкость тела калориметрическим методом.", "mat": "Калориметр, калориметрическое тело, термометр, горячая вода, электронные весы.", "teor": ["При тепловом контакте двух тел между ними происходит теплообмен: более тёплое тело отдаёт, а более холодное получает теплоту, пока их температуры не сравняются (тепловое равновесие). Если теплообмен происходит в изолированной системе (калориметре), то:", "Калориметрическое тело с неизвестной удельной теплоёмкостью <i>c</i><sub>1</sub>, массой <i>m</i><sub>1</sub> и температурой <i>t</i><sub>1</sub> опускают в воду калориметра массой <i>m</i><sub>2</sub>, температурой <i>t</i><sub>2</sub> (<i>t</i><sub>2</sub> > <i>t</i><sub>1</sub>) и удельной теплоёмкостью <i>c</i><sub>2</sub> = 4185 Дж/(кг·°C). Температура равновесия — <i>t</i>. Неизвестная удельная теплоёмкость:", "Погрешности: Δ<i>t</i> = ½ дел.; Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>, где <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|."], "teorS": "<i>Q</i><sub>отд</sub> = <i>Q</i><sub>пол</sub>; <i>c</i><sub>1</sub> = <i>c</i><sub>2</sub><i>m</i><sub>2</sub>(<i>t</i><sub>2</sub> − <i>t</i>)/[<i>m</i><sub>1</sub>(<i>t</i> − <i>t</i><sub>1</sub>)], <i>c</i><sub>2</sub> = 4185 Дж/(кг·°C). Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>; <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|.", "mers": ["Определите массу калориметрического тела m<sub>1</sub> на электронных весах.", "Определите массу горячей воды в калориметре m<sub>2</sub>.", "Измерьте термометром температуру горячей воды t<sub>2</sub> и температуру калориметрического тела t<sub>1</sub>.", "Опустите тело в горячую воду, перемешивайте до теплового равновесия (1–2 мин) и определите температуру равновесия t.", "Заполните таблицу, запишите примеры вычислений и сформулируйте выводы."], "barem": [["Погрешность Δt", 1], ["Таблица (m<sub>1</sub>, m<sub>2</sub>, t<sub>1</sub>, t<sub>2</sub>, t, c<sub>1</sub>)", 8], ["Примеры вычислений (ε, Δc<sub>1</sub>)", 6], ["Окончательный результат", 2], ["Выводы", 2], ["Вопрос 1", 2], ["Вопрос 2", 4]], "tparts": [["Выводы", 2], ["Вопрос 1", 2], ["Вопрос 2", 4]], "hd": {"dt": "Погрешность Δt", "tab": "Таблица", "calc": "Вычисления", "fin": "Результат"}, "tdt": "Δ<i>t</i> = ½ дел., °C", "tm1": "<i>m</i><sub>1</sub>, кг", "tm2": "<i>m</i><sub>2</sub>, кг", "tt1": "<i>t</i><sub>1</sub>, °C", "tt2": "<i>t</i><sub>2</sub>, °C", "tt": "<i>t</i>, °C", "tc": "<i>c</i><sub>1</sub>, Дж/(кг·°C)", "tdc": "Δ<i>c</i><sub>1</sub>, Дж/(кг·°C)", "te": "<i>ε</i><sub>c</sub>, %", "fc": [["Калориметр", "Холодное тело в горячей воде"], ["Тепловой баланс", "Q<sub>отд</sub> = Q<sub>пол</sub>"]], "retL": ["Массы выражают в килограммах: 1 г = 0,001 кг.", "Δm = 0,1 г = 0,0001 кг (точность весов).", "Температура равновесия — наибольшее устойчивое значение после погружения тела.", "Сравните c<sub>1</sub> с таблицей: алюминий 920, сталь 460, латунь 380, медь 380 Дж/(кг·°C)."], "ctlH": "Опыт", "thL": "Термометр находится:", "thO": ["рядом с телом (воздух)", "в воде калориметра"], "bal1": "⚖ Взвесить тело", "bal2": "⚖ Взвесить воду", "inB": "↘ Опустить тело в воду", "mixB": "↻ Перемешать", "resB": "↺ Начать сначала", "lupa": "Лупа: термометр", "body": "тело", "simHint": "Взвесьте тело и воду, измерьте температуру тела (термометр в воздухе рядом с телом) и горячей воды. Затем опустите тело в калориметр, перемешайте и запишите температуру равновесия t.", "needL": "Взвесьте тело и воду, измерьте t<sub>1</sub> и t<sub>2</sub>, затем опустите тело в воду и следите за термометром до равновесия.", "dtH": "1. Погрешность термометра", "dtP": "Цена деления термометра 1 °C.", "measH": "2. Таблица измерений и вычислений", "measP": "Массы в кг, температуры в °C; c<sub>1</sub> = c<sub>2</sub>m<sub>2</sub>(t<sub>2</sub> − t)/[m<sub>1</sub>(t − t<sub>1</sub>)]; Δc<sub>1</sub> = c<sub>1</sub>·ε. Возьмите Δm = 0,0001 кг.", "resH": "3. Окончательный результат", "resP": "c<sub>1 оконч</sub> = (c<sub>1</sub> ± Δc<sub>1</sub>) Дж/(кг·°C).", "finc": "<i>c</i><sub>1</sub>, Дж/(кг·°C)", "findc": "Δ<i>c</i><sub>1</sub>, Дж/(кг·°C)", "conclH": "4. Выводы", "conclP": "Каково значение удельной теплоёмкости? Из какого вещества может быть тело? Почему результат отличается от табличного?", "qH": "5. Вопросы и упражнения", "q": ["Как можно уменьшить погрешности определения удельной теплоёмкости?", "Можно ли этим методом определить удельную теплоёмкость жидкости, если известна удельная теплоёмкость калориметрического тела? Запишите формулу."], "hMeas": "Весы показывают массу в граммах (один знак). Цена деления термометра 1 °C; читайте и половину деления. c<sub>1</sub> и Δc<sub>1</sub> — до единиц, ε — с одним знаком.", "hConcl": "Используйте термины: удельная теплоёмкость, тепловое равновесие, тепловой баланс, потери теплоты.", "it": {"dt": "Δt", "m1": "Масса m<sub>1</sub>", "m2": "Масса m<sub>2</sub>", "t1": "Температура t<sub>1</sub>", "t2": "Температура t<sub>2</sub>", "t": "Температура t", "c": "c<sub>1</sub>", "e": "ε", "dc": "Δc<sub>1</sub>", "fc": "c<sub>1</sub> ± Δc<sub>1</sub>"}, "keyNote": "t<sub>1</sub> — температура комнаты; допускается m ± 0,0006 кг, t ± 0,6 °C.", "kh": {"c": "реальное c, Дж/(кг·°C)", "m": "m<sub>1</sub> / m<sub>2</sub>, г", "t": "t<sub>1</sub> / t<sub>2</sub> / t, °C"}, "dS": "Вещество тела", "dSo": ["алюминий (920)", "сталь (460)", "латунь (380)", "свинец (140)"], "dIdeas": "Идеи: опускайте тела одинаковой массы из разных веществ — какое сильнее охлаждает воду? Почему?", "pdfTitle": "Лабораторная работа № 3", "pdfSub": "Определение удельной теплоёмкости тела калориметрическим методом", "xs": [["А. Вычислите", "<table><tr><td>m = 0,2 кг; c = 920 Дж/(кг·°C); Δt = 50 °C; Q = ______ Дж</td><td>Q = 4600 Дж; m = 0,5 кг; Δt = 20 °C; c = ______ Дж/(кг·°C)</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Стальное тело массой 0,4 кг, нагретое до 100 °C, опустили в 0,5 кг воды при 20 °C. Найдите температуру равновесия (c<sub>стали</sub> = 460 Дж/(кг·°C)).</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Какое количество теплоты нужно, чтобы нагреть 2 кг алюминия от 20 °C до 120 °C?</p><div class=\"ln\"></div>"], ["В. Подумайте", "<p class=\"q\">1. Почему в системах отопления используют воду?</p><div class=\"ln\"></div><p class=\"q\">2. Почему песок на солнце нагревается быстрее воды?</p><div class=\"ln\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. Удельная теплоёмкость воды — одна из самых больших. ____ &nbsp; 2. 1 кДж = 1000 Дж. ____ &nbsp; 3. При тепловом равновесии температуры тел равны. ____</p>"], ["Д. Выразите в СИ", "<table><tr><td>85 г = ______ кг</td><td>0,4 кДж = ______ Дж</td><td>120 г = ______ кг</td></tr></table>"]]}, "en": {"doc": "Specific heat capacity of a substance · Grade 8", "tileS": "SPECIFIC HEAT", "crumb": "<a href=\"../index.html\">Home</a> › Current curriculum › Grade 8", "h1": "Laboratory work no. 3. <span class=\"gtext\">Determining the specific heat capacity</span> of a substance", "chips": ["Grade 8", "Current curriculum", "50 variants", "Score: 25 points"], "scop": "To determine the specific heat capacity of a body by the calorimetric method.", "mat": "Calorimeter, calorimetric body, thermometer, hot water, electronic balance.", "teor": ["When two bodies are put in thermal contact, heat is exchanged: the warmer one gives out heat and the colder one takes it in until their temperatures become equal (thermal equilibrium). If the exchange happens in an isolated system (a calorimeter):", "A calorimetric body of unknown specific heat capacity <i>c</i><sub>1</sub>, mass <i>m</i><sub>1</sub> and temperature <i>t</i><sub>1</sub> is put into the water of the calorimeter of mass <i>m</i><sub>2</sub>, temperature <i>t</i><sub>2</sub> (<i>t</i><sub>2</sub> > <i>t</i><sub>1</sub>) and specific heat capacity <i>c</i><sub>2</sub> = 4185 J/(kg·°C). The equilibrium temperature is <i>t</i>. The unknown specific heat capacity is:", "Errors: Δ<i>t</i> = ½ div; Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>, where <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|."], "teorS": "<i>Q</i><sub>given</sub> = <i>Q</i><sub>taken</sub>; <i>c</i><sub>1</sub> = <i>c</i><sub>2</sub><i>m</i><sub>2</sub>(<i>t</i><sub>2</sub> − <i>t</i>)/[<i>m</i><sub>1</sub>(<i>t</i> − <i>t</i><sub>1</sub>)], <i>c</i><sub>2</sub> = 4185 J/(kg·°C). Δ<i>c</i><sub>1</sub> = <i>c</i><sub>1</sub>·<i>ε</i>; <i>ε</i> = Δ<i>m</i>/<i>m</i><sub>1</sub> + Δ<i>m</i>/<i>m</i><sub>2</sub> + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>2</sub>| + 2Δ<i>t</i>/|<i>t</i> − <i>t</i><sub>1</sub>|.", "mers": ["Find the mass of the calorimetric body m<sub>1</sub> with the electronic balance.", "Find the mass of the hot water in the calorimeter m<sub>2</sub>.", "Measure the temperature of the hot water t<sub>2</sub> and of the calorimetric body t<sub>1</sub> with the thermometer.", "Put the body into the hot water, stir until thermal equilibrium (1–2 min) and find the equilibrium temperature t.", "Complete the table, write the sample calculations and your conclusions."], "barem": [["The error Δt", 1], ["Table (m<sub>1</sub>, m<sub>2</sub>, t<sub>1</sub>, t<sub>2</sub>, t, c<sub>1</sub>)", 8], ["Sample calculations (ε, Δc<sub>1</sub>)", 6], ["Final result", 2], ["Conclusions", 2], ["Question 1", 2], ["Question 2", 4]], "tparts": [["Conclusions", 2], ["Question 1", 2], ["Question 2", 4]], "hd": {"dt": "Error Δt", "tab": "Table", "calc": "Calculations", "fin": "Final result"}, "tdt": "Δ<i>t</i> = ½ div, °C", "tm1": "<i>m</i><sub>1</sub>, kg", "tm2": "<i>m</i><sub>2</sub>, kg", "tt1": "<i>t</i><sub>1</sub>, °C", "tt2": "<i>t</i><sub>2</sub>, °C", "tt": "<i>t</i>, °C", "tc": "<i>c</i><sub>1</sub>, J/(kg·°C)", "tdc": "Δ<i>c</i><sub>1</sub>, J/(kg·°C)", "te": "<i>ε</i><sub>c</sub>, %", "fc": [["The calorimeter", "A cold body in hot water"], ["Heat balance", "Q<sub>given</sub> = Q<sub>taken</sub>"]], "retL": ["Masses are written in kilograms: 1 g = 0.001 kg.", "Δm = 0.1 g = 0.0001 kg (the precision of the balance).", "The equilibrium temperature is the highest steady value after the body is put in.", "Compare c<sub>1</sub> with the table: aluminium 920, steel 460, brass 380, copper 380 J/(kg·°C)."], "ctlH": "Experiment", "thL": "The thermometer is:", "thO": ["next to the body (air)", "in the calorimeter water"], "bal1": "⚖ Weigh the body", "bal2": "⚖ Weigh the water", "inB": "↘ Put the body into the water", "mixB": "↻ Stir", "resB": "↺ Start again", "lupa": "Magnifier: thermometer", "body": "body", "simHint": "Weigh the body and the water, measure the temperature of the body (thermometer in the air next to it) and of the hot water. Then put the body into the calorimeter, stir and record the equilibrium temperature t.", "needL": "Weigh the body and the water, measure t<sub>1</sub> and t<sub>2</sub>, then put the body into the water and watch the thermometer until equilibrium.", "dtH": "1. The thermometer error", "dtP": "The thermometer division is 1 °C.", "measH": "2. Table of measurements and results", "measP": "Masses in kg, temperatures in °C; c<sub>1</sub> = c<sub>2</sub>m<sub>2</sub>(t<sub>2</sub> − t)/[m<sub>1</sub>(t − t<sub>1</sub>)]; Δc<sub>1</sub> = c<sub>1</sub>·ε. Take Δm = 0.0001 kg.", "resH": "3. Final result", "resP": "c<sub>1 final</sub> = (c<sub>1</sub> ± Δc<sub>1</sub>) J/(kg·°C).", "finc": "<i>c</i><sub>1</sub>, J/(kg·°C)", "findc": "Δ<i>c</i><sub>1</sub>, J/(kg·°C)", "conclH": "4. Conclusions", "conclP": "What is the specific heat capacity? What substance could the body be made of? Why does the result differ from the table value?", "qH": "5. Questions and exercises", "q": ["How can the errors in determining the specific heat capacity be reduced?", "Can this method give the specific heat capacity of a liquid if that of the calorimetric body is known? Write the formula."], "hMeas": "The balance shows grams (one decimal). The thermometer has 1 °C divisions; read half a division too. c<sub>1</sub> and Δc<sub>1</sub> to whole numbers, ε to one decimal.", "hConcl": "Use the terms: specific heat capacity, thermal equilibrium, heat balance, heat losses.", "it": {"dt": "Δt", "m1": "Mass m<sub>1</sub>", "m2": "Mass m<sub>2</sub>", "t1": "Temperature t<sub>1</sub>", "t2": "Temperature t<sub>2</sub>", "t": "Temperature t", "c": "c<sub>1</sub>", "e": "ε", "dc": "Δc<sub>1</sub>", "fc": "c<sub>1</sub> ± Δc<sub>1</sub>"}, "keyNote": "t<sub>1</sub> is the room temperature; m ± 0.0006 kg and t ± 0.6 °C are accepted.", "kh": {"c": "real c, J/(kg·°C)", "m": "m<sub>1</sub> / m<sub>2</sub>, g", "t": "t<sub>1</sub> / t<sub>2</sub> / t, °C"}, "dS": "Substance of the body", "dSo": ["aluminium (920)", "steel (460)", "brass (380)", "lead (140)"], "dIdeas": "Ideas: put in bodies of the same mass made of different substances – which one cools the water more? Why?", "pdfTitle": "Laboratory work no. 3", "pdfSub": "Determining the specific heat capacity of a body by the calorimetric method", "xs": [["A. Calculate", "<table><tr><td>m = 0.2 kg; c = 920 J/(kg·°C); Δt = 50 °C; Q = ______ J</td><td>Q = 4600 J; m = 0.5 kg; Δt = 20 °C; c = ______ J/(kg·°C)</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. A 0.4 kg steel body heated to 100 °C is put into 0.5 kg of water at 20 °C. Find the equilibrium temperature (c<sub>steel</sub> = 460 J/(kg·°C)).</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. How much heat is needed to warm 2 kg of aluminium from 20 °C to 120 °C?</p><div class=\"ln\"></div>"], ["C. Think", "<p class=\"q\">1. Why is water used in heating systems?</p><div class=\"ln\"></div><p class=\"q\">2. Why does sand warm up faster than water in the sun?</p><div class=\"ln\"></div>"], ["D. True or false?", "<p class=\"q\">1. Water has one of the largest specific heat capacities. ____ &nbsp; 2. 1 kJ = 1000 J. ____ &nbsp; 3. At thermal equilibrium the temperatures are equal. ____</p>"], ["E. Express in SI units", "<table><tr><td>85 g = ______ kg</td><td>0.4 kJ = ______ J</td><td>120 g = ______ kg</td></tr></table>"]]}};
+
+</script>
+<script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+{
+/* ===== Curriculumul actual · Clasa a VIII-a · LL nr. 3: căldura specifică (metoda calorimetrică) ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let K;const T=k=>K.T(k);
+const fmt=(x,d)=>FL.fmt(x,d),CW=4185,DM=.0001;
+/* temperatura de echilibru: corpul (la t1) în apă + vasul calorimetrului (la t2) */
+const teq=p=>(CW*p.m2/1000*p.T2+p.C*p.T2+p.c*p.m1/1000*p.Tr)/(CW*p.m2/1000+p.C+p.c*p.m1/1000);
+class Calo{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.reset();
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!this.p)return;this.step(dt);if(cv.offsetParent)this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  reset(){this.inW=false;this.anim=0;this.w=0;this.bal=0;this.stir=0;this.seen={};this.b1=false;this.b2=false}
+  set(p){this.p=p;this.reset();this.Tw=p.T2;this.th=p.Tr}
+  put(){if(!this.inW){this.inW=true;this.anim=1}}
+  step(dt){const p=this.p;if(this.anim>0)this.anim=Math.max(0,this.anim-dt/1.2);
+    if(this.inW){const tg=teq(p),tau=this.stir>0?1.6:6;this.stir=Math.max(0,this.stir-dt);this.Tw+=(tg-this.Tw)*(1-Math.exp(-dt/tau))}
+    this.Tw-=(this.Tw-p.Tr)*.0002*dt;const tv=this.w===0?p.Tr:this.Tw;this.th+=(tv-this.th)*(1-Math.exp(-dt/1.2));
+    if(Math.abs(this.th-tv)<.15){if(this.w===0)this.seen.a=true;else if(!this.inW)this.seen.w=true;else if(Math.abs(this.Tw-teq(p))<.5)this.seen.eq=true}}
+  therm(c,x,yTop,yBot,T){c.fillStyle='rgba(245,250,252,.95)';c.beginPath();c.roundRect(x-5,yTop,10,yBot-yTop,5);c.fill();c.strokeStyle='rgba(60,90,110,.8)';c.lineWidth=1;c.stroke();c.fillStyle='#dc2626';c.beginPath();c.arc(x,yBot,6,0,7);c.fill();
+    const y=yBot-8-(Math.max(0,Math.min(100,T))/100)*(yBot-yTop-18);c.fillRect(x-1.6,y,3.2,yBot-y)}
+  draw(){const c=this.c,W=this.W,H=this.H,p=this.p,dk=FL.isDark(),s=Math.min(W/640,H/520);if(W<80)return;c.clearRect(0,0,W,H);
+    const yB=H-70;const bg=c.createLinearGradient(0,0,0,yB);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(0,0,W,yB);
+    const tb=c.createLinearGradient(0,yB,0,H);tb.addColorStop(0,dk?'#7b5634':'#b98552');tb.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=tb;c.fillRect(0,yB,W,H-yB);
+    const xB=W*.2,xC=W*.52,cw=160*s,ch=180*s,iw=118*s,ih=150*s,lv=p.m2/120*ih*.8;
+    /* calorimetrul cu apă fierbinte */c.fillStyle=dk?'#94a3b8':'#cbd5e1';c.beginPath();c.roundRect(xC-cw/2,yB-ch,cw,ch,10);c.fill();c.strokeStyle='#334155';c.lineWidth=2;c.stroke();
+    c.fillStyle='#e2e8f0';c.fillRect(xC-iw/2,yB-ih-6,iw,ih);const t=Math.max(0,Math.min(1,(this.Tw-15)/65));c.fillStyle=`rgba(${Math.round(59+180*t)},${Math.round(130-62*t)},${Math.round(246-178*t)},.42)`;c.fillRect(xC-iw/2+2,yB-6-lv,iw-4,lv);
+    c.strokeStyle='#64748b';c.lineWidth=1.5;c.strokeRect(xC-iw/2,yB-ih-6,iw,ih);
+    if(this.Tw>40){for(let i=0;i<3;i++){const q=(performance.now()/1000+i*.7)%2;c.fillStyle=`rgba(255,255,255,${.35*(1-q/2)})`;c.beginPath();c.arc(xC-20+i*20,yB-ih-12-q*25,6+q*3,0,7);c.fill()}}
+    /* corpul calorimetric pe fir */const bw=34*s,bh=48*s,k=this.inW?1-this.anim:0,bx=xB+(xC-xB)*k,by0=yB-bh,by1=yB-6-lv*.45-bh/2,by=k<1?by0-Math.sin(k*Math.PI)*120*s+(by1-by0)*k:by1;
+    c.strokeStyle=dk?'#e2e8f0':'#111';c.lineWidth=1;c.beginPath();c.moveTo(bx,by);c.lineTo(bx,by-(k>0?60*s:40*s));c.stroke();const gr=c.createLinearGradient(bx-bw/2,0,bx+bw/2,0);gr.addColorStop(0,'#cbd5e1');gr.addColorStop(.5,'#f1f5f9');gr.addColorStop(1,'#64748b');c.fillStyle=gr;c.beginPath();c.roundRect(bx-bw/2,by,bw,bh,4);c.fill();c.strokeStyle='#334155';c.stroke();
+    if(this.stir>0&&this.inW){c.strokeStyle='#334155';c.lineWidth=2;const a=Math.sin(performance.now()/120)*8;c.beginPath();c.moveTo(xC+35*s+a,yB-ch-30);c.lineTo(xC+35*s+a,yB-20);c.stroke()}
+    /* termometrul */const tx=this.w===0?xB+38*s:xC-38*s,tTop=yB-(this.w===0?150*s:ch+80*s);this.therm(c,tx,tTop,this.w===0?yB-24:yB-18,this.th);
+    /* balanța */const bx2=W*.03,by2=yB+14;c.fillStyle='#1e293b';c.beginPath();c.roundRect(bx2,by2,180*s,40,8);c.fill();c.fillStyle='#9fe8b1';c.fillRect(bx2+10,by2+8,160*s,24);c.fillStyle='#0f2915';c.font='800 15px "JetBrains Mono", monospace';
+    c.fillText(this.bal?`m${this.bal===1?'₁':'₂'} = ${FL.fmt(this.bal===1?p.m1:p.m2,1)} g`:'0,0 g',bx2+16,by2+26);
+    if(this.o.T){c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 12px Inter';c.textAlign='center';if(!this.inW)c.fillText(this.o.T('body'),xB,yB-bh-48*s);c.textAlign='left'}
+    /* lupa */if(this.o.T){const lw=74,lh=200,lx=W-lw-16,ly=16;c.fillStyle='#fbfaf5';c.strokeStyle='#0b3b4f';c.lineWidth=3;c.beginPath();c.roundRect(lx,ly,lw,lh,10);c.fill();c.stroke();c.save();c.beginPath();c.roundRect(lx,ly,lw,lh,10);c.clip();const sc=16;
+      for(let q=Math.floor(this.th-8);q<=Math.ceil(this.th+8);q++){const y=ly+lh/2-(q-this.th)*sc;c.strokeStyle='#111';c.lineWidth=q%10?1:1.8;c.beginPath();c.moveTo(lx+22,y);c.lineTo(lx+22+(q%10===0?18:q%5===0?13:8),y);c.stroke();if(q%5===0){c.fillStyle='#111';c.font='700 12px Inter';c.fillText(String(q),lx+44,y+4)}}
+      c.fillStyle='rgba(225,235,240,.95)';c.fillRect(lx+8,ly,12,lh);c.fillStyle='#dc2626';c.fillRect(lx+11,ly+lh/2,6,lh);c.strokeStyle='#0b3b4f';c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(lx+6,ly+lh/2);c.lineTo(lx+lw-4,ly+lh/2);c.stroke();c.setLineDash([]);c.restore();
+      c.fillStyle=dk?'#e2e8f0':'#0b3b4f';c.font='700 11px Inter';c.textAlign='right';c.fillText(this.o.T('lupa'),lx+lw+8,ly+lh+14);c.textAlign='left'}
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,300,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`c = ${p.c} J/(kg·°C)  t = ${FL.fmt(teq(p),1)} °C`,20,30)}}
+}
+const SUB=[920,460,380,385];
+function variant(v,r){const c=SUB[Math.floor(r()*4)]+Math.round((r()-.5)*20);return{c,m1:Math.round((150+r()*100)*10)/10,m2:Math.round((60+r()*40)*10)/10,T2:Math.round((60+r()*20)*10)/10,Tr:Math.round((19+r()*5)*10)/10,C:Math.round(20+r()*20)}}
+const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const IDS=['dt','m1','m2','t1','t2','t','c1','e','dc','cf','dcf'],DEC={dt:1,m1:4,m2:4,t1:1,t2:1,t:1,c1:0,e:1,dc:0,cf:0,dcf:0};
+const c1Of=f=>CW*f.m2*(f.t2-f.t)/(f.m1*(f.t-f.t1));
+const epsOf=f=>{const d=Number.isFinite(f.dt)&&f.dt>0?f.dt:.5;return 100*(DM/f.m1+DM/f.m2+2*d/Math.abs(f.t-f.t2)+2*d/Math.abs(f.t-f.t1))};
+function score(r,x){const f=r.f,ok={};ok.dt=eq(f.dt,.5,.001);ok.m1=eq(f.m1,x.m1/1000,.0006);ok.m2=eq(f.m2,x.m2/1000,.0006);ok.t1=eq(f.t1,x.Tr,.6);ok.t2=eq(f.t2,x.T2,.6);ok.t=eq(f.t,teq(x),.6);
+  const cq=c1Of(f);ok.c1=eq(f.c1,cq,2+.01*cq);const eq_=epsOf(f);ok.e=eq(f.e,eq_,.15+.02*eq_);ok.dc=eq(f.dc,f.c1*f.e/100,2+.02*f.c1*f.e/100);ok.fin=eq(f.cf,f.c1,1)&&eq(f.dcf,f.dc,1);
+  const b=k=>ok[k]?1:0;return{ok,P:{dt:b('dt'),tab:b('m1')+b('m2')+b('t1')+b('t2')+2*b('t')+2*b('c1'),calc:3*b('e')+3*b('dc'),fin:2*b('fin')}}}
+function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1');
+  return[[h.dt,I.dt,v(f.dt,1),ok.dt,'0,5',ok.dt?1:0],[h.tab,st(I.m1),v(f.m1,4),ok.m1,v(x.m1/1000,4),ok.m1?1:0],[h.tab,st(I.m2),v(f.m2,4),ok.m2,v(x.m2/1000,4),ok.m2?1:0],[h.tab,st(I.t1),v(f.t1,1),ok.t1,v(x.Tr,1),ok.t1?1:0],
+    [h.tab,st(I.t2),v(f.t2,1),ok.t2,v(x.T2,1),ok.t2?1:0],[h.tab,st(I.t),v(f.t,1),ok.t,v(teq(x),1),ok.t?2:0],[h.tab,st(I.c),v(f.c1,0),ok.c1,v(c1Of(f),0),ok.c1?2:0],
+    [h.calc,I.e,v(f.e,1),ok.e,v(epsOf(f),1),ok.e?3:0],[h.calc,st(I.dc),v(f.dc,0),ok.dc,v(f.c1*f.e/100,0),ok.dc?3:0],[h.fin,st(I.fc),`${v(f.cf,0)} ± ${v(f.dcf,0)}`,ok.fin,`${v(f.c1,0)} ± ${v(f.dc,0)}`,ok.fin?2:0]]}
+const rd=(x,d)=>Math.round(x*10**d)/10**d;
+function sample(x,good){const f={dt:.5,m1:x.m1/1000,m2:x.m2/1000,t1:Math.round(x.Tr*2)/2,t2:Math.round(x.T2*2)/2,t:Math.round(teq(x)*2)/2+(good?0:2)};f.c1=Math.round(c1Of(f));f.e=rd(epsOf(f),1);f.dc=Math.round(f.c1*f.e/100);f.cf=f.c1;f.dcf=good?f.dc:f.dc+40;return{f}}
+function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',J=ru?'Дж/(кг·°C)':'J/(kg·°C)';
+  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(2);
+  return[{t:T('dtH').replace(/^\d+\.\s*/,''),pts:B[0][1],h:`<p>Δ<i>t</i> = ½ div = ${SH.v(g('dt'),50)} °C</p>`},
+   {t:T('measH').replace(/^\d+\.\s*/,''),pts:B[1][1],h:`<table><tr>${['tm1','tm2','tt1','tt2','tt','tc','tdc','te'].map(k=>`<th>${T(k)}</th>`).join('')}</tr><tr>${['m1','m2','t1','t2','t','c1','dc','e'].map(k=>`<td>${g(k)}</td>`).join('')}</tr></table>`},
+   {t:T('calcEx'),pts:B[2][1],h:`<p><i>c</i><sub>1</sub> = ${SH.v(g('c1'),70)} ${J}; &nbsp; <i>ε</i> = ${SH.v(g('e'),50)} %; &nbsp; Δ<i>c</i><sub>1</sub> = ${SH.v(g('dc'),60)} ${J}</p>`},
+   {t:T('final'),pts:B[3][1],h:`<p><i>c</i><sub>1</sub> = ( ${SH.v(g('cf'),64)} ± ${SH.v(g('dcf'),60)} ) ${J}</p>`},
+   {t:T('concl'),pts:B[4][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[5][1],h:tx('cc1')},{t:`2. ${T('q.1')}`,pts:B[6][1],h:tx('cc2')}]}
+let S,D=null,F1;
+K=KIT({LAB:'A83',salt:'fl-a83-',seed:8350,repP:'RA83',skey:'fizlab-lc83',file:'LL3_caldura_specifica_cl8',clsPh:'8 B',
+  TX:TX83o,variant,total:25,NOTA_LO:[[0,1],[1,2],[3,3],[5,4],[7,5],[11,6],[15,7],[19,8],[23,9],[25,10]],
+  fields:IDS.map(id=>({id,d:DEC[id]})),texts:['cc0','cc1','cc2'],
+  cats:[['dt','hd.dt',1],['tab','hd.tab',8],['calc','hd.calc',6],['fin','hd.fin',2]],
+  phet:['energy-forms-and-changes','Energy Forms and Changes'],uconv:h=>h.replace(/(?<=[\d>]\s?)kg\b/g,'кг').replace(/J\/\(kg·°C\)/g,'Дж/(кг·°C)'),
+  score,detRows,sample,sheet,need:()=>{const s=S.seen;return S.b1&&S.b2&&s.a&&s.w&&s.eq?null:T('needL')},
+  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.c,h.m,h.t]},
+  keyRow:x=>[x.v,x.code,String(x.c),`${fmt(x.m1,1)} / ${fmt(x.m2,1)}`,`${fmt(x.Tr,1)} / ${fmt(x.T2,1)} / ${fmt(teq(x),1)}`],
+  setVar(V,keep){S.set(V);btn()},stGet:()=>({inW:S.inW,w:S.w,b1:S.b1,b2:S.b2,seen:S.seen,Tw:S.Tw}),
+  stSet:o=>{S.inW=!!o.inW;S.w=o.w||0;S.b1=!!o.b1;S.b2=!!o.b2;S.seen=o.seen||{};if(o.Tw!=null)S.Tw=o.Tw;btn()},
+  applyTx(){},
+  initDemo(){if(D)return;D=new Calo($('#cvD'),{T,show:true});const go=i=>{D.set({c:SUB[i],m1:120,m2:120,T2:70,Tr:20,C:50});D.w=1;D.put();D.stir=6;$$('#dsel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.i===i)))};$$('#dsel button').forEach(b=>b.onclick=()=>go(+b.dataset.i));go(0)}});
+function btn(){$$('#thsel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.w===S.w)))}
+S=new Calo($('#cvH'),{T});
+$$('#thsel button').forEach(b=>b.onclick=()=>{S.w=+b.dataset.w;btn();K.save()});
+$('#bal1').onclick=()=>{if(!S.inW){S.bal=1;S.b1=true;K.save()}};$('#bal2').onclick=()=>{if(!S.inW){S.bal=2;S.b2=true;K.save()}};
+$('#inB').onclick=()=>{S.put();S.bal=0;K.save()};$('#mixB').onclick=()=>{S.stir=4};$('#resB').onclick=()=>{S.set(S.p);btn();K.save()};
+setInterval(()=>K.save(),3000);
+F1=new Calo($('#cvF1'),{});F1.set({c:460,m1:100,m2:120,T2:70,Tr:20,C:50});F1.inW=true;F1.w=1;F1.Tw=teq(F1.p);F1.th=F1.Tw;
+window.FLA83={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
+K.start();
+}
+
+</script>
+</body>
+</html>

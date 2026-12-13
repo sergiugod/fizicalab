@@ -145,7 +145,7 @@ const OLD=[
  O('VII','VII',7,'Determinarea randamentului unui mecanism simplu',null,'incline',null,'lucrari/cv7-ll7.html'),
  O('VIII','VIII',1,'Determinarea perioadei și frecvenței oscilațiilor unui pendul gravitațional','VII4','pend'),
  O('VIII','VIII',2,'Determinarea lungimii băncii cu ajutorul pendulului gravitațional',null,'pend',null,'lucrari/cv8-ll2.html'),
- O('VIII','VIII',3,'Determinarea căldurii specifice a unei substanțe','U7','heat'),
+ O('VIII','VIII',3,'Determinarea căldurii specifice a unei substanțe',null,'heat',null,'lucrari/cv8-ll3.html'),
  O('VIII','VIII',4,'Determinarea rezistenței electrice',null,'circuit',null,'lucrari/cv8-ll4.html'),
  O('VIII','VIII',5,'Determinarea puterii unui bec electric','VIII4','bulb'),
  O('IX','IX',1,'Determinarea indicelui de refracție al unei substanțe transparente','IX2','refr'),
