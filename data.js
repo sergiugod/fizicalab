@@ -133,9 +133,9 @@ function nfix(s){return String(s).replace(/ · /g,'·').replace(/ \/ (?=[\w(ρλ
 /* ===== Curriculumul actual (MECC): toate lucrările; rep – lucrarea identică din curriculumul nou ===== */
 const O=(g,c,n,t,rep,art,note,href)=>({g,c,n,t,rep,art,note,href,old:true});
 const OLD=[
- O('VI','VI',1,'Determinarea volumului unui paralelipiped dreptunghic','VI2','dens','A'),
- O('VI','VI',2,'Măsurarea volumului unui corp de formă neregulată','VI1','cyl'),
- O('VI','VI',3,'Determinarea densității substanței','VI2','dens'),
+ O('VI','VI',1,'Determinarea volumului unui paralelipiped dreptunghic',null,'dens',null,'lucrari/cv6-ll1.html'),
+ O('VI','VI',2,'Măsurarea volumului unui corp de formă neregulată',null,'cyl',null,'lucrari/cv6-ll2.html'),
+ O('VI','VI',3,'Determinarea densității substanței',null,'dens',null,'lucrari/cv6-ll3.html'),
  O('VI','VI',4,'Măsurarea temperaturii corpurilor solide, lichide și gazoase',null,'heat',null,'lucrari/cv6-ll4.html'),
  O('VII','VII',1,'Determinarea vitezei medii a unui mobil','VI3','speed'),
  O('VII','VII',2,'Gradarea dinamometrului',null,'spring',null,'lucrari/cv7-ll2.html'),

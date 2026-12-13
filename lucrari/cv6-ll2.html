@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Volumul unui corp de formă neregulată · Clasa a VI-a · FizicaLab</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="../style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="../index.html"><img src="../img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="../index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="../lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="../cont.html" data-v="cont" data-c="nav.2">Cu conturi</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="../cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+
+<style>
+.sim{position:relative;height:clamp(500px,76vh,660px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.steps4{display:grid;gap:8px;margin:12px 0 0;padding:0;counter-reset:s}
+.steps4 li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:9px 11px;border-radius:14px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:600}
+.steps4 li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);color:var(--ink)}
+.steps4 li.on{border-color:var(--mint);box-shadow:0 0 0 3px color-mix(in srgb,var(--mint) 22%,transparent)}
+.steps4 li.on::before{background:var(--mint);color:#062a2a}
+.steps4 li.done{opacity:.7}.steps4 li.done::before{content:"✓";background:var(--ok);color:#fff}
+.pos{display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)}
+.res{font:800 17px 'JetBrains Mono',monospace;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px dashed var(--mint)}
+.barem td:first-child{text-align:left}
+.ws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px;align-items:start}
+.ws .full{grid-column:1/-1}
+@media(max-width:900px){.ws{grid-template-columns:1fr}}
+.ws h3{margin:0 0 4px}
+.ws .hint{margin:0 0 12px;font-size:14px;color:var(--mut)}
+.mrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.mrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
+.mrow input{width:96px}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 12px;margin-bottom:8px;border-radius:14px;background:var(--fx);border:1.5px solid var(--fxb);font:500 17px KaTeX_Main,'Times New Roman',serif}.eq .katex{font-size:1.05em}
+.eq .lb{flex-basis:100%;font:700 13px Inter,sans-serif;color:var(--mut)}
+.eq input{width:74px;min-height:38px;padding:6px 8px;text-align:center}
+.eq input.wide{width:92px}
+.cq{display:grid;gap:4px;margin-bottom:10px;font-size:14.5px;font-weight:600}
+.cq textarea{min-height:58px}
+.qz{display:grid;gap:12px}
+.qz fieldset{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:0;background:var(--glass2)}
+.qz legend{font-weight:800;font-size:14.5px;padding:0 4px}
+.qz label{display:flex;gap:8px;align-items:flex-start;padding:6px 4px;font-size:14.5px;cursor:pointer;border-radius:8px}
+.qz label:hover{background:color-mix(in srgb,var(--text) 6%,transparent)}
+.qz input{margin-top:3px;width:18px;height:18px;flex:none;min-height:0}
+.exi{display:grid;gap:6px;margin-bottom:10px;font-size:14.5px}
+.exi .mrow input{width:120px}
+.tt input{width:100%;min-width:60px;text-align:center}
+.codebox{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.codebox .code{margin:0;flex:1;min-width:200px}
+.note2{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.miss{outline:2px solid var(--bad);outline-offset:1px}
+.acctag{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;border:1px dashed var(--mint);font-weight:700;font-size:14px}
+.acctag.on{display:block}
+#p-dist textarea,#verIn{width:100%}
+.vt td input{width:54px;min-height:34px;text-align:center;padding:4px}
+.sech{display:flex;align-items:center;gap:12px;margin-bottom:6px}.sech h3{margin:0}.sech small{display:block;color:var(--mut);font-size:13px}.sech .num{font-size:13px}
+.hintb{margin-top:12px;border-radius:14px;padding:10px 14px;background:var(--sun);border:1px solid var(--sunb);font-size:14px;line-height:1.45}.hintb b{color:var(--orange);margin-right:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.qz{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.exi{margin:0;padding:14px;border-radius:16px;background:var(--fxo);border:1.5px solid var(--fxob);display:flex;flex-direction:column;gap:10px}
+.exi .exn{display:flex;gap:10px;align-items:flex-start}.exi .exn b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--orange);color:#fff;font-size:13px}
+.exi .mrow{margin-top:auto}.exi .mrow label{display:flex;align-items:center;gap:8px;font-size:14px}.exi .mrow input{width:120px}
+.res5{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:8px}
+.res5 div{border-radius:14px;padding:10px 12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--mut)}
+.res5 b{display:block;font:800 22px 'JetBrains Mono',monospace;color:var(--ink)}.res5 .tot{background:linear-gradient(150deg,#16b0d4,#1d5fd0);color:#e8f4ff;border:0}.res5 .tot b{color:#fff}
+#resBox h4{margin:14px 0 0;font-size:15px}
+.repg{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.repg>div{flex:1;min-width:240px}#repQR{border-radius:12px;background:#fff;padding:6px;border:1px solid var(--line)}
+.ws3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}@media(max-width:1000px){.ws3{grid-template-columns:minmax(0,1fr)}}
+.ws3 .lbl{margin-bottom:8px}.figx{background:linear-gradient(180deg,#f7fbff,#eef5fd);border:1px solid #e1eaf6;border-radius:14px;padding:6px;margin:6px 0}.figx svg{width:100%;height:auto;display:block}
+.okx,.nox{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:6px 0}.okx::before,.nox::before{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
+.sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
+.det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{height:clamp(520px,76vh,660px)}
+.tC input{width:100%;min-width:60px;text-align:center}
+.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
+.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.figx svg{max-height:250px}
+.qsel{min-height:40px;max-width:100%}
+
+</style>
+<main class="view">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>2</strong><em data-tx="tileS">VOLUMUL</em></div><div class="wrap">
+    <div class="crumb" data-tx="crumb"></div>
+    <h1 data-tx="h1"></h1>
+    <div class="chips" id="chips"></div>
+    <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
+  </div></div>
+
+  <div class="band tab" id="t-fisa"><div class="wrap two">
+    <div class="glass card th">
+      <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
+      <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3>
+      <p data-tx="teor.0"></p>
+      <div class="formula"><div data-tex="V = V_2 - V_1\qquad (1)" data-tex-ru="V = V_2 - V_1\qquad (1)"></div></div>
+      <p data-tx="teor.1"></p>
+      <h3 style="margin-top:16px" data-tx="mersH"></h3>
+      <ol id="mersL"></ol>
+    </div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
+  </div>
+  <div class="wrap"><div class="ws3">
+    <div class="glass card"><div class="sech"><span class="num">mL</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><rect x="80" y="20" width="50" height="160" rx="6" fill="#f8fafc" stroke="#334155"/><rect x="82" y="100" width="46" height="78" fill="#bae6fd"/><rect x="190" y="20" width="50" height="160" rx="6" fill="#f8fafc" stroke="#334155"/><rect x="192" y="80" width="46" height="98" fill="#bae6fd"/><path d="M205 120 l12 -8 l10 6 l-4 14 l-14 2 z" fill="#78716c"/><line x1="215" y1="10" x2="215" y2="112" stroke="#111"/><text x="140" y="104" font-size="14">V₁</text><text x="250" y="84" font-size="14">V₂</text></svg></div></div>
+    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">V</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
+    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
+  </div></div>
+  </div>
+
+  <div class="band tab hide" id="t-virt"><div class="wrap">
+    <div class="lab">
+      <div>
+        <div class="sim"><canvas id="cvC" aria-label="Cilindru gradat"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+      </div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card" style="display:grid;gap:10px">
+          <h3 style="margin:0" data-tx="ctlH"></h3>
+          <button class="btn warm" id="inB" data-tx="inB"></button>
+        </div>
+        <div class="glass card" id="kitId"></div>
+      </div>
+    </div>
+    <div class="ws">
+      <div class="glass card full">
+        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
+        <div class="exr"><label><span data-tx="tV1"></span><input id="V1" inputmode="decimal"></label><label><span data-tx="tV2"></span><input id="V2" inputmode="decimal"></label></div>
+        <div class="exr"><label><span data-tx="tV"></span><input id="V" inputmode="decimal"></label><label><span data-tx="tdV"></span><input id="dV" inputmode="decimal"></label></div>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num">2</span><h3 data-tx="q1H"></h3></div><p class="hint" data-tx="q1P"></p>
+        <div class="exr"><label><span data-tx="tm3"></span><input id="Vm3" inputmode="decimal"></label><label><span data-tx="tL"></span><input id="VL" inputmode="decimal"></label></div>
+
+      </div>
+      <div class="glass card full">
+        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
+        <label class="cq"><textarea id="cc0" rows="3"></textarea></label>
+        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
+      </div>
+      <div class="glass card full dark2" id="kitFin"></div>
+    </div>
+  </div></div>
+
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+    <div class="sim"><canvas id="cvD"></canvas></div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="glass card ctl">
+        <label class="pr"><span><span data-tx="dV"></span> <output id="oV"></output></span><input type="range" id="dVs" min="2" max="40" value="15"></label>
+        <button class="btn warm" id="dIn" data-tx="inB"></button>
+      </div>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+    </div>
+  </template>
+</main>
+
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="../img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="../LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div id="pdfHost" aria-hidden="true"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="../common.js"></script>
+<script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
+<script>
+/* ===== Curriculumul actual · Clasa a VI-a · LL nr. 2: volumul corpului neregulat ===== */
+const TX62o={"ro": {"doc": "Volumul unui corp de formă neregulată · Clasa a VI-a", "tileS": "CILINDRUL GRADAT", "crumb": "<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VI-a", "h1": "Lucrarea de laborator nr. 2. <span class=\"gtext\">Măsurarea volumului</span> unui corp de formă neregulată", "chips": ["Clasa a VI-a", "Curriculumul actual", "50 de variante", "Barem: 16 puncte"], "scop": "Să se determine volumul unui corp cu formă neregulată.", "mat": "Corp cu formă neregulată, fir de ață, cilindru gradat, vas cu apă.", "teor": ["Volumul corpului cu formă neregulată se determină prin volumul lichidului dezlocuit de acesta. Dacă volumul lichidului inițial este <i>V</i><sub>1</sub>, iar după scufundare <i>V</i><sub>2</sub>, atunci volumul corpului este:", "Eroarea în acest caz este egală cu valoarea unei diviziuni a cilindrului: Δ<i>V</i> = 1 div. Rețineți: 1 mL = 1 cm³; 1 L = 1000 mL = 1 dm³; 1 cm³ = 10⁻⁶ m³."], "teorS": "<i>V</i> = <i>V</i><sub>2</sub> − <i>V</i><sub>1</sub> (1); Δ<i>V</i> = 1 div; 1 mL = 1 cm³ = 10⁻⁶ m³; 1 L = 1000 mL.", "mers": ["Determinați valoarea unei diviziuni a cilindrului gradat.", "Turnați cu atenție apă în cilindrul gradat și determinați volumul inițial V<sub>1</sub>.", "Scufundați complet corpul legat de fir în apa din cilindru și determinați volumul final V<sub>2</sub>.", "Determinați volumul corpului scufundat V cu formula (1).", "Calculați erorile și formulați concluziile."], "barem": [["Măsurări (V<sub>1</sub>, V<sub>2</sub>)", 4], ["Calcule (V, ΔV)", 4], ["Întrebarea 1 (m³ și L)", 4], ["Concluzii", 4]], "tparts": [["Concluzii", 4]], "hd": {"meas": "Măsurări", "calc": "Calcule", "q1": "Întrebarea 1"}, "tV1": "<i>V</i><sub>1</sub>, mL", "tV2": "<i>V</i><sub>2</sub>, mL", "tV": "<i>V</i>, cm³", "tdV": "Δ<i>V</i>, cm³", "tm3": "<i>V</i>, m³", "tL": "<i>V</i>, L", "fc": [["Cilindrul gradat", "Citirea – după nivelul de jos al meniscului"], ["Dezlocuirea", "V = V<sub>2</sub> − V<sub>1</sub>"]], "retL": ["Ochiul – la nivelul meniscului.", "Valoarea diviziunii = diferența dintre două numere vecine / numărul de intervale.", "1 mL = 1 cm³.", "Corpul trebuie scufundat complet."], "ctlH": "Experimentul", "inB": "↘ Scufundă / scoate corpul", "lupa": "Lupă: meniscul", "simHint": "Citiți pe lupă nivelul apei (partea de jos a meniscului) înainte de scufundare (V<sub>1</sub>) și după scufundarea completă a corpului (V<sub>2</sub>).", "needL": "Citiți nivelul apei înainte și după scufundarea corpului.", "measH": "1. Tabelul măsurărilor și determinărilor", "measP": "V<sub>1</sub>, V<sub>2</sub> citite pe cilindru; V = V<sub>2</sub> − V<sub>1</sub>; ΔV = 1 div.", "q1H": "2. Întrebarea 1", "q1P": "Transformați rezultatul final (V) în m³ și L.", "conclH": "3. Concluzii", "conclP": "Ce volum are corpul? Cum s-ar putea micșora eroarea măsurării?", "hMeas": "Citiți nivelul cu precizia de o diviziune (sau jumătate de diviziune).", "hConcl": "Folosiți termenii: volum, cilindru gradat, diviziune, dezlocuire.", "it": {"V1": "V<sub>1</sub>", "V2": "V<sub>2</sub>", "V": "V = V<sub>2</sub> − V<sub>1</sub>", "dV": "ΔV = 1 div", "m3": "V în m³", "L": "V în L"}, "keyNote": "Se acceptă citirile ± 0,6 div.", "kh": {"c": "Cilindrul (div)", "V1": "V<sub>1</sub>, mL", "V2": "V<sub>2</sub>, mL", "V": "V, cm³"}, "dV": "Volumul corpului", "dIdeas": "Idei: comparați cilindrii cu diviziunea de 1 mL și 5 mL – care măsoară mai precis volumul unui corp mic?", "pdfTitle": "Lucrarea de laborator nr. 2", "pdfSub": "Determinarea volumului unui corp de formă neregulată", "xs": [["A. Valoarea diviziunii", "<p class=\"q\">Între gradațiile 20 mL și 30 mL sunt 5 intervale. div = ______ mL. Între 50 mL și 100 mL sunt 10 intervale. div = ______ mL.</p>"], ["B. Transformați", "<table><tr><td>35 mL = ______ cm³</td><td>0,5 L = ______ mL</td><td>250 cm³ = ______ L</td><td>12 cm³ = ______ m³</td></tr></table>"], ["C. Probleme", "<p class=\"q\">1. În cilindru erau 60 mL de apă. După scufundarea a 5 bile identice nivelul a ajuns la 85 mL. Aflați volumul unei bile.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Cum se poate măsura volumul unui corp care nu încape în cilindru?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. 1 mL = 1 cm³. ____ &nbsp; 2. Citirea se face după marginea de sus a meniscului apei. ____ &nbsp; 3. Corpul trebuie scufundat complet. ____</p>"], ["E. Gândește", "<p class=\"q\">Se poate măsura astfel volumul unei bucăți de zahăr? De ce?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Desenați", "<p class=\"q\">Desenați cilindrul gradat cu apă înainte și după scufundarea corpului și marcați V<sub>1</sub> și V<sub>2</sub>.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["G. Completați tabelul", "<table><tr><th>V<sub>1</sub>, mL</th><th>V<sub>2</sub>, mL</th><th>V, cm³</th></tr><tr><td>40</td><td>56</td><td></td></tr><tr><td>75</td><td></td><td>18</td></tr><tr><td></td><td>130</td><td>45</td></tr></table>"], ["H. Problemă", "<p class=\"q\">Un cilindru gradat de 250 mL are 50 de diviziuni. Care este valoarea unei diviziuni? Ce eroare are măsurarea unui volum cu acest cilindru?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["I. Măsurați acasă", "<p class=\"q\">Cu o cană gradată de bucătărie măsurați volumul unui ou sau al unui măr. Scrieți V<sub>1</sub>, V<sub>2</sub> și V.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}, "ru": {"doc": "Объём тела неправильной формы · 6 класс", "tileS": "МЕНЗУРКА", "crumb": "<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 6 класс", "h1": "Лабораторная работа № 2. <span class=\"gtext\">Измерение объёма</span> тела неправильной формы", "chips": ["6 класс", "Действующий куррикулум", "50 вариантов", "Баллы: 16"], "scop": "Определить объём тела неправильной формы.", "mat": "Тело неправильной формы, нитка, мензурка (измерительный цилиндр), сосуд с водой.", "teor": ["Объём тела неправильной формы определяют по объёму вытесненной им жидкости. Если начальный объём жидкости <i>V</i><sub>1</sub>, а после погружения <i>V</i><sub>2</sub>, то объём тела:", "Погрешность в этом случае равна цене деления мензурки: Δ<i>V</i> = 1 дел. Запомните: 1 мл = 1 см³; 1 л = 1000 мл = 1 дм³; 1 см³ = 10⁻⁶ м³."], "teorS": "<i>V</i> = <i>V</i><sub>2</sub> − <i>V</i><sub>1</sub> (1); Δ<i>V</i> = 1 дел.; 1 мл = 1 см³ = 10⁻⁶ м³; 1 л = 1000 мл.", "mers": ["Определите цену деления мензурки.", "Аккуратно налейте воду в мензурку и определите начальный объём V<sub>1</sub>.", "Полностью погрузите тело на нитке в воду и определите конечный объём V<sub>2</sub>.", "Определите объём погружённого тела V по формуле (1).", "Вычислите погрешности и сформулируйте выводы."], "barem": [["Измерения (V<sub>1</sub>, V<sub>2</sub>)", 4], ["Вычисления (V, ΔV)", 4], ["Вопрос 1 (м³ и л)", 4], ["Выводы", 4]], "tparts": [["Выводы", 4]], "hd": {"meas": "Измерения", "calc": "Вычисления", "q1": "Вопрос 1"}, "tV1": "<i>V</i><sub>1</sub>, мл", "tV2": "<i>V</i><sub>2</sub>, мл", "tV": "<i>V</i>, см³", "tdV": "Δ<i>V</i>, см³", "tm3": "<i>V</i>, м³", "tL": "<i>V</i>, л", "fc": [["Мензурка", "Отсчёт — по нижнему краю мениска"], ["Вытеснение", "V = V<sub>2</sub> − V<sub>1</sub>"]], "retL": ["Глаз — на уровне мениска.", "Цена деления = разность соседних чисел / число промежутков.", "1 мл = 1 см³.", "Тело должно быть погружено полностью."], "ctlH": "Опыт", "inB": "↘ Погрузить / вынуть тело", "lupa": "Лупа: мениск", "simHint": "Прочитайте по лупе уровень воды (нижний край мениска) до погружения (V<sub>1</sub>) и после полного погружения тела (V<sub>2</sub>).", "needL": "Прочитайте уровень воды до и после погружения тела.", "measH": "1. Таблица измерений и вычислений", "measP": "V<sub>1</sub>, V<sub>2</sub> по мензурке; V = V<sub>2</sub> − V<sub>1</sub>; ΔV = 1 дел.", "q1H": "2. Вопрос 1", "q1P": "Переведите окончательный результат (V) в м³ и л.", "conclH": "3. Выводы", "conclP": "Каков объём тела? Как можно уменьшить погрешность измерения?", "hMeas": "Читайте уровень с точностью до деления (или половины деления).", "hConcl": "Используйте термины: объём, мензурка, деление, вытеснение.", "it": {"V1": "V<sub>1</sub>", "V2": "V<sub>2</sub>", "V": "V = V<sub>2</sub> − V<sub>1</sub>", "dV": "ΔV = 1 дел.", "m3": "V в м³", "L": "V в л"}, "keyNote": "Допускаются отсчёты ± 0,6 дел.", "kh": {"c": "Мензурка (дел.)", "V1": "V<sub>1</sub>, мл", "V2": "V<sub>2</sub>, мл", "V": "V, см³"}, "dV": "Объём тела", "dIdeas": "Идеи: сравните мензурки с ценой деления 1 мл и 5 мл — какая точнее измерит объём маленького тела?", "pdfTitle": "Лабораторная работа № 2", "pdfSub": "Определение объёма тела неправильной формы", "xs": [["А. Цена деления", "<p class=\"q\">Между отметками 20 мл и 30 мл 5 промежутков. дел. = ______ мл. Между 50 мл и 100 мл 10 промежутков. дел. = ______ мл.</p>"], ["Б. Переведите", "<table><tr><td>35 мл = ______ см³</td><td>0,5 л = ______ мл</td><td>250 см³ = ______ л</td><td>12 см³ = ______ м³</td></tr></table>"], ["В. Задачи", "<p class=\"q\">1. В мензурке было 60 мл воды. После погружения 5 одинаковых шариков уровень поднялся до 85 мл. Найдите объём одного шарика.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Как измерить объём тела, которое не помещается в мензурку?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. 1 мл = 1 см³. ____ &nbsp; 2. Отсчёт берут по верхнему краю мениска воды. ____ &nbsp; 3. Тело нужно погрузить полностью. ____</p>"], ["Д. Подумайте", "<p class=\"q\">Можно ли так измерить объём кусочка сахара? Почему?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["Е. Нарисуйте", "<p class=\"q\">Нарисуйте мензурку с водой до и после погружения тела и отметьте V<sub>1</sub> и V<sub>2</sub>.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["Ж. Заполните таблицу", "<table><tr><th>V<sub>1</sub>, мл</th><th>V<sub>2</sub>, мл</th><th>V, см³</th></tr><tr><td>40</td><td>56</td><td></td></tr><tr><td>75</td><td></td><td>18</td></tr><tr><td></td><td>130</td><td>45</td></tr></table>"], ["З. Задача", "<p class=\"q\">Мензурка на 250 мл имеет 50 делений. Какова цена деления? Какова погрешность измерения объёма этой мензуркой?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["И. Измерьте дома", "<p class=\"q\">Мерным кухонным стаканом измерьте объём яйца или яблока. Запишите V<sub>1</sub>, V<sub>2</sub> и V.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}, "en": {"doc": "Volume of an irregular body · Grade 6", "tileS": "MEASURING CYLINDER", "crumb": "<a href=\"../index.html\">Home</a> › Current curriculum › Grade 6", "h1": "Laboratory work no. 2. <span class=\"gtext\">Measuring the volume</span> of an irregularly shaped body", "chips": ["Grade 6", "Current curriculum", "50 variants", "Score: 16 points"], "scop": "To find the volume of an irregularly shaped body.", "mat": "Irregularly shaped body, thread, measuring cylinder, container of water.", "teor": ["The volume of an irregular body is found from the volume of liquid it displaces. If the initial volume of the liquid is <i>V</i><sub>1</sub> and after immersion <i>V</i><sub>2</sub>, the volume of the body is:", "Here the error equals one division of the cylinder: Δ<i>V</i> = 1 div. Remember: 1 mL = 1 cm³; 1 L = 1000 mL = 1 dm³; 1 cm³ = 10⁻⁶ m³."], "teorS": "<i>V</i> = <i>V</i><sub>2</sub> − <i>V</i><sub>1</sub> (1); Δ<i>V</i> = 1 div; 1 mL = 1 cm³ = 10⁻⁶ m³; 1 L = 1000 mL.", "mers": ["Find the value of one division of the measuring cylinder.", "Carefully pour water into the cylinder and read the initial volume V<sub>1</sub>.", "Fully immerse the body on its thread and read the final volume V<sub>2</sub>.", "Find the volume of the body V with formula (1).", "Work out the error and write your conclusions."], "barem": [["Measurements (V<sub>1</sub>, V<sub>2</sub>)", 4], ["Calculations (V, ΔV)", 4], ["Question 1 (m³ and L)", 4], ["Conclusions", 4]], "tparts": [["Conclusions", 4]], "hd": {"meas": "Measurements", "calc": "Calculations", "q1": "Question 1"}, "tV1": "<i>V</i><sub>1</sub>, mL", "tV2": "<i>V</i><sub>2</sub>, mL", "tV": "<i>V</i>, cm³", "tdV": "Δ<i>V</i>, cm³", "tm3": "<i>V</i>, m³", "tL": "<i>V</i>, L", "fc": [["The measuring cylinder", "Read at the bottom of the meniscus"], ["Displacement", "V = V<sub>2</sub> − V<sub>1</sub>"]], "retL": ["Keep your eye level with the meniscus.", "Division = difference between neighbouring numbers / number of gaps.", "1 mL = 1 cm³.", "The body must be fully immersed."], "ctlH": "Experiment", "inB": "↘ Lower / lift the body", "lupa": "Magnifier: meniscus", "simHint": "Read the water level on the magnifier (bottom of the meniscus) before immersion (V<sub>1</sub>) and after the body is fully immersed (V<sub>2</sub>).", "needL": "Read the water level before and after immersing the body.", "measH": "1. Table of measurements and results", "measP": "V<sub>1</sub>, V<sub>2</sub> read on the cylinder; V = V<sub>2</sub> − V<sub>1</sub>; ΔV = 1 div.", "q1H": "2. Question 1", "q1P": "Convert the final result (V) into m³ and L.", "conclH": "3. Conclusions", "conclP": "What is the volume of the body? How could the measurement error be reduced?", "hMeas": "Read the level to one division (or half a division).", "hConcl": "Use the terms: volume, measuring cylinder, division, displacement.", "it": {"V1": "V<sub>1</sub>", "V2": "V<sub>2</sub>", "V": "V = V<sub>2</sub> − V<sub>1</sub>", "dV": "ΔV = 1 div", "m3": "V in m³", "L": "V in L"}, "keyNote": "Readings within ± 0.6 div are accepted.", "kh": {"c": "Cylinder (div)", "V1": "V<sub>1</sub>, mL", "V2": "V<sub>2</sub>, mL", "V": "V, cm³"}, "dV": "Volume of the body", "dIdeas": "Ideas: compare cylinders with 1 mL and 5 mL divisions – which measures the volume of a small body more precisely?", "pdfTitle": "Laboratory work no. 2", "pdfSub": "Finding the volume of an irregularly shaped body", "xs": [["A. Value of a division", "<p class=\"q\">Between the 20 mL and 30 mL marks there are 5 gaps. div = ______ mL. Between 50 mL and 100 mL there are 10 gaps. div = ______ mL.</p>"], ["B. Convert", "<table><tr><td>35 mL = ______ cm³</td><td>0.5 L = ______ mL</td><td>250 cm³ = ______ L</td><td>12 cm³ = ______ m³</td></tr></table>"], ["C. Problems", "<p class=\"q\">1. A cylinder held 60 mL of water. After 5 identical balls were immersed the level reached 85 mL. Find the volume of one ball.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. How can you measure the volume of a body that does not fit into the cylinder?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["D. True or false?", "<p class=\"q\">1. 1 mL = 1 cm³. ____ &nbsp; 2. The reading is taken at the top edge of the meniscus. ____ &nbsp; 3. The body must be fully immersed. ____</p>"], ["E. Think", "<p class=\"q\">Can the volume of a sugar cube be measured this way? Why?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Draw", "<p class=\"q\">Draw the measuring cylinder with water before and after immersing the body and mark V<sub>1</sub> and V<sub>2</sub>.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["G. Complete the table", "<table><tr><th>V<sub>1</sub>, mL</th><th>V<sub>2</sub>, mL</th><th>V, cm³</th></tr><tr><td>40</td><td>56</td><td></td></tr><tr><td>75</td><td></td><td>18</td></tr><tr><td></td><td>130</td><td>45</td></tr></table>"], ["H. Problem", "<p class=\"q\">A 250 mL measuring cylinder has 50 divisions. What is the value of one division? What is the error of a volume measured with it?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["I. Measure at home", "<p class=\"q\">Use a kitchen measuring jug to find the volume of an egg or an apple. Write V<sub>1</sub>, V<sub>2</sub> and V.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}};
+
+</script>
+<script>
+/* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
+const SH={
+  pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
+  v:(s,w)=>s!=null&&s!==''?`<span class="v" style="min-width:${w||54}px">${FL.esc(String(s))}</span>`:`<span class="v" style="min-width:${w||54}px">&nbsp;</span>`,
+  lines:n=>Array.from({length:n},()=>'<div class="ln"></div>').join(''),
+  /* o:{title,cls,date,student,code,scop,mat,teor,mers,secs:[{t,pts,h}],barem:[[t,p]],nota,rep,qr,labels} */
+  page(o){const L=o.labels;
+    return `<div class="ps"><div class="h1"><span><b>${o.title}</b></span><span>${L.date}: ${o.date||'_______________'}</span></div>
+<div class="h2"><span>${L.student}: ${o.student?`<span class="v" style="min-width:230px">${FL.esc(o.student)}</span>`:'______________________________'}</span><span>${L.cls}: ${o.cls?`<span class="v" style="min-width:40px">${FL.esc(o.cls)}</span>`:'_______'}${o.code?` &nbsp; ${L.code}: <b>${o.code}</b>`:''}</span></div>
+<p><span class="lb">${L.scop}:</span> ${o.scop}</p><p><span class="lb">${L.mat}:</span> ${o.mat}</p>
+<p><span class="lb">${L.teor}:</span> ${o.teor}</p>
+<div class="lb">${L.mers}</div><ol>${o.mers.map(x=>`<li>${x}</li>`).join('')}</ol>
+${o.secs.map(s=>`<div class="av"><h4><span>${s.t}</span>${s.pts?SH.pb(s.pts):''}</h4>${s.h}</div>`).join('')}
+<div class="av"><table class="nt"><tr><th class="l">${L.nota}</th>${o.nota.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td class="l">${L.pts}</td>${o.nota.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>
+${o.rep?`<div class="av rep"><div style="flex:1"><b>${L.repL}</b><br>${o.rep}</div>${o.qr?`<img src="${o.qr}" style="width:92px;height:92px">`:''}</div>`:''}
+</div>`},
+  /* completează fișa cu exerciții suplimentare până la 2 pagini, fără a depăși */
+  fill(host,extras,title){const el=host.firstElementChild,LIM=2060;if(!extras||!extras.length||el.offsetHeight>LIM)return;
+    const box=document.createElement('div');el.appendChild(box);
+    extras.some((x,i)=>{const d=document.createElement('div');d.className='av';d.innerHTML=(i?'':`<div class="xt">${title}</div>`)+x;box.appendChild(d);if(el.offsetHeight>LIM){d.remove();return true}return false});if(!box.children.length)box.remove()}
+};
+/* transformă pagina veche de exerciții suplimentare în blocuri separate (pentru completarea fișei) */
+SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const out=[];let buf='';
+  [...d.children].forEach((e,i)=>{if(i===0&&e.tagName==='H2')return;const h=e.outerHTML.replace(/<h2[^>]*>/g,'<p class="lb">').replace(/<\/h2>/g,'</p>').replace(/(<div class="ln"><\/div>){2}/g,'<div class="ln"></div>');
+    if(e.classList.contains('av')){out.push(buf+h);buf=''}else buf+=h});return out};
+
+</script>
+<script>
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
+const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
+
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+{
+/* ===== Curriculumul actual · Clasa a VI-a · LL nr. 2: volumul unui corp neregulat (cilindrul gradat) ===== */
+const $=s=>document.querySelector(s);
+let K;const T=k=>K.T(k);
+const fmt=(x,d)=>FL.fmt(x,d);
+class Cyl{
+  /* p:{max (mL), div (mL), V1 (mL), Vb (cm³)} */
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.inW=false;this.k=0;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!this.p)return;this.k+=((this.inW?1:0)-this.k)*(1-Math.exp(-dt/.35));if(cv.offsetParent)this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(p){this.p=p;this.inW=false;this.k=0}
+  level(){return this.p.V1+this.p.Vb*Math.min(1,Math.max(0,(this.k-.35)/.65))}
+  geo(){const H=this.H,W=this.W,top=50,bot=H-50;return{W,H,top,bot,cx:W*.36,w:Math.min(110,W*.18),Y:v=>bot-12-(v/this.p.max)*(bot-top-40)}}
+  scene(c,g,zoom){const p=this.p,dk=!zoom&&FL.isDark();c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(-g.W,-g.H,g.W*3,g.H*3);
+    const x0=g.cx-g.w/2,L=this.level(),yl=g.Y(L);
+    c.fillStyle='rgba(186,230,253,.85)';c.fillRect(x0+3,yl,g.w-6,g.bot-yl);c.strokeStyle='rgba(14,116,144,.8)';c.lineWidth=zoom?.5:1.5;c.beginPath();c.moveTo(x0+3,yl-(zoom?2:5));c.quadraticCurveTo(g.cx,yl+(zoom?2.5:4),x0+g.w-3,yl-(zoom?2:5));c.stroke();
+    /* corpul pe fir */const by=g.top-60+(yl+30-(g.top-60))*this.k,bs=Math.cbrt(p.Vb)*9;c.strokeStyle=dk?'#e2e8f0':'#111';c.lineWidth=zoom?.3:1;c.beginPath();c.moveTo(g.cx+8,0);c.lineTo(g.cx+8,by);c.stroke();
+    c.fillStyle='#78716c';c.beginPath();c.moveTo(g.cx+8-bs*.6,by+bs*.2);c.lineTo(g.cx+8-bs*.1,by);c.lineTo(g.cx+8+bs*.55,by+bs*.15);c.lineTo(g.cx+8+bs*.45,by+bs*.8);c.lineTo(g.cx+8-bs*.4,by+bs*.9);c.closePath();c.fill();
+    /* sticla și gradațiile */c.strokeStyle=dk?'#cbd5e1':'#334155';c.lineWidth=zoom?.6:2;c.strokeRect(x0,g.top,g.w,g.bot-g.top);c.fillStyle=dk?'#e2e8f0':'#111';c.strokeStyle=dk?'#e2e8f0':'#111';
+    const n=Math.round(p.max/p.div);for(let i=0;i<=n;i++){const v=i*p.div,y=g.Y(v),big=Math.round(v)%(p.div*10)===0,mid=Math.round(v)%(p.div*5)===0;c.lineWidth=zoom?(big?.35:.2):(big?1.4:.7);c.beginPath();c.moveTo(x0,y);c.lineTo(x0+(big?26:mid?18:11),y);c.stroke();
+      if(zoom?v>0:big&&v>0){c.font=`700 ${zoom?(mid?3.6:2.6):11}px Inter`;c.fillText(String(v),x0+(zoom?(big?9:mid?20:13):30),y+(zoom?1:4))}}
+    if(!zoom){c.font='700 11px Inter';c.fillText(FL.lang==='ru'?'мл':'mL',x0+g.w-24,g.top+16)}}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    if(this.o.T){const R=Math.min(95,g.W*.17),lx=g.W-R-26,ly=g.H*.45,Z=3.2,yl=g.Y(this.level());c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-(g.cx-g.w/2+16),-yl);this.scene(c,g,true);c.restore();
+      c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
+      c.fillStyle='rgba(6,42,42,.8)';c.font='700 11px Inter';const lb=this.o.T('lupa'),tw=c.measureText(lb).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+12,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lb,lx-tw/2,ly+R+26)}}
+}
+const CY=[[100,1],[100,2],[250,2],[200,5]];
+function variant(v,r){const [max,div]=CY[Math.floor(r()*4)],V1=Math.round((max*(.35+r()*.2))*10)/10,Vb=Math.round((max*(.08+r()*.14))*10)/10;return{max,div,V1,Vb}}
+const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
+const IDS=['V1','V2','V','dV','Vm3','VL'],DEC={V1:1,V2:1,V:1,dV:1,Vm3:9,VL:5};
+function score(r,x){const f=r.f,ok={},t=.6*x.div;ok.V1=eq(f.V1,x.V1,t);ok.V2=eq(f.V2,x.V1+x.Vb,t);ok.V=eq(f.V,f.V2-f.V1,.05);ok.dV=eq(f.dV,x.div,.01);ok.m3=eq(f.Vm3,f.V*1e-6,f.V*1e-8+1e-9);ok.L=eq(f.VL,f.V/1000,f.V*1e-5+1e-5);
+  const b=k=>ok[k]?2:0;return{ok,P:{meas:b('V1')+b('V2'),calc:b('V')+b('dV'),q1:b('m3')+b('L')}}}
+function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1'),ex=y=>Number.isFinite(y)?y.toExponential(2).replace('.',','):'–';
+  return[[h.meas,st(I.V1),v(f.V1,1),ok.V1,v(x.V1,1)+' ± '+v(.6*x.div,1),ok.V1?2:0],[h.meas,st(I.V2),v(f.V2,1),ok.V2,v(x.V1+x.Vb,1)+' ± '+v(.6*x.div,1),ok.V2?2:0],
+    [h.calc,st(I.V),v(f.V,1),ok.V,v(f.V2-f.V1,1),ok.V?2:0],[h.calc,I.dV,v(f.dV,1),ok.dV,v(x.div,0),ok.dV?2:0],[h.q1,I.m3,ex(f.Vm3),ok.m3,ex(f.V*1e-6),ok.m3?2:0],[h.q1,I.L,v(f.VL,4),ok.L,v(f.V/1000,4),ok.L?2:0]]}
+function sample(x,good){const q=v=>Math.round(v/x.div*2)/2*x.div,f={V1:q(x.V1),V2:q(x.V1+x.Vb)};f.V=Math.round((f.V2-f.V1)*10)/10;f.dV=good?x.div:x.div/2;f.Vm3=Math.round(f.V*1000)/1e9;f.VL=good?f.V/1000:f.V/100;return{f}}
+function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru';
+  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(3);
+  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1],h:`<table><tr><th>${ru?'№':'Nr.'}</th>${['tV1','tV2','tV','tdV'].map(k=>`<th>${T(k)}</th>`).join('')}</tr><tr><td>1</td>${['V1','V2','V','dV'].map(k=>`<td>${g(k)}</td>`).join('')}</tr></table>`},
+   {t:T('calcEx'),pts:B[1][1],h:`<p><i>V</i> = <i>V</i><sub>2</sub> − <i>V</i><sub>1</sub> = ${SH.v(g('V'),70)} ${ru?'см³':'cm³'}; &nbsp; Δ<i>V</i> = ${SH.v(g('dV'),60)} ${ru?'см³':'cm³'}</p>`},
+   {t:`${T('qs')}: 1. ${T('q1P')}`,pts:B[2][1],h:`<p><i>V</i> = ${SH.v(g('Vm3'),90)} ${ru?'м³':'m³'} = ${SH.v(g('VL'),80)} ${ru?'л':'L'}</p>`},
+   {t:T('concl'),pts:B[3][1],h:tx('cc0')}]}
+let S,D=null,F1,seen={};
+K=KIT({LAB:'A62',salt:'fl-a62-',seed:6250,repP:'RA62',skey:'fizlab-lc62',file:'LL2_volumul_corpului_neregulat_cl6',clsPh:'6 B',
+  TX:TX62o,variant,total:16,NOTA_LO:[[0,1],[1,2],[2,3],[3,4],[5,5],[8,6],[11,7],[13,8],[15,9],[16,10]],
+  fields:IDS.map(id=>({id,d:DEC[id]})),texts:['cc0'],
+  cats:[['meas','hd.meas',4],['calc','hd.calc',4],['q1','hd.q1',4]],
+  phet:['density','Density'],uconv:h=>h.replace(/cm³/g,'см³').replace(/(?<=[\d>(]\s?)m³/g,'м³').replace(/(?<=[\d>]\s?)mL\b/g,'мл').replace(/(?<=[\d>]\s?)L\b/g,'л'),
+  score,detRows,sample,sheet,need:()=>seen.a&&seen.b?null:T('needL'),
+  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.c,h.V1,h.V2,h.V]},
+  keyRow:x=>[x.v,x.code,`${x.max} mL (${x.div})`,fmt(x.V1,1),fmt(x.V1+x.Vb,1),fmt(x.Vb,1)],
+  setVar(V,keep){S.set(V);if(!keep)seen={a:1}},stGet:()=>({inW:S.inW,seen}),stSet:o=>{S.inW=!!o.inW;S.k=S.inW?1:0;seen=o.seen||{a:1}},
+  applyTx(){demoOut()},
+  initDemo(){if(D)return;D=new Cyl($('#cvD'),{T});D.set({max:100,div:1,V1:50,Vb:15});$('#dVs').addEventListener('input',demoSet);$('#dIn').onclick=()=>{D.inW=!D.inW};demoSet()}});
+function demoSet(){if(!D)return;D.p.Vb=+$('#dVs').value;demoOut()}
+function demoOut(){if($('#oV'))$('#oV').textContent=$('#dVs').value+(FL.lang==='ru'?' см³':' cm³')}
+S=new Cyl($('#cvC'),{T});
+$('#inB').onclick=()=>{S.inW=!S.inW;if(S.inW)seen.b=1;else seen.a=1;K.save()};
+F1=new Cyl($('#cvF1'),{});F1.set({max:100,div:2,V1:46,Vb:18});F1.inW=true;F1.k=1;
+window.FLA62={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
+K.start();
+}
+
+</script>
+</body>
+</html>
