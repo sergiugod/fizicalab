@@ -12,7 +12,7 @@ const LABS=[
  L('VIII',2,'Câmpul gravitațional','Intensitatea câmpului gravitațional cu pendulul','Determină intensitatea câmpului gravitațional din perioada pendulului.','pend',true,'lucrari/cl8-ll2.html'),
  L('VIII',3,'Electrocinetică','Influența rezistenței asupra intensității curentului','Schimbă rezistența din circuit și urmărește cum variază intensitatea curentului.','circuit',true,'lucrari/cl8-ll3.html'),
  L('VIII',4,'Electrocinetică','Determinarea puterii unui bec electric','Măsoară tensiunea și intensitatea și calculează puterea becului.','bulb',true,'lucrari/cl8-ll4.html'),
- L('IX',1,'Câmpul electromagnetic','Investigarea forței de atracție a electromagnetului','Află cum depinde forța electromagnetului de curent și de numărul de spire.','magnet'),
+ L('IX',1,'Câmpul electromagnetic','Investigarea forței de atracție a electromagnetului','Află cum depinde forța electromagnetului de curent și de numărul de spire.','magnet',true,'lucrari/cl9-ll1.html'),
  L('IX',2,'Fenomene optice','Determinarea indicelui de refracție al unei substanțe','Urmărește raza prin sticlă, măsoară unghiurile și calculează indicele de refracție.','refr'),
  L('IX',3,'Fenomene optice','Determinarea distanței focale a unei lentile convergente','Obține imaginea clară pe ecran și determină distanța focală a lentilei.','lens'),
  L('R',1,'X · Cinematica','Verificarea unei formule a mișcării uniform variate','Verifică experimental o formulă a mișcării rectilinii uniform variate.','speed'),
