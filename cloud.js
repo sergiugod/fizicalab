@@ -43,6 +43,7 @@ const FLC=(()=>{
       async listTeachers(){const d=ld();return Object.entries(d.teachers).map(([uid,t])=>({uid,...t}))},
       async setStatus(uid,st){const d=ld();if(d.teachers[uid])d.teachers[uid].status=st;sv(d)},
       async removeTeacher(uid){const d=ld();delete d.teachers[uid];sv(d)},
+      async setLvl(id,lvl){const d=ld();if(d.classes[id]){d.classes[id].lvl=lvl;sv(d)}},
       async createClass(c){const d=ld();let code;do code=ccode();while(d.codes[code]);const id=rid();d.classes[id]={...c,code,created:Date.now()};d.codes[code]={cid:id};sv(d);return{id,...d.classes[id]}},
       async classes(teacher){const d=ld();return Object.entries(d.classes).filter(([,c])=>!teacher||c.teacher===teacher).map(([id,c])=>({id,...c})).sort((a,b)=>a.created-b.created)},
       async getClass(id){const c=ld().classes[id];return c?{id,...c}:null},
@@ -83,6 +84,7 @@ const FLC=(()=>{
       async listTeachers(){return(await all(C('teachers'))).map(t=>({uid:t.id,...t}))},
       async setStatus(uid,st){await D('teachers/'+uid).update({status:st})},
       async removeTeacher(uid){await D('teachers/'+uid).delete()},
+      async setLvl(id,lvl){await D('classes/'+id).update({lvl})},
       async createClass(c){let code,tries=0;do{code=ccode();tries++}while((await D('codes/'+code).get()).exists&&tries<8);const ref=C('classes').doc();const data={...c,code,created:Date.now()};await ref.set(data);await D('codes/'+code).set({cid:ref.id});return{id:ref.id,...data}},
       async classes(teacher){const q=teacher?C('classes').where('teacher','==',teacher):C('classes');return(await all(q)).sort((a,b)=>a.created-b.created)},
       async getClass(id){await ensureAnon();const s=await D('classes/'+id).get();return s.exists?{id,...s.data()}:null},
@@ -135,7 +137,8 @@ const FLC=(()=>{
     async submit(lab,rep,P,D,acc,snap,vcode){const st=getSt();if(!st||(acc&&acc!==st.key)||!LABS_ACC[lab])return;await api.ready();const id=st.key+'_'+lab;let s=await B.getSub(st.cid,id).catch(()=>null);if(s&&s.handed)return;const now=Date.now();
       snap=snap?JSON.stringify(snap):null;if(!s)s={key:st.key,name:st.name,lab,vcode:vcode||'',first:{rep,P,D:JSON.stringify(D||[]),t:now,snap},n:0};s.n=(s.n||0)+1;s.last={rep,P,t:now,snap};await B.putSub(st.cid,id,s)},
     /* ---- profesorul ---- */
-    async createClass(name){const u=B.user();return B.createClass({name,teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
+    async setLvl(id,lvl){return B.setLvl(id,lvl)},
+    async createClass(name,lvl){const u=B.user();return B.createClass({name,lvl:lvl||'',teacher:u.uid,tname:(tdoc&&tdoc.name)||u.name||u.email,school:(tdoc&&tdoc.school)||''})},
     async assign(cid,lab,due){const S=await B.students(cid),pool=shuffle(codesOf(lab)),codes={};S.forEach((s,i)=>codes[s.key]=pool[i%50]);await B.setAssign(cid,{lab,due:due||'',created:Date.now(),codes})}};
   return api})();
 

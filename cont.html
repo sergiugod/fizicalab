@@ -105,7 +105,7 @@ body.board .bd{filter:blur(7px);user-select:none}
       <div class="glass card">
         <h3 data-ct="classes"></h3>
         <div class="cls" id="clsL"></div>
-        <div class="row2"><input id="newCls" data-ph="newClass"><button class="btn primary" id="addCls" data-ct="add"></button></div>
+        <div class="row2"><select id="newLvl" style="flex:0 0 auto;min-width:110px"></select><input id="newCls" data-ph="newClass"><button class="btn primary" id="addCls" data-ct="add"></button></div>
       </div>
       <div class="pan" id="clsView"></div>
     </div>
@@ -128,6 +128,13 @@ const busy=(b,on)=>{if(b){b.disabled=on;b.style.opacity=on?.6:''}};
 const errT=e=>{const c=String(e&&e.code||''),M={'auth/admin-restricted-operation':'anon','auth/operation-not-allowed':'anon','auth/configuration-not-found':'authcfg','permission-denied':'rules','auth/unauthorized-domain':'domain','not-found':'nodb','failed-precondition':'nodb','auth/popup-closed-by-user':'popup','auth/popup-blocked':'popup'};
   const m=T('err.'+(M[c]||c));try{console.error('FizicaLab',e)}catch(x){}return m||T('err.net')+' ['+(c||String(e&&e.message||e).slice(0,120))+']'};
 const fmtD=t=>t?new Date(t).toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang):'';
+const ROM={6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII'};
+/* metadatele lucrării din adresa ei: cl = curriculumul nou, cv = curriculumul actual */
+const LM=k=>{const L=FLC.LABS[k],m=L&&/c([lv])(\d+)-ll(\d+)/.exec(L.url);return m?{cn:m[1]==='l',g:+m[2],n:+m[3]}:{cn:true,g:0,n:0}};
+const LN=k=>{const m=LM(k);return`${T(m.cn?'cnAb':'caAb')} · ${ROM[m.g]||''}-${m.n} · ${T('labs.'+k)}`};
+const labOpts=lvl=>{if(!lvl)return`<option value="">${T('chooseLvl')}</option>`;const K=Object.keys(FLC.LABS).filter(k=>LM(k).g===+lvl),grp=cn=>K.filter(k=>LM(k).cn===cn).sort((a,b)=>LM(a).n-LM(b).n);
+  return[[true,'cnG'],[false,'caG']].map(([cn,l])=>{const g=grp(cn);return g.length?`<optgroup label="${T(l)}">${g.map(k=>`<option value="${k}">${LN(k)}</option>`).join('')}</optgroup>`:''}).join('')};
+const lvlOpts=v=>`<option value="">${T('lvlL')}</option>`+[6,7,8,9].map(g=>`<option value="${g}"${+v===g?' selected':''}>${T('lvlFmt').replace('{r}',ROM[g]).replace('{n}',g)}</option>`).join('');
 const tmax=lab=>labTot(lab)-(FLC.LABS[lab]?FLC.LABS[lab].max:29);
 let view='login',curCls=null,board=false;
 
@@ -169,11 +176,11 @@ async function studentView(){const st=FLC.student();$('#vStudent').classList.rem
   const stat=s=>!s?['no',T('notyet')]:!s.handed?['wk',T('inwork')]:!s.gr?['wk',T('grading')]:['ok',T('graded')];
   const G=L.filter(a=>a.sub&&a.sub.gr).map(a=>a.sub.gr.nota),avg=G.length?G.reduce((x,y)=>x+y,0)/G.length:null;
   $('#stGr').innerHTML=L.length?`<h3>${T('myGr')}</h3><div class="scroll"><table class="t ct"><tr><th>${T('h.n')}</th><th>${T('lab')}</th><th>${T('h.status')}</th><th>${T('h.when')}</th><th>${T('points')}</th><th>${T('grade')}</th></tr>`+
-    L.map((a,i)=>{const s=a.sub,[c,t]=stat(s);return`<tr><td>${i+1}</td><td class="l" style="white-space:normal">${T('labs.'+a.lab)}</td><td><span class="st ${c}">${t}</span></td><td class="num">${s&&s.handed?fmtD(s.handed.t):''}</td><td class="num">${s&&s.gr?s.gr.total+' / '+labTot(a.lab):'–'}</td><td class="num"><b style="font-size:18px">${s&&s.gr?s.gr.nota:'–'}</b></td></tr>`}).join('')+
+    L.map((a,i)=>{const s=a.sub,[c,t]=stat(s);return`<tr><td>${i+1}</td><td class="l" style="white-space:normal">${LN(a.lab)}</td><td><span class="st ${c}">${t}</span></td><td class="num">${s&&s.handed?fmtD(s.handed.t):''}</td><td class="num">${s&&s.gr?s.gr.total+' / '+labTot(a.lab):'–'}</td><td class="num"><b style="font-size:18px">${s&&s.gr?s.gr.nota:'–'}</b></td></tr>`}).join('')+
     `</table></div>${avg!=null?`<p style="margin:10px 0 0">${T('avg')}: <b>${FL.fmt(Math.round(avg*100)/100)}</b></p>`:''}`:'';
   $('#stGr').classList.toggle('hide',!L.length);
   $('#stLabs').innerHTML=L.length?L.map(a=>{const s=a.sub,url=`${FLC.LABS[a.lab].url}?cod=${encodeURIComponent(a.code)}&elev=${encodeURIComponent(st.key)}&nume=${encodeURIComponent(st.name)}`,[c,t]=stat(s);
-    return`<div class="glass card"><h3 style="margin:0">${T('labs.'+a.lab)}</h3><p class="muted" style="margin:0">${T('yourCode')}: <b class="mono">${a.code}</b>${a.due?` · ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}`:''}</p>
+    return`<div class="glass card"><h3 style="margin:0">${LN(a.lab)}</h3><p class="muted" style="margin:0">${T('yourCode')}: <b class="mono">${a.code}</b>${a.due?` · ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}`:''}</p>
       <span class="st ${c}">${t}</span>${s&&s.gr?`<p style="margin:0">${T('points')}: <b>${s.gr.total}</b>/${labTot(a.lab)} · ${T('grade')}: <b>${s.gr.nota}</b></p>`:''}
       <a class="btn" style="margin-top:auto" href="${url}">${T('open')}</a></div>`}).join(''):`<p class="muted">${T('noLabs')}</p>`}
 
@@ -188,7 +195,7 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
   const subOf=(k,lab)=>SB.find(s=>s.key===k&&s.lab===lab);
   let h=`<div class="glass card"><div class="rh"><div><h3>${esc(c.name)}</h3><p class="muted" style="margin:4px 0 0">${T('codeP')}</p></div><div style="text-align:right"><div class="muted" style="font-size:13px">${T('code')}</div><div class="big">${c.code}</div></div></div>
     <div class="row2"><button class="btn alt" id="rfB">↻ ${T('refresh')}</button><button class="btn alt" id="delB" style="color:var(--bad)">${T('delCls')}</button></div></div>`;
-  h+=`<div class="glass card"><h3>${T('assign')}</h3><div class="row2"><select id="labSel" style="flex:2;min-width:220px">${Object.keys(FLC.LABS).map(k=>`<option value="${k}">${T('labs.'+k)}</option>`).join('')}</select><label class="fl" style="margin:0"><span>${T('due')}</span><input type="date" id="dueIn"></label><button class="btn primary" id="asB">${T('assignB')}</button></div></div>`;
+  h+=`<div class="glass card"><h3>${T('assign')}</h3><div class="row2"><select id="lvlSel" style="flex:0 0 auto;min-width:120px">${lvlOpts(c.lvl)}</select><select id="labSel" style="flex:2;min-width:260px">${labOpts(c.lvl)}</select><label class="fl" style="margin:0"><span>${T('due')}</span><input type="date" id="dueIn"></label><button class="btn primary" id="asB">${T('assignB')}</button></div></div>`;
   A.sort((x,y)=>(x.created||0)-(y.created||0));
   const B2=(x,lbl,cls)=>`<button class="btn ${cls||'alt'}" style="min-height:32px;padding:0 10px" ${x}>${lbl}</button>`;
   h+=A.length?A.map(a=>{const mt=tmax(a.lab),rows=S.map((s,i)=>{const sb=subOf(s.key,a.lab),au=sb&&sb.first&&sb.first.P?sb.first.P.auto:null,tp=sb&&sb.tp!=null?sb.tp:'',tot=au==null?null:au+(+tp||0);
@@ -200,14 +207,15 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
       if(sb&&sb.first&&sb.first.D)acts.push(B2(`data-dt="${a.lab}|${s.key}"`,T('det')));
       return`<tr><td>${i+1}</td><td class="l">${esc(s.name)}</td><td class="num mono">${(a.codes&&a.codes[s.key])||'–'}</td><td class="${st[0]}">${st[1]}</td><td class="num">${sb&&sb.handed?fmtD(sb.handed.t):''}</td><td class="num bd">${au??'–'}</td><td class="bd">${sb?`<input class="tpi" data-lab="${a.lab}" data-k="${s.key}" inputmode="numeric" value="${tp}" placeholder="0–${mt}">`:'–'}</td><td class="num bd"><b>${tot??'–'}</b></td><td class="num bd"><b>${tot==null?'–':labNota(a.lab,tot)}</b></td>
         <td class="bd">${sb&&sb.handed?(sent?`<span class="okt">✓ ${T('sentG')}</span>`:B2(`data-gr="${a.lab}|${s.key}"`,T('sendG'),'warm')):''}</td><td class="num">${sb?(sb.n||1):''}</td><td style="white-space:nowrap">${acts.join(' ')}</td></tr>`}).join('');
-    return`<div class="glass card"><div class="rh"><h3>${T('labs.'+a.lab)}${a.due?` <small class="muted">· ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}</small>`:''}</h3><div class="row2" style="margin:0"><button class="btn warm" data-grall="${a.lab}">${T('sendAll')}</button><button class="btn alt" data-csv="${a.lab}">${T('csv')}</button><button class="btn alt" data-un="${a.lab}">${T('unassign')}</button></div></div>
+    return`<div class="glass card"><div class="rh"><h3>${LN(a.lab)}${a.due?` <small class="muted">· ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}</small>`:''}</h3><div class="row2" style="margin:0"><button class="btn warm" data-grall="${a.lab}">${T('sendAll')}</button><button class="btn alt" data-csv="${a.lab}">${T('csv')}</button><button class="btn alt" data-un="${a.lab}">${T('unassign')}</button></div></div>
       <div class="scroll"><table class="t ct"><tr><th>${T('h.n')}</th><th>${T('h.st')}</th><th>${T('h.code')}</th><th>${T('h.status')}</th><th>${T('h.when')}</th><th>${T('h.auto')} /${FLC.LABS[a.lab].max}</th><th>${T('h.tp')} /${mt}</th><th>${T('h.total')} /${labTot(a.lab)}</th><th>${T('h.grade')}</th><th>${T('h.send')}</th><th>${T('h.tries')}</th><th></th></tr>${rows}</table></div>
       <p class="th" style="color:var(--mut);font-size:13px;margin:8px 0 0">${T('firstN')}</p><div class="hide bd" id="det-${a.lab}" style="margin-top:12px"></div></div>`}).join(''):`<div class="glass card"><p class="muted" style="margin:0">${T('noAs')}</p></div>`;
   h+=`<div class="glass card"><h3>${T('students')} (${S.length})</h3>${S.length?`<div class="scroll"><table class="t ct"><tr><th>${T('h.n')}</th><th>${T('h.st')}</th><th>${T('h.joined')}</th><th></th></tr>${S.map((s,i)=>`<tr><td>${i+1}</td><td class="l">${esc(s.name)}</td><td class="num">${fmtD(s.joined)}</td><td><button class="btn alt" style="min-height:32px;padding:0 10px" data-rm="${s.key}">${T('rmSt')}</button></td></tr>`).join('')}</table></div>`:`<p class="muted" style="margin:0">${T('noSt')}</p>`}</div>`;
   box.innerHTML=h;
   $('#rfB').onclick=()=>teacherView();
   $('#delB').onclick=async()=>{if(!confirm(T('confirmDel')))return;await FLC.B.deleteClass(c.id);curCls=null;teacherView()};
-  $('#asB').onclick=async()=>{const lab=$('#labSel').value;if(A.find(a=>a.lab===lab)&&!confirm(T('reassignQ')))return;await FLC.assign(c.id,lab,$('#dueIn').value);teacherView()};
+  $('#lvlSel').onchange=async()=>{const v=$('#lvlSel').value;$('#labSel').innerHTML=labOpts(v);if(v){c.lvl=v;try{await FLC.setLvl(c.id,v)}catch(e){}}};
+  $('#asB').onclick=async()=>{const lab=$('#labSel').value;if(!lab)return;if(A.find(a=>a.lab===lab)&&!confirm(T('reassignQ')))return;await FLC.assign(c.id,lab,$('#dueIn').value);teacherView()};
   $$('[data-un]').forEach(b=>b.onclick=async()=>{if(!confirm(T('unQ')))return;await FLC.B.delAssign(c.id,b.dataset.un);teacherView()});
   $$('[data-rm]').forEach(b=>b.onclick=async()=>{if(!confirm(T('rmQ')))return;await FLC.B.removeStudent(c.id,b.dataset.rm);teacherView()});
   $$('.tpi').forEach(inp=>inp.onchange=async()=>{const mt=tmax(inp.dataset.lab),v=inp.value.trim()===''?null:Math.max(0,Math.min(mt,Math.round(FL.num(inp.value))||0));await FLC.B.setSub(c.id,inp.dataset.k+'_'+inp.dataset.lab,{tp:v});teacherView()});
@@ -225,11 +233,11 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
     const csv='﻿'+rows.map(r=>r.map(x=>{x=String(x);return/[",;\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(';')).join('\r\n');
     const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));el.download=`${c.name.replace(/[^\p{L}\p{N} _-]/gu,'')}_${lab}.csv`;document.body.appendChild(el);el.click();el.remove()});
 }
-$('#addCls').onclick=async()=>{const n=$('#newCls').value.trim();if(!n)return;const c=await FLC.createClass(n);curCls=c.id;$('#newCls').value='';teacherView()};
+$('#addCls').onclick=async()=>{const n=$('#newCls').value.trim();if(!n)return;const lv=$('#newLvl').value||(/^\s*(\d{1,2})/.exec(n)||[])[1]||'';const c=await FLC.createClass(n,lv);curCls=c.id;$('#newCls').value='';$('#newLvl').value='';teacherView()};
 $('#newCls').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addCls').click()});
 
 /* ---------- texte ---------- */
-function texts(){$$('[data-ct]').forEach(e=>{const v=T(e.dataset.ct);if(v!=null)e.innerHTML=v});$$('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
+function texts(){{const s=$('#newLvl');if(s){const v=s.value;s.innerHTML=lvlOpts(v)}}$$('[data-ct]').forEach(e=>{const v=T(e.dataset.ct);if(v!=null)e.innerHTML=v});$$('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
   $('#howL').innerHTML=T('how').map(x=>`<li>${x}</li>`).join('');$('#demoNote').classList.toggle('hide',FLC.mode!=='local');$('#boardB').innerHTML=T(board?'boardOn':'board');
   document.title=(FL.lang==='ru'?'Аккаунты':FL.lang==='en'?'Accounts':'Conturi')+' · FizicaLab'}
 addEventListener('lab-lang',()=>{texts();route()});
