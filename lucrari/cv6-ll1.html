@@ -110,17 +110,32 @@
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
 </style>
 <style>
-.sim{height:clamp(520px,76vh,660px)}
-.tC input{width:100%;min-width:60px;text-align:center}
-.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
-.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .bsel{display:flex;gap:6px;flex-wrap:wrap}
 .bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
 .bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.figx svg{max-height:250px}
-.qsel{min-height:40px;max-width:100%}
-
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VOLUMUL</em></div><div class="wrap">
@@ -132,84 +147,38 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="V = a\cdot b\cdot c" data-tex-ru="V = a\cdot b\cdot c"></div></div>
-      <p data-tx="teor.1"></p>
-      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">V</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><path d="M60 150 H220 L280 110 V50 H120 L60 90 Z" fill="#d6a46a" stroke="#78350f" stroke-width="2"/><path d="M60 90 H220 L280 50 M220 90 V150" fill="none" stroke="#78350f" stroke-width="2"/><text x="135" y="172" font-size="16" font-style="italic">a</text><text x="255" y="145" font-size="16" font-style="italic">b</text><text x="288" y="85" font-size="16" font-style="italic">c</text><text x="100" y="40" font-size="15">V = a·b·c</text></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">cm</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
+    
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvB" aria-label="Paralelipiped și riglă"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sbar"><div class="edges" id="edges"><button data-e="0" aria-pressed="true">a</button><button data-e="1" aria-pressed="false">b</button><button data-e="2" aria-pressed="false">c</button></div></div>
+        <div class="sim"><canvas id="cvR" aria-label="Paralelipiped și riglă"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
-        <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="ctlH"></h3>
-          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="edL"></div>
-          <div class="bsel" id="esel"><button data-e="0" aria-pressed="true">a</button><button data-e="1" aria-pressed="false">b</button><button data-e="2" aria-pressed="false">c</button></div>
-          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="posL"></div>
-          <div class="bsel" id="ksel"><button data-k="0" aria-pressed="true">1</button><button data-k="1" aria-pressed="false">2</button><button data-k="2" aria-pressed="false">3</button></div>
-          <p class="note2" style="margin:0" data-tx="rulHint"></p>
+        <div class="glass card ctl6" style="display:grid;gap:10px">
+
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="ta_"></th><th data-tx="tb"></th><th data-tx="tc"></th><th data-tx="tV"></th><th data-tx="tdV"></th></tr><tr><td>1</td><td><input id="a1" inputmode="decimal"></td><td><input id="b1" inputmode="decimal"></td><td><input id="c1" inputmode="decimal"></td><td><input id="V1" inputmode="decimal"></td><td><input id="dV1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="a2" inputmode="decimal"></td><td><input id="b2" inputmode="decimal"></td><td><input id="c2" inputmode="decimal"></td><td><input id="V2" inputmode="decimal"></td><td><input id="dV2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="a3" inputmode="decimal"></td><td><input id="b3" inputmode="decimal"></td><td><input id="c3" inputmode="decimal"></td><td><input id="V3" inputmode="decimal"></td><td><input id="dV3" inputmode="decimal"></td></tr><tr><td colspan="4" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="Vm" inputmode="decimal"></td><td><input id="dVm" inputmode="decimal"></td></tr></table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
-        <div class="exr"><label><span data-tx="fV"></span><input id="Vf" inputmode="decimal"></label><label><span data-tx="fdV"></span><input id="dVf" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">3</span><h3 data-tx="q1H"></h3></div><p class="hint" data-tx="q1P"></p>
-        <div class="exr"><label><span data-tx="fm3"></span><input id="Vm3" inputmode="decimal"></label><label><span data-tx="fmm3"></span><input id="Vmm3" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">5</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span><span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
   <template id="demoTpl">
-    <div class="sim"><canvas id="cvD"></canvas></div>
-    <div style="display:grid;gap:16px;align-content:start">
-      <div class="glass card ctl">
-        <label class="pr"><span><span data-tx="dA"></span> <output id="oA"></output></span><input type="range" id="dA" min="1" max="12" step="0.1" value="8"></label>
-        <label class="pr"><span><span data-tx="dB"></span> <output id="oB"></output></span><input type="range" id="dB" min="1" max="12" step="0.1" value="5"></label>
-        <label class="pr"><span><span data-tx="dC"></span> <output id="oC"></output></span><input type="range" id="dC" min="1" max="12" step="0.1" value="3"></label>
-      </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
-    </div>
+
   </template>
 </main>
 
@@ -308,8 +277,339 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
+/* ===== textele lucrării VI-2 în trei limbi; A – corp regulat, B – corp neregulat ===== */
+const SUB=[{k:'al',r:2.7},{k:'steel',r:7.8},{k:'cu',r:8.9},{k:'brass',r:8.5},{k:'zn',r:7.1},{k:'pb',r:11.3},{k:'plexi',r:1.2},{k:'oak',r:0.7},
+ {k:'granite',r:2.6},{k:'glass',r:2.5},{k:'marble',r:2.7},{k:'porcelain',r:2.3},{k:'ag',r:10.5},{k:'paraffin',r:0.9}];
+const SUBN={ro:['aluminiu','oțel','cupru','alamă','zinc','plumb','plexiglas','stejar (uscat)','granit','sticlă','marmură','porțelan','argint','parafină'],
+ ru:['алюминий','сталь','медь','латунь','цинк','свинец','оргстекло','дуб (сухой)','гранит','стекло','мрамор','фарфор','серебро','парафин'],
+ en:['aluminium','steel','copper','brass','zinc','lead','acrylic glass','oak (dry)','granite','glass','marble','porcelain','silver','paraffin wax']};
+const TX={
+ro:{logout:'⎋ Ieșire din regimul de profesor',
+ doc:'Densitatea substanței · Clasa a VI-a',tileT:'LUCRAREA',tileS:'DENSITATEA',
+ crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a VI-a › Mărimi fizice. Măsurări',
+ h1:'Lucrarea de laborator nr. 2. <span class="gtext">Determinarea densității</span> unei substanțe',
+ chips:['Clasa a VI-a','Corp regulat sau neregulat, la alegere','50 de variante','Barem: 34 de puncte'],
+ tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
+ modeA:'Corp de formă regulată',modeB:'Corp de formă neregulată',modeAs:'paralelipiped · balanță și riglă',modeBs:'balanță și cilindru gradat',
+ chooseH:'Alegeți corpul cu care faceți lucrarea',chooseP:'Lucrarea se face cu un singur corp. După alegere, măsurările, calculele, întrebările și exercițiile sunt pentru corpul ales.',
+ chosen:'Corpul ales',locked:'Primul rezultat a fost înregistrat, de aceea corpul nu se mai poate schimba.',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',
+ teor:['<b>Densitatea</b> este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Densitatea caracterizează substanța din care este confecționat corpul.',
+  'Unitatea densității în SI este kg/m³; în laborator folosim și g/cm³: <b>1 g/cm³ = 1000 kg/m³</b>.',
+  'Volumul paralelipipedului se calculează din lungimile laturilor: V = a·b·c. Volumul corpului de formă neregulată se determină prin metoda dezlocuirii: V = V₂ − V₁.'],
+ mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:'Baremul (34 de puncte)',nota:'Nota',puncte:'Puncte',total:'Total',
+ rulesH:"Regulile cântăririi",rules:["Înainte de cântărire verificați echilibrul: acul balanței cu talere arată la zero, iar balanța electronică arată 0,0 g.", "Corpul se așază în centrul talerului din stânga, iar masele marcate pe talerul din dreapta.", "Masele marcate se iau numai cu penseta, nu cu mâna.", "Începeți cu masa cea mai mare care nu întrece masa corpului, apoi adăugați mase tot mai mici, până la echilibru.", "Nu cântăriți corpuri ude, murdare sau fierbinți și nu depășiți sarcina maximă a balanței.", "Masa corpului este egală cu suma maselor marcate de pe taler; după cântărire, masele se pun înapoi în cutie."],
+ densH:'Tabelul densităților',subst:'Substanța',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, pentru corpul ales: măsurări, calcule, tabel, concluzii, întrebări, exerciții și barem.',realA:'Fișa: corp regulat (PDF)',realB:'Fișa: corp neregulat (PDF)',
+ onlH:'Aceeași lucrare online',onlP:'Simulare a Universității Colorado: masa, volumul și densitatea pentru diferite materiale. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',
+ st1:'1. Masa',balE:'Balanță electronică',balP:'Balanță cu talere',
+ hBal:'Trageți corpul pe talerul balanței. La balanța cu talere, apăsați pe mase ca să le puneți pe talerul din dreapta sau să le luați înapoi, până când acul arată la zero.',
+ hRul:'Alegeți latura, apoi trageți rigla ca s-o potriviți cu marginea corpului. Lupele arată capetele laturii. Citiți cu precizie de 1 mm și scrieți în centimetri.',
+ hCyl:'Trageți paharul spre cilindru și țineți-l până se golește, apoi coborâți corpul în apă. Citiți la partea de jos a meniscului.',
+ edge:['latura a','latura b','latura c'],
+ pourAuto:'Toarnă automat',bodyPos:'Poziția corpului',lupa:'Lupă: nivelul apei',lupaR:'Lupă: capetele laturii',water:'Apă',level:'Nivel',bodyV:'Corp',
+ measH:'1. Măsurările (scrieți pe pagină)',measP:'Scrieți valorile citite la instrumente.',
+ calcH:'2. Exemple de calcul',
+ tabFill:'3. Tabelul măsurărilor și determinărilor',tabP:'Treceți valorile în tabel și alegeți substanța din tabelul densităților.',choose:'— alegeți —',
+ conclH:'4. Concluzii',conclP:'Răspundeți pe rând la cele 5 întrebări; împreună formează concluzia lucrării.',
+ quizH:'5. Întrebări teoretice',quizP:'Alegeți un singur răspuns la fiecare întrebare.',
+ exH:'6. Exerciții de verificare',exP:'Rezolvați și scrieți doar rezultatul numeric.',answer:'Răspuns',
+ finH:'7. Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',needPour:'Mai întâi turnați apa și scufundați corpul.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',conclNote:'Concluziile (5 p) le evaluează profesorul.',
+ firstRec:(a,n)=>`Primul rezultat a fost înregistrat: <b>${a} din 29 p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{tab:['m','V','ρ, g/cm³','ρ, kg/m³'],id:'Substanța',q:'Întrebarea',e:'Exercițiul',item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},
+ hintL:'Indicație',hTab:'Comparați densitatea obținută cu tabelul și alegeți substanța cu densitatea cea mai apropiată.',
+ hConcl:'Răspundeți în propoziții complete, folosind termenii: masă, volum, densitate, substanță.',hQuiz:'La fiecare întrebare este un singur răspuns corect.',hEx:'Scrieți doar numărul, cu virgulă zecimală; unitatea de măsură este dată.',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ dSub:'Substanța',dIdeas:'Idei: comparați corpuri de același volum din substanțe diferite; arătați că densitatea nu depinde de mărimea corpului; comparați citirea balanței electronice cu cea a balanței cu talere.',
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit; corpul (regulat sau neregulat) îl alege elevul la începutul lucrării.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Punctele pentru concluzii (din 5) le acordați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',mode:'Corpul',sub:'Substanța',dims:'a × b × c, cm',m:'m, g',v12:'V₁ / V₂',rho:'ρ, g/cm³',quiz:'Răspunsuri teoretice',ex:'Exerciții',student:'Elev',meas:'Măsurări /5',calc:'Calcule /5',tab:'Tabel /4',id:'Substanța /2',q:'Întrebări /5',e:'Exerciții /8',auto:'Automat /29',first:'Prima verificare /29',tries:'Verificări',det:'Detalii',concl:'Concluzii /5',total:'Total /34'},
+ invalid:'Cod invalid sau modificat',
+ pdfTitle:'Lucrarea de laborator nr. 2',pdfSub:'Determinarea densității unei substanțe',pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',xA:'A. Completați tabelul',xAp:'Calculați densitatea și recunoașteți substanța.',xB:'B. Transformați',xC:'C. Probleme',
+ xCp:['Un cub de lemn are latura de 5 cm și masa de 75 g. Ce densitate are lemnul în g/cm³ și în kg/m³?','O piesă de fier (ρ = 7,8 g/cm³) are masa de 156 g. Ce volum are piesa?','Două corpuri au aceeași masă, unul din aluminiu, altul din plumb. Care are volumul mai mare și de câte ori, aproximativ?','Un vas cu apă arată 60 mL. După scufundarea unei bile cu masa de 54 g, nivelul a urcat la 80 mL. Din ce substanță este bila?'],
+ A:{scop:'Să se determine experimental densitatea substanței din care este confecționat un corp de formă regulată (paralelipiped) și să se recunoască substanța după tabelul densităților.',
+  mat:'Balanță (electronică sau cu talere și set de mase), riglă cu diviziuni milimetrice, un paralelipiped.',
+  mers:['Determinați valoarea diviziunii riglei.','Măsurați cu balanța masa m a paralelipipedului.','Măsurați cu rigla laturile a, b și c ale paralelipipedului.','Calculați volumul V = a·b·c.','Calculați densitatea ρ = m/V și exprimați-o în kg/m³.','Recunoașteți substanța după tabelul densităților.'],
+  barem:[['Măsurările: valoarea diviziunii riglei, m, a, b, c',5],['Exemplele de calcul',5],['Tabelul măsurărilor și determinărilor',4],['Recunoașterea substanței',2],['Concluziile (5 × 1 p)',5],['Întrebările teoretice (5 × 1 p)',5],['Exercițiile de verificare (4 × 2 p)',8]],
+  st2:'2. Laturile (rigla)',
+  calc:['Volumul paralelipipedului: substituirea','Volumul paralelipipedului: rezultatul','Densitatea: substituirea','Densitatea: rezultatul','Densitatea în kg/m³'],
+  concl:['Ce mărime fizică ați determinat și cu ce instrumente?','Cum ați determinat volumul paralelipipedului?','Ce densitate ați obținut (în g/cm³ și în kg/m³) și din ce substanță este corpul?','De ce valoarea obținută poate să difere puțin de cea din tabel?','Cum s-ar schimba masa, volumul și densitatea unui paralelipiped de două ori mai lung din aceeași substanță?'],
+  ex:[(m,V)=>`Un corp cu masa de ${m} g are volumul de ${V} cm³. Care este densitatea substanței în g/cm³?`,(r,V)=>`Un corp din aluminiu (ρ = ${r} g/cm³) are volumul de ${V} cm³. Ce masă are corpul în grame?`,(a,b,c)=>`O cărămidă are laturile de ${a} cm, ${b} cm și ${c} cm. Care este volumul ei în cm³?`,(l,m)=>`Un cub cu latura de ${l} cm are masa de ${m} g. Care este densitatea substanței în g/cm³?`],
+  exU:['g/cm³','g','cm³','g/cm³'],
+  it:{meas:['Valoarea diviziunii riglei','Masa m','Latura a','Latura b','Latura c']},
+  hMeas:'Valoarea diviziunii riglei: 1 mm = 0,1 cm. Masa se scrie în grame, cu o zecimală; laturile în centimetri: 42 mm = 4,2 cm.',
+  hCalc:'Folosiți valorile măsurate de voi. Rotunjiți volumul și densitatea la două zecimale. 1 g/cm³ = 1000 kg/m³.',
+  fc:[['Masa','Cântărim corpul pe balanță'],['Volumul','Paralelipiped: V = a·b·c'],['Rețineți','']],
+  ret:['Corpul se așază în centrul talerului; balanța electronică trebuie să arate 0,0 g înainte de cântărire.','Rigla se pune paralel cu latura, cu gradația 0 la marginea corpului; privim perpendicular pe riglă.','1 g/cm³ = 1000 kg/m³; 1 cm³ = 10⁻⁶ m³.','Densitatea nu depinde de mărimea corpului, ci de substanța din care este confecționat.'],
+  quiz:[['Ce este densitatea?',['Raportul dintre masa corpului și volumul lui','Produsul dintre masă și volum','Masa unui corp oarecare','Volumul unui kilogram'],0],
+   ['Care este unitatea densității în SI?',['kg/m³','g/cm³','kg','m³'],0],
+   ['Cât este 1 g/cm³ în kg/m³?',['1000 kg/m³','100 kg/m³','10 kg/m³','1 kg/m³'],0],
+   ['Cu ce instrument se măsoară masa corpului?',['Cu balanța','Cu rigla','Cu cilindrul gradat','Cu termometrul'],0],
+   ['Cum se calculează volumul paralelipipedului?',['V = a·b·c','V = a + b + c','V = a·b','V = 2·(a + b)'],0],
+   ['Cu ce instrument se măsoară laturile paralelipipedului?',['Cu rigla','Cu balanța','Cu cilindrul gradat','Cu ceasul'],0],
+   ['Care este valoarea diviziunii unei rigle obișnuite de școală?',['1 mm','1 cm','10 cm','0,1 mm'],0],
+   ['Două corpuri din aceeași substanță au volume diferite. Ce se poate spune despre densitățile lor?',['Sunt egale','Corpul mai mare are densitatea mai mare','Corpul mai mic are densitatea mai mare','Nu se poate spune nimic'],0],
+   ['Ce substanță are densitatea mai mare?',['Plumbul','Aluminiul','Lemnul','Apa'],0],
+   ['Cum se recunoaște substanța din care este făcut un corp?',['Se compară densitatea lui cu tabelul densităților','După culoare','După masă','După volum'],0]]},
+ B:{scop:'Să se determine experimental densitatea substanței din care este confecționat un corp de formă neregulată și să se recunoască substanța după tabelul densităților.',
+  mat:'Balanță (electronică sau cu talere și set de mase), cilindru gradat, pahar cu apă, fir de ață, un corp de formă neregulată.',
+  mers:['Determinați valoarea diviziunii balanței (cea mai mică masă care se poate citi).','Măsurați cu balanța masa m a corpului.','Determinați valoarea diviziunii V₀ a cilindrului gradat.','Turnați apă în cilindru și citiți volumul V₁.','Scufundați complet corpul legat cu firul și citiți volumul V₂; calculați V = V₂ − V₁.','Calculați densitatea ρ = m/V, exprimați-o în kg/m³ și recunoașteți substanța.'],
+  barem:[['Măsurările: diviziunea balanței, m, V₀, V₁, V₂',5],['Exemplele de calcul',5],['Tabelul măsurărilor și determinărilor',4],['Recunoașterea substanței',2],['Concluziile (5 × 1 p)',5],['Întrebările teoretice (5 × 1 p)',5],['Exercițiile de verificare (4 × 2 p)',8]],
+  st2:'2. Volumul (cilindrul)',
+  calc:['Volumul corpului: substituirea','Volumul corpului: rezultatul','Densitatea: substituirea','Densitatea: rezultatul','Densitatea în kg/m³'],
+  concl:['Ce mărime fizică ați determinat și cu ce instrumente?','Cum ați determinat volumul corpului de formă neregulată?','Ce densitate ați obținut (în g/cm³ și în kg/m³) și din ce substanță este corpul?','De ce valoarea obținută poate să difere puțin de cea din tabel?','De ce volumul acestui corp nu poate fi aflat cu rigla?'],
+  ex:[(m,V)=>`Un corp cu masa de ${m} g are volumul de ${V} cm³. Care este densitatea substanței în g/cm³?`,(r,V)=>`Un corp din aluminiu (ρ = ${r} g/cm³) are volumul de ${V} cm³. Ce masă are corpul în grame?`,(a,b)=>`În cilindrul gradat erau ${a} mL de apă. După scufundarea unei pietre, nivelul a urcat la ${b} mL. Ce volum are piatra în cm³?`,(m,a,b)=>`Un corp cu masa de ${m} g, scufundat în cilindru, ridică nivelul apei de la ${a} mL la ${b} mL. Care este densitatea substanței în g/cm³?`],
+  exU:['g/cm³','g','cm³','g/cm³'],
+  it:{meas:['Valoarea diviziunii balanței','Masa m','Valoarea diviziunii V₀','Volumul apei V₁','Volumul V₂ (corp scufundat complet)']},
+  hMeas:'Valoarea diviziunii balanței: 0,1 g. Masa se scrie în grame, cu o zecimală. La cilindru citiți la partea de jos a meniscului; 1 mL = 1 cm³.',
+  hCalc:'Folosiți valorile măsurate de voi. Rotunjiți densitatea la două zecimale. 1 g/cm³ = 1000 kg/m³.',
+  fc:[['Masa','Cântărim corpul pe balanță'],['Volumul','Prin dezlocuire: V = V₂ − V₁'],['Rețineți','']],
+  ret:['Corpul se așază în centrul talerului; balanța electronică trebuie să arate 0,0 g înainte de cântărire.','Corpul se coboară încet, pe fir, și se scufundă complet; citim la partea de jos a meniscului.','1 mL = 1 cm³; 1 g/cm³ = 1000 kg/m³.','Densitatea nu depinde de mărimea corpului, ci de substanța din care este confecționat.'],
+  quiz:[['Ce este densitatea?',['Raportul dintre masa corpului și volumul lui','Produsul dintre masă și volum','Masa unui corp oarecare','Volumul unui kilogram'],0],
+   ['Care este unitatea densității în SI?',['kg/m³','g/cm³','kg','m³'],0],
+   ['Cât este 1 g/cm³ în kg/m³?',['1000 kg/m³','100 kg/m³','10 kg/m³','1 kg/m³'],0],
+   ['Cu ce instrument se măsoară masa corpului?',['Cu balanța','Cu rigla','Cu cilindrul gradat','Cu termometrul'],0],
+   ['Cum se află volumul unui corp de formă neregulată?',['Prin volumul apei dezlocuite de el','Cu rigla','Cu balanța','Prin înmulțirea a trei laturi'],0],
+   ['De ce corpul trebuie scufundat complet în apă?',['Ca să dezlocuiască un volum de apă egal cu volumul lui','Ca să fie mai greu','Ca apa să se încălzească','Nu este necesar'],0],
+   ['Cât este 1 mL?',['1 cm³','1 dm³','1 m³','10 cm³'],0],
+   ['Două corpuri au același volum. Cel cu masa mai mare are densitatea…',['mai mare','mai mică','aceeași','zero'],0],
+   ['Ce substanță are densitatea mai mare?',['Plumbul','Aluminiul','Lemnul','Apa'],0],
+   ['Cum se recunoaște substanța din care este făcut un corp?',['Se compară densitatea lui cu tabelul densităților','După culoare','După masă','După volum'],0]]}},
+ru:{logout:'⎋ Выйти из режима учителя',
+ doc:'Плотность вещества · 6 класс',tileT:'РАБОТА',tileS:'ПЛОТНОСТЬ',
+ crumb:'<a href="../index.html">Главная</a> › Гимназия › 6 класс › Физические величины. Измерения',
+ h1:'Лабораторная работа № 2. <span class="gtext">Определение плотности</span> вещества',
+ chips:['6 класс','Тело правильной или неправильной формы — на выбор','50 вариантов','Баллы: 34'],
+ tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
+ modeA:'Тело правильной формы',modeB:'Тело неправильной формы',modeAs:'параллелепипед · весы и линейка',modeBs:'весы и мензурка',
+ chooseH:'Выберите тело, с которым будете работать',chooseP:'Работа выполняется с одним телом. После выбора измерения, вычисления, вопросы и упражнения относятся к выбранному телу.',
+ chosen:'Выбранное тело',locked:'Первый результат уже записан, поэтому тело больше нельзя поменять.',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',
+ teor:['<b>Плотность</b> — физическая величина, равная отношению массы тела к его объёму. Плотность характеризует вещество, из которого сделано тело.',
+  'Единица плотности в СИ — кг/м³; в лаборатории используют и г/см³: <b>1 г/см³ = 1000 кг/м³</b>.',
+  'Объём параллелепипеда вычисляют по длинам рёбер: V = a·b·c. Объём тела неправильной формы определяют методом вытеснения: V = V₂ − V₁.'],
+ mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:'Баллы (34)',nota:'Оценка',puncte:'Баллы',total:'Итого',
+ rulesH:"Правила взвешивания",rules:["Перед взвешиванием проверьте равновесие: стрелка рычажных весов стоит на нуле, а электронные весы показывают 0,0 г.", "Тело кладут в центр левой чаши, а гири — на правую чашу.", "Гири берут только пинцетом, а не руками.", "Начинайте с самой большой гири, которая не превышает массу тела, затем добавляйте всё меньшие гири до равновесия.", "Не взвешивайте мокрые, грязные или горячие тела и не превышайте предельную нагрузку весов.", "Масса тела равна сумме масс гирь на чаше; после взвешивания гири кладут обратно в футляр."],
+ densH:'Таблица плотностей',subst:'Вещество',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати для выбранного тела: измерения, вычисления, таблица, выводы, вопросы, упражнения и баллы.',realA:'Лист: тело правильной формы (PDF)',realB:'Лист: тело неправильной формы (PDF)',
+ onlH:'Эта же работа онлайн',onlP:'Симуляция Университета Колорадо: масса, объём и плотность разных материалов. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',
+ st1:'1. Масса',balE:'Электронные весы',balP:'Рычажные весы',
+ hBal:'Перетащите тело на чашу весов. У рычажных весов нажимайте на гири, чтобы положить их на правую чашу или убрать, пока стрелка не покажет ноль.',
+ hRul:'Выберите ребро, затем двигайте линейку, чтобы совместить её с краем тела. Лупы показывают концы ребра. Читайте с точностью до 1 мм и записывайте в сантиметрах.',
+ hCyl:'Перетащите стакан к мензурке и держите, пока он не опустеет, затем опустите тело в воду. Читайте по нижнему краю мениска.',
+ edge:['ребро a','ребро b','ребро c'],
+ pourAuto:'Перелить автоматически',bodyPos:'Положение тела',lupa:'Лупа: уровень воды',lupaR:'Лупа: концы ребра',water:'Вода',level:'Уровень',bodyV:'Тело',
+ measH:'1. Измерения (запишите на странице)',measP:'Запишите показания приборов.',
+ calcH:'2. Примеры вычислений',
+ tabFill:'3. Таблица измерений и вычислений',tabP:'Перенесите значения в таблицу и выберите вещество по таблице плотностей.',choose:'— выберите —',
+ conclH:'4. Выводы',conclP:'Ответьте по порядку на 5 вопросов; вместе они составляют вывод работы.',
+ quizH:'5. Теоретические вопросы',quizP:'Выберите один ответ на каждый вопрос.',
+ exH:'6. Проверочные упражнения',exP:'Решите и запишите только числовой ответ.',answer:'Ответ',
+ finH:'7. Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',needPour:'Сначала перелейте воду и погрузите тело.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',conclNote:'Выводы (5 б.) оценивает учитель.',
+ firstRec:(a,n)=>`Первый результат записан: <b>${a} из 29 б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{tab:['m','V','ρ, г/см³','ρ, кг/м³'],id:'Вещество',q:'Вопрос',e:'Упражнение',item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},
+ hintL:'Подсказка',hTab:'Сравните полученную плотность с таблицей и выберите вещество с ближайшей плотностью.',
+ hConcl:'Отвечайте полными предложениями, используя термины: масса, объём, плотность, вещество.',hQuiz:'В каждом вопросе один правильный ответ.',hEx:'Запишите только число, с десятичной запятой; единица измерения дана.',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ dSub:'Вещество',dIdeas:'Идеи: сравните тела одинакового объёма из разных веществ; покажите, что плотность не зависит от размеров тела; сравните показания электронных и рычажных весов.',
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой код; тело (правильной или неправильной формы) ученик выбирает в начале работы.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Баллы за выводы (из 5) ставите вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',mode:'Тело',sub:'Вещество',dims:'a × b × c, см',m:'m, г',v12:'V₁ / V₂',rho:'ρ, г/см³',quiz:'Теоретические ответы',ex:'Упражнения',student:'Ученик',meas:'Измерения /5',calc:'Вычисления /5',tab:'Таблица /4',id:'Вещество /2',q:'Вопросы /5',e:'Упражнения /8',auto:'Авто /29',first:'Первая проверка /29',tries:'Проверок',det:'Подробно',concl:'Выводы /5',total:'Итого /34'},
+ invalid:'Код недействителен или изменён',
+ pdfTitle:'Лабораторная работа № 2',pdfSub:'Определение плотности вещества',pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',xA:'А. Заполните таблицу',xAp:'Вычислите плотность и определите вещество.',xB:'Б. Переведите',xC:'В. Задачи',
+ xCp:['Деревянный кубик с ребром 5 см имеет массу 75 г. Какова плотность дерева в г/см³ и в кг/м³?','Железная деталь (ρ = 7,8 г/см³) имеет массу 156 г. Каков объём детали?','Два тела имеют одинаковую массу: одно из алюминия, другое из свинца. У какого объём больше и примерно во сколько раз?','Мензурка с водой показывает 60 мл. После погружения шарика массой 54 г уровень поднялся до 80 мл. Из какого вещества шарик?'],
+ A:{scop:'Экспериментально определить плотность вещества, из которого сделано тело правильной формы (параллелепипед), и определить вещество по таблице плотностей.',
+  mat:'Весы (электронные или рычажные с набором гирь), линейка с миллиметровыми делениями, параллелепипед.',
+  mers:['Определите цену деления линейки.','Измерьте на весах массу m параллелепипеда.','Измерьте линейкой рёбра a, b и c параллелепипеда.','Вычислите объём V = a·b·c.','Вычислите плотность ρ = m/V и выразите её в кг/м³.','Определите вещество по таблице плотностей.'],
+  barem:[['Измерения: цена деления линейки, m, a, b, c',5],['Примеры вычислений',5],['Таблица измерений и вычислений',4],['Определение вещества',2],['Выводы (5 × 1 б.)',5],['Теоретические вопросы (5 × 1 б.)',5],['Проверочные упражнения (4 × 2 б.)',8]],
+  st2:'2. Рёбра (линейка)',
+  calc:['Объём параллелепипеда: подстановка','Объём параллелепипеда: результат','Плотность: подстановка','Плотность: результат','Плотность в кг/м³'],
+  concl:['Какую физическую величину вы определили и какими приборами?','Как вы определили объём параллелепипеда?','Какую плотность вы получили (в г/см³ и в кг/м³) и из какого вещества сделано тело?','Почему полученное значение может немного отличаться от табличного?','Как изменились бы масса, объём и плотность параллелепипеда вдвое большей длины из того же вещества?'],
+  ex:[(m,V)=>`Тело массой ${m} г имеет объём ${V} см³. Какова плотность вещества в г/см³?`,(r,V)=>`Тело из алюминия (ρ = ${r} г/см³) имеет объём ${V} см³. Какова масса тела в граммах?`,(a,b,c)=>`Кирпич имеет рёбра ${a} см, ${b} см и ${c} см. Каков его объём в см³?`,(l,m)=>`Кубик с ребром ${l} см имеет массу ${m} г. Какова плотность вещества в г/см³?`],
+  exU:['г/см³','г','см³','г/см³'],
+  it:{meas:['Цена деления линейки','Масса m','Ребро a','Ребро b','Ребро c']},
+  hMeas:'Цена деления линейки: 1 мм = 0,1 см. Массу записывают в граммах с одним знаком после запятой; рёбра — в сантиметрах: 42 мм = 4,2 см.',
+  hCalc:'Используйте свои измеренные значения. Округлите объём и плотность до двух знаков после запятой. 1 г/см³ = 1000 кг/м³.',
+  fc:[['Масса','Взвешиваем тело на весах'],['Объём','Параллелепипед: V = a·b·c'],['Запомните','']],
+  ret:['Тело кладут в центр чаши; электронные весы до взвешивания должны показывать 0,0 г.','Линейку кладут параллельно ребру, совместив отметку 0 с краем тела; смотрим перпендикулярно линейке.','1 г/см³ = 1000 кг/м³; 1 см³ = 10⁻⁶ м³.','Плотность не зависит от размеров тела, а зависит от вещества, из которого оно сделано.'],
+  quiz:[['Что такое плотность?',['Отношение массы тела к его объёму','Произведение массы на объём','Масса любого тела','Объём одного килограмма'],0],
+   ['Какова единица плотности в СИ?',['кг/м³','г/см³','кг','м³'],0],
+   ['Сколько это 1 г/см³ в кг/м³?',['1000 кг/м³','100 кг/м³','10 кг/м³','1 кг/м³'],0],
+   ['Каким прибором измеряют массу тела?',['Весами','Линейкой','Мензуркой','Термометром'],0],
+   ['Как вычисляют объём параллелепипеда?',['V = a·b·c','V = a + b + c','V = a·b','V = 2·(a + b)'],0],
+   ['Каким прибором измеряют рёбра параллелепипеда?',['Линейкой','Весами','Мензуркой','Часами'],0],
+   ['Какова цена деления обычной школьной линейки?',['1 мм','1 см','10 см','0,1 мм'],0],
+   ['Два тела из одного вещества имеют разный объём. Что можно сказать об их плотностях?',['Они равны','У большего тела плотность больше','У меньшего тела плотность больше','Ничего нельзя сказать'],0],
+   ['У какого вещества плотность больше?',['У свинца','У алюминия','У дерева','У воды'],0],
+   ['Как определить вещество, из которого сделано тело?',['Сравнить его плотность с таблицей плотностей','По цвету','По массе','По объёму'],0]]},
+ B:{scop:'Экспериментально определить плотность вещества, из которого сделано тело неправильной формы, и определить вещество по таблице плотностей.',
+  mat:'Весы (электронные или рычажные с набором гирь), мензурка, стакан с водой, нить, тело неправильной формы.',
+  mers:['Определите цену деления весов (наименьшую массу, которую можно прочитать).','Измерьте на весах массу m тела.','Определите цену деления V₀ мензурки.','Налейте воду в мензурку и прочитайте объём V₁.','Полностью погрузите тело на нити и прочитайте объём V₂; вычислите V = V₂ − V₁.','Вычислите плотность ρ = m/V, выразите её в кг/м³ и определите вещество.'],
+  barem:[['Измерения: цена деления весов, m, V₀, V₁, V₂',5],['Примеры вычислений',5],['Таблица измерений и вычислений',4],['Определение вещества',2],['Выводы (5 × 1 б.)',5],['Теоретические вопросы (5 × 1 б.)',5],['Проверочные упражнения (4 × 2 б.)',8]],
+  st2:'2. Объём (мензурка)',
+  calc:['Объём тела: подстановка','Объём тела: результат','Плотность: подстановка','Плотность: результат','Плотность в кг/м³'],
+  concl:['Какую физическую величину вы определили и какими приборами?','Как вы определили объём тела неправильной формы?','Какую плотность вы получили (в г/см³ и в кг/м³) и из какого вещества сделано тело?','Почему полученное значение может немного отличаться от табличного?','Почему объём этого тела нельзя найти с помощью линейки?'],
+  ex:[(m,V)=>`Тело массой ${m} г имеет объём ${V} см³. Какова плотность вещества в г/см³?`,(r,V)=>`Тело из алюминия (ρ = ${r} г/см³) имеет объём ${V} см³. Какова масса тела в граммах?`,(a,b)=>`В мензурке было ${a} мл воды. После погружения камня уровень поднялся до ${b} мл. Каков объём камня в см³?`,(m,a,b)=>`Тело массой ${m} г, погружённое в мензурку, поднимает уровень воды с ${a} мл до ${b} мл. Какова плотность вещества в г/см³?`],
+  exU:['г/см³','г','см³','г/см³'],
+  it:{meas:['Цена деления весов','Масса m','Цена деления V₀','Объём воды V₁','Объём V₂ (тело погружено полностью)']},
+  hMeas:'Цена деления весов: 0,1 г. Массу записывают в граммах с одним знаком после запятой. У мензурки читайте по нижнему краю мениска; 1 мл = 1 см³.',
+  hCalc:'Используйте свои измеренные значения. Округлите плотность до двух знаков после запятой. 1 г/см³ = 1000 кг/м³.',
+  fc:[['Масса','Взвешиваем тело на весах'],['Объём','Методом вытеснения: V = V₂ − V₁'],['Запомните','']],
+  ret:['Тело кладут в центр чаши; электронные весы до взвешивания должны показывать 0,0 г.','Тело опускают медленно, на нити, и погружают полностью; читаем по нижнему краю мениска.','1 мл = 1 см³; 1 г/см³ = 1000 кг/м³.','Плотность не зависит от размеров тела, а зависит от вещества, из которого оно сделано.'],
+  quiz:[['Что такое плотность?',['Отношение массы тела к его объёму','Произведение массы на объём','Масса любого тела','Объём одного килограмма'],0],
+   ['Какова единица плотности в СИ?',['кг/м³','г/см³','кг','м³'],0],
+   ['Сколько это 1 г/см³ в кг/м³?',['1000 кг/м³','100 кг/м³','10 кг/м³','1 кг/м³'],0],
+   ['Каким прибором измеряют массу тела?',['Весами','Линейкой','Мензуркой','Термометром'],0],
+   ['Как найти объём тела неправильной формы?',['По объёму вытесненной им воды','Линейкой','Весами','Перемножив три ребра'],0],
+   ['Почему тело нужно полностью погрузить в воду?',['Чтобы оно вытеснило объём воды, равный своему объёму','Чтобы оно стало тяжелее','Чтобы вода нагрелась','Это не обязательно'],0],
+   ['Сколько это 1 мл?',['1 см³','1 дм³','1 м³','10 см³'],0],
+   ['Два тела имеют одинаковый объём. У тела с большей массой плотность…',['больше','меньше','такая же','равна нулю'],0],
+   ['У какого вещества плотность больше?',['У свинца','У алюминия','У дерева','У воды'],0],
+   ['Как определить вещество, из которого сделано тело?',['Сравнить его плотность с таблицей плотностей','По цвету','По массе','По объёму'],0]]}},
+en:{logout:'⎋ Leave teacher mode',
+ doc:'Density of a substance · Grade 6',tileT:'LAB',tileS:'DENSITY',
+ crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 6 › Physical quantities. Measurements',
+ h1:'Laboratory work no. 2. <span class="gtext">Determining the density</span> of a substance',
+ chips:['Grade 6','Regular or irregular body, your choice','50 variants','Score: 34 points'],
+ tabs:['Lab sheet','Virtual lab','Teacher mode'],
+ modeA:'Regular body',modeB:'Irregular body',modeAs:'cuboid · balance and ruler',modeBs:'balance and graduated cylinder',
+ chooseH:'Choose the body you will work with',chooseP:'The lab is done with one body. Once you choose, the measurements, calculations, questions and exercises are about that body.',
+ chosen:'Chosen body',locked:'Your first result has been recorded, so the body can no longer be changed.',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',
+ teor:['<b>Density</b> is the physical quantity equal to the ratio of the mass of a body to its volume. Density characterises the substance the body is made of.',
+  'The SI unit of density is kg/m³; in the lab we also use g/cm³: <b>1 g/cm³ = 1000 kg/m³</b>.',
+  'The volume of a cuboid is calculated from the lengths of its edges: V = a·b·c. The volume of an irregular body is found by displacement: V = V₂ − V₁.'],
+ mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:'Scoring (34 points)',nota:'Mark',puncte:'Points',total:'Total',
+ rulesH:"Rules for weighing",rules:["Before weighing, check the balance: the pointer of the pan balance is at zero and the electronic balance reads 0.0 g.", "Place the body in the centre of the left pan and the masses on the right pan.", "Pick up the masses only with tweezers, never with your fingers.", "Start with the largest mass that does not exceed the mass of the body, then add smaller and smaller masses until the balance is level.", "Do not weigh wet, dirty or hot bodies, and do not exceed the maximum load of the balance.", "The mass of the body equals the sum of the masses on the pan; after weighing, put the masses back in their box."],
+ densH:'Density table',subst:'Substance',
+ realH:'For the real lab',realP:'Printable A4 student sheet for the chosen body: measurements, calculations, table, conclusions, questions, exercises and scoring.',realA:'Sheet: regular body (PDF)',realB:'Sheet: irregular body (PDF)',
+ onlH:'The same lab online',onlP:'A simulation by the University of Colorado: mass, volume and density of different materials. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',
+ st1:'1. Mass',balE:'Electronic balance',balP:'Pan balance',
+ hBal:'Drag the body onto the balance pan. On the pan balance, click the masses to put them on the right pan or take them back, until the pointer shows zero.',
+ hRul:'Choose an edge, then drag the ruler to line it up with the edge of the body. The magnifiers show both ends of the edge. Read to the nearest 1 mm and write it in centimetres.',
+ hCyl:'Drag the glass to the cylinder and hold it there until it is empty, then lower the body into the water. Read at the bottom of the meniscus.',
+ edge:['edge a','edge b','edge c'],
+ pourAuto:'Pour automatically',bodyPos:'Body position',lupa:'Magnifier: water level',lupaR:'Magnifiers: ends of the edge',water:'Water',level:'Level',bodyV:'Body',
+ measH:'1. Measurements (write them on the page)',measP:'Write the readings of the instruments.',
+ calcH:'2. Worked calculations',
+ tabFill:'3. Table of measurements and results',tabP:'Copy the values into the table and choose the substance from the density table.',choose:'— choose —',
+ conclH:'4. Conclusions',conclP:'Answer the 5 questions in order; together they make up the conclusion of the lab.',
+ quizH:'5. Theory questions',quizP:'Choose one answer for each question.',
+ exH:'6. Check exercises',exP:'Solve and write only the numerical answer.',answer:'Answer',
+ finH:'7. Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',needPour:'First pour the water and immerse the body.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',conclNote:'Your teacher marks the conclusions (5 p).',
+ firstRec:(a,n)=>`Your first result has been recorded: <b>${a} of 29 p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{tab:['m','V','ρ, g/cm³','ρ, kg/m³'],id:'Substance',q:'Question',e:'Exercise',item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},
+ hintL:'Hint',hTab:'Compare your density with the table and choose the substance with the closest density.',
+ hConcl:'Answer in full sentences, using the terms: mass, volume, density, substance.',hQuiz:'Each question has exactly one correct answer.',hEx:'Write only the number; the unit is given.',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ dSub:'Substance',dIdeas:'Ideas: compare bodies of the same volume made of different substances; show that density does not depend on the size of the body; compare the electronic balance with the pan balance.',
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different code; the student chooses the body (regular or irregular) at the start of the lab.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You award the conclusion points (out of 5).',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',mode:'Body',sub:'Substance',dims:'a × b × c, cm',m:'m, g',v12:'V₁ / V₂',rho:'ρ, g/cm³',quiz:'Theory answers',ex:'Exercises',student:'Student',meas:'Measurements /5',calc:'Calculations /5',tab:'Table /4',id:'Substance /2',q:'Questions /5',e:'Exercises /8',auto:'Automatic /29',first:'First check /29',tries:'Checks',det:'Details',concl:'Conclusions /5',total:'Total /34'},
+ invalid:'Invalid or altered code',
+ pdfTitle:'Laboratory work no. 2',pdfSub:'Determining the density of a substance',pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',xA:'A. Complete the table',xAp:'Calculate the density and identify the substance.',xB:'B. Convert',xC:'C. Problems',
+ xCp:['A wooden cube has an edge of 5 cm and a mass of 75 g. What is the density of the wood in g/cm³ and in kg/m³?','An iron part (ρ = 7.8 g/cm³) has a mass of 156 g. What is its volume?','Two bodies have the same mass, one made of aluminium and the other of lead. Which has the greater volume, and about how many times greater?','A cylinder with water reads 60 mL. After a ball of mass 54 g is immersed, the level rises to 80 mL. What is the ball made of?'],
+ A:{scop:'To determine experimentally the density of the substance a regular body (cuboid) is made of, and to identify the substance from the density table.',
+  mat:'Balance (electronic, or with pans and a set of masses), ruler with millimetre divisions, a cuboid.',
+  mers:['Find the division value of the ruler.','Measure the mass m of the cuboid with the balance.','Measure the edges a, b and c of the cuboid with the ruler.','Calculate the volume V = a·b·c.','Calculate the density ρ = m/V and express it in kg/m³.','Identify the substance from the density table.'],
+  barem:[['Measurements: ruler division, m, a, b, c',5],['Worked calculations',5],['Table of measurements and results',4],['Identifying the substance',2],['Conclusions (5 × 1 p)',5],['Theory questions (5 × 1 p)',5],['Check exercises (4 × 2 p)',8]],
+  st2:'2. Edges (ruler)',
+  calc:['Volume of the cuboid: substitution','Volume of the cuboid: result','Density: substitution','Density: result','Density in kg/m³'],
+  concl:['Which physical quantity did you determine, and with which instruments?','How did you find the volume of the cuboid?','Which density did you obtain (in g/cm³ and kg/m³) and what is the body made of?','Why can your value differ slightly from the table value?','How would the mass, volume and density change for a cuboid twice as long, made of the same substance?'],
+  ex:[(m,V)=>`A body of mass ${m} g has a volume of ${V} cm³. What is the density of the substance in g/cm³?`,(r,V)=>`An aluminium body (ρ = ${r} g/cm³) has a volume of ${V} cm³. What is its mass in grams?`,(a,b,c)=>`A brick has edges of ${a} cm, ${b} cm and ${c} cm. What is its volume in cm³?`,(l,m)=>`A cube with an edge of ${l} cm has a mass of ${m} g. What is the density of the substance in g/cm³?`],
+  exU:['g/cm³','g','cm³','g/cm³'],
+  it:{meas:['Ruler division value','Mass m','Edge a','Edge b','Edge c']},
+  hMeas:'Ruler division value: 1 mm = 0.1 cm. Write the mass in grams with one decimal place and the edges in centimetres: 42 mm = 4.2 cm.',
+  hCalc:'Use your own measured values. Round the volume and the density to two decimal places. 1 g/cm³ = 1000 kg/m³.',
+  fc:[['Mass','We weigh the body on the balance'],['Volume','Cuboid: V = a·b·c'],['Remember','']],
+  ret:['Place the body in the centre of the pan; the electronic balance must read 0.0 g before weighing.','Lay the ruler parallel to the edge, with the 0 mark at the edge of the body; look straight down at the ruler.','1 g/cm³ = 1000 kg/m³; 1 cm³ = 10⁻⁶ m³.','Density does not depend on the size of the body, but on the substance it is made of.'],
+  quiz:[['What is density?',['The ratio of the mass of a body to its volume','The product of mass and volume','The mass of any body','The volume of one kilogram'],0],
+   ['What is the SI unit of density?',['kg/m³','g/cm³','kg','m³'],0],
+   ['How much is 1 g/cm³ in kg/m³?',['1000 kg/m³','100 kg/m³','10 kg/m³','1 kg/m³'],0],
+   ['Which instrument measures the mass of a body?',['A balance','A ruler','A graduated cylinder','A thermometer'],0],
+   ['How is the volume of a cuboid calculated?',['V = a·b·c','V = a + b + c','V = a·b','V = 2·(a + b)'],0],
+   ['Which instrument measures the edges of a cuboid?',['A ruler','A balance','A graduated cylinder','A clock'],0],
+   ['What is the division value of an ordinary school ruler?',['1 mm','1 cm','10 cm','0.1 mm'],0],
+   ['Two bodies made of the same substance have different volumes. What can be said about their densities?',['They are equal','The bigger body has the greater density','The smaller body has the greater density','Nothing can be said'],0],
+   ['Which substance has the greatest density?',['Lead','Aluminium','Wood','Water'],0],
+   ['How do you identify the substance a body is made of?',['Compare its density with the density table','By its colour','By its mass','By its volume'],0]]},
+ B:{scop:'To determine experimentally the density of the substance an irregular body is made of, and to identify the substance from the density table.',
+  mat:'Balance (electronic, or with pans and a set of masses), graduated cylinder, glass of water, thread, an irregular body.',
+  mers:['Find the division value of the balance (the smallest mass it can show).','Measure the mass m of the body with the balance.','Find the division value V₀ of the graduated cylinder.','Pour water into the cylinder and read the volume V₁.','Fully immerse the body on the thread and read the volume V₂; calculate V = V₂ − V₁.','Calculate the density ρ = m/V, express it in kg/m³ and identify the substance.'],
+  barem:[['Measurements: balance division, m, V₀, V₁, V₂',5],['Worked calculations',5],['Table of measurements and results',4],['Identifying the substance',2],['Conclusions (5 × 1 p)',5],['Theory questions (5 × 1 p)',5],['Check exercises (4 × 2 p)',8]],
+  st2:'2. Volume (cylinder)',
+  calc:['Volume of the body: substitution','Volume of the body: result','Density: substitution','Density: result','Density in kg/m³'],
+  concl:['Which physical quantity did you determine, and with which instruments?','How did you find the volume of the irregular body?','Which density did you obtain (in g/cm³ and kg/m³) and what is the body made of?','Why can your value differ slightly from the table value?','Why can the volume of this body not be found with a ruler?'],
+  ex:[(m,V)=>`A body of mass ${m} g has a volume of ${V} cm³. What is the density of the substance in g/cm³?`,(r,V)=>`An aluminium body (ρ = ${r} g/cm³) has a volume of ${V} cm³. What is its mass in grams?`,(a,b)=>`A graduated cylinder held ${a} mL of water. After a stone was immersed, the level rose to ${b} mL. What is the volume of the stone in cm³?`,(m,a,b)=>`A body of mass ${m} g, immersed in a cylinder, raises the water level from ${a} mL to ${b} mL. What is the density of the substance in g/cm³?`],
+  exU:['g/cm³','g','cm³','g/cm³'],
+  it:{meas:['Balance division value','Mass m','Division value V₀','Water volume V₁','Volume V₂ (body fully immersed)']},
+  hMeas:'Balance division value: 0.1 g. Write the mass in grams with one decimal place. Read the cylinder at the bottom of the meniscus; 1 mL = 1 cm³.',
+  hCalc:'Use your own measured values. Round the density to two decimal places. 1 g/cm³ = 1000 kg/m³.',
+  fc:[['Mass','We weigh the body on the balance'],['Volume','By displacement: V = V₂ − V₁'],['Remember','']],
+  ret:['Place the body in the centre of the pan; the electronic balance must read 0.0 g before weighing.','Lower the body slowly on the thread and immerse it fully; read at the bottom of the meniscus.','1 mL = 1 cm³; 1 g/cm³ = 1000 kg/m³.','Density does not depend on the size of the body, but on the substance it is made of.'],
+  quiz:[['What is density?',['The ratio of the mass of a body to its volume','The product of mass and volume','The mass of any body','The volume of one kilogram'],0],
+   ['What is the SI unit of density?',['kg/m³','g/cm³','kg','m³'],0],
+   ['How much is 1 g/cm³ in kg/m³?',['1000 kg/m³','100 kg/m³','10 kg/m³','1 kg/m³'],0],
+   ['Which instrument measures the mass of a body?',['A balance','A ruler','A graduated cylinder','A thermometer'],0],
+   ['How do you find the volume of an irregular body?',['By the volume of water it displaces','With a ruler','With a balance','By multiplying three edges'],0],
+   ['Why must the body be fully immersed in water?',['So that it displaces a volume of water equal to its own volume','So that it becomes heavier','So that the water warms up','It is not necessary'],0],
+   ['How much is 1 mL?',['1 cm³','1 dm³','1 m³','10 cm³'],0],
+   ['Two bodies have the same volume. The one with the greater mass has…',['the greater density','the smaller density','the same density','zero density'],0],
+   ['Which substance has the greatest density?',['Lead','Aluminium','Wood','Water'],0],
+   ['How do you identify the substance a body is made of?',['Compare its density with the density table','By its colour','By its mass','By its volume'],0]]}}};
+/* scara de notare pentru 34 p */
+const NOTA_LO=[[0,1],[2,2],[4,3],[7,4],[11,5],[16,6],[21,7],[27,8],[30,9],[33,10]];
+const notaFor=p=>{let n=1;for(const[lo,nn]of NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=34;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo===hi?String(lo):lo+'–'+hi)}return o})();
+
+</script>
+<script>
 /* ===== Curriculumul actual · Clasa a VI-a · LL nr. 1: volumul paralelipipedului ===== */
 const TX61o={"ro": {"doc": "Volumul unui paralelipiped dreptunghic · Clasa a VI-a", "tileS": "VOLUMUL", "crumb": "<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VI-a", "h1": "Lucrarea de laborator nr. 1. <span class=\"gtext\">Determinarea volumului</span> unui paralelipiped dreptunghic", "chips": ["Clasa a VI-a", "Curriculumul actual", "50 de variante", "Barem: 25 de puncte"], "scop": "Să se determine volumul unui corp de formă regulată.", "mat": "Paralelipiped, riglă.", "teor": ["Volumul reprezintă mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. În SI unitatea de măsură este m³; 1 dm³ = 10⁻³ m³, 1 cm³ = 10⁻⁶ m³, 1 mm³ = 10⁻⁹ m³. Pentru paralelipiped:", "unde <i>a</i>, <i>b</i> și <i>c</i> sunt lungimile laturilor.", "Erorile: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>med</sub>|, <i>V</i><sub>med</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3, Δ<i>V</i><sub>med</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3."], "teorS": "<i>V</i> = <i>a</i>·<i>b</i>·<i>c</i>; 1 cm³ = 10⁻⁶ m³ = 1000 mm³. Erori: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>med</sub>|; <i>V</i><sub>med</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3; Δ<i>V</i><sub>med</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3.", "mers": ["Determinați cu ajutorul riglei lungimile laturilor paralelipipedului.", "Calculați volumul și înscrieți-l în tabel.", "Repetați pașii 1 și 2 pentru alte poziții ale riglei.", "Calculați valorile medii, erorile și formulați concluziile."], "barem": [["Măsurările (a, b, c), V<sub>med</sub>, ΔV<sub>med</sub>", 11], ["Tabelul (V, ΔV)", 6], ["Rezultatul final", 4], ["Întrebarea 1", 2], ["Întrebarea 2", 2]], "tparts": [["Întrebarea 2", 2]], "hd": {"meas": "Măsurări", "calc": "Calcule", "fin": "Rezultat final", "q1": "Întrebarea 1"}, "tN": "Nr.", "ta_": "<i>a</i>, cm", "tb": "<i>b</i>, cm", "tc": "<i>c</i>, cm", "tV": "<i>V</i>, cm³", "tdV": "Δ<i>V</i>, cm³", "tMed": "Valori medii", "fV": "<i>V</i><sub>med</sub>, cm³", "fdV": "Δ<i>V</i><sub>med</sub>, cm³", "fm3": "<i>V</i>, m³", "fmm3": "<i>V</i>, mm³", "fc": [["Paralelipipedul", "V = a·b·c"], ["Rigla", "Valoarea diviziunii – 1 mm"]], "retL": ["Lungimea = citirea la capăt − citirea la început.", "1 cm = 10 mm; 1 cm³ = 1000 mm³.", "1 cm³ = 0,000001 m³ = 10⁻⁶ m³.", "Rotunjiți volumul la sutimi."], "ctlH": "Experimentul", "edL": "Latura măsurată:", "posL": "Poziția riglei:", "rulHint": "În pozițiile 2 și 3 rigla nu începe de la zero: scădeți citirea de la început.", "lupaS": "Lupă: începutul laturii", "lupaE": "Lupă: capătul laturii", "simHint": "Alegeți latura (a, b sau c) și poziția riglei. Citiți pe lupe diviziunea de la începutul și de la capătul laturii; lungimea este diferența lor. Măsurați toate laturile în cele trei poziții ale riglei.", "needL": "Măsurați fiecare latură (a, b, c) în toate cele trei poziții ale riglei.", "measH": "1. Tabelul măsurărilor și determinărilor", "measP": "Pentru fiecare poziție a riglei: a, b, c (cm, cu precizia de 0,1 cm sau 0,05 cm), V = a·b·c, ΔV = |V − V<sub>med</sub>|.", "resH": "2. Rezultatul final", "resP": "V = (V<sub>med</sub> ± ΔV<sub>med</sub>) cm³.", "q1H": "3. Întrebarea 1", "q1P": "Transformați rezultatul final (V<sub>med</sub>) în m³ și mm³.", "conclH": "4. Concluzii", "conclP": "Ce volum are paralelipipedul? De ce rezultatele obținute în pozițiile diferite ale riglei nu sunt identice?", "qH": "5. Întrebarea 2", "q": ["Cum se va calcula volumul dacă corpul ar fi un cub?"], "hMeas": "Citiți lungimile cu precizia de 0,5 mm. V și ΔV – rotunjite la sutimi.", "hConcl": "Folosiți termenii: volum, latură, valoare medie, eroare.", "it": {"a": "a", "b": "b", "c": "c", "V": "V", "dV": "ΔV", "Vm": "V<sub>med</sub>", "dVm": "ΔV<sub>med</sub>", "fV": "V = V<sub>med</sub> ± ΔV<sub>med</sub>", "m3": "V în m³", "mm3": "V în mm³", "row": "rândul"}, "keyNote": "Se acceptă lungimile ± 0,08 cm față de dimensiunile reale ale corpului.", "kh": {"d": "a × b × c, cm", "V": "V, cm³"}, "dA": "Latura a", "dB": "Latura b", "dC": "Latura c", "dIdeas": "Idei: de câte ori crește volumul dacă toate laturile cresc de 2 ori? Comparați volumul unui cub cu latura 2 cm și al unuia cu latura 4 cm.", "pdfTitle": "Lucrarea de laborator nr. 1", "pdfSub": "Determinarea volumului unui corp de formă regulată", "xs": [["A. Calculați volumul", "<table><tr><td>a = 5 cm; b = 3 cm; c = 2 cm; V = ______ cm³</td><td>cub cu latura 4 cm; V = ______ cm³</td></tr></table>"], ["B. Transformați", "<table><tr><td>2 dm³ = ______ cm³</td><td>350 cm³ = ______ dm³</td><td>4 cm³ = ______ mm³</td><td>0,5 m³ = ______ dm³</td></tr></table>"], ["C. Probleme", "<p class=\"q\">1. O cutie are lungimea 20 cm, lățimea 10 cm și înălțimea 5 cm. Ce volum are? Încap în ea 1,5 L de apă?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. O cameră are dimensiunile 5 m × 4 m × 3 m. Aflați volumul aerului din cameră.</p><div class=\"ln\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. 1 L = 1 dm³. ____ &nbsp; 2. 1 m³ = 1000 cm³. ____ &nbsp; 3. Volumul cubului este a³. ____</p>"], ["E. Gândește", "<p class=\"q\">De ce măsurăm de mai multe ori și calculăm valoarea medie?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Completați tabelul", "<table><tr><th>a, cm</th><th>b, cm</th><th>c, cm</th><th>V, cm³</th></tr><tr><td>4</td><td>3</td><td>2</td><td></td></tr><tr><td>10</td><td>5</td><td></td><td>150</td></tr><tr><td></td><td>2</td><td>2</td><td>16</td></tr></table>"], ["G. Problemă", "<p class=\"q\">Un acvariu are dimensiunile 50 cm × 30 cm × 40 cm. Câți litri de apă încap în el? Câte găleți de 10 L sunt necesare pentru a-l umple?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["H. Măsurați acasă", "<p class=\"q\">Măsurați cu rigla o cutie de chibrituri (sau o radieră) și calculați volumul ei.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}, "ru": {"doc": "Объём прямоугольного параллелепипеда · 6 класс", "tileS": "ОБЪЁМ", "crumb": "<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 6 класс", "h1": "Лабораторная работа № 1. <span class=\"gtext\">Определение объёма</span> прямоугольного параллелепипеда", "chips": ["6 класс", "Действующий куррикулум", "50 вариантов", "Баллы: 25"], "scop": "Определить объём тела правильной формы.", "mat": "Параллелепипед, линейка.", "teor": ["Объём — физическая величина, характеризующая место, занимаемое телом в пространстве. Единица в СИ — м³; 1 дм³ = 10⁻³ м³, 1 см³ = 10⁻⁶ м³, 1 мм³ = 10⁻⁹ м³. Для параллелепипеда:", "где <i>a</i>, <i>b</i> и <i>c</i> — длины рёбер.", "Погрешности: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>ср</sub>|, <i>V</i><sub>ср</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3, Δ<i>V</i><sub>ср</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3."], "teorS": "<i>V</i> = <i>a</i>·<i>b</i>·<i>c</i>; 1 см³ = 10⁻⁶ м³ = 1000 мм³. Погрешности: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>ср</sub>|; <i>V</i><sub>ср</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3; Δ<i>V</i><sub>ср</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3.", "mers": ["Определите с помощью линейки длины рёбер параллелепипеда.", "Вычислите объём и запишите его в таблицу.", "Повторите шаги 1 и 2 для других положений линейки.", "Вычислите средние значения, погрешности и сформулируйте выводы."], "barem": [["Измерения (a, b, c), V<sub>ср</sub>, ΔV<sub>ср</sub>", 11], ["Таблица (V, ΔV)", 6], ["Окончательный результат", 4], ["Вопрос 1", 2], ["Вопрос 2", 2]], "tparts": [["Вопрос 2", 2]], "hd": {"meas": "Измерения", "calc": "Вычисления", "fin": "Результат", "q1": "Вопрос 1"}, "tN": "№", "ta_": "<i>a</i>, см", "tb": "<i>b</i>, см", "tc": "<i>c</i>, см", "tV": "<i>V</i>, см³", "tdV": "Δ<i>V</i>, см³", "tMed": "Средние значения", "fV": "<i>V</i><sub>ср</sub>, см³", "fdV": "Δ<i>V</i><sub>ср</sub>, см³", "fm3": "<i>V</i>, м³", "fmm3": "<i>V</i>, мм³", "fc": [["Параллелепипед", "V = a·b·c"], ["Линейка", "Цена деления — 1 мм"]], "retL": ["Длина = отсчёт в конце − отсчёт в начале.", "1 см = 10 мм; 1 см³ = 1000 мм³.", "1 см³ = 0,000001 м³ = 10⁻⁶ м³.", "Округляйте объём до сотых."], "ctlH": "Опыт", "edL": "Измеряемое ребро:", "posL": "Положение линейки:", "rulHint": "В положениях 2 и 3 линейка начинается не с нуля: вычтите начальный отсчёт.", "lupaS": "Лупа: начало ребра", "lupaE": "Лупа: конец ребра", "simHint": "Выберите ребро (a, b или c) и положение линейки. Прочитайте по лупам деления у начала и у конца ребра; длина — их разность. Измерьте все рёбра в трёх положениях линейки.", "needL": "Измерьте каждое ребро (a, b, c) во всех трёх положениях линейки.", "measH": "1. Таблица измерений и вычислений", "measP": "Для каждого положения линейки: a, b, c (см, с точностью 0,1 см или 0,05 см), V = a·b·c, ΔV = |V − V<sub>ср</sub>|.", "resH": "2. Окончательный результат", "resP": "V = (V<sub>ср</sub> ± ΔV<sub>ср</sub>) см³.", "q1H": "3. Вопрос 1", "q1P": "Переведите окончательный результат (V<sub>ср</sub>) в м³ и мм³.", "conclH": "4. Выводы", "conclP": "Каков объём параллелепипеда? Почему результаты при разных положениях линейки не одинаковы?", "qH": "5. Вопрос 2", "q": ["Как вычислить объём, если тело — куб?"], "hMeas": "Читайте длины с точностью 0,5 мм. V и ΔV — округлите до сотых.", "hConcl": "Используйте термины: объём, ребро, среднее значение, погрешность.", "it": {"a": "a", "b": "b", "c": "c", "V": "V", "dV": "ΔV", "Vm": "V<sub>ср</sub>", "dVm": "ΔV<sub>ср</sub>", "fV": "V = V<sub>ср</sub> ± ΔV<sub>ср</sub>", "m3": "V в м³", "mm3": "V в мм³", "row": "строка"}, "keyNote": "Допускаются длины ± 0,08 см от реальных размеров тела.", "kh": {"d": "a × b × c, см", "V": "V, см³"}, "dA": "Ребро a", "dB": "Ребро b", "dC": "Ребро c", "dIdeas": "Идеи: во сколько раз увеличится объём, если все рёбра увеличить в 2 раза? Сравните объём куба с ребром 2 см и 4 см.", "pdfTitle": "Лабораторная работа № 1", "pdfSub": "Определение объёма тела правильной формы", "xs": [["А. Вычислите объём", "<table><tr><td>a = 5 см; b = 3 см; c = 2 см; V = ______ см³</td><td>куб с ребром 4 см; V = ______ см³</td></tr></table>"], ["Б. Переведите", "<table><tr><td>2 дм³ = ______ см³</td><td>350 см³ = ______ дм³</td><td>4 см³ = ______ мм³</td><td>0,5 м³ = ______ дм³</td></tr></table>"], ["В. Задачи", "<p class=\"q\">1. Коробка длиной 20 см, шириной 10 см и высотой 5 см. Каков её объём? Поместится ли в неё 1,5 л воды?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Размеры комнаты 5 м × 4 м × 3 м. Найдите объём воздуха в комнате.</p><div class=\"ln\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. 1 л = 1 дм³. ____ &nbsp; 2. 1 м³ = 1000 см³. ____ &nbsp; 3. Объём куба равен a³. ____</p>"], ["Д. Подумайте", "<p class=\"q\">Зачем измеряют несколько раз и вычисляют среднее значение?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["Е. Заполните таблицу", "<table><tr><th>a, см</th><th>b, см</th><th>c, см</th><th>V, см³</th></tr><tr><td>4</td><td>3</td><td>2</td><td></td></tr><tr><td>10</td><td>5</td><td></td><td>150</td></tr><tr><td></td><td>2</td><td>2</td><td>16</td></tr></table>"], ["Ж. Задача", "<p class=\"q\">Аквариум имеет размеры 50 см × 30 см × 40 см. Сколько литров воды в него помещается? Сколько вёдер по 10 л нужно, чтобы его наполнить?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["З. Измерьте дома", "<p class=\"q\">Измерьте линейкой спичечный коробок (или ластик) и вычислите его объём.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}, "en": {"doc": "Volume of a rectangular block · Grade 6", "tileS": "VOLUME", "crumb": "<a href=\"../index.html\">Home</a> › Current curriculum › Grade 6", "h1": "Laboratory work no. 1. <span class=\"gtext\">Finding the volume</span> of a rectangular block", "chips": ["Grade 6", "Current curriculum", "50 variants", "Score: 25 points"], "scop": "To find the volume of a regularly shaped body.", "mat": "Rectangular block, ruler.", "teor": ["Volume is the physical quantity describing the space a body occupies. Its SI unit is m³; 1 dm³ = 10⁻³ m³, 1 cm³ = 10⁻⁶ m³, 1 mm³ = 10⁻⁹ m³. For a rectangular block:", "where <i>a</i>, <i>b</i> and <i>c</i> are the lengths of its edges.", "Errors: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>mean</sub>|, <i>V</i><sub>mean</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3, Δ<i>V</i><sub>mean</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3."], "teorS": "<i>V</i> = <i>a</i>·<i>b</i>·<i>c</i>; 1 cm³ = 10⁻⁶ m³ = 1000 mm³. Errors: Δ<i>V</i> = |<i>V</i> − <i>V</i><sub>mean</sub>|; <i>V</i><sub>mean</sub> = (<i>V</i><sub>1</sub> + <i>V</i><sub>2</sub> + <i>V</i><sub>3</sub>)/3; Δ<i>V</i><sub>mean</sub> = (Δ<i>V</i><sub>1</sub> + Δ<i>V</i><sub>2</sub> + Δ<i>V</i><sub>3</sub>)/3.", "mers": ["Measure the lengths of the edges of the block with the ruler.", "Calculate the volume and write it in the table.", "Repeat steps 1 and 2 for other positions of the ruler.", "Calculate the mean values and the errors and write your conclusions."], "barem": [["Measurements (a, b, c), V<sub>mean</sub>, ΔV<sub>mean</sub>", 11], ["Table (V, ΔV)", 6], ["Final result", 4], ["Question 1", 2], ["Question 2", 2]], "tparts": [["Question 2", 2]], "hd": {"meas": "Measurements", "calc": "Calculations", "fin": "Final result", "q1": "Question 1"}, "tN": "No.", "ta_": "<i>a</i>, cm", "tb": "<i>b</i>, cm", "tc": "<i>c</i>, cm", "tV": "<i>V</i>, cm³", "tdV": "Δ<i>V</i>, cm³", "tMed": "Mean values", "fV": "<i>V</i><sub>mean</sub>, cm³", "fdV": "Δ<i>V</i><sub>mean</sub>, cm³", "fm3": "<i>V</i>, m³", "fmm3": "<i>V</i>, mm³", "fc": [["The block", "V = a·b·c"], ["The ruler", "One division is 1 mm"]], "retL": ["Length = reading at the end − reading at the start.", "1 cm = 10 mm; 1 cm³ = 1000 mm³.", "1 cm³ = 0.000001 m³ = 10⁻⁶ m³.", "Round the volume to hundredths."], "ctlH": "Experiment", "edL": "Edge being measured:", "posL": "Ruler position:", "rulHint": "In positions 2 and 3 the ruler does not start at zero: subtract the starting reading.", "lupaS": "Magnifier: start of the edge", "lupaE": "Magnifier: end of the edge", "simHint": "Choose the edge (a, b or c) and the ruler position. Read on the magnifiers the marks at the start and at the end of the edge; the length is their difference. Measure all the edges in the three ruler positions.", "needL": "Measure every edge (a, b, c) in all three ruler positions.", "measH": "1. Table of measurements and results", "measP": "For each ruler position: a, b, c (cm, to 0.1 cm or 0.05 cm), V = a·b·c, ΔV = |V − V<sub>mean</sub>|.", "resH": "2. Final result", "resP": "V = (V<sub>mean</sub> ± ΔV<sub>mean</sub>) cm³.", "q1H": "3. Question 1", "q1P": "Convert the final result (V<sub>mean</sub>) into m³ and mm³.", "conclH": "4. Conclusions", "conclP": "What is the volume of the block? Why are the results in the different ruler positions not identical?", "qH": "5. Question 2", "q": ["How would the volume be calculated if the body were a cube?"], "hMeas": "Read the lengths to 0.5 mm. V and ΔV rounded to hundredths.", "hConcl": "Use the terms: volume, edge, mean value, error.", "it": {"a": "a", "b": "b", "c": "c", "V": "V", "dV": "ΔV", "Vm": "V<sub>mean</sub>", "dVm": "ΔV<sub>mean</sub>", "fV": "V = V<sub>mean</sub> ± ΔV<sub>mean</sub>", "m3": "V in m³", "mm3": "V in mm³", "row": "row"}, "keyNote": "Lengths within ± 0.08 cm of the real size of the body are accepted.", "kh": {"d": "a × b × c, cm", "V": "V, cm³"}, "dA": "Edge a", "dB": "Edge b", "dC": "Edge c", "dIdeas": "Ideas: how many times does the volume grow if all the edges are doubled? Compare the volumes of cubes with 2 cm and 4 cm edges.", "pdfTitle": "Laboratory work no. 1", "pdfSub": "Finding the volume of a regularly shaped body", "xs": [["A. Calculate the volume", "<table><tr><td>a = 5 cm; b = 3 cm; c = 2 cm; V = ______ cm³</td><td>cube with a 4 cm edge; V = ______ cm³</td></tr></table>"], ["B. Convert", "<table><tr><td>2 dm³ = ______ cm³</td><td>350 cm³ = ______ dm³</td><td>4 cm³ = ______ mm³</td><td>0.5 m³ = ______ dm³</td></tr></table>"], ["C. Problems", "<p class=\"q\">1. A box is 20 cm long, 10 cm wide and 5 cm high. What is its volume? Will 1.5 L of water fit in it?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. A room measures 5 m × 4 m × 3 m. Find the volume of air in the room.</p><div class=\"ln\"></div>"], ["D. True or false?", "<p class=\"q\">1. 1 L = 1 dm³. ____ &nbsp; 2. 1 m³ = 1000 cm³. ____ &nbsp; 3. The volume of a cube is a³. ____</p>"], ["E. Think", "<p class=\"q\">Why do we measure several times and calculate the mean value?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Complete the table", "<table><tr><th>a, cm</th><th>b, cm</th><th>c, cm</th><th>V, cm³</th></tr><tr><td>4</td><td>3</td><td>2</td><td></td></tr><tr><td>10</td><td>5</td><td></td><td>150</td></tr><tr><td></td><td>2</td><td>2</td><td>16</td></tr></table>"], ["G. Problem", "<p class=\"q\">An aquarium measures 50 cm × 30 cm × 40 cm. How many litres of water does it hold? How many 10 L buckets are needed to fill it?</p><div class=\"ln\"></div><div class=\"ln\"></div><div class=\"ln\"></div>"], ["H. Measure at home", "<p class=\"q\">Measure a matchbox (or an eraser) with a ruler and calculate its volume.</p><div class=\"ln\"></div><div class=\"ln\"></div>"]]}};
+
+</script>
+<script>
+/* generat din sablon_word/labs.js – NU edita manual */
+const SPEC6={"S":{"CN_VI_1":{"key":"CN_VI_1","cur":"CN","nr":1,"instr":["cilindru"],"tabPts":4,"ro":{"title":"Măsurarea volumului lichidelor și a corpurilor solide de formă neregulată","scop":"Să se măsoare volumul unui lichid cu cilindrul gradat și să se determine volumul unui corp solid de formă neregulată prin metoda dezlocuirii.","mat":"cilindru gradat, pahar cu apă, corp de formă neregulată, fir de ață.","teor":"Volumul este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. Volumul unui corp de formă neregulată este egal cu volumul lichidului dezlocuit de el.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~SI~ = m^3^;      1 mL = 1 cm^3^ = 10^−6^ m^3^","mers":["Determinați valoarea diviziunii cilindrului gradat.","Turnați apă în cilindru și determinați volumul ei *V*~1~.","Scufundați complet corpul legat de fir și determinați volumul *V*~2~.","Calculați volumul corpului cu formula (1)."],"cols":["*V*~1~, mL","*V*~2~, mL","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Transformați: 250 mL = __________ cm^3^ = __________ L",1],["De ce corpul trebuie scufundat complet în apă?",2],["De ce nivelul apei se citește la partea de jos a meniscului?",2]]},"ru":{"title":"Измерение объёма жидкостей и твёрдых тел неправильной формы","scop":"Измерить объём жидкости с помощью мензурки и определить объём твёрдого тела неправильной формы методом вытеснения.","mat":"мензурка, стакан с водой, тело неправильной формы, нить.","teor":"Объём – физическая величина, характеризующая место, занимаемое телом в пространстве. Объём тела неправильной формы равен объёму вытесненной им жидкости.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~СИ~ = м^3^;      1 мл = 1 см^3^ = 10^−6^ м^3^","mers":["Определите цену деления мензурки.","Налейте воду в мензурку и определите её объём *V*~1~.","Полностью погрузите тело, привязанное к нити, и определите объём *V*~2~.","Вычислите объём тела по формуле (1)."],"cols":["*V*~1~, мл","*V*~2~, мл","*V*, см^3^","*V*, м^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ см^3^ = ______ м^3^"],"res":"*V* = ( ________ ± ________ ) см^3^","q":[["Переведите: 250 мл = __________ см^3^ = __________ л",1],["Почему тело нужно погружать в воду полностью?",2],["Почему уровень воды отсчитывают по нижнему краю мениска?",2]]},"en":{"title":"Measuring the volume of liquids and irregular solid bodies","scop":"To measure the volume of a liquid with a graduated cylinder and to determine the volume of an irregular solid body by the displacement method.","mat":"graduated cylinder, glass of water, irregular body, thread.","teor":"Volume is the physical quantity that describes the space taken up by a body. The volume of an irregular body equals the volume of liquid it displaces.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~SI~ = m^3^;      1 mL = 1 cm^3^ = 10^−6^ m^3^","mers":["Find the division value of the graduated cylinder.","Pour water into the cylinder and read its volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume of the body with formula (1)."],"cols":["*V*~1~, mL","*V*~2~, mL","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Convert: 250 mL = __________ cm^3^ = __________ L",1],["Why must the body be fully immersed in water?",2],["Why is the water level read at the bottom of the meniscus?",2]]}},"CN_VI_2_regulat":{"key":"CN_VI_2_regulat","cur":"CN","nr":2,"instr":["rigla","balanta"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă regulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă regulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, riglă, paralelipiped, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Ea caracterizează substanța din care este făcut corpul.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii riglei și a balanței.","Măsurați cu balanța masa *m* a paralelipipedului.","Măsurați cu rigla laturile *a*, *b* și *c*.","Calculați volumul cu formula (2) și densitatea cu formula (1).","Exprimați densitatea în kg/m^3^ și recunoașteți substanța după tabel."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 2,7 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce două corpuri cu același volum pot avea mase diferite?",2],["Cum se schimbă densitatea dacă tăiem corpul în două părți egale?",2]]},"ru":{"title":"Определение плотности вещества (тело правильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело правильной формы, и распознать вещество по таблице плотностей.","mat":"весы, линейка, параллелепипед, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Она характеризует вещество, из которого сделано тело.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления линейки и весов.","Измерьте с помощью весов массу *m* параллелепипеда.","Измерьте линейкой рёбра *a*, *b* и *c*.","Вычислите объём по формуле (2) и плотность по формуле (1).","Выразите плотность в кг/м^3^ и определите вещество по таблице."],"cols":["*m*, г","*a*, см","*b*, см","*c*, см","*V*, см^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 2,7 г/см^3^ в кг/м^3^:  ________________________",1],["Почему два тела одинакового объёма могут иметь разные массы?",2],["Как изменится плотность, если разрезать тело на две равные части?",2]]},"en":{"title":"Determining the density of a substance (regular-shaped body)","scop":"To determine experimentally the density of the substance a regular-shaped body is made of and to identify the substance from the density table.","mat":"balance, ruler, rectangular block, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. It describes the substance the body is made of.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the ruler and of the balance.","Measure the mass *m* of the block with the balance.","Measure the edges *a*, *b* and *c* with the ruler.","Calculate the volume with formula (2) and the density with formula (1).","Express the density in kg/m^3^ and identify the substance from the table."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 2.7 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can two bodies with the same volume have different masses?",2],["How does the density change if the body is cut into two equal parts?",2]]}},"CN_VI_2_neregulat":{"key":"CN_VI_2_neregulat","cur":"CN","nr":2,"instr":["balanta","cilindru"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă neregulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă neregulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, cilindru gradat, pahar cu apă, fir de ață, corp de formă neregulată, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Volumul corpului de formă neregulată se determină prin metoda dezlocuirii.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii balanței și a cilindrului gradat.","Măsurați cu balanța masa *m* a corpului.","Turnați apă în cilindru și citiți volumul *V*~1~.","Scufundați complet corpul legat de fir și citiți volumul *V*~2~.","Calculați volumul cu formula (2) și densitatea cu formula (1); recunoașteți substanța."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 7,8 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce volumul acestui corp nu poate fi aflat cu rigla?",2],["Două corpuri au același volum, dar mase diferite. Care are densitatea mai mare? De ce?",2]]},"ru":{"title":"Определение плотности вещества (тело неправильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело неправильной формы, и распознать вещество по таблице плотностей.","mat":"весы, мензурка, стакан с водой, нить, тело неправильной формы, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Объём тела неправильной формы определяют методом вытеснения.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления весов и мензурки.","Измерьте с помощью весов массу *m* тела.","Налейте воду в мензурку и определите объём *V*~1~.","Полностью погрузите тело на нити и определите объём *V*~2~.","Вычислите *V* по формуле (2) и *ρ* по формуле (1); определите вещество."],"cols":["*m*, г","*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 7,8 г/см^3^ в кг/м^3^:  ________________________",1],["Почему объём этого тела нельзя найти с помощью линейки?",2],["Два тела имеют одинаковый объём, но разные массы. У какого плотность больше? Почему?",2]]},"en":{"title":"Determining the density of a substance (irregular-shaped body)","scop":"To determine experimentally the density of the substance an irregular-shaped body is made of and to identify the substance from the density table.","mat":"balance, graduated cylinder, glass of water, thread, irregular body, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. The volume of an irregular body is found by the displacement method.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the balance and of the graduated cylinder.","Measure the mass *m* of the body with the balance.","Pour water into the cylinder and read the volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume with formula (2) and the density with formula (1); identify the substance."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 7.8 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can the volume of this body not be found with a ruler?",2],["Two bodies have the same volume but different masses. Which has the greater density? Why?",2]]}},"CN_VI_3":{"key":"CN_VI_3","cur":"CN","nr":3,"instr":["jgheab","cronometru"],"tabPts":8,"ro":{"title":"Determinarea vitezei medii a unui corp","scop":"Să se determine viteza medie a bilei pe fiecare porțiune și pe tot drumul.","mat":"jgheab gradat, bilă, riglă de 1 m, cronometru.","teor":"Viteza medie este raportul dintre distanța totală și durata totală a mișcării.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~SI~ = m/s;      1 m/s = 3,6 km/h","mers":["Determinați valoarea diviziunii scalei jgheabului și a cronometrului.","Măsurați distanțele *d*~1~ (porțiunea înclinată) și *d*~2~ (porțiunea orizontală).","Lansați bila și măsurați durata *t*~1~ (porțiunea înclinată) și durata *t* (tot drumul).","Calculați *t*~2~ (2), vitezele medii (1) și comparați *v*~m~ cu (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, m","*d*~2~, m","*t*~1~, s","*t*, s","*t*~2~, s","*v*~1~, m/s","*v*~2~, m/s","*v*~m~, m/s"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ m/s = ________ km/h;      (*v*~1~ + *v*~2~) / 2 = ________ m/s","q":[["Transformați 18 km/h în m/s:  ________________________",1],["Pe care porțiune bila s-a mișcat mai repede? Cum ați stabilit aceasta?",2],["Este *v*~m~ egală cu media aritmetică (*v*~1~ + *v*~2~)/2? De ce?",2]]},"ru":{"title":"Определение средней скорости тела","scop":"Определить среднюю скорость шарика на каждом участке и на всём пути.","mat":"желоб со шкалой, шарик, метровая линейка, секундомер.","teor":"Средняя скорость – отношение всего пути ко всему времени.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~СИ~ = м/с;      1 м/с = 3,6 км/ч","mers":["Определите цену деления шкалы желоба и секундомера.","Измерьте расстояния *d*~1~ (наклонный участок) и *d*~2~ (горизонтальный участок).","Запустите шарик и измерьте время *t*~1~ (наклонный участок) и время *t* (весь путь).","Вычислите *t*~2~ (2), средние скорости (1) и сравните *v*~m~ с (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, м","*d*~2~, м","*t*~1~, с","*t*, с","*t*~2~, с","*v*~1~, м/с","*v*~2~, м/с","*v*~m~, м/с"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ м/с = ________ км/ч;      (*v*~1~ + *v*~2~) / 2 = ________ м/с","q":[["Переведите 18 км/ч в м/с:  ________________________",1],["На каком участке шарик двигался быстрее? Как вы это установили?",2],["Равна ли *v*~m~ среднему арифметическому (*v*~1~ + *v*~2~)/2? Почему?",2]]},"en":{"title":"Determining the average speed of a body","scop":"To determine the average speed of the ball on each section and on the whole path.","mat":"graduated track, ball, 1 m ruler, stopwatch.","teor":"Average speed equals the total distance travelled divided by the total time of motion.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~SI~ = m/s;      1 m/s = 3.6 km/h","mers":["Find the division value of the track scale and of the stopwatch.","Measure the distances *d*~1~ (sloping section) and *d*~2~ (level section).","Release the ball and measure the time *t*~1~ (sloping section) and the time *t* (whole path).","Calculate *t*~2~ (2), the average speeds (1) and compare *v*~m~ with (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, m","*d*~2~, m","*t*~1~, s","*t*, s","*t*~2~, s","*v*~1~, m/s","*v*~2~, m/s","*v*~m~, m/s"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ m/s = ________ km/h;      (*v*~1~ + *v*~2~) / 2 = ________ m/s","q":[["Convert 18 km/h to m/s:  ________________________",1],["On which section did the ball move faster? How did you find out?",2],["Is *v*~m~ equal to the arithmetic mean (*v*~1~ + *v*~2~)/2? Why?",2]]}},"CA_VI_1":{"key":"CA_VI_1","cur":"CA","nr":1,"instr":["rigla"],"tabPts":5,"ro":{"title":"Determinarea volumului unui paralelipiped dreptunghic","scop":"Să se determine volumul unui corp de formă regulată.","mat":"paralelipiped, riglă.","teor":"Volumul este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. Volumul paralelipipedului se calculează din lungimile laturilor lui.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~SI~ = m^3^;      1 cm^3^ = 10^−6^ m^3^","mers":["Determinați valoarea diviziunii riglei.","Măsurați cu rigla lungimile laturilor *a*, *b* și *c* ale paralelipipedului.","Calculați volumul cu formula (1) și exprimați-l în m^3^."],"cols":["*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ______________ cm^3^ = ______________ m^3^","q":[["Transformați 120 cm^3^ în m^3^:  ________________________",1],["Cum se așază corect rigla la măsurarea unei laturi?",2],["Cum se schimbă volumul paralelipipedului dacă fiecare latură se mărește de 2 ori?",2]]},"ru":{"title":"Определение объёма прямоугольного параллелепипеда","scop":"Определить объём тела правильной формы.","mat":"параллелепипед, линейка.","teor":"Объём – физическая величина, характеризующая место, занимаемое телом в пространстве. Объём параллелепипеда вычисляют по длинам его рёбер.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~СИ~ = м^3^;      1 см^3^ = 10^−6^ м^3^","mers":["Определите цену деления линейки.","Измерьте линейкой длины рёбер *a*, *b* и *c* параллелепипеда.","Вычислите объём по формуле (1) и выразите его в м^3^."],"cols":["*a*, см","*b*, см","*c*, см","*V*, см^3^","*V*, м^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ см^3^ = ______ м^3^"],"res":"*V* = ______________ см^3^ = ______________ м^3^","q":[["Переведите 120 см^3^ в м^3^:  ________________________",1],["Как правильно прикладывать линейку при измерении ребра?",2],["Как изменится объём параллелепипеда, если каждое ребро увеличить в 2 раза?",2]]},"en":{"title":"Finding the volume of a rectangular block","scop":"To find the volume of a regular-shaped body.","mat":"rectangular block, ruler.","teor":"Volume is the physical quantity that describes the space taken up by a body. The volume of a block is calculated from the lengths of its edges.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~SI~ = m^3^;      1 cm^3^ = 10^−6^ m^3^","mers":["Find the division value of the ruler.","Measure the edges *a*, *b* and *c* of the block with the ruler.","Calculate the volume with formula (1) and express it in m^3^."],"cols":["*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ______________ cm^3^ = ______________ m^3^","q":[["Convert 120 cm^3^ to m^3^:  ________________________",1],["How should the ruler be placed when measuring an edge?",2],["How does the volume of the block change if each edge is doubled?",2]]}},"CA_VI_2":{"key":"CA_VI_2","cur":"CA","nr":2,"instr":["cilindru"],"tabPts":5,"ro":{"title":"Măsurarea volumului unui corp de formă neregulată","scop":"Să se determine volumul unui corp de formă neregulată.","mat":"corp de formă neregulată, fir de ață, cilindru gradat, vas cu apă.","teor":"Volumul corpului de formă neregulată se determină prin volumul lichidului dezlocuit de acesta.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 mL = 1 cm^3^ = 10^−6^ m^3^;      1 L = 1000 mL = 1 dm^3^","mers":["Determinați valoarea diviziunii cilindrului gradat.","Turnați cu atenție apă în cilindru și determinați volumul inițial *V*~1~.","Scufundați complet corpul legat de fir și determinați volumul final *V*~2~.","Determinați volumul corpului cu formula (1) și exprimați-l în m^3^ și în L."],"cols":["*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*V*, L"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^ = ______ L"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Transformați 0,5 L în cm^3^:  ________________________",1],["De ce corpul trebuie scufundat complet în apă?",2],["De ce nivelul apei se citește la partea de jos a meniscului?",2]]},"ru":{"title":"Измерение объёма тела неправильной формы","scop":"Определить объём тела неправильной формы.","mat":"тело неправильной формы, нитка, мензурка, сосуд с водой.","teor":"Объём тела неправильной формы определяют по объёму вытесненной им жидкости.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 мл = 1 см^3^ = 10^−6^ м^3^;      1 л = 1000 мл = 1 дм^3^","mers":["Определите цену деления мензурки.","Аккуратно налейте воду в мензурку и определите начальный объём *V*~1~.","Полностью погрузите тело, привязанное к нитке, и определите конечный объём *V*~2~.","Определите объём тела по формуле (1) и выразите его в м^3^ и в л."],"cols":["*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*V*, л"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ см^3^ = ______ м^3^ = ______ л"],"res":"*V* = ( ________ ± ________ ) см^3^","q":[["Переведите 0,5 л в см^3^:  ________________________",1],["Почему тело нужно погружать в воду полностью?",2],["Почему уровень воды отсчитывают по нижнему краю мениска?",2]]},"en":{"title":"Measuring the volume of an irregular-shaped body","scop":"To find the volume of an irregular-shaped body.","mat":"irregular body, thread, graduated cylinder, container of water.","teor":"The volume of an irregular body is found from the volume of liquid it displaces.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 mL = 1 cm^3^ = 10^−6^ m^3^;      1 L = 1000 mL = 1 dm^3^","mers":["Find the division value of the graduated cylinder.","Carefully pour water into the cylinder and read the initial volume *V*~1~.","Fully immerse the body tied to the thread and read the final volume *V*~2~.","Find the volume of the body with formula (1) and express it in m^3^ and in L."],"cols":["*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*V*, L"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^ = ______ L"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Convert 0.5 L to cm^3^:  ________________________",1],["Why must the body be fully immersed in water?",2],["Why is the water level read at the bottom of the meniscus?",2]]}},"CA_VI_3":{"key":"CA_VI_3","cur":"CA","nr":3,"instr":["rigla","balanta"],"tabPts":8,"ro":{"title":"Determinarea densității substanței","scop":"Să se determine densitatea unei substanțe.","mat":"balanță electronică, paralelipiped, riglă, tabelul densităților.","teor":"Densitatea este o mărime fizică caracteristică substanței din care este alcătuit un corp și se definește ca raportul dintre masa corpului și volumul lui.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii riglei și a balanței.","Determinați cu ajutorul balanței masa *m* a corpului.","Măsurați lungimile laturilor și determinați volumul cu formula (2).","Determinați densitatea substanței cu formula (1) și exprimați-o în kg/m^3^."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 8,9 g/cm^3^ în kg/m^3^:  ________________________",1],["Găsiți în tabelul densităților substanța corpului. Coincide rezultatul vostru cu cel din tabel? De ce?",2],["Cum se schimbă densitatea dacă tăiem corpul în două părți egale?",2]]},"ru":{"title":"Определение плотности вещества","scop":"Определить плотность вещества.","mat":"электронные весы, параллелепипед, линейка, таблица плотностей.","teor":"Плотность – физическая величина, характеризующая вещество, из которого состоит тело; она равна отношению массы тела к его объёму.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления линейки и весов.","Определите с помощью весов массу *m* тела.","Измерьте длины рёбер и определите объём по формуле (2).","Определите плотность вещества по формуле (1) и выразите её в кг/м^3^."],"cols":["*m*, г","*a*, см","*b*, см","*c*, см","*V*, см^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 8,9 г/см^3^ в кг/м^3^:  ________________________",1],["Найдите вещество тела в таблице плотностей. Совпадает ли ваш результат с табличным? Почему?",2],["Как изменится плотность, если разрезать тело на две равные части?",2]]},"en":{"title":"Finding the density of a substance","scop":"To find the density of a substance.","mat":"electronic balance, rectangular block, ruler, density table.","teor":"Density is a physical quantity that describes the substance a body is made of; it equals the ratio of the mass of the body to its volume.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the ruler and of the balance.","Find the mass *m* of the body with the balance.","Measure the edges and find the volume with formula (2).","Find the density with formula (1) and express it in kg/m^3^."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 8.9 g/cm^3^ to kg/m^3^:  ________________________",1],["Find the substance of the body in the density table. Does your result match the table value? Why?",2],["How does the density change if the body is cut into two equal parts?",2]]}},"CA_VI_4":{"key":"CA_VI_4","cur":"CA","nr":4,"instr":["termometru","cronometru"],"tabPts":11,"temp":true,"graphPts":5,"ro":{"title":"Măsurarea temperaturii unui corp care se răcește","scop":"Să se măsoare temperatura apei care se răcește și să se construiască graficul *t*(*τ*).","mat":"termometru de laborator, vas cu apă fierbinte, stativ cu mufă și clește, cronometru.","teor":"Temperatura caracterizează starea termică a corpului; se măsoară cu termometrul, după stabilirea echilibrului termic.","f":"*T* = *t* + 273   (1);      [*T*]~SI~ = K;      Δ*t* = *t*~început~ − *t*~sfârșit~   (2)","mers":["Determinați valoarea diviziunii termometrului și a cronometrului.","Fixați termometrul cu rezervorul la ~1 cm de fundul vasului și turnați apa fierbinte.","Porniți cronometrul și citiți temperatura la fiecare 2 min, timp de 20 min.","Construiți graficul *t*(*τ*), calculați Δ*t* (2) și exprimați temperaturile în K (1)."],"tauL":"*τ*, min","tL":"*t*, °C","gT":"3. Graficul dependenței *t*(*τ*)","calc":["Δ*t* = *t*~început~ − *t*~sfârșit~ =","*T*~început~ = *t*~început~ + 273 ="],"res":"În 20 min temperatura apei a scăzut cu Δ*t* = ________ °C, de la ________ K la ________ K.","q":[["Transformați 37 °C în K:  ________________________",1],["De ce temperatura apei scade mai repede la început și mai încet spre sfârșit?",2],["De ce termometrul nu trebuie să atingă fundul sau pereții vasului?",2]]},"ru":{"title":"Измерение температуры остывающего тела","scop":"Измерить температуру остывающей воды и построить график *t*(*τ*).","mat":"лабораторный термометр, сосуд с горячей водой, штатив с муфтой и лапкой, секундомер.","teor":"Температура характеризует тепловое состояние тела; её измеряют термометром после установления теплового равновесия.","f":"*T* = *t* + 273   (1);      [*T*]~СИ~ = К;      Δ*t* = *t*~нач~ − *t*~кон~   (2)","mers":["Определите цену деления термометра и секундомера.","Закрепите термометр так, чтобы резервуар был ~1 см от дна, и налейте горячую воду.","Включите секундомер и отсчитывайте температуру каждые 2 мин в течение 20 мин.","Постройте график *t*(*τ*), вычислите Δ*t* (2) и выразите температуры в К (1)."],"tauL":"*τ*, мин","tL":"*t*, °C","gT":"3. График зависимости *t*(*τ*)","calc":["Δ*t* = *t*~нач~ − *t*~кон~ =","*T*~нач~ = *t*~нач~ + 273 ="],"res":"За 20 мин температура воды понизилась на Δ*t* = ________ °C, с ________ К до ________ К.","q":[["Переведите 37 °C в К:  ________________________",1],["Почему вода остывает быстрее в начале и медленнее к концу?",2],["Почему термометр не должен касаться дна и стенок сосуда?",2]]},"en":{"title":"Measuring the temperature of a cooling body","scop":"To measure the temperature of cooling water and to plot the graph *t*(*τ*).","mat":"laboratory thermometer, beaker with hot water, stand with boss and clamp, stopwatch.","teor":"Temperature describes the thermal state of a body; it is measured with a thermometer once thermal equilibrium is reached.","f":"*T* = *t* + 273   (1);      [*T*]~SI~ = K;      Δ*t* = *t*~start~ − *t*~end~   (2)","mers":["Find the division value of the thermometer and of the stopwatch.","Fix the thermometer with the bulb ~1 cm above the bottom and pour in the hot water.","Start the stopwatch and read the temperature every 2 min for 20 min.","Plot the graph *t*(*τ*), calculate Δ*t* (2) and express the temperatures in K (1)."],"tauL":"*τ*, min","tL":"*t*, °C","gT":"3. Graph of *t*(*τ*)","calc":["Δ*t* = *t*~start~ − *t*~end~ =","*T*~start~ = *t*~start~ + 273 ="],"res":"In 20 min the water temperature fell by Δ*t* = ________ °C, from ________ K to ________ K.","q":[["Convert 37 °C to K:  ________________________",1],["Why does the water cool faster at the beginning and more slowly towards the end?",2],["Why must the thermometer not touch the bottom or the walls of the beaker?",2]]}},"CA_VI_3_neregulat":{"key":"CA_VI_3_neregulat","cur":"CA","nr":3,"instr":["balanta","cilindru"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă neregulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă neregulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, cilindru gradat, pahar cu apă, fir de ață, corp de formă neregulată, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Volumul corpului de formă neregulată se determină prin metoda dezlocuirii.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii balanței și a cilindrului gradat.","Măsurați cu balanța masa *m* a corpului.","Turnați apă în cilindru și citiți volumul *V*~1~.","Scufundați complet corpul legat de fir și citiți volumul *V*~2~.","Calculați volumul cu formula (2) și densitatea cu formula (1); recunoașteți substanța."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 7,8 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce volumul acestui corp nu poate fi aflat cu rigla?",2],["Două corpuri au același volum, dar mase diferite. Care are densitatea mai mare? De ce?",2]]},"ru":{"title":"Определение плотности вещества (тело неправильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело неправильной формы, и распознать вещество по таблице плотностей.","mat":"весы, мензурка, стакан с водой, нить, тело неправильной формы, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Объём тела неправильной формы определяют методом вытеснения.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления весов и мензурки.","Измерьте с помощью весов массу *m* тела.","Налейте воду в мензурку и определите объём *V*~1~.","Полностью погрузите тело на нити и определите объём *V*~2~.","Вычислите *V* по формуле (2) и *ρ* по формуле (1); определите вещество."],"cols":["*m*, г","*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 7,8 г/см^3^ в кг/м^3^:  ________________________",1],["Почему объём этого тела нельзя найти с помощью линейки?",2],["Два тела имеют одинаковый объём, но разные массы. У какого плотность больше? Почему?",2]]},"en":{"title":"Determining the density of a substance (irregular-shaped body)","scop":"To determine experimentally the density of the substance an irregular-shaped body is made of and to identify the substance from the density table.","mat":"balance, graduated cylinder, glass of water, thread, irregular body, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. The volume of an irregular body is found by the displacement method.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the balance and of the graduated cylinder.","Measure the mass *m* of the body with the balance.","Pour water into the cylinder and read the volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume with formula (2) and the density with formula (1); identify the substance."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 7.8 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can the volume of this body not be found with a ruler?",2],["Two bodies have the same volume but different masses. Which has the greater density? Why?",2]]}}},"I":{"rigla":{"ro":"Rigla","ru":"Линейка","en":"Ruler","d":"*a*~0~","e":"Δ*a*"},"balanta":{"ro":"Balanța","ru":"Весы","en":"Balance","d":"*m*~0~","e":"Δ*m*"},"cilindru":{"ro":"Cilindrul gradat","ru":"Мензурка","en":"Graduated cylinder","d":"*V*~0~","e":"Δ*V*"},"jgheab":{"ro":"Scala jgheabului","ru":"Желоб","en":"Track scale","d":"*d*~0~","e":"Δ*d*"},"cronometru":{"ro":"Cronometrul","ru":"Секундомер","en":"Stopwatch","d":"*τ*~0~","e":"Δ*τ*"},"termometru":{"ro":"Termometrul","ru":"Термометр","en":"Thermometer","d":"*t*~0~","e":"Δ*t*"}},"LAST":{"ro":["Înscrieți toate datele măsurate și calculate în tabel.","Formulați concluzia lucrării."],"ru":["Запишите все измеренные и вычисленные данные в таблицу.","Сформулируйте вывод по работе."],"en":["Record all measured and calculated data in the table.","Write the conclusion of the work."]},"C":{"ro":{"lab":"Lucrarea de laborator nr.","cur":{"CN":"CN","CA":"CA"},"cls":"Clasa a VI-a","el":"Elevul","dt":"Data","cl":"Clasa","scop":"Scopul lucrării:","mat":"Materiale:","teor":"Noțiuni teoretice:","mers":"Modul de lucru","s1":"Valoarea diviziunii și eroarea instrumentală","div":"valoarea diviziunii:","err":"eroarea instrumentală:","s2":"Tabelul măsurărilor și determinărilor","s3":"Exemplu de calcul","s4":"Rezultatul final","s5":"Concluzii","s6":"Întrebări de verificare","concl":"Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?","P":"P","p":"p","sch":"Schema de convertire a punctelor în notă","tot":"Punctaj total","nota":"Nota","puncte":"Puncte","proc":"Procent"},"ru":{"lab":"Лабораторная работа №","cur":{"CN":"НК","CA":"ДК"},"cls":"6 класс","el":"Ученик","dt":"Дата","cl":"Класс","scop":"Цель работы:","mat":"Оборудование:","teor":"Теоретические сведения:","mers":"Ход работы","s1":"Цена деления и инструментальная погрешность","div":"цена деления:","err":"инструментальная погрешность:","s2":"Таблица измерений и вычислений","s3":"Пример вычисления","s4":"Окончательный результат","s5":"Выводы","s6":"Контрольные вопросы","concl":"Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?","P":"Б","p":"б","sch":"Схема перевода баллов в отметку","tot":"Всего баллов","nota":"Отметка","puncte":"Баллы","proc":"Процент"},"en":{"lab":"Laboratory work No.","cur":{"CN":"NC","CA":"CC"},"cls":"Grade 6","el":"Student","dt":"Date","cl":"Class","scop":"Aim:","mat":"Equipment:","teor":"Theory:","mers":"Procedure","s1":"Division value and instrument error","div":"division value:","err":"instrument error:","s2":"Table of measurements and results","s3":"Sample calculation","s4":"Final result","s5":"Conclusions","s6":"Check questions","concl":"Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?","P":"P","p":"p","sch":"Points-to-grade conversion scheme","tot":"Total points","nota":"Grade","puncte":"Points","proc":"Percent"}}};
 
 </script>
 <script>
@@ -440,7 +740,7 @@ addEventListener('lab-lang',applyTx);
 
 /* ---------- verificarea ---------- */
 function missing(show){const miss=[];
-  [...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{if(C.skip&&C.skip(id))return;const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
   const need=C.need?C.need():null;
   if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
   return miss.length}
@@ -460,7 +760,7 @@ const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
 const REC=()=>C.rec?C.rec():[];
 const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
 function repCode(){const f=getFirst(),rc=REC();
-  const vals=[...C.fields.map(fd=>enc(num($('#'+fd.id).value),fd.d)),...SIDS.map(id=>{const v=$('#'+id).value;return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const vals=[...C.fields.map(fd=>{const e=$('#'+fd.id);return enc(num(e?e.value:''),fd.d)}),...SIDS.map(id=>{const e=$('#'+id),v=e?e.value:'';return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
   const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
 const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
 function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
@@ -483,7 +783,7 @@ async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.inner
     const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
   }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
 const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
-const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>F[id]=$('#'+id).value.trim());SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>F.x[id]=$('#'+id).value.trim());return F};
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>{const e=$('#'+id);F[id]=e?e.value.trim():''});SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=!e||e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>{const e=$('#'+id);F.x[id]=e?e.value.trim():''});return F};
 function sheet(sub,F,x,code,rep,qr){
   return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
    scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
@@ -545,106 +845,485 @@ window.LABK=K;return K};
 
 </script>
 <script>
-/* ===== Paralelipipedul și rigla (clasa a VI-a): măsurarea laturilor a, b, c în trei poziții ale riglei ===== */
-class Box{
-  /* p:{a,b,c (cm), d:[[δa,δb,δc]×3] (cm), m (g)}; o:{T, balance, onSeen} */
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.e=0;this.k=0;this.bal=false;
-    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    let last=0;const loop=now=>{requestAnimationFrame(loop);if(!this.p||!cv.offsetParent)return;if(now-last>60){last=now;this.draw()}};requestAnimationFrame(loop)}
-  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  set(p){this.p=p;this.e=0;this.k=0;this.bal=false}
-  L(){const p=this.p;return[p.a,p.b,p.c][this.e]+p.d[this.k][this.e]}
-  /* rigla: zero-ul riglei este cu k cm la stânga marginii corpului */
-  geo(){const W=this.W,H=this.H,s=Math.min((W-90)/17,60);return{W,H,s,x0:46+this.k*s,yE:H*.5}}
-  ruler(c,g,zoom){const xr=g.x0-this.k*g.s,y=g.yE+26;c.fillStyle='#fef3c7';c.fillRect(xr-6,y,17*g.s+12,44);c.strokeStyle='#92400e';c.lineWidth=zoom?.3:1;c.strokeRect(xr-6,y,17*g.s+12,44);
-    c.strokeStyle='#111';c.fillStyle='#111';for(let mm=0;mm<=165;mm++){const x=xr+mm/10*g.s,l=mm%10===0?16:mm%5===0?11:7;c.lineWidth=zoom?(mm%10?.25:.45):(mm%10?.6:1.2);c.beginPath();c.moveTo(x,y);c.lineTo(x,y+l);c.stroke();
-      if(mm%10===0){c.font=`700 ${zoom?5:12}px Inter`;c.textAlign='center';c.fillText(String(mm/10),x,y+(zoom?23:30));c.textAlign='left'}}
-    if(!zoom){c.font='700 10px Inter';c.fillText(FL.lang==='ru'?'см':'cm',xr+16.2*g.s,y+40)}}
-  scene(c,g,zoom){const dk=!zoom&&FL.isDark();c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(-g.W,-g.H,g.W*3,g.H*3);
-    const L=this.L();c.fillStyle='#b45309';c.fillRect(g.x0,g.yE-40,L*g.s,66);const gr=c.createLinearGradient(0,g.yE-40,0,g.yE+26);gr.addColorStop(0,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(0,0,0,.15)');c.fillStyle=gr;c.fillRect(g.x0,g.yE-40,L*g.s,66);
-    c.strokeStyle='#78350f';c.lineWidth=zoom?.4:1.5;c.strokeRect(g.x0,g.yE-40,L*g.s,66);this.ruler(c,g,zoom)}
-  lens(c,g,x,lx,ly,lab){const R=Math.min(70,g.W*.12),Z=3.4;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-x,-(g.yE+34));this.scene(c,g,true);c.restore();
-    c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
-    c.fillStyle='rgba(6,42,42,.8)';c.font='700 11px Inter';const tw=c.measureText(lab).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+10,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lab,lx-tw/2,ly+R+24)}
-  draw(){const c=this.c,g=this.geo(),dk=FL.isDark(),p=this.p;if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
-    /* schița corpului cu latura aleasă */const bx=24,by=20,sc=Math.min(9,90/p.a),A=p.a*sc,B=p.b*sc*.55,C=p.c*sc;c.lineWidth=1.5;c.strokeStyle=dk?'#e2e8f0':'#334155';c.fillStyle='rgba(180,83,9,.35)';
-    c.beginPath();c.moveTo(bx,by+B+C);c.lineTo(bx+A,by+B+C);c.lineTo(bx+A+B,by+C);c.lineTo(bx+A+B,by);c.lineTo(bx+B,by);c.lineTo(bx,by+B);c.closePath();c.fill();c.stroke();c.beginPath();c.moveTo(bx,by+B);c.lineTo(bx+A,by+B);c.lineTo(bx+A+B,by);c.moveTo(bx+A,by+B);c.lineTo(bx+A,by+B+C);c.stroke();
-    c.strokeStyle='#dc2626';c.lineWidth=4;c.beginPath();if(this.e===0){c.moveTo(bx,by+B+C);c.lineTo(bx+A,by+B+C)}else if(this.e===1){c.moveTo(bx+A,by+B+C);c.lineTo(bx+A+B,by+C)}else{c.moveTo(bx+A+B,by+C);c.lineTo(bx+A+B,by)}c.stroke();
-    c.fillStyle=dk?'#e2e8f0':'#111';c.font='italic 700 13px Inter';c.fillText('a',bx+A/2-4,by+B+C+16);c.fillText('b',bx+A+B/2+6,by+B+C-B/2+10);c.fillText('c',bx+A+B+6,by+C/2+4);
-    const L=this.L(),lab=this.o.T?this.o.T('lupaS'):'';this.lens(c,g,g.x0,g.W*.22,g.H*.82-8,this.o.T?this.o.T('lupaS'):'');this.lens(c,g,g.x0+L*g.s,g.W*.62,g.H*.82-8,this.o.T?this.o.T('lupaE'):'');
-    if(this.o.balance){const bx2=g.W-230,by2=16;c.fillStyle='#1e293b';c.beginPath();c.roundRect(bx2,by2,210,44,8);c.fill();c.fillStyle='#9fe8b1';c.fillRect(bx2+10,by2+9,190,26);c.fillStyle='#0f2915';c.font='800 16px "JetBrains Mono", monospace';const gu=FL.lang==='ru'?' г':' g';c.fillText(this.bal?`m = ${FL.fmt(p.m,1)}${gu}`:'0,0'+gu,bx2+20,by2+28)}}
+/* ===== Experimentele comune pentru clasa a VI-a: balanța, rigla mobilă, cilindrul gradat cu corp neregulat (din CN VI-2) ===== */
+(function(){
+const UN={ro:{g:'g',cm:'cm',mL:'mL',cm3:'cm³'},en:{g:'g',cm:'cm',mL:'mL',cm3:'cm³'},ru:{g:'г',cm:'см',mL:'мл',cm3:'см³'}},U=k=>UN[FL.lang][k];
+const fmt=(x,d=1)=>FL.fmt(x,d),fmtA=x=>FL.fmt(Math.round(x*1000)/1000),r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;
+const SUB=[{k:'al',r:2.7},{k:'steel',r:7.8},{k:'cu',r:8.9},{k:'brass',r:8.5},{k:'zn',r:7.1},{k:'pb',r:11.3},{k:'plexi',r:1.2},{k:'oak',r:0.7},
+ {k:'granite',r:2.6},{k:'glass',r:2.5},{k:'marble',r:2.7},{k:'porcelain',r:2.3},{k:'ag',r:10.5},{k:'paraffin',r:0.9}];
+const SUBN={ro:['aluminiu','oțel','cupru','alamă','zinc','plumb','plexiglas','stejar (uscat)','granit','sticlă','marmură','porțelan','argint','parafină'],
+ ru:['алюминий','сталь','медь','латунь','цинк','свинец','оргстекло','дуб (сухой)','гранит','стекло','мрамор','фарфор','серебро','парафин'],
+ en:['aluminium','steel','copper','brass','zinc','lead','acrylic glass','oak (dry)','granite','glass','marble','porcelain','silver','paraffin wax']};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SCOL={al:['#f4f6f8','#b8c1cb','#6b7684'],steel:['#e5e9ee','#8d97a3','#3f4853'],cu:['#ffd2b0','#d3804f','#7a3d1b'],brass:['#fff0a8','#d4ad3a','#7a5b10'],zn:['#eef1f4','#a3adb7','#56606b'],pb:['#c9cdd4','#7c838d','#383d45'],
+ plexi:['rgba(225,245,255,.75)','rgba(150,205,235,.55)','rgba(70,130,170,.7)'],oak:['#f1d29d','#c08a4b','#7a4f22'],granite:['#e8e2dc','#9a908a','#4b4541'],glass:['#d8fbf3','#5cc2ad','#17675b'],
+ marble:['#ffffff','#d9dde3','#8f96a0'],porcelain:['#ffffff','#e7edf3','#9aa6b3'],ag:['#ffffff','#c9ced6','#7f8792'],paraffin:['#fffbe8','#efe5bf','#b3a774']};
+function bodyGeom(V,d,a){let w=Math.cbrt(6*V/(Math.PI*.85*a));if(w>.78*d){w=.78*d;a=6*V/(Math.PI*.85*w**3)}return{w,h:a*w}}
+function bench(c,W,H,yB,dk){
+  const wg=c.createLinearGradient(0,0,0,yB);wg.addColorStop(0,dk?'#173540':'#dcebea');wg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=wg;c.fillRect(0,0,W,yB);
+  c.strokeStyle=dk?'rgba(150,220,230,.07)':'rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yB);c.stroke()}for(let y=0;y<yB;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  const bg=c.createLinearGradient(0,yB,0,H);bg.addColorStop(0,dk?'#7b5634':'#b98552');bg.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=bg;c.fillRect(0,yB,W,H-yB);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(0,yB,W,2);
+  c.strokeStyle='rgba(70,35,10,.18)';for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,yB+8+i*9);c.bezierCurveTo(W*.3,yB+5+i*9,W*.6,yB+12+i*9,W,yB+7+i*9);c.stroke()}
 }
+function drawBlock(c,x,y,w,h,dp,col,k){
+  const g=c.createLinearGradient(x,y-h,x+w,y);g.addColorStop(0,col[0]);g.addColorStop(.6,col[1]);g.addColorStop(1,col[2]);
+  c.fillStyle=col[0];c.beginPath();c.moveTo(x,y-h);c.lineTo(x+dp,y-h-dp*.6);c.lineTo(x+w+dp,y-h-dp*.6);c.lineTo(x+w,y-h);c.closePath();c.fill();
+  c.fillStyle=col[2];c.beginPath();c.moveTo(x+w,y-h);c.lineTo(x+w+dp,y-h-dp*.6);c.lineTo(x+w+dp,y-dp*.6);c.lineTo(x+w,y);c.closePath();c.fill();
+  c.fillStyle=g;c.fillRect(x,y-h,w,h);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.strokeRect(x,y-h,w,h);
+  if(k==='oak'){c.strokeStyle='rgba(90,50,15,.35)';c.lineWidth=.8;for(let i=1;i<5;i++){c.beginPath();c.moveTo(x,y-h+h*i/5);c.bezierCurveTo(x+w*.3,y-h+h*i/5-3,x+w*.6,y-h+h*i/5+3,x+w,y-h+h*i/5);c.stroke()}}
+  else if(k!=='plexi'){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+2,y-h+2,w*.5,2)}
+}
+function makeShape(seed,w,h){
+  const r=rng(seed),N=13,pts=[];
+  for(let i=0;i<N;i++){const a=i/N*Math.PI*2+(r()-.5)*.35,k=.78+r()*.3;pts.push([Math.cos(a)*k,Math.sin(a)*k])}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+  const P=pts.map(([x,y])=>[((x-x0)/(x1-x0)-.5)*w,(1-(y-y0)/(y1-y0))*h]);
+  const M=60,wd=[];for(let i=0;i<M;i++){const y=(i+.5)/M*h;let lo=1e9,hi=-1e9;for(let j=0;j<P.length;j++){const a=P[j],b=P[(j+1)%P.length];if((a[1]-y)*(b[1]-y)<=0&&a[1]!==b[1]){const x=a[0]+(y-a[1])/(b[1]-a[1])*(b[0]-a[0]);lo=Math.min(lo,x);hi=Math.max(hi,x)}}wd.push(hi>lo?(hi-lo)**2:0)}
+  const tot=wd.reduce((s,x)=>s+x,0)||1,cdf=[0];wd.forEach((x,i)=>cdf.push(cdf[i]+x/tot));
+  const facets=[];for(let i=0;i<4;i++){const a=P[Math.floor(r()*P.length)],b=P[Math.floor(r()*P.length)];facets.push([a,[(a[0]+b[0])*.3,(a[1]+b[1])*.5]])}
+  return{P,cdf,M,facets};
+}
+const frac=(S,t)=>{if(t<=0)return 0;if(t>=1)return 1;const x=t*S.M,i=Math.floor(x);return S.cdf[i]+(S.cdf[i+1]-S.cdf[i])*(x-i)};
+
+class Lab{
+  constructor(cv,o){
+    this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.pos=0;this.Vw=0;this.pourT=-1;this.bub=[];this.wave=0;this.prevF=0;this.drag=false;this.man=null;this.flow=false;this.poured=false;
+    if(o.headless)return;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{this.drag=false;if(this.man)this.man.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent)return;this.step(dt);this.draw(now/1000)};requestAnimationFrame(loop);
+  }
+  set(C,bi,Vb,Vbeaker,seed,a){this.C=C;this.B=typeof bi==='object'?bi:BODIES[bi];this.Vb=Vb;this.g=bodyGeom(Vb,C.d,a||1.4);this.S=makeShape(seed,this.g.w,this.g.h);this.Vbk=Vbeaker;this.Vbk0=Vbeaker;this.bkCap=C.cap<=100?100:250;this.Vw=0;this.pos=0;this.pourT=-1;this.bub=[];this.man=null;this.flow=false;this.poured=false}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  geo(){const W=this.W,H=this.H,C=this.C,yB=H-62,k=Math.min((yB-58)/(C.H+3.4),(W*.5)/(C.d*4));const cx=W<560?W*.42:W*.44;const yZ=yB-.9*k;return{W,H,yB,k,cx,yZ,ri:C.d/2*k,yTop:yZ-(C.H+2)*k}}
+  zBody(){const top=this.C.H+2;const zHi=top+.6,zLo=.05;return zHi+(zLo-zHi)*this.pos/100}
+  level(){const C=this.C,A=C.A,z=this.zBody(),h=this.g.h;let lo=this.Vw/A,hi=(this.Vw+this.Vb)/A;for(let i=0;i<40;i++){const m=(lo+hi)/2;if((this.Vw+this.Vb*frac(this.S,(m-z)/h))/A>m)lo=m;else hi=m}const L=(lo+hi)/2;return{L,f:frac(this.S,(L-z)/h)}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  bodyBox(G){const z=this.zBody(),k=G.k,m=Math.max(16,this.W<600?22:14);return{x0:G.cx-this.g.w/2*k-m,x1:G.cx+this.g.w/2*k+m,y0:G.yZ-(z+this.g.h)*k-m,y1:G.yZ-z*k+m}}
+  bodyFree(){return !(this.o.locked&&this.o.locked())}
+  bkFree(){return !this.o.demo&&this.Vbk>0&&this.pourT<0}
+  onBeaker(G,x,y){const b=this.bkGeo(G),P=this.bkPose(G,this.pourT),dx=x-P.x,dy=y-P.y,c=Math.cos(-P.a),s=Math.sin(-P.a),lx=dx*c-dy*s,ly=dx*s+dy*c,m=14;return lx>-b.w/2-m&&lx<b.w/2+m&&ly>-b.h-m&&ly<m}
+  pd(e){if(!this.C)return;const G=this.geo(),[x,y]=this.xy(e);
+    if(this.bkFree()&&this.onBeaker(G,x,y)){const P=this.bkPose(G,this.pourT);this.man={x:P.x,y:P.y,a:P.a,drag:true,ox:x-P.x,oy:y-P.y};this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault();return}
+    const b=this.bodyBox(G);if(this.bodyFree()&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1){this.drag=true;this.dy=y;this.dp=this.pos;this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault()}}
+  pm(e){if(!this.C)return;const G=this.geo(),[x,y]=this.xy(e);
+    if(this.man&&this.man.drag){this.man.x=Math.max(20,Math.min(G.W-20,x-this.man.ox));this.man.y=Math.max(40,Math.min(G.yB,y-this.man.oy));return}
+    if(this.drag){const top=this.C.H+2+.6;const p=this.dp+(y-this.dy)/(top*G.k)*100;this.pos=Math.max(0,Math.min(100,p));this.o.onPos&&this.o.onPos(this.pos);return}
+    const b=this.bodyBox(G);this.cv.style.cursor=(this.bkFree()&&this.onBeaker(G,x,y))||(this.bodyFree()&&x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1)?'grab':''}
+  pour(){if(this.pourT>=0||this.Vbk<=0||this.man)return;this.pourT=0}
+  donePour(){if(this.poured)return;this.poured=true;this.Vw=this.Vbk0;this.Vbk=0;this.o.onPoured&&this.o.onPoured()}
+  step(dt){
+    if(!this.C||!this.W)return;const G=this.geo();this.flow=false;
+    if(this.pourT>=0){const T=this.pourT+=dt/3.2;const k=Math.min(1,Math.max(0,(T-.22)/.6));const tot=this.Vbk0;this.Vw=tot*k;this.Vbk=tot*(1-k);this.flow=T>.22&&T<.82;if(T>=1){this.pourT=-1;this.donePour()}}
+    if(this.man){const M=this.man,P0=this.pourPose(G),R=this.restPose(G);
+      if(M.drag){const near=Math.hypot(M.x-P0.x,M.y-P0.y)<Math.max(70,this.bkGeo(G).h*1.1);M.a+=((near?P0.a:0)-M.a)*Math.min(1,dt*7);if(near){M.x+=(P0.x-M.x)*Math.min(1,dt*6);M.y+=(P0.y-M.y)*Math.min(1,dt*6)}}
+      else{M.x+=(R.x-M.x)*Math.min(1,dt*6);M.y+=(R.y-M.y)*Math.min(1,dt*6);M.a+=(0-M.a)*Math.min(1,dt*8);if(Math.hypot(M.x-R.x,M.y-R.y)<1.5&&Math.abs(M.a)<.01)this.man=null}
+      if(this.man&&M.a>.85&&this.Vbk>0){const dv=Math.min(this.Vbk,this.Vbk0*dt/1.7);this.Vbk-=dv;this.Vw+=dv;this.flow=true;if(this.Vbk<=1e-6)this.donePour()}}
+    const {f}=this.level();if(f>this.prevF+.002&&this.bub.length<60){const z=this.zBody();for(let i=0;i<3;i++)this.bub.push({x:(Math.random()-.5)*this.g.w*.8,z:z+Math.random()*this.g.h*Math.min(1,f+.1),r:1+Math.random()*2.2,v:2+Math.random()*2});this.wave=Math.min(1,this.wave+.25)}
+    if(this.flow)this.wave=Math.min(1,this.wave+dt*2);
+    if(Math.abs(f-this.prevF)>.002)this.wave=Math.min(1,this.wave+.05);this.prevF=f;this.wave*=Math.pow(.25,dt);
+    const L=this.level().L;this.bub.forEach(b=>{b.z+=b.v*dt});this.bub=this.bub.filter(b=>b.z<L-.05);
+  }
+  draw(t){
+    const c=this.c;if(!this.C)return;const G=this.geo();
+    if(G.W<80||G.H<120)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,t,false);
+    const lv=this.level(),R=Math.min(124,G.W*.19),lx=G.W-R-22,ly=R+26,pd=this.C.div/this.C.A*G.k,pl=this.C.lab/this.C.A*G.k,full=(2*R*.9)/(2*(G.ri+.16*G.k)+6),Z=Math.max(1.15,Math.min(5,14/pd,R/(.62*pl),full));
+    const fx=G.cx,fy=G.yZ-lv.L*G.k;
+    c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,G,t,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
+    const gl=c.createLinearGradient(lx-R,ly-R,lx+R,ly+R);gl.addColorStop(0,'rgba(255,255,255,.35)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.beginPath();c.arc(lx,ly,R,0,7);c.fill();
+    c.strokeStyle='#0b3b4f';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(lx-R*.72,ly+R*.72);c.lineTo(lx-R*1.05,ly+R*1.05);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=this.o.T('lupa');const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,lx-tw/2,ly+R+29);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,200,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${this.o.T('water')}: ${fmt(this.Vw,1)} ${U('mL')}`,24,34);c.fillText(`${this.o.T('level')}: ${fmt(lv.L*this.C.A,1)} ${U('mL')}`,24,54);c.fillText(`${this.o.T('bodyV')}: ${fmt(this.Vb,1)} ${U('cm3')}`,24,74)}
+    // indicație pentru tragere
+    if(this.bkFree()&&!this.man&&!this.o.demo){const b=this.bkGeo(G),P=this.restPose(G),a=(Math.sin(t*3)+1)/2;c.save();c.fillStyle=`rgba(94,234,212,${.35+.4*a})`;c.beginPath();c.arc(P.x,P.y-b.h-18-a*6,7,0,7);c.fill();c.restore()}
+  }
+  scene(c,G,t,zoom){
+    const {W,H,yB,k,cx,yZ,ri,yTop}=G,C=this.C,dk=!zoom&&!this.o.light&&FL.isDark();
+    const wg=c.createLinearGradient(0,0,0,yB);wg.addColorStop(0,dk?'#173540':'#dcebea');wg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=wg;c.fillRect(-W,-H,W*3,yB+H);
+    if(!zoom){c.strokeStyle=dk?'rgba(150,220,230,.07)':'rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yB);c.stroke()}for(let y=0;y<yB;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}}
+    const bg=c.createLinearGradient(0,yB,0,H);bg.addColorStop(0,dk?'#7b5634':'#b98552');bg.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=bg;c.fillRect(-W,yB,W*3,H);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(-W,yB,W*3,2);
+    c.strokeStyle='rgba(70,35,10,.18)';for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,yB+8+i*9);c.bezierCurveTo(W*.3,yB+5+i*9,W*.6,yB+12+i*9,W,yB+7+i*9);c.stroke()}
+    c.fillStyle='rgba(0,0,0,.18)';c.beginPath();c.ellipse(cx+6,yB+4,ri*2.2,6,0,0,7);c.fill();
+    const bw=ri*2.9;c.fillStyle='#164e63';c.beginPath();c.moveTo(cx-bw,yB);c.lineTo(cx+bw,yB);c.lineTo(cx+bw*.75,yB-.55*k);c.lineTo(cx-bw*.75,yB-.55*k);c.closePath();c.fill();c.fillStyle='#22d3ee55';c.fillRect(cx-bw*.75,yB-.55*k,bw*1.5,2);
+    const wall=.16*k,x0=cx-ri-wall,x1=cx+ri+wall,yb=yZ+.32*k;
+    c.fillStyle=dk?'rgba(222,240,244,.9)':'rgba(210,235,240,.35)';c.beginPath();c.roundRect(x0,yTop,x1-x0,yb-yTop,[0,0,6,6]);c.fill();
+    const z=this.zBody(),lv=this.level(),yL=yZ-lv.L*k;
+    const bx=cx,by=yZ-z*k,top=by-this.g.h*k;
+    if(this.poured||this.o.demo){c.strokeStyle=dk?'#d6c3a0':'#5b4a32';c.lineWidth=zoom?.6:1.2;c.beginPath();c.moveTo(bx,-H);c.lineTo(bx,top+2);c.stroke();this.body(c,bx,by,k)}
+    if(this.Vw>0.05){
+      const amp=this.wave*1.6*Math.sin(t*9),men=Math.min(.32*k,ri*.35);
+      c.save();c.beginPath();c.rect(cx-ri,yL-men-4,ri*2,yZ-yL+men+4);c.clip();
+      const wgr=c.createLinearGradient(cx-ri,0,cx+ri,0);wgr.addColorStop(0,'rgba(20,140,170,.55)');wgr.addColorStop(.5,'rgba(90,200,220,.38)');wgr.addColorStop(1,'rgba(20,120,160,.6)');c.fillStyle=wgr;
+      c.beginPath();c.moveTo(cx-ri,yZ);c.lineTo(cx-ri,yL-men);c.quadraticCurveTo(cx-ri*.55,yL+amp,cx,yL+amp);c.quadraticCurveTo(cx+ri*.55,yL+amp,cx+ri,yL-men);c.lineTo(cx+ri,yZ);c.closePath();c.fill();
+      c.strokeStyle='rgba(10,80,110,.85)';c.lineWidth=zoom?.45:1.4;c.beginPath();c.moveTo(cx-ri,yL-men);c.quadraticCurveTo(cx-ri*.55,yL+amp,cx,yL+amp);c.quadraticCurveTo(cx+ri*.55,yL+amp,cx+ri,yL-men);c.stroke();
+      c.fillStyle='rgba(255,255,255,.35)';c.fillRect(cx-ri,yL+1.5,ri*2,zoom?.6:2);
+      this.bub.forEach(b=>{c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=zoom?.25:1;c.beginPath();c.arc(cx+b.x*k,yZ-b.z*k,b.r*(zoom?.35:1),0,7);c.stroke()});
+      c.restore();
+    }
+    if(this.flow){const sp=this.spout(G);c.strokeStyle='rgba(60,170,200,.8)';c.lineWidth=zoom?1:3.2;c.beginPath();c.moveTo(sp[0],sp[1]);c.quadraticCurveTo(cx-ri*.2,sp[1]+10,cx,Math.min(yL,yZ));c.stroke();c.setLineDash([3,7]);c.lineDashOffset=-t*60;c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=zoom?.5:1.2;c.stroke();c.setLineDash([])}
+    const gg=c.createLinearGradient(x0,0,x1,0);gg.addColorStop(0,'rgba(255,255,255,.55)');gg.addColorStop(.08,'rgba(255,255,255,.12)');gg.addColorStop(.5,'rgba(255,255,255,.03)');gg.addColorStop(.88,'rgba(255,255,255,.1)');gg.addColorStop(1,'rgba(60,110,130,.45)');
+    c.fillStyle=gg;c.beginPath();c.roundRect(x0,yTop,x1-x0,yb-yTop,[0,0,6,6]);c.fill();
+    c.strokeStyle='rgba(40,90,110,.55)';c.lineWidth=zoom?.35:1.2;c.stroke();
+    c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=zoom?.5:2;c.beginPath();c.moveTo(x0+wall*.6,yTop+6);c.lineTo(x0+wall*.6,yb-8);c.stroke();
+    c.fillStyle='rgba(230,245,250,.9)';c.beginPath();c.ellipse(cx,yTop,ri+wall+1,Math.max(2,ri*.18),0,0,7);c.fill();c.strokeStyle='rgba(40,90,110,.5)';c.lineWidth=zoom?.3:1;c.stroke();
+    c.beginPath();c.moveTo(cx+ri+wall,yTop);c.quadraticCurveTo(cx+ri+wall+6,yTop-4,cx+ri+wall+9,yTop-7);c.stroke();
+    const xs=cx-ri*.5;c.strokeStyle='#103446';c.fillStyle='#103446';const fs=Math.max(9,Math.min(14,k*.42));c.font=`700 ${fs}px Inter, sans-serif`;
+    for(let v=0;v<=C.cap+1e-6;v=r1(v+C.div)){const y=yZ-v/C.A*k,maj=Math.abs(v/C.lab-Math.round(v/C.lab))<1e-6,mid=!maj&&Math.abs(v/(C.lab/2)-Math.round(v/(C.lab/2)))<1e-6&&(C.lab/2)%C.div===0;
+      c.lineWidth=zoom?(maj?.45:.3):(maj?1.4:.9);c.beginPath();c.moveTo(xs,y);c.lineTo(xs+(maj?ri*1.05:mid?ri*.75:ri*.45),y);c.stroke();
+      if(maj&&v>0)c.fillText(String(v),xs+ri*1.12,y+fs*.36)}
+    c.font=`800 ${fs}px Inter, sans-serif`;c.fillText(U('mL'),xs+ri*.2,yTop+fs*1.6);
+    this.beaker(c,G,t,dk);
+  }
+  body(c,bx,by,k){
+    const S=this.S,B=this.B;c.save();c.translate(bx,by);
+    const pts=S.P.map(([x,y])=>[x*k,-y*k]);const g=c.createRadialGradient(-this.g.w*k*.2,-this.g.h*k*.7,2,0,-this.g.h*k*.5,Math.max(this.g.w,this.g.h)*k*.75);
+    g.addColorStop(0,B.c[0]);g.addColorStop(.55,B.c[1]);g.addColorStop(1,B.c[2]);c.fillStyle=g;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();
+    c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.4;S.facets.forEach(([a,b])=>{c.beginPath();c.moveTo(a[0]*k,-a[1]*k);c.lineTo(b[0]*k,-b[1]*k);c.stroke()});
+    c.strokeStyle='#5b4a32';c.lineWidth=1.2;c.beginPath();c.ellipse(0,-this.g.h*k-1,3,2,0,0,7);c.stroke();c.restore();
+  }
+  bkGeo(G){const k=Math.min(G.k,15),w=(this.bkCap===100?4.8:6.6)*k,h=(this.bkCap===100?6.6:8.8)*k;return{k,w,h}}
+  restPose(G){const b=this.bkGeo(G);return{x:Math.max(b.w*.7+12,G.cx-G.ri*2-b.w*1.5),y:G.yB,a:0}}
+  pourPose(G){const b=this.bkGeo(G);return{x:G.cx-G.ri-b.w*.9-6,y:G.yTop-12,a:1.15}}
+  spout(G){const b=this.bkGeo(G),P=this.bkPose(G,this.pourT),a=P.a;return[P.x+Math.cos(a)*(b.w/2)-Math.sin(a)*(-b.h),P.y+Math.sin(a)*(b.w/2)+Math.cos(a)*(-b.h)]}
+  bkPose(G,T){if(this.man)return this.man;const rest=this.restPose(G),pour=this.pourPose(G);if(T<0)return rest;const e=T<.2?T/.2:T>.86?1-(T-.86)/.14:1,s=e*e*(3-2*e);return{x:rest.x+(pour.x-rest.x)*s,y:rest.y+(pour.y-rest.y)*s,a:pour.a*s}}
+  beaker(c,G,t,dk){
+    if(this.o.demo)return;
+    const b=this.bkGeo(G),P=this.bkPose(G,this.pourT),w=b.w,h=b.h;
+    c.save();c.translate(P.x,P.y);c.rotate(P.a);
+    const path=()=>{c.beginPath();c.moveTo(-w/2,-h);c.lineTo(-w/2,-6);c.quadraticCurveTo(-w/2,0,-w/2+6,0);c.lineTo(w/2-6,0);c.quadraticCurveTo(w/2,0,w/2,-6);c.lineTo(w/2,-h);c.lineTo(w/2+6,-h-5)};
+    const fr=this.Vbk/this.bkCap;if(fr>0.002){c.save();path();c.closePath();c.clip();c.rotate(-P.a);
+      let yL;if(P.a<.05)yL=-fr*h*1.05;else{const ys=(w/2)*Math.sin(P.a)-h*Math.cos(P.a);const yr=-fr*h*1.05;yL=Math.max(yr,ys+4+(1-this.Vbk/Math.max(.001,this.Vbk0))*h*.45)}
+      c.fillStyle='rgba(40,150,185,.55)';c.fillRect(-w*3,yL,w*6,h*4);c.fillStyle='rgba(255,255,255,.4)';c.fillRect(-w*3,yL,w*6,1.5);c.restore()}
+    c.fillStyle=dk?'rgba(220,240,245,.5)':'rgba(220,240,245,.28)';path();c.fill();c.strokeStyle='rgba(40,90,110,.7)';c.lineWidth=1.3;path();c.stroke();
+    c.strokeStyle='rgba(255,255,255,.8)';c.lineWidth=2;c.beginPath();c.moveTo(-w/2+5,-h+8);c.lineTo(-w/2+5,-10);c.stroke();
+    c.strokeStyle='rgba(16,52,70,.6)';c.lineWidth=1;c.font='600 9px Inter, sans-serif';c.fillStyle='rgba(16,52,70,.75)';
+    for(let i=1;i<=4;i++){const y=-i*h*.2;c.beginPath();c.moveTo(w/2-14,y);c.lineTo(w/2-4,y);c.stroke()}c.fillText('~'+this.bkCap,-w/2+8,-h*.86);
+    c.restore();
+  }
+}
+
+/* corpul neregulat desenat la scara k (px/cm), cu baza în (x,y) */
+function drawIrr(c,S,col,w,h,x,y,k){
+  c.save();c.translate(x,y);const pts=S.P.map(([px,py])=>[px*k,-py*k]);
+  const g=c.createRadialGradient(-w*k*.2,-h*k*.7,2,0,-h*k*.5,Math.max(w,h)*k*.75);g.addColorStop(0,col[0]);g.addColorStop(.55,col[1]);g.addColorStop(1,col[2]);
+  c.fillStyle=g;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.4;S.facets.forEach(([a,b])=>{c.beginPath();c.moveTo(a[0]*k,-a[1]*k);c.lineTo(b[0]*k,-b[1]*k);c.stroke()});c.restore()}
+function tag(c,x,y,s){c.save();c.font='800 12px Inter, sans-serif';const w=c.measureText(s).width+12;c.fillStyle='rgba(11,29,74,.85)';c.beginPath();c.roundRect(x-w/2,y-18,w,18,9);c.fill();c.fillStyle='#fff';c.fillText(s,x-w/2+6,y-5);c.restore()}
+let WTS=[100,50,20,20,10,5,2,2,1,.5,.2,.2,.1];
+const wLbl=g=>g>=1?g+' '+U('g'):Math.round(g*1000)+' '+(FL.lang==='ru'?'мг':'mg');
+class Bal{
+  constructor(cv,o){if(o&&o.wts)WTS=o.wts;this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.type='e';this.items=[];this.onPan=null;this.wOn=[];this.th=0;this.settle=0;this.drag=null;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=e=>this.pu(e);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent)return;this.step(dt);this.draw(now/1000)};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  /* items: {id,label,m,kind:'blk'|'irr', dims (cm) sau S,w,h, col} */
+  set(items){this.items=items.map(it=>({...it,x:0,y:0,home:true}));this.onPan=null;this.wOn=[];this.settle=0;this.drag=null}
+  setType(t){this.type=t;this.onPan=null;this.wOn=[];this.items.forEach(i=>i.home=true);this.settle=0}
+  geo(){const W=this.W,H=this.H,yB=H-(this.type==='p'?96:62),s=Math.max(9,Math.min(30,H/20,W/26));
+    const bx=this.type==='e'?W*.66:W*.64,L=W<560?W*.22:Math.min(W*.27,190);return{W,H,yB,s,bx,L}}
+  homePos(G,i){const n=this.items.length,x=Math.max(G.W*(this.type==='e'?.13:.1),(this.o.maxW||0)/2+20)+i*Math.max(70,G.W*.15);return{x,y:G.yB}}
+  panTop(G,side){if(this.type==='e')return{x:G.bx,y:G.yB-62};const dy=Math.sin(this.th)*G.L,dx=G.L*Math.cos(this.th);return side<0?{x:G.bx-dx,y:G.yB-74+dy}:{x:G.bx+dx,y:G.yB-74-dy}}
+  sz(G,it){if(it.kind==='blk'){const q=Math.min(1,(this.o.maxW||9e9)/(it.dims[0]*G.s));return{w:it.dims[0]*G.s*q,h:it.dims[2]*G.s*q,dp:it.dims[1]*G.s*.35*q}}return{w:it.w*G.s,h:it.h*G.s,dp:0}}
+  pos(G,it,i){if(this.drag&&this.drag.it===it)return{x:this.drag.x,y:this.drag.y};if(this.onPan===it)return this.panTop(G,-1);return this.homePos(G,i)}
+  hit(G,x,y){for(let i=this.items.length-1;i>=0;i--){const it=this.items[i],p=this.pos(G,it,i),z=this.sz(G,it),m=12;if(x>p.x-z.w/2-m&&x<p.x+z.w/2+z.dp+m&&y>p.y-z.h-z.dp*.6-m&&y<p.y+m)return it}return null}
+  trayPos(G,j){const n=WTS.length,w=Math.min(46,(G.W-24)/n),x0=(G.W-w*n)/2;return{x:x0+w*(j+.5),y:G.H-30,w}}
+  wHit(G,x,y){if(this.type!=='p')return -1;for(let j=0;j<WTS.length;j++){if(this.wOn.includes(j)){const q=this.wPanPos(G,j);if(Math.abs(x-q.x)<12&&Math.abs(y-q.y+8)<14)return j}else{const t=this.trayPos(G,j);if(Math.abs(x-t.x)<t.w/2&&y>t.y-30&&y<t.y+20)return j}}return -1}
+  wPanPos(G,j){const P=this.panTop(G,1),k=this.wOn.indexOf(j),n=this.wOn.length,sp=Math.min(16,(G.L*.9)/Math.max(1,n));return{x:P.x+(k-(n-1)/2)*sp,y:P.y}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){const G=this.geo(),[x,y]=this.xy(e);const j=this.wHit(G,x,y);
+    if(j>=0){const k=this.wOn.indexOf(j);if(k>=0)this.wOn.splice(k,1);else this.wOn.push(j);this.o.onChange&&this.o.onChange();e.preventDefault();return}
+    const it=this.hit(G,x,y);if(!it)return;const i=this.items.indexOf(it),p=this.pos(G,it,i);if(this.onPan===it)this.onPan=null;
+    this.drag={it,x:p.x,y:p.y,ox:x-p.x,oy:y-p.y};this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault()}
+  pm(e){const G=this.geo(),[x,y]=this.xy(e);if(this.drag){this.drag.x=Math.max(20,Math.min(G.W-20,x-this.drag.ox));this.drag.y=Math.max(60,Math.min(G.yB,y-this.drag.oy));return}
+    this.cv.style.cursor=this.hit(G,x,y)||this.wHit(G,x,y)>=0?'pointer':''}
+  pu(){if(!this.drag)return;const G=this.geo(),d=this.drag,P=this.panTop(G,-1);this.drag=null;this.cv.style.cursor='';
+    if(Math.abs(d.x-P.x)<Math.max(70,G.L*.5)&&d.y<P.y+60){this.onPan=d.it;this.settle=.9}this.o.onChange&&this.o.onChange()}
+  sumW(){return Math.round(this.wOn.reduce((s,j)=>s+WTS[j],0)*10)/10}
+  diff(){return(this.onPan?this.onPan.m:0)-this.sumW()}
+  step(dt){this.settle=Math.max(0,this.settle-dt);if(this.type==='p'){const d=this.diff(),t=Math.abs(d)<.06?0:Math.max(-.16,Math.min(.16,d*.04+Math.sign(d)*.012));this.om=(this.om||0)+((t-this.th)*28-(this.om||0)*3.2)*dt;this.th+=this.om*dt}}
+  draw(t){const c=this.c,G=this.geo();if(G.W<80)return;const dk=FL.isDark();c.clearRect(0,0,G.W,G.H);bench(c,G.W,G.H,G.yB,dk);
+    if(this.type==='e')this.elec(c,G,t);else this.pans(c,G);
+    this.items.forEach((it,i)=>{if(this.onPan===it&&!this.drag)return;const p=this.pos(G,it,i);this.drawItem(c,G,it,p.x,p.y)});
+    if(this.onPan&&!(this.drag&&this.drag.it===this.onPan)){const p=this.panTop(G,-1);this.drawItem(c,G,this.onPan,p.x,p.y)}
+    if(this.type==='p')this.tray(c,G);
+    if(this.o.show&&this.o.show()&&this.onPan){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,190,30,10);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`m = ${fmt(this.onPan.m,1)} ${U('g')}`,24,32)}}
+  drawItem(c,G,it,x,y){const z=this.sz(G,it);c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.ellipse(x+z.dp*.4,y+2,z.w*.55+z.dp*.3,4,0,0,7);c.fill();
+    if(it.kind==='blk')drawBlock(c,x-z.w/2,y,z.w,z.h,z.dp,it.col,it.key);else drawIrr(c,it.S,it.col,it.w,it.h,x,y,G.s);
+    if(it.label)tag(c,x,y-z.h-z.dp*.6-6,it.label)}
+  elec(c,G,t){const x=G.bx,y=G.yB,w=Math.min(210,Math.max(150,G.W*.34)),h=54;
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+6,y+3,w*.55,7,0,0,7);c.fill();
+    const g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'#f4f6f8');g.addColorStop(1,'#b9c2cc');c.fillStyle=g;c.beginPath();c.roundRect(x-w/2,y-h,w,h,10);c.fill();c.strokeStyle='#5b6672';c.lineWidth=1.2;c.stroke();
+    c.fillStyle='#1d2a36';c.beginPath();c.roundRect(x-w/2+12,y-h+12,w*.52,28,5);c.fill();
+    let m=this.onPan?this.onPan.m:0;if(this.settle>0&&this.onPan)m=m+(Math.sin(t*37)*.6+Math.sin(t*13))*this.settle*.8;
+    c.fillStyle='#7cf7c4';c.font='700 19px "JetBrains Mono", monospace';const s=FL.fmt(Math.max(0,m),1);c.textAlign='right';c.fillText(s,x-w/2+12+w*.52-8,y-h+33);c.textAlign='left';
+    c.fillStyle='#1d2a36';c.font='800 14px Inter, sans-serif';c.fillText(U('g'),x-w/2+w*.52+18,y-h+32);
+    if(w>=190){c.fillStyle='#3b82f6';c.beginPath();c.arc(x+w/2-24,y-h+26,8,0,7);c.fill();c.fillStyle='#ef4444';c.beginPath();c.arc(x+w/2-46,y-h+26,8,0,7);c.fill();}else{c.fillStyle='#3b82f6';c.beginPath();c.arc(x+w/2-14,y-h+26,6,0,7);c.fill()}
+    c.fillStyle='#8a96a3';c.fillRect(x-8,y-h-8,16,8);const pg=c.createLinearGradient(0,y-h-14,0,y-h-6);pg.addColorStop(0,'#f8fafc');pg.addColorStop(1,'#94a3b8');c.fillStyle=pg;c.beginPath();c.ellipse(x,y-h-10,w*.36,7,0,0,7);c.fill();c.strokeStyle='#64748b';c.stroke()}
+  pans(c,G){const x=G.bx,y=G.yB,L=G.L,th=this.th,py=y-118;
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+6,y+3,L*.45,7,0,0,7);c.fill();
+    c.fillStyle='#6b4a2b';c.beginPath();c.roundRect(x-L*.42,y-16,L*.84,16,5);c.fill();
+    const cg=c.createLinearGradient(x-6,0,x+6,0);cg.addColorStop(0,'#c9a24a');cg.addColorStop(.5,'#f4dc8c');cg.addColorStop(1,'#9a7424');c.fillStyle=cg;c.fillRect(x-5,py,10,y-16-py);
+    // scara acului
+    c.fillStyle='#f8fafc';c.beginPath();c.roundRect(x-34,y-58,68,20,4);c.fill();c.strokeStyle='#334155';c.lineWidth=1;c.stroke();
+    c.fillStyle='#334155';for(let i=-5;i<=5;i++){const xx=x+i*5.5;c.fillRect(xx-.5,y-58,1,i===0?12:6)}
+    c.save();c.translate(x,py);c.rotate(-th);
+    c.strokeStyle='#c9a24a';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(-L,0);c.lineTo(L,0);c.stroke();c.strokeStyle='#f4dc8c';c.lineWidth=2;c.beginPath();c.moveTo(-L,-1.5);c.lineTo(L,-1.5);c.stroke();
+    c.strokeStyle='#b91c1c';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,(y-50)-py);c.stroke();c.restore();
+    c.fillStyle='#334155';c.beginPath();c.arc(x,py,6,0,7);c.fill();
+    [-1,1].forEach(sd=>{const P=this.panTop(G,sd),hx=x+sd*L*Math.cos(th),hy=py-sd*L*Math.sin(th);
+      c.strokeStyle='#64748b';c.lineWidth=1.2;c.beginPath();c.moveTo(hx,hy);c.lineTo(P.x-L*.28,P.y+2);c.moveTo(hx,hy);c.lineTo(P.x+L*.28,P.y+2);c.stroke();
+      const pg=c.createLinearGradient(0,P.y,0,P.y+10);pg.addColorStop(0,'#f8fafc');pg.addColorStop(1,'#94a3b8');c.fillStyle=pg;c.beginPath();c.ellipse(P.x,P.y+4,L*.32,6,0,0,7);c.fill();c.strokeStyle='#64748b';c.stroke()});
+    this.wOn.forEach(j=>{const q=this.wPanPos(G,j);this.wt(c,q.x,q.y,WTS[j],.8)})}
+  wt(c,x,y,g,s){if(g>=1){const h=(8+Math.cbrt(g)*5)*s,w=(6+Math.cbrt(g)*3.2)*s;const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,'#a87a22');gr.addColorStop(.45,'#f6dc86');gr.addColorStop(1,'#8a5f12');c.fillStyle=gr;c.beginPath();c.roundRect(x-w/2,y-h,w,h,2);c.fill();c.beginPath();c.arc(x,y-h-2*s,2.6*s,0,7);c.fill();c.strokeStyle='rgba(90,60,10,.6)';c.lineWidth=.8;c.strokeRect(x-w/2,y-h,w,h)}
+    else{const w=12*s;c.fillStyle='#d8dee6';c.strokeStyle='#64748b';c.lineWidth=.8;c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.lineTo(x+w/2,y-w*.7);c.lineTo(x-w/2+3,y-w*.7);c.lineTo(x-w/2,y-w*.7+3);c.closePath();c.fill();c.stroke()}}
+  tray(c,G){const n=WTS.length,t0=this.trayPos(G,0),w=t0.w;c.fillStyle='#5a3a1e';c.beginPath();c.roundRect(t0.x-w/2-8,G.H-68,w*n+16,60,9);c.fill();c.fillStyle='#7a5230';c.beginPath();c.roundRect(t0.x-w/2-4,G.H-64,w*n+8,52,7);c.fill();
+    c.font='700 9.5px Inter, sans-serif';c.textAlign='center';
+    WTS.forEach((g,j)=>{const p=this.trayPos(G,j);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(p.x,p.y-4,w*.36,4,0,0,7);c.fill();if(!this.wOn.includes(j))this.wt(c,p.x,p.y-4,g,Math.min(1,w/34));c.fillStyle='#fde7c2';const lb=wLbl(g);if(w<40){const [n,u]=lb.split(' ');c.fillText(n,p.x,p.y+9);c.font='600 8.5px Inter, sans-serif';c.fillText(u,p.x,p.y+19);c.font='700 9.5px Inter, sans-serif'}else c.fillText(lb,p.x,p.y+13)});c.textAlign='left'}
+}
+class Rul{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.e=0;this.rx=[0,0,0];this.drag=null;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{this.drag=null;this.cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    const loop=()=>{requestAnimationFrame(loop);if(!cv.offsetParent||!this.d)return;this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(d,col,key,seed){this.d=d;this.col=col;this.key=key;const r=rng(seed);this.off=[0,1,2].map(()=>-(6+Math.floor(r()*14))-r()*.6);this.e=0;this.rx=null}
+  face(){const d=this.d,e=this.e;return e===0?[d[0],d[2],d[1]]:e===1?[d[1],d[2],d[0]]:[d[2],d[0],d[1]]}
+  geo(){const W=this.W,H=this.H,mini=this.o.mini,R=mini?0:Math.min(88,W*.2,H*.17),yR=H*(mini?.72:.8),top=mini?24:2*R+64,hmax=Math.max(this.d[0],this.d[2]);
+    const ppm=Math.min((W-50)/122,(yR-top)/hmax,7);const x0=Math.max(30,(W-60*ppm)/2-12*ppm)+4*ppm;return{W,H,R,yR,ppm,x0}}
+  rx0(G){return G.x0+this.off[this.e]*G.ppm}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){const G=this.geo(),[x,y]=this.xy(e);if(y>G.yR-6&&y<G.yR+46){this.drag={x,o:this.off[this.e]};this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault()}}
+  pm(e){const G=this.geo(),[x,y]=this.xy(e);if(this.drag){this.off[this.e]=Math.max(-30,Math.min(20,this.drag.o+(x-this.drag.x)/G.ppm));return}this.cv.style.cursor=y>G.yR-6&&y<G.yR+46?'grab':''}
+  scene(c,G,zoom){const dk=!zoom&&FL.isDark(),f=this.face(),p=G.ppm,yR=G.yR;
+    bench(c,G.W,G.H,yR-36,dk);
+    drawBlock(c,G.x0,yR,f[0]*p,f[1]*p,f[2]*p*.35,this.col,this.key);
+    // rigla
+    const rx=this.rx0(G),L=120;const g=c.createLinearGradient(0,yR,0,yR+40);g.addColorStop(0,'#fff8dc');g.addColorStop(1,'#efd99a');
+    c.fillStyle='rgba(0,0,0,.18)';c.fillRect(rx-6*p+3,yR+4,(L+10)*p,40);c.fillStyle=g;c.fillRect(rx-6*p,yR,(L+10)*p,38);c.strokeStyle='#9a7b2c';c.lineWidth=1;c.strokeRect(rx-6*p,yR,(L+10)*p,38);
+    c.strokeStyle='#1f2937';c.fillStyle='#1f2937';const lw=zoom?.35:1;c.textAlign='center';c.font=`700 ${zoom?5:11}px Inter, sans-serif`;
+    for(let mm=0;mm<=L;mm++){const x=rx+mm*p,len=mm%10===0?15:mm%5===0?10:6;c.lineWidth=lw*(mm%10===0?1.3:1);c.beginPath();c.moveTo(x,yR);c.lineTo(x,yR+len);c.stroke();if(mm%10===0)c.fillText(String(mm/10),x,yR+(zoom?20:28))}
+    c.font=`800 ${zoom?5:11}px Inter, sans-serif`;c.fillText(U('cm'),rx+(L+2)*p,yR+(zoom?20:28));c.textAlign='left'}
+  draw(){const c=this.c,G=this.geo();if(G.W<80)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,false);
+    if(this.o.mini)return;const f=this.face(),Z=Math.max(2.5,Math.min(6,10/G.ppm));
+    [[G.x0,G.W*.27],[G.x0+f[0]*G.ppm,G.W*.73]].forEach(([fx,lx])=>{const R=G.R,ly=R+20,fy=G.yR+7;
+      c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,G,true);c.restore();
+      c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+      c.strokeStyle='rgba(94,234,212,.7)';c.setLineDash([4,4]);c.lineWidth=1.2;c.beginPath();c.moveTo(lx,ly+R+8);c.lineTo(fx,fy-4);c.stroke();c.setLineDash([])});
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=this.o.T('lupaR')+' · '+this.o.T('edge')[this.e];const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(G.W/2-tw/2-10,G.R*2+34,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,G.W/2-tw/2,G.R*2+49);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,G.H-40,170,28,10);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${'abc'[this.e]} = ${FL.fmt(f[0])} mm`,22,G.H-21)}}
+}
+const BODIES=SUB.map(s=>({c:SCOL[s.k]}));
+window.DENS={Bal,Rul,Lab,SCOL,SUB,SUBN,BODIES,bodyGeom,makeShape,rng};
+})();
 
 </script>
 <script>
-{
-/* ===== Curriculumul actual · Clasa a VI-a · LL nr. 1: volumul unui paralelipiped dreptunghic ===== */
+/* ===== KIT6: lucrările de clasa a VI-a după șablonul unic.
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT6=G=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let K;const T=k=>K.T(k);
-const fmt=(x,d)=>FL.fmt(x,d);
-function variant(v,r){const q=x=>Math.round(x*100)/100,dv=()=>Math.round((r()-.5)*6)/100;return{a:q(6+r()*6),b:q(3+r()*4),c:q(1.5+r()*2.5),d:[0,1,2].map(()=>[dv(),dv(),dv()])}}
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const R3=[1,2,3],RC=['a','b','c','V','dV'],DEC={a:2,b:2,c:2,V:2,dV:2,Vm:2,dVm:2,Vf:2,dVf:2,Vm3:9,Vmm3:0};
-const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),'Vm','dVm','Vf','dVf','Vm3','Vmm3'];
-const mean=a=>(a[0]+a[1]+a[2])/3;
-function score(r,x){const f=r.f,ok={},g=k=>R3.map(i=>f[k+i]);
-  R3.forEach(i=>{const o={};['a','b','c'].forEach(k=>o[k]=eq(f[k+i],x[k],.08));const Vq=f['a'+i]*f['b'+i]*f['c'+i];o.V=eq(f['V'+i],Vq,.011+.004*Vq);o.dV=eq(f['dV'+i],Math.abs(f['V'+i]-f.Vm),.02);ok[i]=o});
-  ok.Vm=eq(f.Vm,mean(g('V')),.02);ok.dVm=eq(f.dVm,mean(g('dV')),.02);ok.Vf=eq(f.Vf,f.Vm,.011);ok.dVf=eq(f.dVf,f.dVm,.011);
-  ok.m3=eq(f.Vm3,f.Vf*1e-6,f.Vf*1e-8+1e-9);ok.mm3=eq(f.Vmm3,f.Vf*1000,f.Vf*10+1);
-  const s=k=>R3.filter(i=>ok[i][k]).length;
-  return{ok,P:{meas:s('a')+s('b')+s('c')+(ok.Vm?1:0)+(ok.dVm?1:0),calc:s('V')+s('dV'),fin:2*(ok.Vf?1:0)+2*(ok.dVf?1:0),q1:(ok.m3?1:0)+(ok.mm3?1:0)}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1'),g=k=>R3.map(i=>f[k+i]);
-  R3.forEach(i=>['a','b','c'].forEach(k=>rows.push([h.meas,`${I[k]}, ${I.row} ${i}`,v(f[k+i],2),ok[i][k],v(x[k],2)+' ± 0,08',ok[i][k]?1:0])));
-  rows.push([h.meas,st(I.Vm),v(f.Vm,2),ok.Vm,v(mean(g('V')),2),ok.Vm?1:0],[h.meas,st(I.dVm),v(f.dVm,2),ok.dVm,v(mean(g('dV')),2),ok.dVm?1:0]);
-  R3.forEach(i=>rows.push([h.calc,`${I.V}, ${I.row} ${i}`,v(f['V'+i],2),ok[i].V,v(f['a'+i]*f['b'+i]*f['c'+i],2),ok[i].V?1:0],[h.calc,`${I.dV}, ${I.row} ${i}`,v(f['dV'+i],2),ok[i].dV,v(Math.abs(f['V'+i]-f.Vm),2),ok[i].dV?1:0]));
-  rows.push([h.fin,st(I.fV),`${v(f.Vf,2)} ± ${v(f.dVf,2)}`,ok.Vf&&ok.dVf,`${v(f.Vm,2)} ± ${v(f.dVm,2)}`,2*(ok.Vf?1:0)+2*(ok.dVf?1:0)]);
-  rows.push([h.q1,I.m3,Number.isFinite(f.Vm3)?f.Vm3.toExponential(3).replace('.',','):'–',ok.m3,(f.Vf*1e-6).toExponential(3).replace('.',','),ok.m3?1:0],[h.q1,I.mm3,v(f.Vmm3,0),ok.mm3,v(f.Vf*1000,0),ok.mm3?1:0]);return rows}
-const rd=(x,d)=>Math.round(x*10**d)/10**d;
-function sample(x,good){const f={};R3.forEach((i,j)=>{['a','b','c'].forEach((k,q)=>f[k+i]=Math.round((x[k]+x.d[j][q])*20)/20);if(!good&&i===2)f.a2+=.3;f['V'+i]=rd(f['a'+i]*f['b'+i]*f['c'+i],2)});
-  f.Vm=rd(mean(R3.map(i=>f['V'+i])),2);R3.forEach(i=>f['dV'+i]=rd(Math.abs(f['V'+i]-f.Vm),2));f.dVm=rd(mean(R3.map(i=>f['dV'+i])),2);Object.assign(f,{Vf:f.Vm,dVf:f.dVm,Vm3:rd(f.Vm*1e-6,9),Vmm3:Math.round(f.Vm*1000)*(good?1:10)});return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',cm3=ru?'см³':'cm³',med=ru?'ср':FL.lang==='en'?'mean':'med';
-  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
-  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(2);
-  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1]+B[1][1],h:`<table><tr>${['tN','ta_','tb','tc','tV','tdV'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${R3.map(row).join('')}<tr><td colspan="4" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('Vm')}</td><td>${g('dVm')}</td></tr></table>`},
-   {t:T('final'),pts:B[2][1],h:`<p><i>V</i> = ( ${SH.v(g('Vf'),64)} ± ${SH.v(g('dVf'),60)} ) ${cm3}</p>`},
-   {t:`${T('qs')}: 1. ${T('q1P')}`,pts:B[3][1],h:`<p><i>V</i><sub>${med}</sub> = ${SH.v(g('Vm3'),90)} ${ru?'м³':'m³'} = ${SH.v(g('Vmm3'),80)} ${ru?'мм³':'mm³'}</p>`},
-   {t:T('concl'),pts:'',h:tx('cc0')},{t:`2. ${T('q.0')}`,pts:B[4][1],h:tx('cc1')}]}
-let S,D=null,F1,seen={};
-K=KIT({LAB:'A61',salt:'fl-a61-',seed:6150,repP:'RA61',skey:'fizlab-lc61',file:'LL1_volumul_paralelipipedului_cl6',clsPh:'6 B',
-  TX:TX61o,variant,total:25,NOTA_LO:[[0,1],[1,2],[3,3],[5,4],[7,5],[11,6],[15,7],[19,8],[22,9],[24,10]],
-  fields:IDS.map(id=>({id,d:DEC[id]??DEC[id.replace(/\d$/,'')]})),texts:['cc0','cc1'],
-  cats:[['meas','hd.meas',11],['calc','hd.calc',6],['fin','hd.fin',4],['q1','hd.q1',2]],
-  phet:['area-builder','Area Builder'],uconv:h=>h.replace(/cm³/g,'см³').replace(/mm³/g,'мм³').replace(/(?<=[\d>(]\s?)m³/g,'м³').replace(/(?<=[\d>]\s?)cm\b/g,'см'),
-  score,detRows,sample,sheet,need:()=>Object.keys(seen).length>=9?null:T('needL'),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.d,h.V]},
-  keyRow:x=>[x.v,x.code,`${fmt(x.a,2)} × ${fmt(x.b,2)} × ${fmt(x.c,2)}`,fmt(x.a*x.b*x.c,2)],
-  setVar(V,keep){S.set(V);if(!keep)seen={};btn();look()},stGet:()=>({e:S.e,k:S.k,seen}),stSet:o=>{S.e=o.e||0;S.k=o.k||0;seen=o.seen||{};btn()},
-  applyTx(){demoOut()},
-  initDemo(){if(D)return;D=new Box($('#cvD'),{T});['dA','dB','dC'].forEach(id=>$('#'+id).addEventListener('input',demoSet));demoSet()}});
-function demoSet(){if(!D)return;D.p={a:+$('#dA').value,b:+$('#dB').value,c:+$('#dC').value,d:[[0,0,0],[0,0,0],[0,0,0]]};demoOut()}
-function demoOut(){if(!$('#oA'))return;const u=FL.lang==='ru'?' см':' cm';['A','B','C'].forEach(k=>$('#o'+k).textContent=FL.fmt(+$('#d'+k).value,1)+u)}
-function btn(){$$('#esel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===S.e)));$$('#ksel button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===S.k)))}
-function look(){seen[S.e+'-'+S.k]=1}
-S=new Box($('#cvB'),{T});
-$$('#esel button').forEach(b=>b.onclick=()=>{S.e=+b.dataset.e;btn();look();K.save()});$$('#ksel button').forEach(b=>b.onclick=()=>{S.k=+b.dataset.k;btn();look();K.save()});
-F1=new Box($('#cvF1'),{});F1.set({a:9,b:5,c:3,d:[[0,0,0],[0,0,0],[0,0,0]]});
-window.FLA61={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
-K.start();
+const SP=SPEC6,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3;
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];S.ro.calc.forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;
+    for(let b=0;b<nb;b++){const after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');s3.push({id:`${p}k${i}_${b}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT6: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>');
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if(st.S.temp&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(E.ok[k]?1:0):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'6 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+<script>
+/* ===== Volumul paralelipipedului (CA VI-1): rigla mobilă, pe care elevul o așază singur ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const D=DENS,TB=k=>FL.tr(TX,k),fmt=(x,d=2)=>FL.fmt(x,d);
+const KS=['oak','al','plexi','steel','brass','granite'];
+function variant(v){const r=D.rng(6150+v*127);const d=[40+r()*55,25+r()*30,12+r()*25].map(x=>Math.round(x*10)/10);return{d,k:KS[Math.floor(r()*KS.length)],seed:v*911}}
+const fin=Number.isFinite;
+function truth(x,f){const o={};o.d0=[.1,.001];o.e0=[.05,.001];o.t0=[x.d[0]/10,.12];o.t1=[x.d[1]/10,.12];o.t2=[x.d[2]/10,.12];
+  const V=fin(f.t0)&&fin(f.t1)&&fin(f.t2)?f.t0*f.t1*f.t2:x.d[0]*x.d[1]*x.d[2]/1000;o.t3=[V,.02*V+.01];const VV=fin(f.t3)?f.t3:V;o.t4=[VV*1e-6,.02*VV*1e-6];
+  o.k0_0=o.t3;o.k1_0=o.t3;o.k1_1=o.t4;o.r0=o.t3;o.r1=o.t4;o.q0=[1.2e-4,1e-7];return o}
+let K6,seen={};
+const R=new D.Rul($('#cvR'),{T:TB});
+function edgeBtns(){$$('#edges button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.e===R.e)))}
+$$('#edges button').forEach(b=>b.onclick=()=>{R.e=+b.dataset.e;seen[R.e]=1;edgeBtns();K6.K.save()});
+$('#cvR').addEventListener('pointerup',()=>K6&&K6.K.save());
+const PG=['doc','tileT','tileS','crumb','h1','chips'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX61o[l]||{};PG.forEach(k=>{if(src[k]!==undefined)o[k]=src[k]});
+  o.chips=(src.chips||[]).map(c=>c.replace(/\d+(?=( de puncte| puncte| points|$))/,'{T}'));['lupaR','edge','tabs'].forEach(k=>o[k]=TX[l][k]);o.simHint=TX[l].hRul;o.ret=FL.tr(KT,'ret');o.retL=src.retL||[];base[l]=o});
+K6=KIT6({LAB:'A61',salt:'fl-a61-',seed:6150,repP:'SA61',skey:'fizlab6-a61',file:'CA_VI_LL1_volumul',modes:'CA_VI_1',base,variant,truth,
+  iu:{'':{ro:['cm'],ru:['см'],en:['cm']}},kU:{'':{ro:['cm³'],ru:['см³'],en:['cm³']}},
+  setVar(V,keep){R.set(V.d,D.SCOL[V.k],V.k,V.seed);if(!keep)seen={};seen[R.e]=1;edgeBtns()},
+  stGet:()=>({e:R.e,off:R.off,seen}),stSet:o=>{R.e=o.e||0;if(o.off&&o.off.length===3)R.off=o.off;seen=o.seen||{};edgeBtns()},
+  need:()=>Object.keys(seen).length>=3?null:TB('hRul'),
+  keyHead:T=>[T('nr'),T('hd.code'),'a, cm','b, cm','c, cm','V, cm³'],
+  keyRow:x=>[x.v,x.code,fmt(x.d[0]/10),fmt(x.d[1]/10),fmt(x.d[2]/10),fmt(x.d[0]*x.d[1]*x.d[2]/1000)]});
+window.FLA61={K6,get K(){return K6.K},R,variant,truth};
+K6.K.start();
 }
 
 </script>
 <script>
 /* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
 (function(){
-const MAP={'cl6-ll1':{pdfReal:'CN_VI_LL1'},'cl6-ll2':{pdfRealA:'CN_VI_LL2_regulat',pdfRealB:'CN_VI_LL2_neregulat'},'cl6-ll3':{pdfReal:'CN_VI_LL3'},
- 'cv6-ll1':{pdfReal:'CA_VI_LL1'},'cv6-ll2':{pdfReal:'CA_VI_LL2'},'cv6-ll3':{pdfRealA:'CA_VI_LL3',pdfRealB:'CA_VI_LL3_neregulat'},'cv6-ll4':{pdfReal:'CA_VI_LL4'}};
+const MAP={'cl6-ll1':{pdfReal:'CN_VI_LL1'},'cl6-ll2':{pdfRealA:'CN_VI_LL2_regulat',pdfRealB:'CN_VI_LL2_neregulat',pdfReal:()=>window.FL62&&FL62.K6.mode==='B'?'CN_VI_LL2_neregulat':'CN_VI_LL2_regulat'},'cl6-ll3':{pdfReal:'CN_VI_LL3'},
+ 'cv6-ll1':{pdfReal:'CA_VI_LL1'},'cv6-ll2':{pdfReal:'CA_VI_LL2'},'cv6-ll3':{pdfRealA:'CA_VI_LL3',pdfRealB:'CA_VI_LL3_neregulat',pdfReal:()=>window.FLA63&&FLA63.K6.mode==='B'?'CA_VI_LL3_neregulat':'CA_VI_LL3'},'cv6-ll4':{pdfReal:'CA_VI_LL4'}};
 const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
 const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
 const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
  ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
  en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
- e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');a.href=`../fise/${M[b.id]}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
 const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
  document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
 new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});

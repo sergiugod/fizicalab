@@ -87,6 +87,49 @@
 .okx::before{content:"✓";background:var(--green)}.nox::before{content:"✕";background:var(--red)}
 .sunc{background:var(--sun);border-color:var(--sunb)}.sunc h3{color:var(--sunt)}.sunc ul{margin:6px 0 0;padding:0;list-style:none}.sunc li{display:flex;gap:9px;margin:8px 0;font-size:14.5px}.sunc li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:8px}
 .det td.l{text-align:left}.det tr.sh td{background:var(--card2);font-weight:800;text-align:left}
+
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.dtab td,.dtab th{font-size:13.5px;padding:6px 8px}
+.tt select{min-height:38px;padding:4px 6px;width:100%}
+.part{font:800 12px Inter;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin:12px 0 4px}
+.clkd{font:800 40px 'JetBrains Mono',monospace;text-align:center;padding:12px;border-radius:16px;background:#0f1b26;color:#7cf7c4;letter-spacing:1px;box-shadow:inset 0 0 0 3px #233646}
+.swm{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);flex-wrap:wrap}
+.swm button{flex:1;border:0;background:none;border-radius:8px;padding:6px 8px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.swm button[aria-pressed=true]{background:var(--teal);color:#fff}
+.tT input{width:100%;min-width:44px;text-align:center;padding:6px 2px}
+.tT th,.tT td{padding:6px 4px}
+.gbox{position:relative;height:360px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.gbox canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
+.warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
+:root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+</style>
+<style>
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VOLUMUL</em></div><div class="wrap">
@@ -96,175 +139,41 @@
     <div class="tabs" role="tablist"><button class="on" data-t="fisa" data-tx="tabs.0"></button><button data-t="virt" data-tx="tabs.1"></button><button data-t="prof" data-tx="tabs.2"></button></div>
   </div></div>
 
-  <!-- ================= FIȘA ================= -->
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p><p data-tx="teor.1"></p>
-      <div class="formula"><div data-tex="V = V_2 - V_1"></div><div data-tex="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n}"></div><div data-tex="\Delta V = \dfrac{V_0}{2}"></div><div data-tex="V^* = (V \pm \Delta V)\ \text{cm}^3" data-tex-ru="V^* = (V \pm \Delta V)\ \text{см}^3"></div></div>
-      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
-    <div style="display:grid;gap:18px">
-      <div class="glass card">
-        <h3 data-tx="tabH"></h3>
-        <div class="scroll"><table class="t"><tr><th data-tx="nr"></th><th>V₀, <span data-u="mL">mL</span></th><th>V₁, <span data-u="mL">mL</span></th><th>V₂, <span data-u="mL">mL</span></th><th>V, <span data-u="cm3">cm³</span></th><th>ΔV, <span data-u="cm3">cm³</span></th></tr><tr><td>1.</td><td style="height:40px"></td><td></td><td></td><td></td><td></td></tr></table></div>
-      </div>
-      <div class="glass card">
-        <h3 data-tx="baremH"></h3>
-        <div class="scroll"><table class="t barem" id="baremT"></table></div>
-        <div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div>
-      </div>
-      <div class="glass card">
-        <h3 data-tx="realH"></h3>
-        <p class="th" style="margin:0 0 12px" data-tx="realP"></p>
-        <button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span>
-      </div>
-      <div class="glass card">
-        <h3 data-tx="onlH"></h3>
-        <a class="simlink big" id="phet" target="_blank" rel="noopener">▶ Density (PhET) ↗</a>
-        <p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p>
-      </div>
-    </div>
-  </div>
-
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">V₀</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div>
-      <div class="figx"><svg viewBox="0 0 300 140" font-family="Inter,Arial" font-size="12"><rect x="40" y="10" width="110" height="122" rx="8" fill="#f3f9ff" stroke="#7d9cc4"/><g stroke="#0d1b3d"><path d="M54 24h56M54 124h56" stroke-width="2"/><path d="M54 34h28M54 44h28M54 54h28M54 64h28M54 84h28M54 94h28M54 104h28M54 114h28"/><path d="M54 74h40" stroke-width="1.4"/></g><g font-weight="800" fill="#0d1b3d"><text x="116" y="28">50</text><text x="116" y="128">40</text></g><path d="M162 24q10 0 10 8v34q0 6 8 8q-8 2-8 8v34q0 8-10 8" fill="none" stroke="#f06d1a" stroke-width="2"/><text x="188" y="78" font-weight="800" fill="#f06d1a" font-style="italic">n = 10</text><g font-weight="800" fill="#1d5fd0" font-style="italic"><text x="188" y="28">V<tspan baseline-shift="sub" font-size="9" font-style="normal">b</tspan> = 50</text><text x="188" y="130">V<tspan baseline-shift="sub" font-size="9" font-style="normal">a</tspan> = 40</text></g></svg></div>
-      <div class="fbox"><span data-tex="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n} = \dfrac{50 - 40}{10} = 1\ \text{mL}" data-tex-ru="V_0 = \dfrac{V_{\text{b}} - V_{\text{a}}}{n} = \dfrac{50 - 40}{10} = 1\ \text{мл}"></span></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">◡</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div>
-      <div class="figx"><svg viewBox="0 0 300 140" font-family="Inter,Arial" font-size="12"><rect x="120" y="8" width="96" height="128" rx="6" fill="#f3f9ff" stroke="#7d9cc4"/><path d="M122 64Q168 92 214 64L214 134L122 134Z" fill="#9be3f3"/><path d="M122 64Q168 92 214 64" fill="none" stroke="#0e6f8f" stroke-width="2"/><g stroke="#0d1b3d"><path d="M132 36h40M132 78h40M132 120h40" stroke-width="1.6"/><path d="M132 57h22M132 99h22"/></g><path d="M60 78H222" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4"/><g transform="translate(36 78)"><ellipse rx="16" ry="10" fill="#fff" stroke="#16a34a" stroke-width="2"/><circle r="5" fill="#16a34a"/></g><path d="M60 26L222 66" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/><g transform="translate(40 22)"><ellipse rx="13" ry="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle r="4" fill="#dc2626"/></g><path d="M60 128L222 88" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/><g transform="translate(40 130)"><ellipse rx="13" ry="8" fill="#fff" stroke="#dc2626" stroke-width="2"/><circle r="4" fill="#dc2626"/></g><text x="226" y="82" font-weight="800" fill="#16a34a" data-svgtx="here">✓</text></svg></div>
-      <p class="okx"><span data-tx="fok"></span></p><p class="nox"><span data-tx="fno"></span></p></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="fc.2.0"></h3></div><ul id="retL"></ul></div>
+    <div style="display:grid;gap:18px" id="kitSide"></div>
   </div></div>
-  </div>
-  <!-- ================= LABORATOR VIRTUAL ================= -->
+
   <div class="band tab hide" id="t-virt"><div class="wrap">
+    
     <div class="lab">
       <div>
         <div class="sim" id="simS"><canvas id="cvS" aria-label="Cilindru gradat, pahar cu apă și corp legat de fir"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
-      <div style="display:grid;gap:16px">
-        <div class="glass card">
-          <h3 data-tx="idH"></h3>
-          <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="6 B"></label></div>
-          <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div>
-          <div class="code" id="vCode" style="margin-top:4px">VI1-…</div>
-          <p class="note2" data-tx="codeHint"></p>
-          <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary>
-            <div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="VI1-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div>
-          </details>
-          <div class="acctag" id="accTag"></div>
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="glass card ctl6" style="display:grid;gap:10px">
+          <div class="figbar" style="margin-top:0"><button class="btn alt" id="pour" data-tx="pourAuto"></button></div>
+          <label class="pos" style="display:grid;gap:4px;font-size:13px;font-weight:700;color:var(--mut)"><span data-tx="bodyPos"></span><input type="range" id="pos" min="0" max="100" value="0" disabled></label>
         </div>
-        <div class="glass card">
-          <h3 data-tx="stepsH"></h3>
-          <ol class="steps4" id="steps"><li class="on" data-tx="st.0"></li><li data-tx="st.1"></li><li data-tx="st.2"></li><li data-tx="st.3"></li></ol>
-          <div class="figbar"><button class="btn alt" id="pour" data-tx="pourAuto"></button></div>
-          <label class="pos" style="margin-top:10px"><span data-tx="bodyPos"></span><input type="range" id="pos" min="0" max="100" value="0" disabled></label>
-        </div>
+        <div class="glass card" id="kitId"></div>
       </div>
     </div>
-
-    <div class="ws">
-      <div class="glass card">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="mrow"><label><span data-tx="va"></span><input id="Va" inputmode="decimal"></label><label><span data-tx="vb"></span><input id="Vb" inputmode="decimal"></label><label><span data-tx="nd"></span><input id="nd" inputmode="decimal"></label></div>
-        <div class="mrow" style="margin-top:10px"><label>V₀, <span data-u="mL">mL</span><input id="V0" inputmode="decimal"></label><label>V₁, <span data-u="mL">mL</span><input id="V1" inputmode="decimal"></label><label>V₂, <span data-u="mL">mL</span><input id="V2" inputmode="decimal"></label></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card">
-        <div class="sech"><span class="num">2</span><h3 data-tx="calcH"></h3></div>
-        <div class="eq"><span class="lb" data-tx="calc.0"></span><span data-tex="V_0 = (V_{\text{b}} - V_{\text{a}})/n ="></span> (<input id="c1a" inputmode="decimal"> − <input id="c1b" inputmode="decimal">)/<input id="c1n" inputmode="decimal"> = <input id="c1r" inputmode="decimal"> <span data-u="mL">mL</span></div>
-        <div class="eq"><span class="lb" data-tx="calc.1"></span><span data-tex="V = V_2 - V_1 ="></span> <input id="c2a" inputmode="decimal"> − <input id="c2b" inputmode="decimal"> = <input id="c2r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
-        <div class="eq"><span class="lb" data-tx="calc.2"></span><span data-tex="\Delta V = V_0/2 ="></span> <input id="c3a" inputmode="decimal">/2 = <input id="c3r" inputmode="decimal"> <span data-u="cm3">cm³</span></div>
-        <div class="eq"><span class="lb" data-tx="calc.3"></span><span data-tex="V^* ="></span> ( <input id="c4a" inputmode="decimal" class="wide"> ± <input id="c4b" inputmode="decimal"> ) <span data-u="cm3">cm³</span></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hCalc"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">3</span><h3 data-tx="tabFill"></h3></div><p class="hint" data-tx="tabP"></p>
-        <div class="scroll"><table class="t tt"><tr><th data-tx="nr"></th><th>V₀, <span data-u="mL">mL</span></th><th>V₁, <span data-u="mL">mL</span></th><th>V₂, <span data-u="mL">mL</span></th><th>V, <span data-u="cm3">cm³</span></th><th>ΔV, <span data-u="cm3">cm³</span></th></tr>
-          <tr><td>1.</td><td><input id="t0" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="t4" inputmode="decimal"></td></tr></table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hTab"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <div id="conclL" class="cgrid"></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--purple)">5</span><h3 data-tx="quizH"></h3></div><p class="hint" data-tx="quizP"></p>
-        <div class="qz" id="quiz"></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hQuiz"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">6</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
-        <div id="exL" class="exgrid"></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
-      </div>
-      <div class="glass card full dark2">
-        <div class="sech"><span class="num" style="background:var(--green)">7</span><h3 data-tx="finH"></h3></div>
-        <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
-        <ul class="fb" id="fb"></ul>
-        <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" data-tx="conclNote"></p></div>
-        <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
-        <p class="note2" data-tx="finNote"></p>
-      </div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
-  <!-- ================= REGIM PROFESOR ================= -->
-  <div class="band tab hide" id="t-prof"><div class="wrap">
-    <div id="gate" class="glass card gate">
-      <h3 data-tx="gateH"></h3>
-      <p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
-      <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div>
-      <div id="pwMsg" class="th" style="color:var(--bad)"></div>
-    </div>
-    <div id="profIn" class="hide">
-      <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
-      <div id="p-demo" class="pgrid">
-        <div class="sim" id="simD"><canvas id="cvD"></canvas></div>
-        <div style="display:grid;gap:16px">
-          <div class="glass card ctl">
-            <label class="pr"><span data-tx="dCyl"></span><select id="dCyl"></select></label>
-            <label class="pr"><span><span data-tx="dW"></span> <output id="oW"></output></span><input type="range" id="dW" min="5" max="150" step="0.5" value="40"></label>
-            <label class="pr"><span data-tx="dBody"></span><select id="dBody"></select></label>
-            <label class="pr"><span><span data-tx="dB"></span> <output id="oB"></output></span><input type="range" id="dB" min="2" max="60" step="0.5" value="12"></label>
-            <label class="pr"><span><span data-tx="dP"></span> <output id="oP"></output></span><input type="range" id="dP" min="0" max="100" value="0"></label>
-            <label class="chk"><input type="checkbox" id="dShow" checked> <span data-tx="dShow"></span></label>
-          </div>
-          <div class="dread"><div class="glass"><span data-tx="dRead.0"></span><b id="dL">–</b></div><div class="glass"><span data-tx="dRead.1"></span><b id="dS">–</b></div><div class="glass"><span data-tx="dRead.2"></span><b id="dV0">–</b></div></div>
-          <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
-        </div>
-      </div>
-      <div id="p-dist" class="hide">
-        <div class="glass card">
-          <h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p>
-          <textarea id="distIn" rows="6"></textarea>
-          <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div>
-        </div>
-        <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div>
-      </div>
-      <div id="p-key" class="hide">
-        <div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
-        <div class="keyt glass"><table class="t" id="keyT"></table></div>
-      </div>
-      <div id="p-ver" class="hide">
-        <div class="glass card">
-          <h3 data-tx="verH"></h3>
-          <p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p>
-          <textarea id="verIn" rows="5"></textarea>
-          <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div>
-        </div>
-        <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div>
-        <div id="detBox" class="glass card hide" style="margin-top:14px"></div>
-      </div>
-    </div>
-  </div></div>
+  <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
+  <template id="demoTpl">
+
+  </template>
 </main>
 
 <footer class="foot"><div class="w">
@@ -278,6 +187,89 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="../common.js"></script>
 <script src="../cloud.js"></script>
+<script>
+/* ===== texte comune pentru lucrările construite cu motorul comun (kit.js) ===== */
+const KT={
+ro:{logout:'⎋ Ieșire din regimul de profesor',tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],tileT:'LUCRAREA',
+ scopH:'Scopul lucrării',matH:'Materiale',teorH:'Note teoretice',mersH:'Modul de lucru',tabH:'Tabelul măsurărilor și determinărilor',
+ baremH:n=>`Baremul (${n} de puncte)`,nota:'Nota',puncte:'Puncte',total:'Total',part:'Etapa',
+ realH:'Pentru laboratorul real',realP:'Fișa elevului A4, gata de tipar, cu tabel, calcule, întrebări și barem.',realB:'Descarcă fișa elevului (PDF)',
+ onlH:'Aceeași temă online',onlP:'Simulare a Universității Colorado. Se deschide într-o filă nouă.',
+ idH:'Datele elevului',name:'Nume, prenume',cls:'Clasa',date:'Data',
+ codeL:'Codul variantei tale',codeHint:'Varianta se alege la întâmplare. Scrie codul pe fișă; profesorul îl folosește la verificare.',
+ haveCode:'Ai primit alt cod de la profesor?',apply:'Aplică',badCode:'Codul nu este valid.',my:'← Lucrările mele',
+ finH:'Finalizare',finPdf:'Descarcă fișa completată (PDF)',finCode:'Codul raportului: trimiteți-l profesorului',finNote:'Corectitudinea răspunsurilor o vede doar profesorul, după codul raportului.',
+ missing:n=>`Mai aveți ${n} câmpuri necompletate.`,allOk:'Ați completat toate câmpurile. Puteți descărca fișa.',
+ reset:'↺ Reia lucrarea',resetQ:'Apăsați din nou pentru a șterge tot ce ați completat. Varianta și primul rezultat înregistrat rămân.',resetDone:'Lucrarea a fost reluată de la început.',
+ chkOn:'Verifică online',resH:'Rezultatul verificării online',
+ firstRec:(a,n,m)=>`Primul rezultat a fost înregistrat: <b>${a} din ${m} p</b>. Verificări făcute: ${n}. Profesorul vede primul rezultat, chiar dacă refaceți lucrarea.`,
+ notComplete:n=>`Completați toate câmpurile (mai sunt ${n}), apoi verificați. Se înregistrează doar prima verificare.`,
+ qrL:'Codul QR al raportului: profesorul îl scanează și vede rezultatul pe fiecare punct.',detH:'Rezultatul pe fiecare punct',
+ it:{item:'Punctul',ans:'Răspunsul elevului',ok:'Corect',pts:'Puncte'},hintL:'Indicație',ret:'Rețineți',
+ gateH:'Acces pentru profesor',gateP:'Variantele, răspunsurile și verificarea sunt protejate cu parolă.',pw:'Parola',enter:'Intră',wrong:'Parola nu este corectă.',
+ ptabs:['Demonstrație','Distribuirea variantelor','Cheia răspunsurilor','Verificarea rapoartelor'],
+ distH:'Distribuiți variantele la întâmplare',distP:'Scrieți numele elevilor, câte unul pe rând. Fiecare primește un cod diferit, ales la întâmplare.',distGo:'Distribuie',distCopy:'Copiază lista',distPdf:'Bilete cu coduri (PDF)',
+ keyCopy:'Copiază tabelul',keyPdf:'Cheia în PDF',
+ verH:'Lipiți codurile rapoartelor',verP:'Câte unul pe rând, „Nume: cod” sau doar codul. Părțile scrise le punctați dumneavoastră.',verGo:'Verifică',verEx:'Pune 2 coduri de exemplu',verCp:'Copiază rezultatele',
+ hd:{code:'Cod',student:'Elev',auto:'Automat',first:'Prima verificare',tries:'Verificări',det:'Detalii',total:'Total'},
+ invalid:'Cod invalid sau modificat',nr:'Nr.',
+ pdfReal:'Laborator real',pdfVirt:'Laborator virtual',pdfKey:'Cheia răspunsurilor (profesor)',pdfDist:'Codurile variantelor',
+ student:'Elevul',teacher:'Profesorul',saved:'PDF salvat.',dl:'PDF descărcat.',prep:'Se pregătește PDF-ul…',pdfErr:'PDF-ul nu a putut fi salvat aici; pe site-ul publicat descărcarea funcționează.',copied:'Copiat.',noCopy:'Copierea nu este permisă aici.',
+ extraT:'Exerciții suplimentare',calcEx:'Exemple de calcul',final:'Rezultatul final',concl:'Concluzii',qs:'Întrebări și exerciții',choose:'— alegeți —',ph:'ex. Popescu Ana',phList:'Popescu Ana\nRusu Mihai',teacherParts:'Le evaluează profesorul'},
+ru:{logout:'⎋ Выйти из режима учителя',tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],tileT:'РАБОТА',
+ scopH:'Цель работы',matH:'Оборудование',teorH:'Теоретические сведения',mersH:'Ход работы',tabH:'Таблица измерений и вычислений',
+ baremH:n=>`Баллы (${n})`,nota:'Оценка',puncte:'Баллы',total:'Итого',part:'Этап',
+ realH:'Для реальной лаборатории',realP:'Лист ученика A4 для печати: таблица, вычисления, вопросы и баллы.',realB:'Скачать лист ученика (PDF)',
+ onlH:'Эта же тема онлайн',onlP:'Симуляция Университета Колорадо. Откроется в новой вкладке.',
+ idH:'Данные ученика',name:'Фамилия, имя',cls:'Класс',date:'Дата',
+ codeL:'Код вашего варианта',codeHint:'Вариант выбирается случайно. Запишите код на листе — учитель использует его при проверке.',
+ haveCode:'Учитель дал вам другой код?',apply:'Применить',badCode:'Код недействителен.',my:'← Мои работы',
+ finH:'Завершение',finPdf:'Скачать заполненный лист (PDF)',finCode:'Код отчёта: отправьте его учителю',finNote:'Правильность ответов видит только учитель — по коду отчёта.',
+ missing:n=>`Осталось незаполненных полей: ${n}.`,allOk:'Все поля заполнены. Можно скачать лист.',
+ reset:'↺ Начать заново',resetQ:'Нажмите ещё раз, чтобы стереть всё заполненное. Вариант и первый записанный результат сохраняются.',resetDone:'Работа начата заново.',
+ chkOn:'Проверить онлайн',resH:'Результат онлайн-проверки',
+ firstRec:(a,n,m)=>`Первый результат записан: <b>${a} из ${m} б.</b> Проверок: ${n}. Учитель видит первый результат, даже если вы переделаете работу.`,
+ notComplete:n=>`Заполните все поля (осталось ${n}), затем проверьте. Записывается только первая проверка.`,
+ qrL:'QR-код отчёта: учитель сканирует его и видит результат по каждому пункту.',detH:'Результат по каждому пункту',
+ it:{item:'Пункт',ans:'Ответ ученика',ok:'Верно',pts:'Баллы'},hintL:'Подсказка',ret:'Запомните',
+ gateH:'Вход для учителя',gateP:'Варианты, ответы и проверка защищены паролем.',pw:'Пароль',enter:'Войти',wrong:'Неверный пароль.',
+ ptabs:['Демонстрация','Распределение вариантов','Ключ ответов','Проверка отчётов'],
+ distH:'Распределите варианты случайно',distP:'Впишите имена учеников по одному в строке. Каждый получит свой случайный код.',distGo:'Распределить',distCopy:'Копировать список',distPdf:'Карточки с кодами (PDF)',
+ keyCopy:'Копировать таблицу',keyPdf:'Ключ в PDF',
+ verH:'Вставьте коды отчётов',verP:'По одному в строке: «Имя: код» или только код. Письменные части оцениваете вы.',verGo:'Проверить',verEx:'Вставить 2 кода-примера',verCp:'Копировать результаты',
+ hd:{code:'Код',student:'Ученик',auto:'Авто',first:'Первая проверка',tries:'Проверок',det:'Подробно',total:'Итого'},
+ invalid:'Код недействителен или изменён',nr:'№',
+ pdfReal:'Реальная лаборатория',pdfVirt:'Виртуальная лаборатория',pdfKey:'Ключ ответов (учитель)',pdfDist:'Коды вариантов',
+ student:'Ученик',teacher:'Учитель',saved:'PDF сохранён.',dl:'PDF скачан.',prep:'Готовится PDF…',pdfErr:'Здесь PDF сохранить нельзя; на опубликованном сайте скачивание работает.',copied:'Скопировано.',noCopy:'Копирование здесь недоступно.',
+ extraT:'Дополнительные упражнения',calcEx:'Примеры вычислений',final:'Окончательный результат',concl:'Выводы',qs:'Вопросы и упражнения',choose:'— выберите —',ph:'напр. Попеску Анна',phList:'Попеску Анна\nРусу Михай',teacherParts:'Оценивает учитель'},
+en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mode'],tileT:'LAB',
+ scopH:'Aim',matH:'Materials',teorH:'Theory',mersH:'Procedure',tabH:'Table of measurements and results',
+ baremH:n=>`Scoring (${n} points)`,nota:'Mark',puncte:'Points',total:'Total',part:'Part',
+ realH:'For the real lab',realP:'Printable A4 student sheet with the table, calculations, questions and scoring.',realB:'Download the student sheet (PDF)',
+ onlH:'The same topic online',onlP:'A simulation by the University of Colorado. Opens in a new tab.',
+ idH:'Student details',name:'Full name',cls:'Class',date:'Date',
+ codeL:'Your variant code',codeHint:'Your variant is chosen at random. Write the code on your sheet; your teacher uses it for checking.',
+ haveCode:'Did your teacher give you another code?',apply:'Apply',badCode:'The code is not valid.',my:'← My labs',
+ finH:'Finish',finPdf:'Download the completed sheet (PDF)',finCode:'Report code: send it to your teacher',finNote:'Only your teacher sees whether the answers are correct, using the report code.',
+ missing:n=>`${n} fields are still empty.`,allOk:'All fields are filled in. You can download the sheet.',
+ reset:'↺ Start over',resetQ:'Press again to clear everything you filled in. The variant and the first recorded result are kept.',resetDone:'The lab has been restarted.',
+ chkOn:'Check online',resH:'Online check result',
+ firstRec:(a,n,m)=>`Your first result has been recorded: <b>${a} of ${m} p</b>. Checks made: ${n}. Your teacher sees the first result, even if you redo the lab.`,
+ notComplete:n=>`Fill in all the fields (${n} left), then check. Only the first check is recorded.`,
+ qrL:'Report QR code: your teacher scans it and sees the result for each item.',detH:'Result for each item',
+ it:{item:'Item',ans:'Student’s answer',ok:'Correct',pts:'Points'},hintL:'Hint',ret:'Remember',
+ gateH:'Teacher access',gateP:'Variants, answers and checking are password protected.',pw:'Password',enter:'Enter',wrong:'Wrong password.',
+ ptabs:['Demonstration','Assign variants','Answer key','Check reports'],
+ distH:'Assign variants at random',distP:'Write the students’ names, one per line. Each student gets a different random code.',distGo:'Assign',distCopy:'Copy the list',distPdf:'Code slips (PDF)',
+ keyCopy:'Copy the table',keyPdf:'Key as PDF',
+ verH:'Paste the report codes',verP:'One per line, “Name: code” or just the code. You mark the written parts.',verGo:'Check',verEx:'Insert 2 sample codes',verCp:'Copy the results',
+ hd:{code:'Code',student:'Student',auto:'Automatic',first:'First check',tries:'Checks',det:'Details',total:'Total'},
+ invalid:'Invalid or altered code',nr:'No.',
+ pdfReal:'Real lab',pdfVirt:'Virtual lab',pdfKey:'Answer key (teacher)',pdfDist:'Variant codes',
+ student:'Student',teacher:'Teacher',saved:'PDF saved.',dl:'PDF downloaded.',prep:'Preparing the PDF…',pdfErr:'The PDF cannot be saved here; downloading works on the published site.',copied:'Copied.',noCopy:'Copying is not allowed here.',
+ extraT:'Extra exercises',calcEx:'Sample calculations',final:'Final result',concl:'Conclusions',qs:'Questions and exercises',choose:'— choose —',ph:'e.g. Ana Popescu',phList:'Ana Popescu\nMihai Rusu',teacherParts:'Marked by the teacher'}};
+
+</script>
 <script>
 /* ===== textele lucrării VI-1 în trei limbi ===== */
 const TX={
@@ -531,6 +523,11 @@ const NOTA_LBL=(()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(l
 
 </script>
 <script>
+/* generat din sablon_word/labs.js – NU edita manual */
+const SPEC6={"S":{"CN_VI_1":{"key":"CN_VI_1","cur":"CN","nr":1,"instr":["cilindru"],"tabPts":4,"ro":{"title":"Măsurarea volumului lichidelor și a corpurilor solide de formă neregulată","scop":"Să se măsoare volumul unui lichid cu cilindrul gradat și să se determine volumul unui corp solid de formă neregulată prin metoda dezlocuirii.","mat":"cilindru gradat, pahar cu apă, corp de formă neregulată, fir de ață.","teor":"Volumul este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. Volumul unui corp de formă neregulată este egal cu volumul lichidului dezlocuit de el.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~SI~ = m^3^;      1 mL = 1 cm^3^ = 10^−6^ m^3^","mers":["Determinați valoarea diviziunii cilindrului gradat.","Turnați apă în cilindru și determinați volumul ei *V*~1~.","Scufundați complet corpul legat de fir și determinați volumul *V*~2~.","Calculați volumul corpului cu formula (1)."],"cols":["*V*~1~, mL","*V*~2~, mL","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Transformați: 250 mL = __________ cm^3^ = __________ L",1],["De ce corpul trebuie scufundat complet în apă?",2],["De ce nivelul apei se citește la partea de jos a meniscului?",2]]},"ru":{"title":"Измерение объёма жидкостей и твёрдых тел неправильной формы","scop":"Измерить объём жидкости с помощью мензурки и определить объём твёрдого тела неправильной формы методом вытеснения.","mat":"мензурка, стакан с водой, тело неправильной формы, нить.","teor":"Объём – физическая величина, характеризующая место, занимаемое телом в пространстве. Объём тела неправильной формы равен объёму вытесненной им жидкости.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~СИ~ = м^3^;      1 мл = 1 см^3^ = 10^−6^ м^3^","mers":["Определите цену деления мензурки.","Налейте воду в мензурку и определите её объём *V*~1~.","Полностью погрузите тело, привязанное к нити, и определите объём *V*~2~.","Вычислите объём тела по формуле (1)."],"cols":["*V*~1~, мл","*V*~2~, мл","*V*, см^3^","*V*, м^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ см^3^ = ______ м^3^"],"res":"*V* = ( ________ ± ________ ) см^3^","q":[["Переведите: 250 мл = __________ см^3^ = __________ л",1],["Почему тело нужно погружать в воду полностью?",2],["Почему уровень воды отсчитывают по нижнему краю мениска?",2]]},"en":{"title":"Measuring the volume of liquids and irregular solid bodies","scop":"To measure the volume of a liquid with a graduated cylinder and to determine the volume of an irregular solid body by the displacement method.","mat":"graduated cylinder, glass of water, irregular body, thread.","teor":"Volume is the physical quantity that describes the space taken up by a body. The volume of an irregular body equals the volume of liquid it displaces.","f":"*V* = *V*~2~ − *V*~1~   (1);      [*V*]~SI~ = m^3^;      1 mL = 1 cm^3^ = 10^−6^ m^3^","mers":["Find the division value of the graduated cylinder.","Pour water into the cylinder and read its volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume of the body with formula (1)."],"cols":["*V*~1~, mL","*V*~2~, mL","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Convert: 250 mL = __________ cm^3^ = __________ L",1],["Why must the body be fully immersed in water?",2],["Why is the water level read at the bottom of the meniscus?",2]]}},"CN_VI_2_regulat":{"key":"CN_VI_2_regulat","cur":"CN","nr":2,"instr":["rigla","balanta"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă regulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă regulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, riglă, paralelipiped, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Ea caracterizează substanța din care este făcut corpul.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii riglei și a balanței.","Măsurați cu balanța masa *m* a paralelipipedului.","Măsurați cu rigla laturile *a*, *b* și *c*.","Calculați volumul cu formula (2) și densitatea cu formula (1).","Exprimați densitatea în kg/m^3^ și recunoașteți substanța după tabel."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 2,7 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce două corpuri cu același volum pot avea mase diferite?",2],["Cum se schimbă densitatea dacă tăiem corpul în două părți egale?",2]]},"ru":{"title":"Определение плотности вещества (тело правильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело правильной формы, и распознать вещество по таблице плотностей.","mat":"весы, линейка, параллелепипед, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Она характеризует вещество, из которого сделано тело.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления линейки и весов.","Измерьте с помощью весов массу *m* параллелепипеда.","Измерьте линейкой рёбра *a*, *b* и *c*.","Вычислите объём по формуле (2) и плотность по формуле (1).","Выразите плотность в кг/м^3^ и определите вещество по таблице."],"cols":["*m*, г","*a*, см","*b*, см","*c*, см","*V*, см^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 2,7 г/см^3^ в кг/м^3^:  ________________________",1],["Почему два тела одинакового объёма могут иметь разные массы?",2],["Как изменится плотность, если разрезать тело на две равные части?",2]]},"en":{"title":"Determining the density of a substance (regular-shaped body)","scop":"To determine experimentally the density of the substance a regular-shaped body is made of and to identify the substance from the density table.","mat":"balance, ruler, rectangular block, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. It describes the substance the body is made of.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the ruler and of the balance.","Measure the mass *m* of the block with the balance.","Measure the edges *a*, *b* and *c* with the ruler.","Calculate the volume with formula (2) and the density with formula (1).","Express the density in kg/m^3^ and identify the substance from the table."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 2.7 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can two bodies with the same volume have different masses?",2],["How does the density change if the body is cut into two equal parts?",2]]}},"CN_VI_2_neregulat":{"key":"CN_VI_2_neregulat","cur":"CN","nr":2,"instr":["balanta","cilindru"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă neregulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă neregulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, cilindru gradat, pahar cu apă, fir de ață, corp de formă neregulată, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Volumul corpului de formă neregulată se determină prin metoda dezlocuirii.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii balanței și a cilindrului gradat.","Măsurați cu balanța masa *m* a corpului.","Turnați apă în cilindru și citiți volumul *V*~1~.","Scufundați complet corpul legat de fir și citiți volumul *V*~2~.","Calculați volumul cu formula (2) și densitatea cu formula (1); recunoașteți substanța."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 7,8 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce volumul acestui corp nu poate fi aflat cu rigla?",2],["Două corpuri au același volum, dar mase diferite. Care are densitatea mai mare? De ce?",2]]},"ru":{"title":"Определение плотности вещества (тело неправильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело неправильной формы, и распознать вещество по таблице плотностей.","mat":"весы, мензурка, стакан с водой, нить, тело неправильной формы, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Объём тела неправильной формы определяют методом вытеснения.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления весов и мензурки.","Измерьте с помощью весов массу *m* тела.","Налейте воду в мензурку и определите объём *V*~1~.","Полностью погрузите тело на нити и определите объём *V*~2~.","Вычислите *V* по формуле (2) и *ρ* по формуле (1); определите вещество."],"cols":["*m*, г","*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 7,8 г/см^3^ в кг/м^3^:  ________________________",1],["Почему объём этого тела нельзя найти с помощью линейки?",2],["Два тела имеют одинаковый объём, но разные массы. У какого плотность больше? Почему?",2]]},"en":{"title":"Determining the density of a substance (irregular-shaped body)","scop":"To determine experimentally the density of the substance an irregular-shaped body is made of and to identify the substance from the density table.","mat":"balance, graduated cylinder, glass of water, thread, irregular body, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. The volume of an irregular body is found by the displacement method.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the balance and of the graduated cylinder.","Measure the mass *m* of the body with the balance.","Pour water into the cylinder and read the volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume with formula (2) and the density with formula (1); identify the substance."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 7.8 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can the volume of this body not be found with a ruler?",2],["Two bodies have the same volume but different masses. Which has the greater density? Why?",2]]}},"CN_VI_3":{"key":"CN_VI_3","cur":"CN","nr":3,"instr":["jgheab","cronometru"],"tabPts":8,"ro":{"title":"Determinarea vitezei medii a unui corp","scop":"Să se determine viteza medie a bilei pe fiecare porțiune și pe tot drumul.","mat":"jgheab gradat, bilă, riglă de 1 m, cronometru.","teor":"Viteza medie este raportul dintre distanța totală și durata totală a mișcării.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~SI~ = m/s;      1 m/s = 3,6 km/h","mers":["Determinați valoarea diviziunii scalei jgheabului și a cronometrului.","Măsurați distanțele *d*~1~ (porțiunea înclinată) și *d*~2~ (porțiunea orizontală).","Lansați bila și măsurați durata *t*~1~ (porțiunea înclinată) și durata *t* (tot drumul).","Calculați *t*~2~ (2), vitezele medii (1) și comparați *v*~m~ cu (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, m","*d*~2~, m","*t*~1~, s","*t*, s","*t*~2~, s","*v*~1~, m/s","*v*~2~, m/s","*v*~m~, m/s"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ m/s = ________ km/h;      (*v*~1~ + *v*~2~) / 2 = ________ m/s","q":[["Transformați 18 km/h în m/s:  ________________________",1],["Pe care porțiune bila s-a mișcat mai repede? Cum ați stabilit aceasta?",2],["Este *v*~m~ egală cu media aritmetică (*v*~1~ + *v*~2~)/2? De ce?",2]]},"ru":{"title":"Определение средней скорости тела","scop":"Определить среднюю скорость шарика на каждом участке и на всём пути.","mat":"желоб со шкалой, шарик, метровая линейка, секундомер.","teor":"Средняя скорость – отношение всего пути ко всему времени.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~СИ~ = м/с;      1 м/с = 3,6 км/ч","mers":["Определите цену деления шкалы желоба и секундомера.","Измерьте расстояния *d*~1~ (наклонный участок) и *d*~2~ (горизонтальный участок).","Запустите шарик и измерьте время *t*~1~ (наклонный участок) и время *t* (весь путь).","Вычислите *t*~2~ (2), средние скорости (1) и сравните *v*~m~ с (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, м","*d*~2~, м","*t*~1~, с","*t*, с","*t*~2~, с","*v*~1~, м/с","*v*~2~, м/с","*v*~m~, м/с"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ м/с = ________ км/ч;      (*v*~1~ + *v*~2~) / 2 = ________ м/с","q":[["Переведите 18 км/ч в м/с:  ________________________",1],["На каком участке шарик двигался быстрее? Как вы это установили?",2],["Равна ли *v*~m~ среднему арифметическому (*v*~1~ + *v*~2~)/2? Почему?",2]]},"en":{"title":"Determining the average speed of a body","scop":"To determine the average speed of the ball on each section and on the whole path.","mat":"graduated track, ball, 1 m ruler, stopwatch.","teor":"Average speed equals the total distance travelled divided by the total time of motion.","f":"*v* = *d* / *t*   (1);      *t*~2~ = *t* − *t*~1~   (2);      [*v*]~SI~ = m/s;      1 m/s = 3.6 km/h","mers":["Find the division value of the track scale and of the stopwatch.","Measure the distances *d*~1~ (sloping section) and *d*~2~ (level section).","Release the ball and measure the time *t*~1~ (sloping section) and the time *t* (whole path).","Calculate *t*~2~ (2), the average speeds (1) and compare *v*~m~ with (*v*~1~ + *v*~2~)/2."],"cols":["*d*~1~, m","*d*~2~, m","*t*~1~, s","*t*, s","*t*~2~, s","*v*~1~, m/s","*v*~2~, m/s","*v*~m~, m/s"],"calc":["*v*~1~ = *d*~1~ / *t*~1~ =","*v*~2~ = *d*~2~ / *t*~2~ =","*v*~m~ = (*d*~1~ + *d*~2~) / *t* ="],"res":"*v*~m~ = ________ m/s = ________ km/h;      (*v*~1~ + *v*~2~) / 2 = ________ m/s","q":[["Convert 18 km/h to m/s:  ________________________",1],["On which section did the ball move faster? How did you find out?",2],["Is *v*~m~ equal to the arithmetic mean (*v*~1~ + *v*~2~)/2? Why?",2]]}},"CA_VI_1":{"key":"CA_VI_1","cur":"CA","nr":1,"instr":["rigla"],"tabPts":5,"ro":{"title":"Determinarea volumului unui paralelipiped dreptunghic","scop":"Să se determine volumul unui corp de formă regulată.","mat":"paralelipiped, riglă.","teor":"Volumul este mărimea fizică ce caracterizează locul ocupat de un corp în spațiu. Volumul paralelipipedului se calculează din lungimile laturilor lui.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~SI~ = m^3^;      1 cm^3^ = 10^−6^ m^3^","mers":["Determinați valoarea diviziunii riglei.","Măsurați cu rigla lungimile laturilor *a*, *b* și *c* ale paralelipipedului.","Calculați volumul cu formula (1) și exprimați-l în m^3^."],"cols":["*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ______________ cm^3^ = ______________ m^3^","q":[["Transformați 120 cm^3^ în m^3^:  ________________________",1],["Cum se așază corect rigla la măsurarea unei laturi?",2],["Cum se schimbă volumul paralelipipedului dacă fiecare latură se mărește de 2 ori?",2]]},"ru":{"title":"Определение объёма прямоугольного параллелепипеда","scop":"Определить объём тела правильной формы.","mat":"параллелепипед, линейка.","teor":"Объём – физическая величина, характеризующая место, занимаемое телом в пространстве. Объём параллелепипеда вычисляют по длинам его рёбер.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~СИ~ = м^3^;      1 см^3^ = 10^−6^ м^3^","mers":["Определите цену деления линейки.","Измерьте линейкой длины рёбер *a*, *b* и *c* параллелепипеда.","Вычислите объём по формуле (1) и выразите его в м^3^."],"cols":["*a*, см","*b*, см","*c*, см","*V*, см^3^","*V*, м^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ см^3^ = ______ м^3^"],"res":"*V* = ______________ см^3^ = ______________ м^3^","q":[["Переведите 120 см^3^ в м^3^:  ________________________",1],["Как правильно прикладывать линейку при измерении ребра?",2],["Как изменится объём параллелепипеда, если каждое ребро увеличить в 2 раза?",2]]},"en":{"title":"Finding the volume of a rectangular block","scop":"To find the volume of a regular-shaped body.","mat":"rectangular block, ruler.","teor":"Volume is the physical quantity that describes the space taken up by a body. The volume of a block is calculated from the lengths of its edges.","f":"*V* = *a* · *b* · *c*   (1);      [*V*]~SI~ = m^3^;      1 cm^3^ = 10^−6^ m^3^","mers":["Find the division value of the ruler.","Measure the edges *a*, *b* and *c* of the block with the ruler.","Calculate the volume with formula (1) and express it in m^3^."],"cols":["*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*V*, m^3^"],"calc":["*V* = *a* · *b* · *c* =","*V* = ______ cm^3^ = ______ m^3^"],"res":"*V* = ______________ cm^3^ = ______________ m^3^","q":[["Convert 120 cm^3^ to m^3^:  ________________________",1],["How should the ruler be placed when measuring an edge?",2],["How does the volume of the block change if each edge is doubled?",2]]}},"CA_VI_2":{"key":"CA_VI_2","cur":"CA","nr":2,"instr":["cilindru"],"tabPts":5,"ro":{"title":"Măsurarea volumului unui corp de formă neregulată","scop":"Să se determine volumul unui corp de formă neregulată.","mat":"corp de formă neregulată, fir de ață, cilindru gradat, vas cu apă.","teor":"Volumul corpului de formă neregulată se determină prin volumul lichidului dezlocuit de acesta.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 mL = 1 cm^3^ = 10^−6^ m^3^;      1 L = 1000 mL = 1 dm^3^","mers":["Determinați valoarea diviziunii cilindrului gradat.","Turnați cu atenție apă în cilindru și determinați volumul inițial *V*~1~.","Scufundați complet corpul legat de fir și determinați volumul final *V*~2~.","Determinați volumul corpului cu formula (1) și exprimați-l în m^3^ și în L."],"cols":["*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*V*, L"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^ = ______ L"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Transformați 0,5 L în cm^3^:  ________________________",1],["De ce corpul trebuie scufundat complet în apă?",2],["De ce nivelul apei se citește la partea de jos a meniscului?",2]]},"ru":{"title":"Измерение объёма тела неправильной формы","scop":"Определить объём тела неправильной формы.","mat":"тело неправильной формы, нитка, мензурка, сосуд с водой.","teor":"Объём тела неправильной формы определяют по объёму вытесненной им жидкости.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 мл = 1 см^3^ = 10^−6^ м^3^;      1 л = 1000 мл = 1 дм^3^","mers":["Определите цену деления мензурки.","Аккуратно налейте воду в мензурку и определите начальный объём *V*~1~.","Полностью погрузите тело, привязанное к нитке, и определите конечный объём *V*~2~.","Определите объём тела по формуле (1) и выразите его в м^3^ и в л."],"cols":["*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*V*, л"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ см^3^ = ______ м^3^ = ______ л"],"res":"*V* = ( ________ ± ________ ) см^3^","q":[["Переведите 0,5 л в см^3^:  ________________________",1],["Почему тело нужно погружать в воду полностью?",2],["Почему уровень воды отсчитывают по нижнему краю мениска?",2]]},"en":{"title":"Measuring the volume of an irregular-shaped body","scop":"To find the volume of an irregular-shaped body.","mat":"irregular body, thread, graduated cylinder, container of water.","teor":"The volume of an irregular body is found from the volume of liquid it displaces.","f":"*V* = *V*~2~ − *V*~1~   (1);      1 mL = 1 cm^3^ = 10^−6^ m^3^;      1 L = 1000 mL = 1 dm^3^","mers":["Find the division value of the graduated cylinder.","Carefully pour water into the cylinder and read the initial volume *V*~1~.","Fully immerse the body tied to the thread and read the final volume *V*~2~.","Find the volume of the body with formula (1) and express it in m^3^ and in L."],"cols":["*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*V*, L"],"calc":["*V* = *V*~2~ − *V*~1~ =","*V* = ______ cm^3^ = ______ m^3^ = ______ L"],"res":"*V* = ( ________ ± ________ ) cm^3^","q":[["Convert 0.5 L to cm^3^:  ________________________",1],["Why must the body be fully immersed in water?",2],["Why is the water level read at the bottom of the meniscus?",2]]}},"CA_VI_3":{"key":"CA_VI_3","cur":"CA","nr":3,"instr":["rigla","balanta"],"tabPts":8,"ro":{"title":"Determinarea densității substanței","scop":"Să se determine densitatea unei substanțe.","mat":"balanță electronică, paralelipiped, riglă, tabelul densităților.","teor":"Densitatea este o mărime fizică caracteristică substanței din care este alcătuit un corp și se definește ca raportul dintre masa corpului și volumul lui.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii riglei și a balanței.","Determinați cu ajutorul balanței masa *m* a corpului.","Măsurați lungimile laturilor și determinați volumul cu formula (2).","Determinați densitatea substanței cu formula (1) și exprimați-o în kg/m^3^."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 8,9 g/cm^3^ în kg/m^3^:  ________________________",1],["Găsiți în tabelul densităților substanța corpului. Coincide rezultatul vostru cu cel din tabel? De ce?",2],["Cum se schimbă densitatea dacă tăiem corpul în două părți egale?",2]]},"ru":{"title":"Определение плотности вещества","scop":"Определить плотность вещества.","mat":"электронные весы, параллелепипед, линейка, таблица плотностей.","teor":"Плотность – физическая величина, характеризующая вещество, из которого состоит тело; она равна отношению массы тела к его объёму.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления линейки и весов.","Определите с помощью весов массу *m* тела.","Измерьте длины рёбер и определите объём по формуле (2).","Определите плотность вещества по формуле (1) и выразите её в кг/м^3^."],"cols":["*m*, г","*a*, см","*b*, см","*c*, см","*V*, см^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 8,9 г/см^3^ в кг/м^3^:  ________________________",1],["Найдите вещество тела в таблице плотностей. Совпадает ли ваш результат с табличным? Почему?",2],["Как изменится плотность, если разрезать тело на две равные части?",2]]},"en":{"title":"Finding the density of a substance","scop":"To find the density of a substance.","mat":"electronic balance, rectangular block, ruler, density table.","teor":"Density is a physical quantity that describes the substance a body is made of; it equals the ratio of the mass of the body to its volume.","f":"*ρ* = *m* / *V*   (1);      *V* = *a* · *b* · *c*   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the ruler and of the balance.","Find the mass *m* of the body with the balance.","Measure the edges and find the volume with formula (2).","Find the density with formula (1) and express it in kg/m^3^."],"cols":["*m*, g","*a*, cm","*b*, cm","*c*, cm","*V*, cm^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *a* · *b* · *c* =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 8.9 g/cm^3^ to kg/m^3^:  ________________________",1],["Find the substance of the body in the density table. Does your result match the table value? Why?",2],["How does the density change if the body is cut into two equal parts?",2]]}},"CA_VI_4":{"key":"CA_VI_4","cur":"CA","nr":4,"instr":["termometru","cronometru"],"tabPts":11,"temp":true,"graphPts":5,"ro":{"title":"Măsurarea temperaturii unui corp care se răcește","scop":"Să se măsoare temperatura apei care se răcește și să se construiască graficul *t*(*τ*).","mat":"termometru de laborator, vas cu apă fierbinte, stativ cu mufă și clește, cronometru.","teor":"Temperatura caracterizează starea termică a corpului; se măsoară cu termometrul, după stabilirea echilibrului termic.","f":"*T* = *t* + 273   (1);      [*T*]~SI~ = K;      Δ*t* = *t*~început~ − *t*~sfârșit~   (2)","mers":["Determinați valoarea diviziunii termometrului și a cronometrului.","Fixați termometrul cu rezervorul la ~1 cm de fundul vasului și turnați apa fierbinte.","Porniți cronometrul și citiți temperatura la fiecare 2 min, timp de 20 min.","Construiți graficul *t*(*τ*), calculați Δ*t* (2) și exprimați temperaturile în K (1)."],"tauL":"*τ*, min","tL":"*t*, °C","gT":"3. Graficul dependenței *t*(*τ*)","calc":["Δ*t* = *t*~început~ − *t*~sfârșit~ =","*T*~început~ = *t*~început~ + 273 ="],"res":"În 20 min temperatura apei a scăzut cu Δ*t* = ________ °C, de la ________ K la ________ K.","q":[["Transformați 37 °C în K:  ________________________",1],["De ce temperatura apei scade mai repede la început și mai încet spre sfârșit?",2],["De ce termometrul nu trebuie să atingă fundul sau pereții vasului?",2]]},"ru":{"title":"Измерение температуры остывающего тела","scop":"Измерить температуру остывающей воды и построить график *t*(*τ*).","mat":"лабораторный термометр, сосуд с горячей водой, штатив с муфтой и лапкой, секундомер.","teor":"Температура характеризует тепловое состояние тела; её измеряют термометром после установления теплового равновесия.","f":"*T* = *t* + 273   (1);      [*T*]~СИ~ = К;      Δ*t* = *t*~нач~ − *t*~кон~   (2)","mers":["Определите цену деления термометра и секундомера.","Закрепите термометр так, чтобы резервуар был ~1 см от дна, и налейте горячую воду.","Включите секундомер и отсчитывайте температуру каждые 2 мин в течение 20 мин.","Постройте график *t*(*τ*), вычислите Δ*t* (2) и выразите температуры в К (1)."],"tauL":"*τ*, мин","tL":"*t*, °C","gT":"3. График зависимости *t*(*τ*)","calc":["Δ*t* = *t*~нач~ − *t*~кон~ =","*T*~нач~ = *t*~нач~ + 273 ="],"res":"За 20 мин температура воды понизилась на Δ*t* = ________ °C, с ________ К до ________ К.","q":[["Переведите 37 °C в К:  ________________________",1],["Почему вода остывает быстрее в начале и медленнее к концу?",2],["Почему термометр не должен касаться дна и стенок сосуда?",2]]},"en":{"title":"Measuring the temperature of a cooling body","scop":"To measure the temperature of cooling water and to plot the graph *t*(*τ*).","mat":"laboratory thermometer, beaker with hot water, stand with boss and clamp, stopwatch.","teor":"Temperature describes the thermal state of a body; it is measured with a thermometer once thermal equilibrium is reached.","f":"*T* = *t* + 273   (1);      [*T*]~SI~ = K;      Δ*t* = *t*~start~ − *t*~end~   (2)","mers":["Find the division value of the thermometer and of the stopwatch.","Fix the thermometer with the bulb ~1 cm above the bottom and pour in the hot water.","Start the stopwatch and read the temperature every 2 min for 20 min.","Plot the graph *t*(*τ*), calculate Δ*t* (2) and express the temperatures in K (1)."],"tauL":"*τ*, min","tL":"*t*, °C","gT":"3. Graph of *t*(*τ*)","calc":["Δ*t* = *t*~start~ − *t*~end~ =","*T*~start~ = *t*~start~ + 273 ="],"res":"In 20 min the water temperature fell by Δ*t* = ________ °C, from ________ K to ________ K.","q":[["Convert 37 °C to K:  ________________________",1],["Why does the water cool faster at the beginning and more slowly towards the end?",2],["Why must the thermometer not touch the bottom or the walls of the beaker?",2]]}},"CA_VI_3_neregulat":{"key":"CA_VI_3_neregulat","cur":"CA","nr":3,"instr":["balanta","cilindru"],"tabPts":8,"ro":{"title":"Determinarea densității substanței (corp de formă neregulată)","scop":"Să se determine experimental densitatea substanței din care este confecționat un corp de formă neregulată și să se recunoască substanța după tabelul densităților.","mat":"balanță, cilindru gradat, pahar cu apă, fir de ață, corp de formă neregulată, tabelul densităților.","teor":"Densitatea este mărimea fizică egală cu raportul dintre masa corpului și volumul lui. Volumul corpului de formă neregulată se determină prin metoda dezlocuirii.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Determinați valoarea diviziunii balanței și a cilindrului gradat.","Măsurați cu balanța masa *m* a corpului.","Turnați apă în cilindru și citiți volumul *V*~1~.","Scufundați complet corpul legat de fir și citiți volumul *V*~2~.","Calculați volumul cu formula (2) și densitatea cu formula (1); recunoașteți substanța."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substanța"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substanța: ______________________","q":[["Transformați 7,8 g/cm^3^ în kg/m^3^:  ________________________",1],["De ce volumul acestui corp nu poate fi aflat cu rigla?",2],["Două corpuri au același volum, dar mase diferite. Care are densitatea mai mare? De ce?",2]]},"ru":{"title":"Определение плотности вещества (тело неправильной формы)","scop":"Экспериментально определить плотность вещества, из которого изготовлено тело неправильной формы, и распознать вещество по таблице плотностей.","mat":"весы, мензурка, стакан с водой, нить, тело неправильной формы, таблица плотностей.","teor":"Плотность – физическая величина, равная отношению массы тела к его объёму. Объём тела неправильной формы определяют методом вытеснения.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~СИ~ = кг/м^3^;      1 г/см^3^ = 1000 кг/м^3^","mers":["Определите цену деления весов и мензурки.","Измерьте с помощью весов массу *m* тела.","Налейте воду в мензурку и определите объём *V*~1~.","Полностью погрузите тело на нити и определите объём *V*~2~.","Вычислите *V* по формуле (2) и *ρ* по формуле (1); определите вещество."],"cols":["*m*, г","*V*~1~, см^3^","*V*~2~, см^3^","*V*, см^3^","*V*, м^3^","*ρ*, г/см^3^","*ρ*, кг/м^3^","Вещество"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ кг/м^3^;      вещество: ______________________","q":[["Переведите 7,8 г/см^3^ в кг/м^3^:  ________________________",1],["Почему объём этого тела нельзя найти с помощью линейки?",2],["Два тела имеют одинаковый объём, но разные массы. У какого плотность больше? Почему?",2]]},"en":{"title":"Determining the density of a substance (irregular-shaped body)","scop":"To determine experimentally the density of the substance an irregular-shaped body is made of and to identify the substance from the density table.","mat":"balance, graduated cylinder, glass of water, thread, irregular body, density table.","teor":"Density is the physical quantity equal to the ratio of the mass of a body to its volume. The volume of an irregular body is found by the displacement method.","f":"*ρ* = *m* / *V*   (1);      *V* = *V*~2~ − *V*~1~   (2);      [*ρ*]~SI~ = kg/m^3^;      1 g/cm^3^ = 1000 kg/m^3^","mers":["Find the division value of the balance and of the graduated cylinder.","Measure the mass *m* of the body with the balance.","Pour water into the cylinder and read the volume *V*~1~.","Fully immerse the body tied to the thread and read the volume *V*~2~.","Calculate the volume with formula (2) and the density with formula (1); identify the substance."],"cols":["*m*, g","*V*~1~, cm^3^","*V*~2~, cm^3^","*V*, cm^3^","*V*, m^3^","*ρ*, g/cm^3^","*ρ*, kg/m^3^","Substance"],"calc":["*V* = *V*~2~ − *V*~1~ =","*ρ* = *m* / *V* ="],"res":"*ρ* = ______________ kg/m^3^;      substance: ______________________","q":[["Convert 7.8 g/cm^3^ to kg/m^3^:  ________________________",1],["Why can the volume of this body not be found with a ruler?",2],["Two bodies have the same volume but different masses. Which has the greater density? Why?",2]]}}},"I":{"rigla":{"ro":"Rigla","ru":"Линейка","en":"Ruler","d":"*a*~0~","e":"Δ*a*"},"balanta":{"ro":"Balanța","ru":"Весы","en":"Balance","d":"*m*~0~","e":"Δ*m*"},"cilindru":{"ro":"Cilindrul gradat","ru":"Мензурка","en":"Graduated cylinder","d":"*V*~0~","e":"Δ*V*"},"jgheab":{"ro":"Scala jgheabului","ru":"Желоб","en":"Track scale","d":"*d*~0~","e":"Δ*d*"},"cronometru":{"ro":"Cronometrul","ru":"Секундомер","en":"Stopwatch","d":"*τ*~0~","e":"Δ*τ*"},"termometru":{"ro":"Termometrul","ru":"Термометр","en":"Thermometer","d":"*t*~0~","e":"Δ*t*"}},"LAST":{"ro":["Înscrieți toate datele măsurate și calculate în tabel.","Formulați concluzia lucrării."],"ru":["Запишите все измеренные и вычисленные данные в таблицу.","Сформулируйте вывод по работе."],"en":["Record all measured and calculated data in the table.","Write the conclusion of the work."]},"C":{"ro":{"lab":"Lucrarea de laborator nr.","cur":{"CN":"CN","CA":"CA"},"cls":"Clasa a VI-a","el":"Elevul","dt":"Data","cl":"Clasa","scop":"Scopul lucrării:","mat":"Materiale:","teor":"Noțiuni teoretice:","mers":"Modul de lucru","s1":"Valoarea diviziunii și eroarea instrumentală","div":"valoarea diviziunii:","err":"eroarea instrumentală:","s2":"Tabelul măsurărilor și determinărilor","s3":"Exemplu de calcul","s4":"Rezultatul final","s5":"Concluzii","s6":"Întrebări de verificare","concl":"Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?","P":"P","p":"p","sch":"Schema de convertire a punctelor în notă","tot":"Punctaj total","nota":"Nota","puncte":"Puncte","proc":"Procent"},"ru":{"lab":"Лабораторная работа №","cur":{"CN":"НК","CA":"ДК"},"cls":"6 класс","el":"Ученик","dt":"Дата","cl":"Класс","scop":"Цель работы:","mat":"Оборудование:","teor":"Теоретические сведения:","mers":"Ход работы","s1":"Цена деления и инструментальная погрешность","div":"цена деления:","err":"инструментальная погрешность:","s2":"Таблица измерений и вычислений","s3":"Пример вычисления","s4":"Окончательный результат","s5":"Выводы","s6":"Контрольные вопросы","concl":"Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?","P":"Б","p":"б","sch":"Схема перевода баллов в отметку","tot":"Всего баллов","nota":"Отметка","puncte":"Баллы","proc":"Процент"},"en":{"lab":"Laboratory work No.","cur":{"CN":"NC","CA":"CC"},"cls":"Grade 6","el":"Student","dt":"Date","cl":"Class","scop":"Aim:","mat":"Equipment:","teor":"Theory:","mers":"Procedure","s1":"Division value and instrument error","div":"division value:","err":"instrument error:","s2":"Table of measurements and results","s3":"Sample calculation","s4":"Final result","s5":"Conclusions","s6":"Check questions","concl":"Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?","P":"P","p":"p","sch":"Points-to-grade conversion scheme","tot":"Total points","nota":"Grade","puncte":"Points","proc":"Percent"}}};
+
+</script>
+<script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
 const SH={
   pb:p=>`<span class="pb"><b>${p}p</b><i></i></span>`,
@@ -559,48 +556,238 @@ SH.fromOld=html=>{const d=document.createElement('div');d.innerHTML=html;const o
 
 </script>
 <script>
-{
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const T=k=>FL.tr(TX,k), num=FL.num, esc=FL.esc;
-const fmt=(x,d=1)=>FL.fmt(x,d), fmtA=x=>FL.fmt(Math.round(x*1000)/1000);
-const UN={ro:{mL:'mL',cm3:'cm³'},en:{mL:'mL',cm3:'cm³'},ru:{mL:'мл',cm3:'см³'}},U=k=>UN[FL.lang][k];
-/* în versiunea rusă se folosesc simbolurile rusești ale unităților (Anexa 1, regula 10) */
-const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((part,i)=>i%2?part:uconv0(part)).join('');
-const uconv0=h=>h.replace(/(?<=[\d\s>(;,_])mL\b/g,'мл').replace(/cm³/g,'см³').replace(/dm³/g,'дм³').replace(/(?<=[\d\s>,_])m³/g,'м³').replace(/(?<=\d\s?)L\b/g,'л');
-$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html#acasa'}});
-
-/* ================= date: cilindri, corpuri, variante ================= */
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function hsh(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')}
-function h8(s){let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')}
-const r1=x=>Math.round(x*10)/10;
+/* ===== motorul comun al lucrărilor de laborator (variante, verificare, cod de raport, PDF, regim de profesor, cont) =====
+   Fiecare lucrare dă o configurație C; motorul construește părțile comune ale paginii și leagă totul. */
+const KIT=C=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const T=k=>{const v=FL.tr(C.TX,k);return v!==undefined?v:FL.tr(KT,k)},num=FL.num,esc=FL.esc;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hsh=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}return((x>>>0)%46656).toString(36).toUpperCase().padStart(3,'0')};
+const h8=s=>{let x=2166136261;for(const ch of s){x^=ch.charCodeAt(0);x=Math.imul(x,16777619)}let y=x>>>0;for(const ch of s+'#'){y^=ch.charCodeAt(0);y=Math.imul(y,16777619)}return (x>>>0).toString(16).padStart(8,'0')+(y>>>0).toString(16).padStart(8,'0')};
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-// d – diametrul interior (cm); lab – pasul valorilor scrise pe scală
-const CYL=[{cap:50,div:1,d:2.1,lab:10},{cap:100,div:1,d:2.7,lab:10},{cap:100,div:2,d:2.7,lab:10},{cap:250,div:2,d:3.7,lab:20},{cap:250,div:5,d:3.7,lab:50}];
-CYL.forEach(c=>{c.A=Math.PI*(c.d/2)**2;c.H=c.cap/c.A});
-const BODIES=[{c:['#d9d3c7','#8f897d','#4f4b45']},{c:['#eef2f6','#9aa5b1','#4a5562']},{c:['#f2c7a6','#b8754f','#6e3b22']},{c:['#c8f5ec','#3fb8a2','#0f5f55']},{c:['#bfe3a5','#6fa84c','#365a22']}];
-const bName=i=>T('bodies')[i];
-const vmax=c=>{const w=.78*c.d,h=Math.min(2.2*w,c.H*.45);return Math.PI/6*w*h*.85*w};
-function bodyGeom(V,d,a){let w=Math.cbrt(6*V/(Math.PI*.85*a));if(w>.78*d){w=.78*d;a=6*V/(Math.PI*.85*w**3)}return{w,h:a*w}}
-const LAB='VI1';
-/* codurile nu arată numărul variantei: 3 caractere unice */
-const CODE=[],BYCODE={};
-for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh('fl-vi1-'+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
-function variant(v){
-  const r=rng(6100+v*131),C=CYL[Math.floor(r()*5)],bi=Math.floor(r()*BODIES.length);
-  const Vb=r1(vmax(C)*(.45+.5*r())),g=bodyGeom(Vb,C.d,1.1+.9*r());
-  let Vp=r1(Math.max(C.A*(g.h+.9),C.cap*(.3+.25*r())));if(Vp+Vb>C.cap*.92)Vp=r1(C.cap*.92-Vb);
-  // întrebările teoretice: 6 din 12, cu variantele de răspuns amestecate
-  const q=rng(9100+v*53),qs=shuffle([...Array(12).keys()],q).slice(0,6).map(i=>({i,perm:shuffle([0,1,2,3],q)}));
-  // exercițiile de verificare
-  const e=rng(4400+v*71),d1=[1,2,5][Math.floor(e()*3)],n1=[5,10][Math.floor(e()*2)],a1=10*(1+Math.floor(e()*5)),b1=a1+d1*n1;
-  const a2=30+Math.floor(e()*61),x2=8+Math.floor(e()*33),V3=15+Math.floor(e()*236);
-  const ex=[{args:[a1,b1,n1],ans:d1},{args:[a2,a2+x2],ans:x2},{args:[V3],ans:V3/1000}];
-  return{v,C,bi,Vb,Vp,V2:r1(Vp+Vb),g,seed:v*977,code:CODE[v],qs,ex};
-}
-const parseVar=s=>{const m=/VI1-?([A-Z0-9]{3})/i.exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const LAB=C.LAB,CODE=[],BYCODE={};
+for(let v=1;v<=50;v++){let k=0,c;do{c=`${LAB}-${hsh(C.salt+v+'-'+k)}`;k++}while(BYCODE[c]);CODE[v]=c;BYCODE[c]=v}
+const variant=v=>Object.assign(C.variant(v,rng(C.seed+v*149)),{v,code:CODE[v]});
+const parseVar=s=>{const m=new RegExp(LAB+'-?([A-Z0-9]{3})','i').exec(s||'');return m?BYCODE[`${LAB}-${m[1].toUpperCase()}`]||null:null};
+const uconv0=h=>C.uconv?C.uconv(h):h;
+const uconv=h=>FL.lang!=='ru'?h:h.split(/(src="data:[^"]*")/).map((p,i)=>i%2?p:uconv0(p)).join('');
+const notaFor=p=>{let n=1;for(const[lo,nn]of C.NOTA_LO)if(p>=lo)n=nn;return n};
+const NOTA_LBL=()=>{const o=[];for(let n=1;n<=10;n++){let lo=null,hi=null;for(let p=0;p<=C.total;p++)if(notaFor(p)===n){if(lo===null)lo=p;hi=p}o.push(lo==null?'–':lo===hi?String(lo):lo+'–'+hi)}return o};
+const AUTO=C.cats.reduce((a,c)=>a+c[2],0);
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='../index.html'}});
 
-/* ================= forma corpului neregulat ================= */
+/* ---------- părțile comune ale paginii ---------- */
+const put=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h};
+put('kitSide',`<div class="glass card"><h3 data-tx="baremHx"></h3><div class="scroll"><table class="t barem" id="baremT"></table></div><div class="scroll" style="margin-top:10px"><table class="t" style="font-size:13px" id="notaT"></table></div></div>
+ <div class="glass card"><h3 data-tx="realH"></h3><p class="th" style="margin:0 0 12px" data-tx="realP"></p><button class="btn cool" id="pdfReal" data-tx="realB"></button><span class="pmsg" id="msgReal"></span></div>
+ ${C.phet?`<div class="glass card"><h3 data-tx="onlH"></h3><a class="simlink big" id="phet" target="_blank" rel="noopener">▶ ${C.phet[1]} (PhET) ↗</a><p class="th" style="margin:8px 0 0;color:var(--mut)" data-tx="onlP"></p></div>`:''}`);
+put('kitId',`<h3 data-tx="idH"></h3>
+ <div class="vrow"><label><span data-tx="name"></span><input id="stName" autocomplete="name"></label><label><span data-tx="cls"></span><input id="stClass" placeholder="${C.clsPh||'7 B'}"></label></div>
+ <div class="th" style="font-weight:800;color:var(--mut);font-size:13px" data-tx="codeL"></div><div class="code" id="vCode" style="margin-top:4px">${LAB}-…</div><p class="note2" data-tx="codeHint"></p>
+ <details style="margin-top:8px"><summary class="th" style="cursor:pointer;font-weight:700" data-tx="haveCode"></summary><div class="mrow" style="margin-top:8px"><input id="vIn" style="width:170px" placeholder="${LAB}-XXX" autocomplete="off"><button class="btn alt" id="vApply" data-tx="apply"></button><span class="pmsg" id="vMsg"></span></div></details>
+ <div class="acctag" id="accTag"></div>`);
+put('kitFin',`<div class="sech"><span class="num" style="background:var(--green)">✓</span><h3 data-tx="finH"></h3></div>
+ <div class="figbar" style="margin-top:4px"><button class="btn primary" id="chk" data-tx="chkOn"></button><button class="btn warm" id="rep" data-tx="finPdf"></button><button class="btn alt" id="reset" data-tx="reset"></button><span class="pmsg" id="msgRep"></span></div>
+ <ul class="fb" id="fb"></ul>
+ <div id="resBox" class="hide"><h4 data-tx="resH"></h4><div class="res5" id="res5"></div><p class="note2" id="firstRec"></p><p class="note2" id="tpNote"></p></div>
+ <div id="repBox" class="hide"><div class="th" style="margin-top:10px;font-weight:700" data-tx="finCode"></div><div class="repg"><div><div class="codebox"><div class="code" id="repCode"></div><button class="btn alt" id="cpRep">⧉</button></div><p class="note2" data-tx="qrL"></p></div><img id="repQR" alt="QR" width="150" height="150"></div></div>
+ <p class="note2" data-tx="finNote"></p>`);
+const demoTpl=$('#demoTpl');
+put('kitProf',`<div id="gate" class="glass card gate"><h3 data-tx="gateH"></h3><p class="th" style="margin:0 0 12px;color:var(--mut)" data-tx="gateP"></p>
+  <div class="vrow" style="grid-template-columns:minmax(0,1fr) auto;align-items:end"><label><span data-tx="pw"></span><input id="pw" type="password" autocomplete="off"></label><button class="btn warm" id="pwGo" data-tx="enter"></button></div><div id="pwMsg" class="th" style="color:var(--bad)"></div></div>
+ <div id="profIn" class="hide">
+  <div class="ptabs"><button class="on" data-p="demo" data-tx="ptabs.0"></button><button data-p="dist" data-tx="ptabs.1"></button><button data-p="key" data-tx="ptabs.2"></button><button data-p="ver" data-tx="ptabs.3"></button></div><button class="btn alt" id="pOut" style="float:right;min-height:42px" data-tx="logout"></button>
+  <div id="p-demo" class="pgrid"></div>
+  <div id="p-dist" class="hide"><div class="glass card"><h3 data-tx="distH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="distP"></p><textarea id="distIn" rows="6"></textarea>
+   <div class="figbar"><button class="btn warm" id="distGo" data-tx="distGo"></button><button class="btn alt" id="distCp" data-tx="distCopy"></button><button class="btn alt" id="distPdf" data-tx="distPdf"></button><span class="pmsg" id="msgDist"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t" id="distT"></table></div></div>
+  <div id="p-key" class="hide"><div class="figbar" style="margin:0 0 12px"><button class="btn" id="pdfKey" data-tx="keyPdf"></button><button class="btn alt" id="cpKey" data-tx="keyCopy"></button><span class="pmsg" id="msgKey"></span></div>
+   <p class="note2" data-tx="keyNote"></p><div class="keyt glass"><table class="t" id="keyT"></table></div></div>
+  <div id="p-ver" class="hide"><div class="glass card"><h3 data-tx="verH"></h3><p class="th" style="margin:0 0 10px;color:var(--mut)" data-tx="verP"></p><textarea id="verIn" rows="5"></textarea>
+   <div class="figbar"><button class="btn warm" id="verGo" data-tx="verGo"></button><button class="btn alt" id="verEx" data-tx="verEx"></button><button class="btn alt" id="verCp" data-tx="verCp"></button><span class="pmsg" id="msgVer"></span></div></div>
+   <div class="scroll" style="margin-top:14px"><table class="t vt" id="verT"></table></div><div id="detBox" class="glass card hide" style="margin-top:14px"></div></div>
+ </div>`);
+if(demoTpl)$('#p-demo').appendChild(demoTpl.content.cloneNode(true));
+
+/* ---------- starea elevului ---------- */
+const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
+const SKEY=C.skey;let V=null;
+const FIDS=C.fields.map(f=>f.id),SIDS=C.sels||[],XIDS=C.texts||[];
+function save(){if(!V)return;try{const o={code:V.code,f:{},s:{},x:{},name:$('#stName').value,cls:$('#stClass').value,st:C.stGet?C.stGet():null};
+  FIDS.forEach(id=>{const e=$('#'+id);o.f[id]=e?e.value:''});SIDS.forEach(id=>{const e=$('#'+id);o.s[id]=e?e.value:''});XIDS.forEach(id=>{const e=$('#'+id);o.x[id]=e?e.value:''});
+  localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
+const clearForm=()=>[...FIDS,...SIDS,...XIDS].forEach(id=>{const e=$('#'+id);if(e)e.value=''});
+function setVar(v){V=variant(v);$('#vCode').textContent=V.code;clearForm();C.setVar(V,false);$('#fb').innerHTML='';$('#repBox').classList.add('hide');$('#resBox').classList.add('hide');save()}
+function restore(sv,v){V=variant(v);$('#vCode').textContent=V.code;C.setVar(V,true);
+  FIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.f&&sv.f[id]||''});SIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.s&&sv.s[id]||''});XIDS.forEach(id=>{const e=$('#'+id);if(e)e.value=sv.x&&sv.x[id]||''});
+  $('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';if(C.stSet&&sv.st)C.stSet(sv.st);C.onInput&&C.onInput()}
+function pickStart(){const pc=parseVar(P.get('cod'));const sv=load();
+  if(pc){if(sv&&sv.code===CODE[pc])restore(sv,pc);else setVar(pc);
+    if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+T('my')+'</a>';$('#vIn').closest('details').style.display='none'}return}
+  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
+  setVar(1+Math.floor(Math.random()*50))}
+$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#t-virt')&&e.target.tagName==='SELECT'){e.target.classList.remove('miss');C.onInput&&C.onInput();save()}});
+['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
+
+/* ---------- textele ---------- */
+function applyTx(){
+  document.title=T('doc')+' · FizicaLab';
+  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
+  $$('.links a').forEach(a=>a.classList.remove('on'));
+  $$('[data-tx]').forEach(e=>{const k=e.dataset.tx;const v=k==='baremHx'?T('baremH')(C.total):T(k);if(v!=null&&typeof v!=='function')e.innerHTML=v});
+  $$('[data-txp]').forEach(e=>{const v=T(e.dataset.txp);if(v!=null)e.placeholder=v});
+  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
+  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
+  if($('#retL'))$('#retL').innerHTML=T('retL').map(x=>`<li><span>${x}</span></li>`).join('');
+  $('#baremT').innerHTML=`<tr><th>${T('part')}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>${C.total}</b></td></tr>`;
+  const NL=NOTA_LBL();$('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
+  if(C.phet)$('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/${C.phet[0]}`;
+  $('#stName').placeholder=T('ph');$('#distIn').placeholder=T('phList');
+  $$('select[data-opts]').forEach(s=>{const v=s.value,o=T(s.dataset.opts);s.innerHTML=`<option value="">${T('choose')}</option>`+o.map((x,i)=>`<option value="${i}">${String(x).replace(/<sub>(.*?)<\/sub>/g,'$1').replace(/<[^>]+>/g,'')}</option>`).join('');s.value=v});
+  $('#tpNote').textContent=T('teacherParts')+': '+T('tparts').map(([a,b])=>`${a} (${b} p)`).join(', ')+'.';
+  C.applyTx&&C.applyTx();
+  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+}
+addEventListener('lab-lang',applyTx);
+
+/* ---------- verificarea ---------- */
+function missing(show){const miss=[];
+  [...FIDS,...SIDS,...XIDS].forEach(id=>{if(C.skip&&C.skip(id))return;const e=$('#'+id);if(e&&!String(e.value).trim()){e.classList.add('miss');miss.push(id)}});
+  const need=C.need?C.need():null;
+  if(show){const li=[];if(need)li.push(['r',need]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
+  return miss.length}
+const FKEY=()=>SKEY+'-first-'+(ACC||'')+V.code;
+const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
+$('#chk').onclick=()=>{const m=missing(false),need=C.need?C.need():null;
+  if(m||need){$('#fb').innerHTML=(m?`<li class="r">${T('notComplete')(m)}</li>`:'')+(need?`<li class="r">${need}</li>`:'');$('#resBox').classList.add('hide');return}
+  $('#fb').innerHTML='';const code=repCode(),sc=score(decodeRep(code));let f=getFirst();
+  if(!f)f={auto:sc.P.auto,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
+  $('#res5').innerHTML=C.cats.map(([k,lk,mx])=>`<div>${T(lk)}<b>${sc.P[k]}<small style="font-size:13px"> /${mx}</small></b></div>`).join('')+`<div class="tot">${T('hd.auto')}<b>${sc.P.auto}<small style="font-size:13px"> /${AUTO}</small></b></div>`;
+  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n,AUTO);$('#resBox').classList.remove('hide');
+  if(ACC)saveSub(repCode())};
+
+/* ---------- codul raportului ---------- */
+const enc=(x,d)=>Number.isFinite(x)?Math.round(x*10**d).toString(36):'';
+const dec=(s,d)=>s===''||s==null?NaN:parseInt(s,36)/10**d;
+const REC=()=>C.rec?C.rec():[];
+const NF=C.fields.length,NS=SIDS.length,NR=C.recN||0;
+function repCode(){const f=getFirst(),rc=REC();
+  const vals=[...C.fields.map(fd=>{const e=$('#'+fd.id);return enc(num(e?e.value:''),fd.d)}),...SIDS.map(id=>{const e=$('#'+id),v=e?e.value:'';return v===''?'':(+v).toString(36)}),...Array.from({length:NR},(_,i)=>enc(rc[i],C.recD||2))];
+  const body=[C.repP,V.v.toString(36),...vals,f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
+const REPRX=new RegExp(`${C.repP}(\\.-?[A-Z0-9]*){${NF+NS+NR+3}}\\.[A-Z0-9]{3}`,'i');
+function decodeRep(str){const m=REPRX.exec((str||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
+  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={},s={};
+  C.fields.forEach((fd,i)=>f[fd.id]=dec(p[2+i].toLowerCase(),fd.d));SIDS.forEach((id,i)=>{const q=p[2+NF+i];s[id]=q===''?null:parseInt(q,36)});
+  const rec=Array.from({length:NR},(_,i)=>dec(p[2+NF+NS+i].toLowerCase(),C.recD||2));const o=2+NF+NS+NR;
+  return{v,f,s,rec,first:p[o]===''?null:parseInt(p[o],36),tries:parseInt(p[o+1]||'0',36)}}
+function score(r){const x=variant(r.v),sc=C.score(r,x);sc.x=x;sc.P.auto=C.cats.reduce((a,[k])=>a+sc.P[k],0);return sc}
+function sampleCode(v,good){const x=variant(v),o=C.sample(x,good);
+  const vals=[...C.fields.map(fd=>enc(o.f[fd.id],fd.d)),...SIDS.map(id=>o.s&&o.s[id]!=null?(+o.s[id]).toString(36):''),...Array.from({length:NR},(_,i)=>enc(o.rec?o.rec[i]:NaN,C.recD||2))];
+  const body=[C.repP,v.toString(36),...vals,'',good?'1':'2'].join('.').toUpperCase();return`${body}.${hsh(body)}`}
+
+/* ---------- QR și PDF ---------- */
+const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
+function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(3,8)}catch(e){return null}}
+let dlNs;
+async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
+async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')));msg.textContent=T('prep');
+  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
+    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
+  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
+const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('codeL'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
+const formF=()=>{const F={name:$('#stName').value,cls:$('#stClass').value,s:{},x:{}};FIDS.forEach(id=>{const e=$('#'+id);F[id]=e?e.value.trim():''});SIDS.forEach(id=>{const e=$('#'+id);F.s[id]=!e||e.value===''?'':e.options[e.selectedIndex].text});XIDS.forEach(id=>{const e=$('#'+id);F.x[id]=e?e.value.trim():''});return F};
+function sheet(sub,F,x,code,rep,qr){
+  return SH.page({labels:SL(),title:`${T('pdfTitle')}. „${T('pdfSub')}”`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
+   scop:T('scop'),mat:T('mat'),teor:T('teorS'),mers:T('mers'),nota:NOTA_LBL(),rep,qr,secs:C.sheet(F,x,T)})}
+const extras=()=>T('xs').map(([t,h])=>`<p class="lb">${t}</p>${h}`);
+$('#pdfReal').onclick=()=>makePdf(sheet(T('pdfReal'),null,null,null,null),`Fisa_${C.file}_${FL.lang}.pdf`,$('#msgReal'),extras());
+$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
+  makePdf(sheet(T('pdfVirt'),formF(),V,V.code,code,qr),`${C.file}_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
+let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
+  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#msgRep').textContent='';$('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
+$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
+
+/* ---------- legătura cu contul elevului ---------- */
+const snap=()=>{save();try{return JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){return null}};
+window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);return{code,P:s.P,D:detRows(r,s),snap:snap(),vcode:P.get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
+function saveSub(code){try{if(typeof FLC!=='undefined'){const r=decodeRep(code),s=score(r);FLC.submit(LAB,code,s.P,detRows(r,s),ACC,snap(),P.get('cod')).catch(()=>{})}}catch(e){}}
+
+/* ---------- regimul profesorului ---------- */
+const PWH='6f2b128a934608a2';
+$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){try{sessionStorage.setItem('fl-prof','1')}catch(e){}openProf()}else $('#pwMsg').textContent=T('wrong')};
+$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
+$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
+$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
+const ALL=Array.from({length:50},(_,i)=>variant(i+1));
+let keyBuilt=false;
+function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+C.keyHead(T).map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+C.keyRow(x).map(y=>`<td class="num">${y}</td>`).join('')+'</tr>').join('')}
+$('#cpKey').onclick=async()=>{const txt=[C.keyHead(T).join('\t'),...ALL.map(x=>C.keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
+$('#pdfKey').onclick=()=>makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfKey')}</b></div><p>${T('keyNote')}</p><table class="nt"><tr>${C.keyHead(T).map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+C.keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table></div>`,`Cheia_${C.file}.pdf`,$('#msgKey'));
+let distRows=[];
+$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
+function renderDist(){$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${T('hd.student')}</th><th>${T('hd.code')}</th></tr>`+distRows.map((r,i)=>`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${CODE[r.v]}</b></td></tr>`).join('');$('#msgDist').textContent=''}
+$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
+$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="ps"><div class="h1"><b>${T('pdfTitle')}. ${T('pdfDist')}</b></div><table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,`Coduri_${C.file}.pdf`,$('#msgDist'))};
+let verRows=[];
+$('#verEx').onclick=()=>{$('#verIn').value=[`${FL.lang==='en'?'Ana Popescu':FL.lang==='ru'?'Попеску Анна':'Popescu Ana'}: ${sampleCode(7,true)}`,`${FL.lang==='en'?'Mihai Rusu':FL.lang==='ru'?'Русу Михай':'Rusu Mihai'}: ${sampleCode(23,false)}`].join('\n')};
+$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),j=s.indexOf(C.repP),name=i>0&&(j<0||i<j)?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),tp:T('tparts').map(()=>0)}});renderVer()};
+const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
+const tot=w=>base(w)+w.tp.reduce((a,b)=>a+b,0);
+function renderVer(){const TP=T('tparts');
+  $('#verT').innerHTML=`<tr><th>${T('hd.student')}</th><th>${T('hd.code')}</th>${C.cats.map(([,lk,mx])=>`<th>${T(lk)} /${mx}</th>`).join('')}<th>${T('hd.auto')} /${AUTO}</th><th>${T('hd.first')}</th><th>${T('hd.tries')}</th>${TP.map(([a,b])=>`<th>${a} /${b}</th>`).join('')}<th>${T('hd.total')} /${C.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="${C.cats.length+TP.length+7}" class="v-no">${T('invalid')}</td></tr>`:
+    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td>${C.cats.map(([k])=>`<td class="num">${w.sc.P[k]}</td>`).join('')}<td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td>${TP.map((_,j)=>`<td><input data-i="${i}" data-j="${j}" inputmode="numeric" value="${w.tp[j]}"></td>`).join('')}<td class="num" id="vt${i}"><b>${tot(w)}</b></td><td class="num" id="vn${i}"><b>${notaFor(tot(w))}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${T('hd.det')}</button></td></tr>`).join('');
+  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
+  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i],j=+inp.dataset.j,mx=TP[j][1];w.tp[j]=Math.max(0,Math.min(mx,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${tot(w)}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(tot(w))}</b>`});
+  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
+$('#verCp').onclick=async()=>{const TP=T('tparts');const txt=[[T('hd.student'),T('hd.code'),...C.cats.map(([,lk])=>T(lk)),...TP.map(x=>x[0]),T('hd.total'),T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,...C.cats.map(([k])=>w.sc.P[k]),...w.tp,tot(w),notaFor(tot(w))].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
+const detRows=(r,sc)=>C.detRows(r,sc,T);
+function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
+  rows.map(([sec,lab,ans,ok,cor,p])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${p}</td></tr>`}).join('')+'</table></div>'}
+
+/* ---------- file ---------- */
+function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t));C.onTab&&setTimeout(()=>C.onTab(t),50)}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
+const REP=P.get('rep');
+function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
+function openProf(){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();C.initDemo&&C.initDemo();openRep()}
+const K={T,num,esc,rng,shuffle,variant,CODE,get V(){return V},save,missing,repCode,decodeRep,score,sampleCode,showTab,notaFor,AUTO,eq:(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t,
+  start(){applyTx();pickStart();if(P.get('cod')||ACC)showTab('virt');if(REP){showTab('prof');$('#pw').focus()}
+    window.flOpenProf=openProf;try{if(sessionStorage.getItem('fl-prof')==='1')openProf()}catch(e){}}};
+window.LABK=K;return K};
+
+</script>
+<script>
+/* ===== Experimentele comune pentru clasa a VI-a: balanța, rigla mobilă, cilindrul gradat cu corp neregulat (din CN VI-2) ===== */
+(function(){
+const UN={ro:{g:'g',cm:'cm',mL:'mL',cm3:'cm³'},en:{g:'g',cm:'cm',mL:'mL',cm3:'cm³'},ru:{g:'г',cm:'см',mL:'мл',cm3:'см³'}},U=k=>UN[FL.lang][k];
+const fmt=(x,d=1)=>FL.fmt(x,d),fmtA=x=>FL.fmt(Math.round(x*1000)/1000),r1=x=>Math.round(x*10)/10,r2=x=>Math.round(x*100)/100;
+const SUB=[{k:'al',r:2.7},{k:'steel',r:7.8},{k:'cu',r:8.9},{k:'brass',r:8.5},{k:'zn',r:7.1},{k:'pb',r:11.3},{k:'plexi',r:1.2},{k:'oak',r:0.7},
+ {k:'granite',r:2.6},{k:'glass',r:2.5},{k:'marble',r:2.7},{k:'porcelain',r:2.3},{k:'ag',r:10.5},{k:'paraffin',r:0.9}];
+const SUBN={ro:['aluminiu','oțel','cupru','alamă','zinc','plumb','plexiglas','stejar (uscat)','granit','sticlă','marmură','porțelan','argint','parafină'],
+ ru:['алюминий','сталь','медь','латунь','цинк','свинец','оргстекло','дуб (сухой)','гранит','стекло','мрамор','фарфор','серебро','парафин'],
+ en:['aluminium','steel','copper','brass','zinc','lead','acrylic glass','oak (dry)','granite','glass','marble','porcelain','silver','paraffin wax']};
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const SCOL={al:['#f4f6f8','#b8c1cb','#6b7684'],steel:['#e5e9ee','#8d97a3','#3f4853'],cu:['#ffd2b0','#d3804f','#7a3d1b'],brass:['#fff0a8','#d4ad3a','#7a5b10'],zn:['#eef1f4','#a3adb7','#56606b'],pb:['#c9cdd4','#7c838d','#383d45'],
+ plexi:['rgba(225,245,255,.75)','rgba(150,205,235,.55)','rgba(70,130,170,.7)'],oak:['#f1d29d','#c08a4b','#7a4f22'],granite:['#e8e2dc','#9a908a','#4b4541'],glass:['#d8fbf3','#5cc2ad','#17675b'],
+ marble:['#ffffff','#d9dde3','#8f96a0'],porcelain:['#ffffff','#e7edf3','#9aa6b3'],ag:['#ffffff','#c9ced6','#7f8792'],paraffin:['#fffbe8','#efe5bf','#b3a774']};
+function bodyGeom(V,d,a){let w=Math.cbrt(6*V/(Math.PI*.85*a));if(w>.78*d){w=.78*d;a=6*V/(Math.PI*.85*w**3)}return{w,h:a*w}}
+function bench(c,W,H,yB,dk){
+  const wg=c.createLinearGradient(0,0,0,yB);wg.addColorStop(0,dk?'#173540':'#dcebea');wg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=wg;c.fillRect(0,0,W,yB);
+  c.strokeStyle=dk?'rgba(150,220,230,.07)':'rgba(30,80,90,.07)';c.lineWidth=1;for(let x=0;x<W;x+=46){c.beginPath();c.moveTo(x,0);c.lineTo(x,yB);c.stroke()}for(let y=0;y<yB;y+=46){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}
+  const bg=c.createLinearGradient(0,yB,0,H);bg.addColorStop(0,dk?'#7b5634':'#b98552');bg.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=bg;c.fillRect(0,yB,W,H-yB);c.fillStyle='rgba(255,255,255,.25)';c.fillRect(0,yB,W,2);
+  c.strokeStyle='rgba(70,35,10,.18)';for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,yB+8+i*9);c.bezierCurveTo(W*.3,yB+5+i*9,W*.6,yB+12+i*9,W,yB+7+i*9);c.stroke()}
+}
+function drawBlock(c,x,y,w,h,dp,col,k){
+  const g=c.createLinearGradient(x,y-h,x+w,y);g.addColorStop(0,col[0]);g.addColorStop(.6,col[1]);g.addColorStop(1,col[2]);
+  c.fillStyle=col[0];c.beginPath();c.moveTo(x,y-h);c.lineTo(x+dp,y-h-dp*.6);c.lineTo(x+w+dp,y-h-dp*.6);c.lineTo(x+w,y-h);c.closePath();c.fill();
+  c.fillStyle=col[2];c.beginPath();c.moveTo(x+w,y-h);c.lineTo(x+w+dp,y-h-dp*.6);c.lineTo(x+w+dp,y-dp*.6);c.lineTo(x+w,y);c.closePath();c.fill();
+  c.fillStyle=g;c.fillRect(x,y-h,w,h);c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.strokeRect(x,y-h,w,h);
+  if(k==='oak'){c.strokeStyle='rgba(90,50,15,.35)';c.lineWidth=.8;for(let i=1;i<5;i++){c.beginPath();c.moveTo(x,y-h+h*i/5);c.bezierCurveTo(x+w*.3,y-h+h*i/5-3,x+w*.6,y-h+h*i/5+3,x+w,y-h+h*i/5);c.stroke()}}
+  else if(k!=='plexi'){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+2,y-h+2,w*.5,2)}
+}
 function makeShape(seed,w,h){
   const r=rng(seed),N=13,pts=[];
   for(let i=0;i<N;i++){const a=i/N*Math.PI*2+(r()-.5)*.35,k=.78+r()*.3;pts.push([Math.cos(a)*k,Math.sin(a)*k])}
@@ -613,7 +800,6 @@ function makeShape(seed,w,h){
 }
 const frac=(S,t)=>{if(t<=0)return 0;if(t>=1)return 1;const x=t*S.M,i=Math.floor(x);return S.cdf[i]+(S.cdf[i+1]-S.cdf[i])*(x-i)};
 
-/* ================= scena 2D (canvas): mouse și ecran tactil ================= */
 class Lab{
   constructor(cv,o){
     this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.pos=0;this.Vw=0;this.pourT=-1;this.bub=[];this.wave=0;this.prevF=0;this.drag=false;this.man=null;this.flow=false;this.poured=false;
@@ -623,7 +809,7 @@ class Lab{
     const up=()=>{this.drag=false;if(this.man)this.man.drag=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
     let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent)return;this.step(dt);this.draw(now/1000)};requestAnimationFrame(loop);
   }
-  set(C,bi,Vb,Vbeaker,seed,a){this.C=C;this.B=BODIES[bi];this.Vb=Vb;this.g=bodyGeom(Vb,C.d,a||1.4);this.S=makeShape(seed,this.g.w,this.g.h);this.Vbk=Vbeaker;this.Vbk0=Vbeaker;this.bkCap=C.cap<=100?100:250;this.Vw=0;this.pos=0;this.pourT=-1;this.bub=[];this.man=null;this.flow=false;this.poured=false}
+  set(C,bi,Vb,Vbeaker,seed,a){this.C=C;this.B=typeof bi==='object'?bi:BODIES[bi];this.Vb=Vb;this.g=bodyGeom(Vb,C.d,a||1.4);this.S=makeShape(seed,this.g.w,this.g.h);this.Vbk=Vbeaker;this.Vbk0=Vbeaker;this.bkCap=C.cap<=100?100:250;this.Vw=0;this.pos=0;this.pourT=-1;this.bub=[];this.man=null;this.flow=false;this.poured=false}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
   geo(){const W=this.W,H=this.H,C=this.C,yB=H-62,k=Math.min((yB-58)/(C.H+3.4),(W*.5)/(C.d*4));const cx=W<560?W*.42:W*.44;const yZ=yB-.9*k;return{W,H,yB,k,cx,yZ,ri:C.d/2*k,yTop:yZ-(C.H+2)*k}}
   zBody(){const top=this.C.H+2;const zHi=top+.6,zLo=.05;return zHi+(zLo-zHi)*this.pos/100}
@@ -663,8 +849,8 @@ class Lab{
     c.save();c.strokeStyle='#0b3b4f';c.lineWidth=7;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
     const gl=c.createLinearGradient(lx-R,ly-R,lx+R,ly+R);gl.addColorStop(0,'rgba(255,255,255,.35)');gl.addColorStop(.4,'rgba(255,255,255,0)');c.fillStyle=gl;c.beginPath();c.arc(lx,ly,R,0,7);c.fill();
     c.strokeStyle='#0b3b4f';c.lineWidth=10;c.lineCap='round';c.beginPath();c.moveTo(lx-R*.72,ly+R*.72);c.lineTo(lx-R*1.05,ly+R*1.05);c.stroke();c.restore();
-    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=T('lupa');const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,lx-tw/2,ly+R+29);
-    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,200,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${T('water')}: ${fmt(this.Vw,1)} ${U('mL')}`,24,34);c.fillText(`${T('level')}: ${fmt(lv.L*this.C.A,1)} ${U('mL')}`,24,54);c.fillText(`${T('bodyV')}: ${fmt(this.Vb,1)} ${U('cm3')}`,24,74)}
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=this.o.T('lupa');const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,lx-tw/2,ly+R+29);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,200,72,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${this.o.T('water')}: ${fmt(this.Vw,1)} ${U('mL')}`,24,34);c.fillText(`${this.o.T('level')}: ${fmt(lv.L*this.C.A,1)} ${U('mL')}`,24,54);c.fillText(`${this.o.T('bodyV')}: ${fmt(this.Vb,1)} ${U('cm3')}`,24,74)}
     // indicație pentru tragere
     if(this.bkFree()&&!this.man&&!this.o.demo){const b=this.bkGeo(G),P=this.restPose(G),a=(Math.sin(t*3)+1)/2;c.save();c.fillStyle=`rgba(94,234,212,${.35+.4*a})`;c.beginPath();c.arc(P.x,P.y-b.h-18-a*6,7,0,7);c.fill();c.restore()}
   }
@@ -733,283 +919,349 @@ class Lab{
   }
 }
 
-/* ================= starea elevului ================= */
-const P=new URLSearchParams(location.search),ACC=P.get('elev'),ACCN=P.get('nume');
-const FIELDS=['Va','Vb','nd','V0','V1','V2','c1a','c1b','c1n','c1r','c2a','c2b','c2r','c3a','c3r','c4a','c4b','t0','t1','t2','t3','t4','e0','e1','e2'];
-const SCALE={e2:100000};
-const SKEY='fizlab-ll61';
-let V,st={ans:{},q:{},cc:['','','','',''],imm:0};
-function save(){try{const o={code:V.code,f:{},q:st.q,cc:st.cc,name:$('#stName').value,cls:$('#stClass').value,imm:st.imm};FIELDS.forEach(id=>o.f[id]=$('#'+id).value);localStorage.setItem(SKEY+(ACC?'-'+ACC:''),JSON.stringify(o))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem(SKEY+(ACC?'-'+ACC:''))||'null')}catch(e){return null}}
-
-const S=new Lab($('#cvS'),{locked:()=>!S.poured,onPoured:()=>{$('#pos').disabled=false;stepsUpd()},onPos:p=>{$('#pos').value=p;immUpd()}});
-function immUpd(){if(S.poured&&S.level().f>.999)st.imm=1;stepsUpd()}
-function stepsUpd(){const d=[!!$('#V0').value.trim(),S.poured,!!$('#V1').value.trim(),st.imm&&!!$('#V2').value.trim()];let on=d.findIndex(x=>!x);$$('#steps li').forEach((li,i)=>{li.classList.toggle('done',d[i]);li.classList.toggle('on',i===on)})}
-function setVar(v,keep){V=variant(v);S.set(V.C,V.bi,V.Vb,V.Vp,V.seed,V.g.h/V.g.w);$('#pos').value=0;$('#pos').disabled=true;$('#vCode').textContent=V.code;
-  if(!keep){st.q={};st.cc=['','','','',''];st.imm=0}
-  renderQuiz();renderEx();renderConcl();if(!keep)FIELDS.forEach(id=>$('#'+id).value='');$('#fb').innerHTML='';$('#repBox').classList.add('hide');stepsUpd();save()}
-function pickStart(){
-  const pc=parseVar(P.get('cod'));const sv=load();
-  if(pc){if(sv&&sv.code===V_code(pc))restore(sv,pc);else setVar(pc);if(ACC){$('#accTag').classList.add('on');$('#accTag').innerHTML='👤 '+esc(ACCN||ACC)+' · '+CODE[pc]+' · <a href="../cont.html">'+(FL.lang==='ru'?'← Мои работы':FL.lang==='en'?'← My labs':'← Lucrările mele')+'</a>';$('#vIn').closest('details').style.display='none'}return}
-  if(sv&&BYCODE[sv.code]){restore(sv,BYCODE[sv.code]);return}
-  const v=1+Math.floor(Math.random()*50);setVar(v)}
-const V_code=v=>CODE[v];
-function restore(sv,v){V=variant(v);S.set(V.C,V.bi,V.Vb,V.Vp,V.seed,V.g.h/V.g.w);$('#vCode').textContent=V.code;st.q=sv.q||{};st.cc=sv.cc||['','','','',''];st.imm=0;renderQuiz();renderEx();renderConcl();FIELDS.forEach(id=>$('#'+id).value=sv.f&&sv.f[id]||'');$('#stName').value=sv.name||'';$('#stClass').value=sv.cls||'';stepsUpd()}
-$('#vApply').onclick=()=>{const v=parseVar($('#vIn').value);if(!v){$('#vMsg').textContent=T('badCode');return}$('#vMsg').textContent='';setVar(v)};
-$('#pour').onclick=()=>{S.pour()};
-$('#pos').oninput=e=>{S.pos=+e.target.value;immUpd()};
-document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#t-virt')){e.target.classList.remove('miss');stepsUpd();save()}});
-
-/* ================= textele: limbă ================= */
-function applyTx(){
-  document.title=T('doc')+' · FizicaLab';
-  $$('[data-tex]').forEach(e=>{if(!window.katex)return;try{katex.render((FL.lang==='ru'&&e.dataset.texRu)||e.dataset.tex,e,{throwOnError:false,strict:'ignore'})}catch(x){}});
-  $$('[data-u]').forEach(e=>e.textContent=U(e.dataset.u==='cm3'?'cm3':'mL'));
-  $('#retL').innerHTML=T('ret').map(x=>`<li><span>${x}</span></li>`).join('');
-  $$('[data-svgtx]').forEach(e=>e.textContent=T(e.dataset.svgtx));
-  $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v==='model'));
-  $$('[data-tx]').forEach(e=>{const v=T(e.dataset.tx);if(v!=null)e.innerHTML=v});
-  $('#chips').innerHTML=T('chips').map((c,i)=>`<span class="chip${i?'':' k'}">${c}</span>`).join('');
-  $('#mersL').innerHTML=T('mers').map(x=>`<li>${x}</li>`).join('');
-  $('#baremT').innerHTML=`<tr><th>${FL.lang==='en'?'Part':FL.lang==='ru'?'Этап':'Etapa'}</th><th>${T('puncte')}</th></tr>`+T('barem').map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')+`<tr><td><b>${T('total')}</b></td><td><b>34</b></td></tr>`;
-  $('#notaT').innerHTML=`<tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr>`;
-  $('#phet').href=`https://phet.colorado.edu/${FL.lang}/simulations/density`;
-  $('#stName').placeholder=FL.lang==='ru'?'напр. Попеску Анна':FL.lang==='en'?'e.g. Ana Popescu':'ex. Popescu Ana';
-  $('#dCyl').innerHTML=CYL.map((c,i)=>`<option value="${i}">${c.cap} ${U('mL')} · V₀ = ${c.div} ${U('mL')}</option>`).join('');$('#dCyl').value=dCylV;
-  $('#dBody').innerHTML=BODIES.map((b,i)=>`<option value="${i}">${bName(i)}</option>`).join('');$('#dBody').value=dBodyV;
-  if(V){renderQuiz();renderEx();renderConcl()}
-  $('#distIn').placeholder=FL.lang==='ru'?'Попеску Анна\nРусу Михай':FL.lang==='en'?'Ana Popescu\nMihai Rusu':'Popescu Ana\nRusu Mihai';
-  if(D)outs();  if(keyBuilt){keyBuilt=false;buildKey()}if(verRows.length)renderVer();if(distRows.length)renderDist();
+/* corpul neregulat desenat la scara k (px/cm), cu baza în (x,y) */
+function drawIrr(c,S,col,w,h,x,y,k){
+  c.save();c.translate(x,y);const pts=S.P.map(([px,py])=>[px*k,-py*k]);
+  const g=c.createRadialGradient(-w*k*.2,-h*k*.7,2,0,-h*k*.5,Math.max(w,h)*k*.75);g.addColorStop(0,col[0]);g.addColorStop(.55,col[1]);g.addColorStop(1,col[2]);
+  c.fillStyle=g;c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fill();c.strokeStyle='rgba(0,0,0,.35)';c.lineWidth=1;c.stroke();
+  c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=1.4;S.facets.forEach(([a,b])=>{c.beginPath();c.moveTo(a[0]*k,-a[1]*k);c.lineTo(b[0]*k,-b[1]*k);c.stroke()});c.restore()}
+function tag(c,x,y,s){c.save();c.font='800 12px Inter, sans-serif';const w=c.measureText(s).width+12;c.fillStyle='rgba(11,29,74,.85)';c.beginPath();c.roundRect(x-w/2,y-18,w,18,9);c.fill();c.fillStyle='#fff';c.fillText(s,x-w/2+6,y-5);c.restore()}
+let WTS=[100,50,20,20,10,5,2,2,1,.5,.2,.2,.1];
+const wLbl=g=>g>=1?g+' '+U('g'):Math.round(g*1000)+' '+(FL.lang==='ru'?'мг':'mg');
+class Bal{
+  constructor(cv,o){if(o&&o.wts)WTS=o.wts;this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.type='e';this.items=[];this.onPan=null;this.wOn=[];this.th=0;this.settle=0;this.drag=null;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=e=>this.pu(e);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent)return;this.step(dt);this.draw(now/1000)};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  /* items: {id,label,m,kind:'blk'|'irr', dims (cm) sau S,w,h, col} */
+  set(items){this.items=items.map(it=>({...it,x:0,y:0,home:true}));this.onPan=null;this.wOn=[];this.settle=0;this.drag=null}
+  setType(t){this.type=t;this.onPan=null;this.wOn=[];this.items.forEach(i=>i.home=true);this.settle=0}
+  geo(){const W=this.W,H=this.H,yB=H-(this.type==='p'?96:62),s=Math.max(9,Math.min(30,H/20,W/26));
+    const bx=this.type==='e'?W*.66:W*.64,L=W<560?W*.22:Math.min(W*.27,190);return{W,H,yB,s,bx,L}}
+  homePos(G,i){const n=this.items.length,x=Math.max(G.W*(this.type==='e'?.13:.1),(this.o.maxW||0)/2+20)+i*Math.max(70,G.W*.15);return{x,y:G.yB}}
+  panTop(G,side){if(this.type==='e')return{x:G.bx,y:G.yB-62};const dy=Math.sin(this.th)*G.L,dx=G.L*Math.cos(this.th);return side<0?{x:G.bx-dx,y:G.yB-74+dy}:{x:G.bx+dx,y:G.yB-74-dy}}
+  sz(G,it){if(it.kind==='blk'){const q=Math.min(1,(this.o.maxW||9e9)/(it.dims[0]*G.s));return{w:it.dims[0]*G.s*q,h:it.dims[2]*G.s*q,dp:it.dims[1]*G.s*.35*q}}return{w:it.w*G.s,h:it.h*G.s,dp:0}}
+  pos(G,it,i){if(this.drag&&this.drag.it===it)return{x:this.drag.x,y:this.drag.y};if(this.onPan===it)return this.panTop(G,-1);return this.homePos(G,i)}
+  hit(G,x,y){for(let i=this.items.length-1;i>=0;i--){const it=this.items[i],p=this.pos(G,it,i),z=this.sz(G,it),m=12;if(x>p.x-z.w/2-m&&x<p.x+z.w/2+z.dp+m&&y>p.y-z.h-z.dp*.6-m&&y<p.y+m)return it}return null}
+  trayPos(G,j){const n=WTS.length,w=Math.min(46,(G.W-24)/n),x0=(G.W-w*n)/2;return{x:x0+w*(j+.5),y:G.H-30,w}}
+  wHit(G,x,y){if(this.type!=='p')return -1;for(let j=0;j<WTS.length;j++){if(this.wOn.includes(j)){const q=this.wPanPos(G,j);if(Math.abs(x-q.x)<12&&Math.abs(y-q.y+8)<14)return j}else{const t=this.trayPos(G,j);if(Math.abs(x-t.x)<t.w/2&&y>t.y-30&&y<t.y+20)return j}}return -1}
+  wPanPos(G,j){const P=this.panTop(G,1),k=this.wOn.indexOf(j),n=this.wOn.length,sp=Math.min(16,(G.L*.9)/Math.max(1,n));return{x:P.x+(k-(n-1)/2)*sp,y:P.y}}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){const G=this.geo(),[x,y]=this.xy(e);const j=this.wHit(G,x,y);
+    if(j>=0){const k=this.wOn.indexOf(j);if(k>=0)this.wOn.splice(k,1);else this.wOn.push(j);this.o.onChange&&this.o.onChange();e.preventDefault();return}
+    const it=this.hit(G,x,y);if(!it)return;const i=this.items.indexOf(it),p=this.pos(G,it,i);if(this.onPan===it)this.onPan=null;
+    this.drag={it,x:p.x,y:p.y,ox:x-p.x,oy:y-p.y};this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault()}
+  pm(e){const G=this.geo(),[x,y]=this.xy(e);if(this.drag){this.drag.x=Math.max(20,Math.min(G.W-20,x-this.drag.ox));this.drag.y=Math.max(60,Math.min(G.yB,y-this.drag.oy));return}
+    this.cv.style.cursor=this.hit(G,x,y)||this.wHit(G,x,y)>=0?'pointer':''}
+  pu(){if(!this.drag)return;const G=this.geo(),d=this.drag,P=this.panTop(G,-1);this.drag=null;this.cv.style.cursor='';
+    if(Math.abs(d.x-P.x)<Math.max(70,G.L*.5)&&d.y<P.y+60){this.onPan=d.it;this.settle=.9}this.o.onChange&&this.o.onChange()}
+  sumW(){return Math.round(this.wOn.reduce((s,j)=>s+WTS[j],0)*10)/10}
+  diff(){return(this.onPan?this.onPan.m:0)-this.sumW()}
+  step(dt){this.settle=Math.max(0,this.settle-dt);if(this.type==='p'){const d=this.diff(),t=Math.abs(d)<.06?0:Math.max(-.16,Math.min(.16,d*.04+Math.sign(d)*.012));this.om=(this.om||0)+((t-this.th)*28-(this.om||0)*3.2)*dt;this.th+=this.om*dt}}
+  draw(t){const c=this.c,G=this.geo();if(G.W<80)return;const dk=FL.isDark();c.clearRect(0,0,G.W,G.H);bench(c,G.W,G.H,G.yB,dk);
+    if(this.type==='e')this.elec(c,G,t);else this.pans(c,G);
+    this.items.forEach((it,i)=>{if(this.onPan===it&&!this.drag)return;const p=this.pos(G,it,i);this.drawItem(c,G,it,p.x,p.y)});
+    if(this.onPan&&!(this.drag&&this.drag.it===this.onPan)){const p=this.panTop(G,-1);this.drawItem(c,G,this.onPan,p.x,p.y)}
+    if(this.type==='p')this.tray(c,G);
+    if(this.o.show&&this.o.show()&&this.onPan){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,190,30,10);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`m = ${fmt(this.onPan.m,1)} ${U('g')}`,24,32)}}
+  drawItem(c,G,it,x,y){const z=this.sz(G,it);c.fillStyle='rgba(0,0,0,.16)';c.beginPath();c.ellipse(x+z.dp*.4,y+2,z.w*.55+z.dp*.3,4,0,0,7);c.fill();
+    if(it.kind==='blk')drawBlock(c,x-z.w/2,y,z.w,z.h,z.dp,it.col,it.key);else drawIrr(c,it.S,it.col,it.w,it.h,x,y,G.s);
+    if(it.label)tag(c,x,y-z.h-z.dp*.6-6,it.label)}
+  elec(c,G,t){const x=G.bx,y=G.yB,w=Math.min(210,Math.max(150,G.W*.34)),h=54;
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+6,y+3,w*.55,7,0,0,7);c.fill();
+    const g=c.createLinearGradient(0,y-h,0,y);g.addColorStop(0,'#f4f6f8');g.addColorStop(1,'#b9c2cc');c.fillStyle=g;c.beginPath();c.roundRect(x-w/2,y-h,w,h,10);c.fill();c.strokeStyle='#5b6672';c.lineWidth=1.2;c.stroke();
+    c.fillStyle='#1d2a36';c.beginPath();c.roundRect(x-w/2+12,y-h+12,w*.52,28,5);c.fill();
+    let m=this.onPan?this.onPan.m:0;if(this.settle>0&&this.onPan)m=m+(Math.sin(t*37)*.6+Math.sin(t*13))*this.settle*.8;
+    c.fillStyle='#7cf7c4';c.font='700 19px "JetBrains Mono", monospace';const s=FL.fmt(Math.max(0,m),1);c.textAlign='right';c.fillText(s,x-w/2+12+w*.52-8,y-h+33);c.textAlign='left';
+    c.fillStyle='#1d2a36';c.font='800 14px Inter, sans-serif';c.fillText(U('g'),x-w/2+w*.52+18,y-h+32);
+    if(w>=190){c.fillStyle='#3b82f6';c.beginPath();c.arc(x+w/2-24,y-h+26,8,0,7);c.fill();c.fillStyle='#ef4444';c.beginPath();c.arc(x+w/2-46,y-h+26,8,0,7);c.fill();}else{c.fillStyle='#3b82f6';c.beginPath();c.arc(x+w/2-14,y-h+26,6,0,7);c.fill()}
+    c.fillStyle='#8a96a3';c.fillRect(x-8,y-h-8,16,8);const pg=c.createLinearGradient(0,y-h-14,0,y-h-6);pg.addColorStop(0,'#f8fafc');pg.addColorStop(1,'#94a3b8');c.fillStyle=pg;c.beginPath();c.ellipse(x,y-h-10,w*.36,7,0,0,7);c.fill();c.strokeStyle='#64748b';c.stroke()}
+  pans(c,G){const x=G.bx,y=G.yB,L=G.L,th=this.th,py=y-118;
+    c.fillStyle='rgba(0,0,0,.2)';c.beginPath();c.ellipse(x+6,y+3,L*.45,7,0,0,7);c.fill();
+    c.fillStyle='#6b4a2b';c.beginPath();c.roundRect(x-L*.42,y-16,L*.84,16,5);c.fill();
+    const cg=c.createLinearGradient(x-6,0,x+6,0);cg.addColorStop(0,'#c9a24a');cg.addColorStop(.5,'#f4dc8c');cg.addColorStop(1,'#9a7424');c.fillStyle=cg;c.fillRect(x-5,py,10,y-16-py);
+    // scara acului
+    c.fillStyle='#f8fafc';c.beginPath();c.roundRect(x-34,y-58,68,20,4);c.fill();c.strokeStyle='#334155';c.lineWidth=1;c.stroke();
+    c.fillStyle='#334155';for(let i=-5;i<=5;i++){const xx=x+i*5.5;c.fillRect(xx-.5,y-58,1,i===0?12:6)}
+    c.save();c.translate(x,py);c.rotate(-th);
+    c.strokeStyle='#c9a24a';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(-L,0);c.lineTo(L,0);c.stroke();c.strokeStyle='#f4dc8c';c.lineWidth=2;c.beginPath();c.moveTo(-L,-1.5);c.lineTo(L,-1.5);c.stroke();
+    c.strokeStyle='#b91c1c';c.lineWidth=2;c.beginPath();c.moveTo(0,0);c.lineTo(0,(y-50)-py);c.stroke();c.restore();
+    c.fillStyle='#334155';c.beginPath();c.arc(x,py,6,0,7);c.fill();
+    [-1,1].forEach(sd=>{const P=this.panTop(G,sd),hx=x+sd*L*Math.cos(th),hy=py-sd*L*Math.sin(th);
+      c.strokeStyle='#64748b';c.lineWidth=1.2;c.beginPath();c.moveTo(hx,hy);c.lineTo(P.x-L*.28,P.y+2);c.moveTo(hx,hy);c.lineTo(P.x+L*.28,P.y+2);c.stroke();
+      const pg=c.createLinearGradient(0,P.y,0,P.y+10);pg.addColorStop(0,'#f8fafc');pg.addColorStop(1,'#94a3b8');c.fillStyle=pg;c.beginPath();c.ellipse(P.x,P.y+4,L*.32,6,0,0,7);c.fill();c.strokeStyle='#64748b';c.stroke()});
+    this.wOn.forEach(j=>{const q=this.wPanPos(G,j);this.wt(c,q.x,q.y,WTS[j],.8)})}
+  wt(c,x,y,g,s){if(g>=1){const h=(8+Math.cbrt(g)*5)*s,w=(6+Math.cbrt(g)*3.2)*s;const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,'#a87a22');gr.addColorStop(.45,'#f6dc86');gr.addColorStop(1,'#8a5f12');c.fillStyle=gr;c.beginPath();c.roundRect(x-w/2,y-h,w,h,2);c.fill();c.beginPath();c.arc(x,y-h-2*s,2.6*s,0,7);c.fill();c.strokeStyle='rgba(90,60,10,.6)';c.lineWidth=.8;c.strokeRect(x-w/2,y-h,w,h)}
+    else{const w=12*s;c.fillStyle='#d8dee6';c.strokeStyle='#64748b';c.lineWidth=.8;c.beginPath();c.moveTo(x-w/2,y);c.lineTo(x+w/2,y);c.lineTo(x+w/2,y-w*.7);c.lineTo(x-w/2+3,y-w*.7);c.lineTo(x-w/2,y-w*.7+3);c.closePath();c.fill();c.stroke()}}
+  tray(c,G){const n=WTS.length,t0=this.trayPos(G,0),w=t0.w;c.fillStyle='#5a3a1e';c.beginPath();c.roundRect(t0.x-w/2-8,G.H-68,w*n+16,60,9);c.fill();c.fillStyle='#7a5230';c.beginPath();c.roundRect(t0.x-w/2-4,G.H-64,w*n+8,52,7);c.fill();
+    c.font='700 9.5px Inter, sans-serif';c.textAlign='center';
+    WTS.forEach((g,j)=>{const p=this.trayPos(G,j);c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(p.x,p.y-4,w*.36,4,0,0,7);c.fill();if(!this.wOn.includes(j))this.wt(c,p.x,p.y-4,g,Math.min(1,w/34));c.fillStyle='#fde7c2';const lb=wLbl(g);if(w<40){const [n,u]=lb.split(' ');c.fillText(n,p.x,p.y+9);c.font='600 8.5px Inter, sans-serif';c.fillText(u,p.x,p.y+19);c.font='700 9.5px Inter, sans-serif'}else c.fillText(lb,p.x,p.y+13)});c.textAlign='left'}
 }
-let dCylV='1',dBodyV='0';
-function renderQuiz(){$('#quiz').innerHTML=V.qs.map((q,k)=>{const Q=T('quiz')[q.i];return`<fieldset><legend>${k+1}. ${Q[0]}</legend>${q.perm.map((o,j)=>`<label><input type="radio" name="q${k}" value="${o}"${st.q[k]===o?' checked':''}> <span>${'abcd'[j]}) ${Q[1][o]}</span></label>`).join('')}</fieldset>`}).join('');
-  $$('#quiz input').forEach(r=>r.onchange=()=>{st.q[+r.name.slice(1)]=+r.value;r.closest('fieldset').classList.remove('miss');save()})}
-function renderEx(){const keep=[0,1,2].map(i=>$('#e'+i)?$('#e'+i).value:'');$('#exL').innerHTML=V.ex.map((x,i)=>`<div class="exi"><div class="exn"><b>${i+1}</b><span>${T('ex')[i](...x.args.map(a=>FL.fmt(a)))}</span></div><div class="mrow"><label><span>${T('answer')}:</span><input id="e${i}" inputmode="decimal"><span>${T('exU')[i]}</span></label></div></div>`).join('');[0,1,2].map(i=>$('#e'+i).value=keep[i])}
-function renderConcl(){const el=$('#conclL');if(!el.children.length){el.innerHTML=[0,1,2,3,4].map(i=>`<label class="cq"><span id="cqL${i}"></span><textarea id="cc${i}" rows="2"></textarea></label>`).join('');[0,1,2,3,4].forEach(i=>$('#cc'+i).addEventListener('input',e=>{st.cc[i]=e.target.value;save()}))}
-  [0,1,2,3,4].forEach(i=>{$('#cqL'+i).textContent=`${i+1}. ${T('concl')[i]}`;$('#cc'+i).value=st.cc[i]||''})}
-addEventListener('lab-lang',applyTx);
+class Rul{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.e=0;this.rx=[0,0,0];this.drag=null;
+    this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{this.drag=null;this.cv.style.cursor=''};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    const loop=()=>{requestAnimationFrame(loop);if(!cv.offsetParent||!this.d)return;this.draw()};requestAnimationFrame(loop)}
+  size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
+  set(d,col,key,seed){this.d=d;this.col=col;this.key=key;const r=rng(seed);this.off=[0,1,2].map(()=>-(6+Math.floor(r()*14))-r()*.6);this.e=0;this.rx=null}
+  face(){const d=this.d,e=this.e;return e===0?[d[0],d[2],d[1]]:e===1?[d[1],d[2],d[0]]:[d[2],d[0],d[1]]}
+  geo(){const W=this.W,H=this.H,mini=this.o.mini,R=mini?0:Math.min(88,W*.2,H*.17),yR=H*(mini?.72:.8),top=mini?24:2*R+64,hmax=Math.max(this.d[0],this.d[2]);
+    const ppm=Math.min((W-50)/122,(yR-top)/hmax,7);const x0=Math.max(30,(W-60*ppm)/2-12*ppm)+4*ppm;return{W,H,R,yR,ppm,x0}}
+  rx0(G){return G.x0+this.off[this.e]*G.ppm}
+  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  pd(e){const G=this.geo(),[x,y]=this.xy(e);if(y>G.yR-6&&y<G.yR+46){this.drag={x,o:this.off[this.e]};this.cv.setPointerCapture(e.pointerId);this.cv.style.cursor='grabbing';e.preventDefault()}}
+  pm(e){const G=this.geo(),[x,y]=this.xy(e);if(this.drag){this.off[this.e]=Math.max(-30,Math.min(20,this.drag.o+(x-this.drag.x)/G.ppm));return}this.cv.style.cursor=y>G.yR-6&&y<G.yR+46?'grab':''}
+  scene(c,G,zoom){const dk=!zoom&&FL.isDark(),f=this.face(),p=G.ppm,yR=G.yR;
+    bench(c,G.W,G.H,yR-36,dk);
+    drawBlock(c,G.x0,yR,f[0]*p,f[1]*p,f[2]*p*.35,this.col,this.key);
+    // rigla
+    const rx=this.rx0(G),L=120;const g=c.createLinearGradient(0,yR,0,yR+40);g.addColorStop(0,'#fff8dc');g.addColorStop(1,'#efd99a');
+    c.fillStyle='rgba(0,0,0,.18)';c.fillRect(rx-6*p+3,yR+4,(L+10)*p,40);c.fillStyle=g;c.fillRect(rx-6*p,yR,(L+10)*p,38);c.strokeStyle='#9a7b2c';c.lineWidth=1;c.strokeRect(rx-6*p,yR,(L+10)*p,38);
+    c.strokeStyle='#1f2937';c.fillStyle='#1f2937';const lw=zoom?.35:1;c.textAlign='center';c.font=`700 ${zoom?5:11}px Inter, sans-serif`;
+    for(let mm=0;mm<=L;mm++){const x=rx+mm*p,len=mm%10===0?15:mm%5===0?10:6;c.lineWidth=lw*(mm%10===0?1.3:1);c.beginPath();c.moveTo(x,yR);c.lineTo(x,yR+len);c.stroke();if(mm%10===0)c.fillText(String(mm/10),x,yR+(zoom?20:28))}
+    c.font=`800 ${zoom?5:11}px Inter, sans-serif`;c.fillText(U('cm'),rx+(L+2)*p,yR+(zoom?20:28));c.textAlign='left'}
+  draw(){const c=this.c,G=this.geo();if(G.W<80)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,false);
+    if(this.o.mini)return;const f=this.face(),Z=Math.max(2.5,Math.min(6,10/G.ppm));
+    [[G.x0,G.W*.27],[G.x0+f[0]*G.ppm,G.W*.73]].forEach(([fx,lx])=>{const R=G.R,ly=R+20,fy=G.yR+7;
+      c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#e7f1f0';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,G,true);c.restore();
+      c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+      c.strokeStyle='rgba(94,234,212,.7)';c.setLineDash([4,4]);c.lineWidth=1.2;c.beginPath();c.moveTo(lx,ly+R+8);c.lineTo(fx,fy-4);c.stroke();c.setLineDash([])});
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lbl=this.o.T('lupaR')+' · '+this.o.T('edge')[this.e];const tw=c.measureText(lbl).width;c.beginPath();c.roundRect(G.W/2-tw/2-10,G.R*2+34,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,G.W/2-tw/2,G.R*2+49);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,G.H-40,170,28,10);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${'abc'[this.e]} = ${FL.fmt(f[0])} mm`,22,G.H-21)}}
+}
+const BODIES=SUB.map(s=>({c:SCOL[s.k]}));
+window.DENS={Bal,Rul,Lab,SCOL,SUB,SUBN,BODIES,bodyGeom,makeShape,rng};
+})();
 
-/* ================= verificarea completării (fără corectitudine) ================= */
-function missing(show){const miss=[];
-  FIELDS.forEach(id=>{const e=$('#'+id);if(!e.value.trim()){e.classList.add('miss');miss.push(id)}});
-  [0,1,2,3,4].forEach(i=>{const e=$('#cc'+i);if(!e.value.trim()){e.classList.add('miss');miss.push('cc'+i)}});
-  $$('#quiz fieldset').forEach((f,k)=>{if(st.q[k]==null){f.classList.add('miss');miss.push('q'+k)}});
-  if(show){const li=[];if(!S.poured||!st.imm)li.push(['r',T('needPour')]);li.push(miss.length?['r',T('missing')(miss.length)]:['g',T('allOk')]);$('#fb').innerHTML=li.map(([c,s])=>`<li class="${c}">${s}</li>`).join('')}
-  return miss.length}
-/* primul rezultat se înregistrează: nu se mai schimbă după corectări */
-const FKEY=()=>'fizlab-ll61-first-'+(ACC||'')+V.code;
-const getFirst=()=>{try{return JSON.parse(localStorage.getItem(FKEY())||'null')}catch(e){return null}};
-$('#chk').onclick=()=>{const m=missing(false);
-  if(m){$('#fb').innerHTML=`<li class="r">${T('notComplete')(m)}</li>`+(!S.poured||!st.imm?`<li class="r">${T('needPour')}</li>`:'');$('#resBox').classList.add('hide');return}
-  $('#fb').innerHTML='';const sc=score(decodeRep(repCode()));let f=getFirst();
-  if(!f)f={auto:sc.P.auto,P:sc.P,n:0,t:Date.now()};f.n++;try{localStorage.setItem(FKEY(),JSON.stringify(f))}catch(e){}
-  const h=T('hd'),P=sc.P;
-  $('#res5').innerHTML=[[h.meas,P.meas],[h.tab,P.tab],[h.calc,P.calc],[h.q,P.q],[h.e,P.e]].map(([a,b])=>`<div>${a}<b>${b}</b></div>`).join('')+`<div class="tot">${h.auto}<b>${P.auto}</b></div>`;
-  $('#firstRec').innerHTML=T('firstRec')(f.auto,f.n);$('#resBox').classList.remove('hide');
-  if(ACC)saveSub(repCode())};
+</script>
+<script>
+/* ===== KIT6: lucrările de clasa a VI-a după șablonul unic.
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT6=G=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SP=SPEC6,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3;
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
 
-/* ================= codul raportului ================= */
-function repCode(){
-  const vals=FIELDS.map(id=>{const x=num($('#'+id).value);return Number.isFinite(x)?Math.round(x*(SCALE[id]||10)).toString(36):''});
-  let q=0;for(let k=5;k>=0;k--)q=q*5+(st.q[k]==null?4:st.q[k]);
-  const f=getFirst();
-  const body=['R61',V.v.toString(36),...vals,q.toString(36),st.imm?'1':'0',f?f.auto.toString(36):'',f?f.n.toString(36):'0'].join('.').toUpperCase();return body+'.'+hsh(body)}
-function decodeRep(s){const m=/R61(\.[A-Z0-9-]*){30}\.[A-Z0-9]{3}/i.exec((s||'').replace(/\s/g,''));if(!m)return null;const p=m[0].toUpperCase().split('.');const ck=p.pop();if(hsh(p.join('.'))!==ck)return null;
-  const v=parseInt(p[1],36);if(!(v>=1&&v<=50))return null;const f={};FIELDS.forEach((id,i)=>{const x=p[2+i];f[id]=x===''?NaN:parseInt(x,36)/(SCALE[id]||10)});
-  let q=parseInt(p[2+FIELDS.length],36);const qa=[];for(let k=0;k<6;k++){const d=q%5;q=Math.floor(q/5);qa.push(d===4?null:d)}const fa=p[4+FIELDS.length];return{v,f,qa,imm:p[3+FIELDS.length]==='1',first:fa===''?null:parseInt(fa,36),tries:parseInt(p[5+FIELDS.length]||'0',36)}}
-const eq=(a,b,t=.011)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-function score(r){const x=variant(r.v),C=x.C,f=r.f,tol=C.div/2+.05;
-  const isLab=y=>Number.isFinite(y)&&Math.abs(y/C.lab-Math.round(y/C.lab))<1e-6&&y>=0&&y<=C.cap;
-  const meas=[isLab(f.Va)&&isLab(f.Vb)&&f.Vb>f.Va&&eq((f.Vb-f.Va)/f.nd,C.div,.001),eq(f.V0,C.div,.001),eq(f.V1,x.Vp,tol),eq(f.V2,x.V2,tol)&&r.imm];
-  const calc=[eq(f.c1a,f.Vb)&&eq(f.c1b,f.Va)&&eq(f.c1n,f.nd),eq(f.c1r,(f.c1a-f.c1b)/f.c1n)&&eq(f.c1r,f.V0),eq(f.c2a,f.V2)&&eq(f.c2b,f.V1),eq(f.c2r,f.c2a-f.c2b),eq(f.c3a,f.V0),eq(f.c3r,f.c3a/2),eq(f.c4a,f.c2r),eq(f.c4b,f.c3r)];
-  const tab=[eq(f.t0,f.V0),eq(f.t1,f.V1),eq(f.t2,f.V2),eq(f.t3,f.V2-f.V1),eq(f.t4,f.V0/2)];
-  const qz=x.qs.map((q,k)=>r.qa[k]===0);
-  const ex=x.ex.map((e,i)=>eq(f['e'+i],e.ans,i===2?1e-6:.011));
-  const s=a=>a.filter(Boolean).length;const P={meas:s(meas),tab:s(tab),calc:s(calc),q:s(qz),e:2*s(ex)};P.auto=P.meas+P.tab+P.calc+P.q+P.e;return{x,P,meas,calc,tab,qz,ex}}
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];S.ro.calc.forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;
+    for(let b=0;b<nb;b++){const after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');s3.push({id:`${p}k${i}_${b}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT6: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
 
-/* ================= cod QR ================= */
-const repURL=code=>location.origin+location.pathname+'?rep='+encodeURIComponent(code)+'#prof';
-function qrData(code){try{if(!window.qrcode)return null;const q=qrcode(0,'M');q.addData(repURL(code));q.make();return q.createDataURL(4,8)}catch(e){return null}}
-/* ================= PDF ================= */
-let dlNs;
-async function getDl(){if(dlNs!==undefined)return dlNs;try{dlNs=window.claude&&window.claude.use?await Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]):null}catch(e){dlNs=null}return dlNs}
-async function makePdf(html,name,msg,extras){const host=$('#pdfHost');host.innerHTML=uconv(html);if(extras)SH.fill(host,extras.map(uconv),uconv(T('extraT')||(FL.lang==='ru'?'Дополнительные упражнения':FL.lang==='en'?'Extra exercises':'Exerciții suplimentare')));msg.textContent=T('prep');
-  try{if(!window.html2pdf)throw new Error('lib');const blob=await html2pdf().set({margin:[8,6,8,6],image:{type:'jpeg',quality:.95},html2canvas:{scale:2,backgroundColor:'#ffffff',scrollY:0},jsPDF:{unit:'mm',format:'a4'},pagebreak:{mode:['css','legacy'],avoid:['.av']}}).from(host.firstElementChild).outputPdf('blob');
-    const dl=await getDl();if(dl){await dl.save({filename:name,data:blob});msg.textContent=T('saved')}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg.textContent=T('dl')}
-  }catch(e){console.error('PDF',e);msg.textContent=T('pdfErr')}host.innerHTML=''}
-const lines=n=>Array.from({length:n},()=>'<div class="ln"></div>').join('');
-const pdHead=sub=>`<div class="hd"><div><h1>${T('pdfTitle')}</h1><div>${T('pdfSub')}</div></div><div style="text-align:right;white-space:nowrap;flex:none;padding-left:12px">${FL.lang==='ru'?'Физика. Астрономия':FL.lang==='en'?'Physics. Astronomy':'Fizică. Astronomie'}<br>${T('chips')[0]}<br>${sub}</div></div>`;
-const pts=p=>`<span style="float:right;border:1.5px solid #0b5e7a;border-radius:6px;padding:1px 8px;font-weight:800;color:#0b5e7a">${p} p</span>`;
-const blank=w=>`<span style="display:inline-block;min-width:${w}px;border-bottom:1px solid #333">&nbsp;</span>`;
-const val=(s,w)=>s?`<span style="display:inline-block;min-width:${w}px;border-bottom:1px solid #333;text-align:center;font-weight:700">${esc(s)}</span>`:blank(w);
-function miniCyl(C,Vw){const cv=document.createElement('canvas');cv.width=150;cv.height=330;const c=cv.getContext('2d');const L=new Lab(cv,{headless:true,demo:true,light:true});L.C=C;L.B=BODIES[0];L.Vb=0.1;L.g={w:.1,h:.1};L.S=makeShape(1,.1,.1);L.Vw=Vw;L.Vbk=0;L.bkCap=100;L.W=150;L.H=330;
-  const k=(330-60-40)/(C.H+3.4),cx=75,yB=330-30,yZ=yB-.9*k,Gz={W:150,H:330,yB,k,cx,yZ,ri:C.d/2*k*1.6,yTop:yZ-(C.H+2)*k};
-  L.body=()=>{};L.zBody=()=>999;L.scene(c,Gz,0,false);return cv.toDataURL('image/png')}
-function sheetHtml(sub,F,x,code,rep,qr){
-  // F – valorile elevului (sau null pentru fișa goală), x – varianta (sau null)
-  const g=id=>F?F[id]:'';const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,3,4,5,6].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
-  const EX=x?x.ex:[{args:[20,40,10]},{args:[60,78]},{args:[45]}];
-  const rows=T('barem');
-  return `<div class="pd">${pdHead(sub)}
-<p>${T('student')}: ${val(F&&F.name,230)} &nbsp; ${T('cls')}: ${val(F&&F.cls,60)} &nbsp; ${T('date')}: ${F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):blank(90)}${code?` &nbsp; <b>${T('hd.code')}: ${code}</b>`:''}</p>
-<h2>${T('scopH')}</h2><p>${T('scop')}</p>
-<h2>${T('matH')}</h2><p>${T('mat')}</p>
-<h2>${T('teorH')}</h2><p>${T('teor.1')} 1 mL = 1 cm³. <b>V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n</b>; <b>ΔV = V₀/2</b>; <b>V* = (V ± ΔV) cm³</b>.</p>
-<h2>${T('mersH')}</h2><p>${T('mers').map((s,i)=>`${i+1}. ${s}`).join(' ')}</p>
-<div class="av"><h2>${T('measH').replace(/\s*\(.*\)/,'')} ${pts(4)}</h2>
-<p>V<sub>a</sub> = ${val(g('Va'),60)} mL; &nbsp; V<sub>b</sub> = ${val(g('Vb'),60)} mL; &nbsp; n = ${val(g('nd'),50)}; &nbsp;&nbsp; V₀ = ${val(g('V0'),55)} mL; &nbsp; V₁ = ${val(g('V1'),60)} mL; &nbsp; V₂ = ${val(g('V2'),60)} mL</p></div>
-<div class="av"><h2>${T('calcH')} ${pts(8)}</h2>
-<p>${T('calc.0')}: V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n = (${val(g('c1a'),48)} − ${val(g('c1b'),48)})/${val(g('c1n'),40)} = ${val(g('c1r'),55)} mL</p>
-<p>${T('calc.1')}: V = V₂ − V₁ = ${val(g('c2a'),55)} − ${val(g('c2b'),55)} = ${val(g('c2r'),60)} cm³</p>
-<p>${T('calc.2')}: ΔV = V₀/2 = ${val(g('c3a'),50)}/2 = ${val(g('c3r'),55)} cm³</p>
-<p>${T('calc.3')}: V* = ( ${val(g('c4a'),65)} ± ${val(g('c4b'),50)} ) cm³</p></div>
-<div class="av"><h2>${T('tabH')} ${pts(5)}</h2><table><tr><th>${T('nr')}</th><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr><td>1.</td>${['t0','t1','t2','t3','t4'].map(id=>`<td style="height:30px">${esc(g(id))}</td>`).join('')}</tr></table></div>
-<h2>${T('conclH')} ${pts(5)}</h2>${T('concl').map((q,i)=>`<div class="av"><p style="margin:6px 0 2px"><b>${i+1}.</b> ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #777;padding-bottom:3px">${esc(F.cc[i])}</p>`:lines(2)}</div>`).join('')}
-<h2>${T('quizH')} ${pts(6)}</h2><table style="font-size:12px">${Q.map((q,k)=>`<tr class="av"><td style="text-align:left;width:42%"><b>${k+1}.</b> ${q.Q[0]}</td><td style="text-align:left">${q.perm.map((o,j)=>{const ch=F&&F.qa&&F.qa[k]===o;return`<span style="display:inline-block;width:49%;vertical-align:top;margin:1px 0">${ch?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`}).join('')}</td></tr>`).join('')}</table>
-<h2>${T('exH')} ${pts(6)}</h2>${EX.map((e,i)=>`<p class="av"><b>${i+1}.</b> ${T('ex')[i](...e.args.map(a=>FL.fmt(a)))} &nbsp; ${T('answer')}: ${val(g('e'+i),70)} ${T('exU')[i]}</p>`).join('')}
-<div class="av"><h2>${T('baremH')}</h2><table style="font-size:12px"><tr><th style="text-align:left">${FL.lang==='en'?'Part':FL.lang==='ru'?'Этап':'Etapa'}</th><th>max</th><th>${T('puncte')}</th></tr>${rows.map(([a,b])=>`<tr><td style="text-align:left">${a}</td><td>${b}</td><td style="width:70px"></td></tr>`).join('')}<tr><td style="text-align:left"><b>${T('total')}</b></td><td><b>34</b></td><td></td></tr></table>
-<table style="font-size:12px"><tr><th>${T('nota')}</th>${NOTA_LBL.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${T('puncte')}</td>${NOTA_LBL.map(x=>`<td>${x}</td>`).join('')}</tr></table>
-<p style="margin-top:6px">${T('total')}: _______ &nbsp;&nbsp; ${T('nota')}: _______ &nbsp;&nbsp; ${T('teacher')}: ____________________</p></div>
-${rep?`<h2>${T('finCode')}</h2><table style="border:0"><tr><td style="border:0;text-align:left;vertical-align:top"><div class="box">${rep}</div><p style="margin-top:6px;color:#555">${T('qrL')}</p></td>${qr?`<td style="border:0;width:130px"><img src="${qr}" style="width:120px;height:120px"></td>`:''}</tr></table>`:''}
-</div>`}
-const SL=()=>({date:T('date'),student:T('student'),cls:T('cls'),code:T('hd.code'),scop:T('scopH'),mat:T('matH'),teor:T('teorH'),mers:T('mersH'),nota:T('nota'),pts:T('puncte'),repL:T('finCode')});
-/* fișa în stilul autorului: cel mult 2 pagini */
-function sheetPS(sub,F,x,code,rep,qr){const g=id=>F?F[id]:'',v=(id,w)=>SH.v(g(id),w),B=T('barem').map(r=>r[1]);
-  const Q=x?x.qs.map(q=>({...q,Q:T('quiz')[q.i]})):[0,2,3,4,5,6].map(i=>({i,perm:[0,1,2,3],Q:T('quiz')[i]}));
-  const EX=x?x.ex:[{args:[20,40,10]},{args:[60,78]},{args:[45]}];
-  return SH.page({labels:SL(),title:`${T('pdfTitle')}. ${T('pdfSub')}`,date:F?new Date().toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang+'-'+(FL.lang==='ru'?'RU':'RO')):'',student:F&&F.name,cls:F&&F.cls,code,
-   scop:T('scop'),mat:T('mat'),teor:`${T('teor.1')} 1 mL = 1 cm³. <span class="f">V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n</span> (1); <span class="f">V = V₂ − V₁</span> (2); <span class="f">ΔV = V₀/2</span> (3); <span class="f">V* = (V ± ΔV) cm³</span> (4).`,
-   mers:T('mers'),nota:NOTA_LBL,rep,qr,secs:[
-   {t:T('measH').replace(/\s*\(.*\)/,''),pts:B[0],h:`<p>V<sub>a</sub> = ${v('Va',50)} mL; &nbsp; V<sub>b</sub> = ${v('Vb',50)} mL; &nbsp; n = ${v('nd',40)}; &nbsp; V₀ = ${v('V0',44)} mL; &nbsp; V₁ = ${v('V1')} mL; &nbsp; V₂ = ${v('V2')} mL</p>`},
-   {t:T('calcH'),pts:B[2],h:`<p>V₀ = (V<sub>b</sub> − V<sub>a</sub>)/n = (${v('c1a',44)} − ${v('c1b',44)})/${v('c1n',36)} = ${v('c1r',48)} mL; &nbsp; V = V₂ − V₁ = ${v('c2a',48)} − ${v('c2b',48)} = ${v('c2r')} cm³</p><p>ΔV = V₀/2 = ${v('c3a',44)}/2 = ${v('c3r',48)} cm³; &nbsp; V* = (${v('c4a',56)} ± ${v('c4b',44)}) cm³</p>`},
-   {t:T('tabH'),pts:B[1],h:`<table><tr><th>V₀, mL</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>ΔV, cm³</th></tr><tr>${['t0','t1','t2','t3','t4'].map(id=>`<td>${g(id)}</td>`).join('')}</tr></table>`},
-   {t:T('conclH'),pts:B[3],h:T('concl').map((q,i)=>`<p class="q">${i+1}. ${q}</p>${F&&F.cc&&F.cc[i]?`<p style="border-bottom:1px solid #888">${FL.esc(F.cc[i])}</p>`:SH.lines(1)}`).join('')},
-   {t:T('quizH'),pts:B[4],h:Q.map((q,k)=>`<p class="q">${k+1}. ${q.Q[0]} ${q.perm.map((o,j)=>`<span class="o">${F&&F.qa&&F.qa[k]===o?'☒':'☐'} ${'abcd'[j]}) ${q.Q[1][o]}</span>`).join('')}</p>`).join('')},
-   {t:T('exH'),pts:B[5],h:EX.map((e,i)=>`<p class="q">${i+1}. ${T('ex')[i](...e.args.map(a=>FL.fmt(a)))} ${T('answer')}: ${v('e'+i,60)} ${T('exU')[i]}</p>`).join('')}]})}
-function extraPage(){const ex=[[CYL[1],37],[CYL[3],126],[CYL[4],85]],L=FL.lang;
-  const tA=L==='ru'?'А. Прочитайте объём воды в каждой мензурке':L==='en'?'A. Read the water volume in each cylinder':'A. Citiți volumul apei din fiecare cilindru';
-  const pA=L==='ru'?'Для каждой мензурки определите цену деления и объём воды (по нижнему краю мениска).':L==='en'?'For each cylinder find the division value and the water volume (bottom of the meniscus).':'Pentru fiecare cilindru determinați valoarea unei diviziuni și volumul apei (la partea de jos a meniscului).';
-  const cy=L==='ru'?'Мензурка':L==='en'?'Cylinder':'Cilindrul';
-  const tB=L==='ru'?'Б. Переведите':L==='en'?'B. Convert':'B. Transformați';
-  const tC=L==='ru'?'В. Задачи':L==='en'?'C. Problems':'C. Probleme';
-  const pr=L==='ru'?['В мензурке было 60 мл воды. После погружения 5 одинаковых шариков уровень стал 75 мл. Каков объём одного шарика?','Камень опустили в мензурку с 45 мл воды, уровень поднялся до 63 мл. Затем добавили ещё один такой же камень. Какой уровень покажет мензурка?','В мензурку с ценой деления 2 мл налито 50 мл воды. После погружения ключа уровень оказался между 56 и 58 мл, ближе к 56. Запишите объём ключа с погрешностью.']:
-   L==='en'?['A cylinder held 60 mL of water. After 5 identical balls were immersed, the level reached 75 mL. What is the volume of one ball?','A stone is lowered into a cylinder with 45 mL of water and the level rises to 63 mL. Then an identical stone is added. What will the cylinder read?','A cylinder with a division of 2 mL holds 50 mL of water. After a key is immersed, the level is between 56 and 58 mL, closer to 56. Write the volume of the key with its error.']:
-   ['În cilindru erau 60 mL de apă. După scufundarea a 5 bile identice, nivelul a ajuns la 75 mL. Ce volum are o bilă?','O piatră este coborâtă într-un cilindru cu 45 mL de apă, iar nivelul urcă la 63 mL. Apoi se adaugă o piatră identică. Ce va arăta cilindrul?','Un cilindru cu diviziunea de 2 mL conține 50 mL de apă. După scufundarea unei chei, nivelul este între 56 și 58 mL, mai aproape de 56. Scrieți volumul cheii cu eroarea.'];
-  const tD=L==='ru'?'Г. Подумайте':L==='en'?'D. Think':'D. Gândește';
-  const pd=L==='ru'?['Почему тело нужно погружать полностью?','Что произойдёт с результатом, если смотреть на шкалу сверху?','Как определить объём тела, которое плавает?','Как измерить объём одной маленькой скрепки, если мензурка «не чувствует» одну скрепку?']:
-   L==='en'?['Why must the body be fully immersed?','What happens to the result if you look at the scale from above?','How would you find the volume of a body that floats?','How can you measure the volume of one small paper clip if the cylinder cannot “feel” a single clip?']:
-   ['De ce corpul trebuie scufundat complet?','Ce se întâmplă cu rezultatul dacă privim gradațiile de sus?','Cum ați determina volumul unui corp care plutește?','Cum ați măsura volumul unei agrafe mici, dacă cilindrul nu „simte” o singură agrafă?'];
-  const tE=L==='ru'?'Д. Заполните таблицу':L==='en'?'E. Complete the table':'E. Completați tabelul';
-  const pE=L==='ru'?'Вычислите объём каждого тела и выразите его в м³.':L==='en'?'Calculate the volume of each body and express it in m³.':'Calculați volumul fiecărui corp și exprimați-l în m³.';
-  const sub=L==='ru'?'Дополнительные упражнения':L==='en'?'Extra exercises':'Exerciții suplimentare';
-  const conv=[['35 mL','cm³'],['2,5 L','mL'],['18 cm³','m³'],['0,4 dm³','cm³'],['750 mL','L'],['1 m³','L'],['120 cm³','dm³'],['0,05 L','cm³'],['3 dm³','mL']].map(([a,u])=>`<td>${L==='en'?a.replace(',','.'):a} = ________ ${u}</td>`);
-  return `<h2 style="margin-top:18px;font-size:16px;border-top:3px solid #5eead4;padding-top:8px">${sub}</h2>
-<h2>${tA}</h2><p>${pA}</p><table class="av"><tr>${ex.map(([C,v])=>`<td style="border:0"><img src="${miniCyl(C,v)}" style="height:230px"></td>`).join('')}</tr><tr>${ex.map((_,i)=>`<td style="text-align:left">${cy} ${i+1}:<br>V₀ = ________ mL<br>V = ________ mL</td>`).join('')}</tr></table>
-<h2>${tB}</h2><table><tr>${conv.slice(0,3).join('')}</tr><tr>${conv.slice(3,6).join('')}</tr><tr>${conv.slice(6).join('')}</tr></table>
-${pr.map((p,i)=>`<div class="av">${i?'':`<h2>${tC}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
-${pd.map((p,i)=>`<div class="av">${i?'':`<h2>${tD}</h2>`}<p><b>${i+1}.</b> ${p}</p>${lines(2)}</div>`).join('')}
-<div class="av"><h2>${tE}</h2><p>${pE}</p><table><tr><th>${T('bodyV')}</th><th>V₁, mL</th><th>V₂, mL</th><th>V, cm³</th><th>V, m³</th></tr>${[[40,47],[55,73],[120,152],[30,32.5]].map(([a,b],i)=>`<tr><td>${i+1}</td><td>${FL.fmt(a)}</td><td>${FL.fmt(b)}</td><td></td><td></td></tr>`).join('')}</table></div>`}
-$('#pdfReal').onclick=()=>makePdf(sheetPS(T('pdfReal'),null,null,null,null),`Fisa_LL1_volum_cl6_${FL.lang}.pdf`,$('#msgReal'),SH.fromOld(extraPage()));
-$('#rep').onclick=()=>{missing(true);const code=repCode();$('#repCode').textContent=code;const qr=qrData(code);$('#repQR').src=qr||'';$('#repQR').classList.toggle('hide',!qr);$('#repBox').classList.remove('hide');if(ACC)saveSub(code);
-  const F={name:$('#stName').value,cls:$('#stClass').value,cc:st.cc,qa:V.qs.map((q,k)=>st.q[k])};FIELDS.forEach(id=>F[id]=$('#'+id).value.trim());
-  makePdf(sheetPS(T('pdfVirt'),F,V,V.code,code,qr),`LL1_${V.code}_${($('#stName').value||'elev').replace(/[^\p{L}\p{N}]+/gu,'_')}.pdf`,$('#msgRep'))};
-/* reluarea lucrării: se șterge tot, rămân varianta și primul rezultat înregistrat */
-let rstArm=0;$('#reset').onclick=()=>{if(Date.now()-rstArm>4000){rstArm=Date.now();$('#fb').innerHTML=`<li class="r">${T('resetQ')}</li>`;return}rstArm=0;
-  setVar(V.v);$$('.miss').forEach(e=>e.classList.remove('miss'));$('#resBox').classList.add('hide');$('#repBox').classList.add('hide');$('#msgRep').textContent='';
-  $('#fb').innerHTML=`<li class="g">${T('resetDone')}</li>`;$('#t-virt').scrollIntoView({behavior:'smooth'})};
-$('#cpRep').onclick=async()=>{try{await navigator.clipboard.writeText($('#repCode').textContent);$('#msgRep').textContent=T('copied')}catch(e){$('#msgRep').textContent=T('noCopy')}};
-/* legătura cu contul elevului (predarea lucrării) */
-window.flLab={lab:LAB,get(){const code=repCode(),r=decodeRep(code),s=score(r);save();let sn=null;try{sn=JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){}return{code,P:s.P,D:detRows(r,s),snap:sn,vcode:new URLSearchParams(location.search).get('cod')}},miss(){try{return missing(true)||0}catch(e){return 0}}};
-function saveSub(code){try{if(typeof FLC!=='undefined'){const r0=decodeRep(code),s0=score(r0);save();let sn=null;try{sn=JSON.parse(localStorage.getItem(SKEY+'-'+ACC)||'null')}catch(e){}FLC.submit(LAB,code,s0.P,detRows(r0,s0),ACC,sn,P.get('cod')).catch(()=>{})}}catch(e){}
-  try{const db=JSON.parse(localStorage.getItem('fizlab-db')||'{}');db.subs=db.subs||[];const r=decodeRep(code),sc=score(r);
-  let sub=db.subs.find(s=>s.elev===ACC&&s.lab===LAB);
-  if(!sub){sub={elev:ACC,lab:LAB,first:{rep:code,P:sc.P,D:detRows(r,sc),t:Date.now()},n:0};db.subs.push(sub)}
-  sub.n=(sub.n||0)+1;sub.last={rep:code,P:sc.P,t:Date.now()};sub.t=sub.first.t;sub.P=sub.first.P;sub.rep=sub.first.rep;
-  localStorage.setItem('fizlab-db',JSON.stringify(db))}catch(e){}}
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>');
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
 
-/* ================= regim profesor ================= */
-const PWH='6f2b128a934608a2';
-let D=null;
-$('#pwGo').onclick=()=>{if(h8('fl-salt:'+$('#pw').value.trim())===PWH){$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');try{sessionStorage.setItem('fl-prof','1')}catch(e){}buildKey();initDemo();openRep()}else $('#pwMsg').textContent=T('wrong')};
-$('#pOut').onclick=()=>{try{sessionStorage.removeItem('fl-prof')}catch(e){}$('#profIn').classList.add('hide');$('#gate').classList.remove('hide');$('#pw').value='';$('#pwMsg').textContent=''};
-$('#pw').onkeydown=e=>{if(e.key==='Enter')$('#pwGo').click()};
-$$('.ptabs button').forEach(b=>b.onclick=()=>{$$('.ptabs button').forEach(x=>x.classList.toggle('on',x===b));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!==b.dataset.p))});
-function demoSet(){dCylV=$('#dCyl').value;dBodyV=$('#dBody').value;const C=CYL[+dCylV];const vm=r1(vmax(C));$('#dB').max=vm;if(+$('#dB').value>vm)$('#dB').value=vm;$('#dW').max=r1(C.cap*.95);if(+$('#dW').value>C.cap*.95)$('#dW').value=r1(C.cap*.5);
-  D.set(C,+dBodyV,+$('#dB').value,0,+dBodyV*31+7,1.4);D.Vw=+$('#dW').value;D.poured=true;D.pos=+$('#dP').value;outs()}
-function outs(){$('#oW').textContent=fmt(+$('#dW').value)+' '+U('mL');$('#oB').textContent=fmt(+$('#dB').value)+' '+U('cm3');$('#oP').textContent=$('#dP').value+'%'}
-function initDemo(){if(D)return;D=new Lab($('#cvD'),{demo:true,show:()=>$('#dShow').checked,onPos:p=>{$('#dP').value=Math.round(p);outs()}});demoSet();
-  ['dCyl','dBody','dB','dW'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dP').addEventListener('input',()=>{D.pos=+$('#dP').value;outs()});
-  setInterval(()=>{if(!D.C)return;const l=D.level();$('#dL').textContent=fmt(l.L*D.C.A,1)+' '+U('mL');$('#dS').textContent=Math.round(l.f*100)+'%';$('#dV0').textContent=D.C.div+' '+U('mL')},150)}
-const ALL=Array.from({length:50},(_,i)=>variant(i+1));
-let keyBuilt=false;
-const qKey=x=>x.qs.map((q,k)=>`${k+1}${'abcd'[q.perm.indexOf(0)]}`).join(' ');
-const exKey=x=>x.ex.map(e=>FL.fmt(e.ans)).join(' · ');
-const keyRow=x=>[x.v,x.code,`${x.C.cap} / ${x.C.div}`,fmt(x.Vp),fmt(x.V2),fmt(x.Vb),fmtA(x.C.div/2),bName(x.bi),qKey(x),exKey(x)];
-const keyHead=()=>{const h=T('hd');return[T('nr'),h.code,`${h.cyl}, ${U('mL')} / V₀`,`${h.v1}, ${U('mL')}`,`${h.v2}, ${U('mL')}`,`${h.vb}, ${U('cm3')}`,h.dv,h.body,h.quiz,h.ex]};
-function buildKey(){if(keyBuilt)return;keyBuilt=true;$('#keyT').innerHTML='<tr>'+keyHead().map(x=>`<th>${x}</th>`).join('')+'</tr>'+ALL.map(x=>'<tr>'+keyRow(x).map((y,i)=>`<td class="${i===7||i===8?'l':'num'}">${y}</td>`).join('')+'</tr>').join('')}
-$('#cpKey').onclick=async()=>{const txt=[keyHead().join('\t'),...ALL.map(x=>keyRow(x).join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgKey').textContent=T('copied')}catch(e){$('#msgKey').textContent=T('noCopy')}};
-$('#pdfKey').onclick=()=>makePdf(`<div class="pd">${pdHead(T('pdfKey'))}<table style="font-size:10px"><tr>${keyHead().map(x=>`<th>${x}</th>`).join('')}</tr>${ALL.map(x=>'<tr class="av">'+keyRow(x).map(y=>`<td>${y}</td>`).join('')+'</tr>').join('')}</table><p style="color:#555">± ½ V₀</p></div>`,'Cheia_LL1_volum_cl6.pdf',$('#msgKey'));
-/* distribuirea aleatorie */
-let distRows=[];
-$('#distGo').onclick=()=>{const names=$('#distIn').value.split('\n').map(s=>s.trim()).filter(Boolean);const pool=shuffle([...Array(50).keys()].map(i=>i+1),Math.random);distRows=names.map((n,i)=>({n,v:pool[i%50]}));renderDist()};
-function renderDist(){const h=T('hd');$('#distT').innerHTML=`<tr><th>${T('nr')}</th><th>${h.student}</th><th>${h.code}</th><th>${h.cyl}</th><th>${h.body}</th></tr>`+distRows.map((r,i)=>{const x=ALL[r.v-1];return`<tr><td>${i+1}</td><td class="l">${esc(r.n)}</td><td class="num"><b>${x.code}</b></td><td>${x.C.cap} ${U('mL')}</td><td class="l">${bName(x.bi)}</td></tr>`}).join('');$('#msgDist').textContent=''}
-$('#distCp').onclick=async()=>{try{await navigator.clipboard.writeText(distRows.map(r=>`${r.n}: ${CODE[r.v]}`).join('\n'));$('#msgDist').textContent=T('copied')}catch(e){$('#msgDist').textContent=T('noCopy')}};
-$('#distPdf').onclick=()=>{if(!distRows.length)return;makePdf(`<div class="pd">${pdHead(T('pdfDist'))}<table style="font-size:14px">${distRows.map((r,i)=>i%2?'':`<tr class="av">${[r,distRows[i+1]].map(q=>q?`<td style="height:64px;border:1.5px dashed #555;text-align:left;padding:10px">${esc(q.n)}<br><b style="font-size:18px">${CODE[q.v]}</b><br><span style="font-size:10px">${T('pdfTitle')} · ${location.host||''}</span></td>`:'<td style="border:0"></td>').join('')}</tr>`).join('')}</table></div>`,'Coduri_LL1_cl6.pdf',$('#msgDist'))};
-/* verificarea rapoartelor */
-let verRows=[];
-$('#verEx').onclick=()=>{const mk=(n,v,good)=>{const x=variant(v),C=x.C,a=C.lab,b=C.lab*2,nn=(b-a)/C.div,V1=r1(x.Vp+(good?0:C.div)),V2=x.V2;
-    const f={Va:a,Vb:b,nd:nn,V0:C.div,V1,V2,c1a:b,c1b:a,c1n:nn,c1r:C.div,c2a:V2,c2b:V1,c2r:r1(V2-V1),c3a:C.div,c3r:C.div/2,c4a:r1(V2-V1),c4b:good?C.div/2:C.div,t0:C.div,t1:V1,t2:V2,t3:r1(V2-V1),t4:C.div/2,e0:x.ex[0].ans,e1:good?x.ex[1].ans:x.ex[1].ans+1,e2:x.ex[2].ans};
-    const vals=FIELDS.map(id=>Math.round(f[id]*(SCALE[id]||10)).toString(36));let q=0;for(let k=5;k>=0;k--)q=q*5+(good||k%2?0:1);
-    const body=['R61',v.toString(36),...vals,q.toString(36),'1',good?'T':'M','1'].join('.').toUpperCase();return`${n}: ${body}.${hsh(body)}`};
-  $('#verIn').value=[mk('Popescu Ana',7,true),mk('Rusu Mihai',23,false)].join('\n')};
-$('#verGo').onclick=()=>{verRows=$('#verIn').value.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{const i=s.indexOf(':'),name=i>0&&i<s.indexOf('R61')?s.slice(0,i).trim():'–',r=decodeRep(s);if(!r)return{name,bad:true};return{name,r,sc:score(r),cc:0}});renderVer()};
-/* nota se pune după primul rezultat înregistrat, dacă există */
-const base=w=>w.r.first!=null?w.r.first:w.sc.P.auto;
-function renderVer(){const h=T('hd');
-  $('#verT').innerHTML=`<tr><th>${h.student}</th><th>${h.code}</th><th>V₁ / V₂</th><th>${h.meas}</th><th>${h.tab}</th><th>${h.calc}</th><th>${h.q}</th><th>${h.e}</th><th>${h.auto}</th><th>${h.first}</th><th>${h.tries}</th><th>${h.concl}</th><th>${h.total}</th><th>${T('nota')}</th><th></th></tr>`+verRows.map((w,i)=>w.bad?`<tr><td class="l">${esc(w.name)}</td><td colspan="14" class="v-no">${T('invalid')}</td></tr>`:
-    `<tr><td class="l">${esc(w.name)}</td><td class="num">${w.sc.x.code}</td><td class="num ${w.sc.meas[2]&&w.sc.meas[3]?'v-ok':'v-no'}">${fmt(w.r.f.V1)} / ${fmt(w.r.f.V2)}</td><td class="num">${w.sc.P.meas}</td><td class="num">${w.sc.P.tab}</td><td class="num">${w.sc.P.calc}</td><td class="num">${w.sc.P.q}</td><td class="num">${w.sc.P.e}</td><td class="num">${w.sc.P.auto}</td><td class="num"><b>${w.r.first??'–'}</b></td><td class="num">${w.r.tries||0}</td><td><input data-i="${i}" inputmode="numeric" value="${w.cc}"></td><td class="num" id="vt${i}"><b>${base(w)+w.cc}</b></td><td class="num" id="vn${i}"><b>${notaFor(base(w)+w.cc)}</b></td><td><button class="btn alt" style="min-height:34px;padding:0 10px" data-d="${i}">${h.det}</button></td></tr>`).join('');
-  $$('#verT [data-d]').forEach(b=>b.onclick=()=>{const w=verRows[+b.dataset.d];$('#detBox').innerHTML=detHtml(detRows(w.r,w.sc),`${T('detH')} · ${esc(w.name)} · ${w.sc.x.code}`);$('#detBox').classList.remove('hide');$('#detBox').scrollIntoView({behavior:'smooth',block:'start'})});
-  $$('#verT input').forEach(inp=>inp.oninput=()=>{const w=verRows[+inp.dataset.i];w.cc=Math.max(0,Math.min(5,Math.round(num(inp.value))||0));$('#vt'+inp.dataset.i).innerHTML=`<b>${base(w)+w.cc}</b>`;$('#vn'+inp.dataset.i).innerHTML=`<b>${notaFor(base(w)+w.cc)}</b>`});
-  $('#msgVer').textContent=verRows.length?`${verRows.length} ✓`:''}
-$('#verCp').onclick=async()=>{const h=T('hd');const txt=[[h.student,h.code,h.meas,h.tab,h.calc,h.q,h.e,h.concl,h.total,T('nota')].join('\t'),...verRows.filter(w=>!w.bad).map(w=>[w.name,w.sc.x.code,w.sc.P.meas,w.sc.P.tab,w.sc.P.calc,w.sc.P.q,w.sc.P.e,w.cc,base(w)+w.cc,notaFor(base(w)+w.cc)].join('\t'))].join('\n');try{await navigator.clipboard.writeText(txt);$('#msgVer').textContent=T('copied')}catch(e){$('#msgVer').textContent=T('noCopy')}};
-function detRows(r,sc){const x=sc.x,f=r.f,I=T('it'),C=x.C,rows=[];const v=y=>Number.isFinite(y)?FL.fmt(y):'–';
-  const add=(sec,lab,ans,ok,cor,pts)=>rows.push([sec,lab,ans,ok,cor,pts]);const h=T('hd');
-  [[`${v(f.Va)}; ${v(f.Vb)}; ${v(f.nd)}`,'×'+C.lab],[v(f.V0),v(C.div)],[v(f.V1),v(x.Vp)+' ± '+v(C.div/2)],[v(f.V2),v(x.V2)+' ± '+v(C.div/2)]].forEach(([a,c],i)=>add(h.meas,I.meas[i],a,sc.meas[i],c,sc.meas[i]?1:0));
-  const cv=[[f.c1a,f.c1b,f.c1n],[f.c1r],[f.c2a,f.c2b],[f.c2r],[f.c3a],[f.c3r],[f.c4a],[f.c4b]];
-  cv.forEach((a,i)=>add(h.calc,I.calc[i],a.map(v).join('; '),sc.calc[i],'',sc.calc[i]?1:0));
-  ['t0','t1','t2','t3','t4'].forEach((k,i)=>add(h.tab,I.tab[i],v(f[k]),sc.tab[i],'',sc.tab[i]?1:0));
-  x.qs.forEach((q,k)=>{const a=r.qa[k];add(h.q,`${I.q} ${k+1}`,a==null?'–':'abcd'[q.perm.indexOf(a)],sc.qz[k],'abcd'[q.perm.indexOf(0)],sc.qz[k]?1:0)});
-  x.ex.forEach((e,i)=>add(h.e,`${I.e} ${i+1}`,v(f['e'+i]),sc.ex[i],v(e.ans),sc.ex[i]?2:0));return rows}
-function detHtml(rows,title){const I=T('it');let last='';return`<h3>${title||T('detH')}</h3><div class="scroll"><table class="t det"><tr><th>${I.item}</th><th>${I.ans}</th><th>${I.ok}</th><th></th><th>${I.pts}</th></tr>`+
-  rows.map(([sec,lab,ans,ok,cor,pts])=>{const hd=sec!==last?`<tr class="sh"><td colspan="5">${sec}</td></tr>`:'';last=sec;return hd+`<tr><td class="l">${lab}</td><td class="num">${esc(ans)}</td><td class="num">${esc(cor)}</td><td class="${ok?'v-ok':'v-no'}">${ok?'✓':'✗'}</td><td class="num">${pts}</td></tr>`}).join('')+'</table></div>'}
-window.FL61={decodeRep,score,variant,CODE,S,repCode,detRows,get V(){return V},st};
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
 
-/* ================= file ================= */
-function showTab(t){$$('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));$$('.tab').forEach(e=>e.classList.toggle('hide',e.id!=='t-'+t))}
-$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
-['stName','stClass'].forEach(id=>$('#'+id).addEventListener('input',save));
-applyTx();pickStart();
-if(P.get('cod')||ACC)showTab('virt');
-const REP=P.get('rep');
-function openRep(){if(!REP)return;$$('.ptabs button').forEach(x=>x.classList.toggle('on',x.dataset.p==='ver'));['demo','dist','key','ver'].forEach(p=>$('#p-'+p).classList.toggle('hide',p!=='ver'));$('#verIn').value=REP;$('#verGo').click();const b=$('#verT [data-d]');if(b)b.click()}
-if(REP){showTab('prof');$('#pw').focus()}
-window.flOpenProf=()=>{$('#gate').classList.add('hide');$('#profIn').classList.remove('hide');buildKey();initDemo();openRep()};
-try{if(sessionStorage.getItem('fl-prof')==='1')window.flOpenProf()}catch(e){}
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if(st.S.temp&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(E.ok[k]?1:0):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'6 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+<script>
+window.P6CFG={LAB:'VI1',salt:'fl-vi1-',seed0:6100,repP:'SVI1',skey:'fizlab6-vi1',file:'CN_VI_LL1_volumul',modes:'CN_VI_1',glob:'FL61',q:[250,0.25]};
+
+</script>
+<script>
+/* ===== Volumul corpului de formă neregulată (CN VI-1 și CA VI-2): cilindrul gradat, paharul cu apă și corpul pe fir ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CF=window.P6CFG,D=DENS;
+const r1=x=>Math.round(x*10)/10;
+const CYL=[{cap:50,div:1,d:2.1,lab:10},{cap:100,div:1,d:2.7,lab:10},{cap:100,div:2,d:2.7,lab:10},{cap:250,div:2,d:3.7,lab:20},{cap:250,div:5,d:3.7,lab:50}];
+CYL.forEach(c=>{c.A=Math.PI*(c.d/2)**2;c.H=c.cap/c.A});
+const BOD=[{c:['#d9d3c7','#8f897d','#4f4b45']},{c:['#eef2f6','#9aa5b1','#4a5562']},{c:['#f2c7a6','#b8754f','#6e3b22']},{c:['#c8f5ec','#3fb8a2','#0f5f55']},{c:['#bfe3a5','#6fa84c','#365a22']}];
+const vmax=c=>{const w=.78*c.d,h=Math.min(2.2*w,c.H*.45);return Math.PI/6*w*h*.85*w};
+const TB=k=>FL.tr(TX,k);
+function variant(v){const r=D.rng(CF.seed0+v*131),C=CYL[Math.floor(r()*5)],bi=Math.floor(r()*BOD.length);
+  const Vb=r1(vmax(C)*(.45+.5*r())),g=D.bodyGeom(Vb,C.d,1.1+.9*r());
+  let Vp=r1(Math.max(C.A*(g.h+.9),C.cap*(.3+.25*r())));if(Vp+Vb>C.cap*.92)Vp=r1(C.cap*.92-Vb);
+  return{C,bi,Vb,Vp,V2:r1(Vp+Vb),g,seed:v*977}}
+const fin=Number.isFinite;
+function truth(x,f){const o={},dv=x.C.div,tv=dv/2+.05;o.d0=[dv,.001];o.e0=[dv/2,.001];o.t0=[x.Vp,tv];o.t1=[x.V2,tv];
+  const V=fin(f.t0)&&fin(f.t1)?f.t1-f.t0:x.Vb;o.t2=[V,.02*Math.abs(V)+.05];const VV=fin(f.t2)?f.t2:V;o.t3=[VV*1e-6,.02*VV*1e-6];
+  if(CF.litres)o.t4=[VV/1000,.02*VV/1000];
+  o.k0_0=o.t2;o.k1_0=o.t2;o.k1_1=o.t3;if(CF.litres)o.k1_2=o.t4;o.r0=o.t2;o.r1=[dv/2,.001];
+  CF.q.forEach((q,i)=>o['q'+i]=[q,Math.abs(q)*.001]);return o}
+
+let K6,XV=null;
+const S=new D.Lab($('#cvS'),{T:TB,locked:()=>!S.poured,onPoured:()=>{$('#pos').disabled=false},onPos:p=>{$('#pos').value=p}});
+function load(){if(!XV)return;S.set(XV.C,BOD[XV.bi],XV.Vb,XV.Vp,XV.seed,XV.g.h/XV.g.w);$('#pos').value=0;$('#pos').disabled=true}
+$('#pour').onclick=()=>S.pour();
+$('#pos').oninput=e=>{S.pos=+e.target.value};
+$('#cvS').addEventListener('pointerup',()=>K6&&K6.K.save());
+
+const KEYS=['doc','tileT','tileS','crumb','h1','tabs','water','level','lupa','bodyV','pourAuto','bodyPos','simHint'];
+const B0=CF.tx?window[CF.tx]||eval(CF.tx):TX;
+const PG=['doc','tileT','tileS','crumb','h1','chips'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=B0[l]||{},sim=TX[l]||{};KEYS.forEach(k=>{if(sim[k]!==undefined)o[k]=sim[k];if(PG.includes(k)&&src[k]!==undefined)o[k]=src[k]});if(src.chips)o.chips=src.chips;
+  o.chips=(src.chips||[]).map(c=>c.replace(/Barem: \d+ de puncte|Баллы: \d+|Score: \d+ points|Barem: \d+ puncte/,m=>m.replace(/\d+/,'{T}')));
+  o.ret=FL.tr(KT,'ret');o.retL=src.ret||src.retL||[];base[l]=o});
+
+K6=KIT6({LAB:CF.LAB,salt:CF.salt,seed:CF.seed0,repP:CF.repP,skey:CF.skey,file:CF.file,modes:CF.modes,base,
+  variant,truth,
+  iu:{'':{ro:['mL'],ru:['мл'],en:['mL']}},kU:{'':{ro:['cm³'],ru:['см³'],en:['cm³']}},
+  setVar(V){XV=V;load()},
+  stGet:()=>({pr:S.poured,vw:S.Vw,ps:S.pos}),
+  stSet:o=>{if(o.pr){S.Vw=o.vw||0;S.Vbk=Math.max(0,S.Vbk0-S.Vw);S.poured=true;S.pos=o.ps||0;$('#pos').disabled=false;$('#pos').value=S.pos}},
+  need:()=>S.poured&&S.level().f>.999?null:TB('needPour')||TB('hCyl')||'',
+  keyHead:T=>[T('nr'),T('hd.code'),'V₀, mL','V₁, mL','V₂, mL','V, cm³'],
+  keyRow:x=>[x.v,x.code,FL.fmt(x.C.div),FL.fmt(x.Vp,1),FL.fmt(x.V2,1),FL.fmt(x.Vb,1)]});
+window[CF.glob]={K6,get K(){return K6.K},S,variant,truth};
+K6.K.start();
 }
 
 </script>
 <script>
 /* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
 (function(){
-const MAP={'cl6-ll1':{pdfReal:'CN_VI_LL1'},'cl6-ll2':{pdfRealA:'CN_VI_LL2_regulat',pdfRealB:'CN_VI_LL2_neregulat'},'cl6-ll3':{pdfReal:'CN_VI_LL3'},
- 'cv6-ll1':{pdfReal:'CA_VI_LL1'},'cv6-ll2':{pdfReal:'CA_VI_LL2'},'cv6-ll3':{pdfRealA:'CA_VI_LL3',pdfRealB:'CA_VI_LL3_neregulat'},'cv6-ll4':{pdfReal:'CA_VI_LL4'}};
+const MAP={'cl6-ll1':{pdfReal:'CN_VI_LL1'},'cl6-ll2':{pdfRealA:'CN_VI_LL2_regulat',pdfRealB:'CN_VI_LL2_neregulat',pdfReal:()=>window.FL62&&FL62.K6.mode==='B'?'CN_VI_LL2_neregulat':'CN_VI_LL2_regulat'},'cl6-ll3':{pdfReal:'CN_VI_LL3'},
+ 'cv6-ll1':{pdfReal:'CA_VI_LL1'},'cv6-ll2':{pdfReal:'CA_VI_LL2'},'cv6-ll3':{pdfRealA:'CA_VI_LL3',pdfRealB:'CA_VI_LL3_neregulat',pdfReal:()=>window.FLA63&&FLA63.K6.mode==='B'?'CA_VI_LL3_neregulat':'CA_VI_LL3'},'cv6-ll4':{pdfReal:'CA_VI_LL4'}};
 const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
 const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
 const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
  ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
  en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
- e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');a.href=`../fise/${M[b.id]}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
 const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
  document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
 new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
