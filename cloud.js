@@ -2,6 +2,8 @@
    Configurarea: lipiți aici obiectul firebaseConfig din consola Firebase (proiectul „fizicalab”).
    Cât timp FB_CONFIG este null, paginile lucrează în mod demonstrativ (datele rămân doar în acest browser). */
 const FB_CONFIG={apiKey:"AIzaSyCuP-0pDXR0i_3S-ODGmxoYrBP5hlscehI",authDomain:"fizicalab-fa7b1.firebaseapp.com",projectId:"fizicalab-fa7b1",storageBucket:"fizicalab-fa7b1.firebasestorage.app",messagingSenderId:"631205531030",appId:"1:631205531030:web:8ab2bca7c266ae3601a1b7"};
+/* Supabase: baza de date folosită acum (FB_CONFIG rămâne doar pentru mutarea datelor vechi) */
+const SB_CONFIG={url:"https://wvpswjhiabziomnxfkah.supabase.co",key:"sb_publishable_aOTliMZn8IYrEqe2J_iLaw_D0TKGOiU"};
 const ADMINS=['godser@gmail.com','godovaniucana@gmail.com'];
 const MAX_TEACHERS=20;
 /* lucrările care pot fi atribuite: codurile variantelor se calculează la fel ca în pagina lucrării */
@@ -103,7 +105,52 @@ const FLC=(()=>{
       async putSub(cid,id,s){await ensureAnon();await D(`classes/${cid}/subs/${id}`).set(s)},
       async setSub(cid,id,o){await D(`classes/${cid}/subs/${id}`).update(o)}}}
 
-  const B=FB_CONFIG?Fire():Local();
+  /* ---------- backend Supabase (Auth + Postgres) ---------- */
+  function Supa(){
+    let sb,user=null;
+    const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
+    const ER={'42501':'permission-denied','PGRST301':'permission-denied','PGRST116':'not-found'};
+    const fail=e=>{const m=String(e&&e.message||'');const c=['permission-denied','noClass','fill'].find(k=>m.includes(k))||ER[e&&e.code]||(e&&e.code)||'net';const x=E(c);x.raw=e;return x};
+    const q=async p=>{const{data,error}=await p;if(error)throw fail(error);return data};
+    const rpc=(f,a)=>q(sb.rpc(f,a));
+    const map=u=>u?{uid:u.id,email:u.email,name:(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||''}:null;
+    return{mode:'cloud',
+      async init(){if(!sb){if(!window.supabase)await load('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+          sb=window.supabase.createClient(SB_CONFIG.url,SB_CONFIG.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}
+        const{data}=await sb.auth.getSession();user=map(data&&data.session&&data.session.user);return user},
+      user:()=>user,
+      async signInGoogle(){const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)throw fail(error);
+        return new Promise(()=>{})},  /* pagina pleacă la Google și revine conectată */
+      async signInEmail(e,p){const{data,error}=await sb.auth.signInWithPassword({email:e,password:p});if(error)throw E('badLogin');user=map(data.user);return user},
+      async signUp(e,p,name){const{data,error}=await sb.auth.signUp({email:e,password:p,options:{data:{full_name:name},emailRedirectTo:location.href.split('#')[0]}});
+        if(error){const m=String(error.message||'').toLowerCase();throw E(m.includes('already')?'exists':(m.includes('password')?'passShort':'badLogin'))}
+        if(!data.session)throw E('checkEmail');user=map(data.user);return user},
+      async signOut(){await sb.auth.signOut();user=null},
+      async getTeacher(uid){const r=await q(sb.from('teachers').select('*').eq('uid',uid).maybeSingle());if(!r)return null;const{uid:_,...t}=r;return t},
+      async saveTeacher(uid,data){await rpc('fl_save_teacher',{p:data})},
+      async listTeachers(){return q(sb.from('teachers').select('*'))},
+      async setStatus(uid,st){await q(sb.from('teachers').update({status:st}).eq('uid',uid))},
+      async removeTeacher(uid){await q(sb.from('teachers').delete().eq('uid',uid))},
+      async setLvl(id,lvl){await q(sb.from('classes').update({lvl}).eq('id',id))},
+      async createClass(c){return rpc('fl_create_class',{p_name:c.name,p_lvl:c.lvl||'',p_tname:c.tname||'',p_school:c.school||''})},
+      async classes(teacher){let r=sb.from('classes').select('*');if(teacher)r=r.eq('teacher',teacher);return(await q(r)).sort((a,b)=>a.created-b.created)},
+      async getClass(id){return(await rpc('fl_get_class',{p_id:id}))||null},
+      async deleteClass(id){await q(sb.from('classes').delete().eq('id',id))},
+      async classByCode(code){return(await rpc('fl_class_by_code',{p_code:String(code).trim().toUpperCase()}))||null},
+      async getStud(key){return(await rpc('fl_get_stud',{p_key:key}))||null},
+      async addStudent(cid,key,name){await rpc('fl_add_student',{p_cid:cid,p_key:key,p_name:name})},
+      async students(cid){return(await q(sb.from('students').select('key,name,joined').eq('cid',cid))).sort((a,b)=>a.name.localeCompare(b.name))},
+      async removeStudent(cid,key){await rpc('fl_remove_student',{p_cid:cid,p_key:key})},
+      async assigns(cid){return q(sb.from('assign').select('lab,due,created,codes').eq('cid',cid))},
+      async setAssign(cid,a){await q(sb.from('assign').upsert({cid,lab:a.lab,due:a.due||'',created:a.created||Date.now(),codes:a.codes||{}},{onConflict:'cid,lab'}))},
+      async delAssign(cid,lab){await q(sb.from('assign').delete().eq('cid',cid).eq('lab',lab))},
+      async setCode(cid,lab,key,code){await rpc('fl_set_code',{p_cid:cid,p_lab:lab,p_key:key,p_code:code})},
+      async subs(cid){return(await q(sb.from('subs').select('id,data').eq('cid',cid))).map(r=>({id:r.id,...r.data}))},
+      async getSub(cid,id){return(await rpc('fl_get_sub',{p_cid:cid,p_id:id}))||null},
+      async putSub(cid,id,s){await rpc('fl_put_sub',{p_cid:cid,p_id:id,p_data:s})},
+      async setSub(cid,id,o){await rpc('fl_set_sub',{p_cid:cid,p_id:id,p_o:o})}}}
+
+  const B=SB_CONFIG?Supa():FB_CONFIG?Fire():Local();
   let ready=null,role='none',tdoc=null;
   async function boot(){const u=await B.init();role='none';tdoc=null;
     if(u){if(isAdminEmail(u.email))role='admin';tdoc=await B.getTeacher(u.uid).catch(()=>null);if(role!=='admin')role=tdoc?(tdoc.status==='approved'?'teacher':tdoc.status==='rejected'?'rejected':'pending'):'new'}
