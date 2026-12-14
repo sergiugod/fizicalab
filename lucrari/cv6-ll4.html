@@ -806,5 +806,24 @@ try{if(sessionStorage.getItem('fl-prof')==='1')window.flOpenProf()}catch(e){}
 }
 
 </script>
+<script>
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl6-ll1':{pdfReal:'CN_VI_LL1'},'cl6-ll2':{pdfRealA:'CN_VI_LL2_regulat',pdfRealB:'CN_VI_LL2_neregulat'},'cl6-ll3':{pdfReal:'CN_VI_LL3'},
+ 'cv6-ll1':{pdfReal:'CA_VI_LL1'},'cv6-ll2':{pdfReal:'CA_VI_LL2'},'cv6-ll3':{pdfRealA:'CA_VI_LL3',pdfRealB:'CA_VI_LL3_neregulat'},'cv6-ll4':{pdfReal:'CA_VI_LL4'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');a.href=`../fise/${M[b.id]}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
+
+</script>
 </body>
 </html>
