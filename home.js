@@ -69,7 +69,7 @@ function cardsOld(){
     a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):H('prep')}</span></div>
       <div class="cb"><div class="meta"></div><h3></h3>${l.tgt||l.ready?'':'<p></p>'}<div class="fx"></div></div>`;
     a.querySelector('.meta').textContent=`${gname(l.g)}${l.g==='R'||l.g==='U'?' · '+l.c:''} · ${l.f}`;a.querySelector('h3').textContent=l.t;if(a.querySelector('p'))a.querySelector('p').textContent=l.d;
-    if(l.tgt)tex(a.querySelector('.fx'),texOf(l.rep,L()));else if(l.href)tex(a.querySelector('.fx'),'T = t + 273');else a.querySelector('.fx').remove();
+    if(l.tgt)tex(a.querySelector('.fx'),texOf(l.rep,L()));else if(l.href)tex(a.querySelector('.fx'),(OTEXL[L()]&&OTEXL[L()][l.c+l.n])||OTEX[l.c+l.n]||'');else a.querySelector('.fx').remove();
     CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
     if(l.ready){a.classList.add('go');a.tabIndex=0;a.setAttribute('role','link');a.title=H('go').replace('▶ ','');a.onclick=()=>location.href=l.href;a.onkeydown=e=>{if(e.key==='Enter')location.href=l.href}}
     box.append(a)});

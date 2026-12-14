@@ -117,6 +117,12 @@ const TEX={
 ['1:R1','2:R2','3:R4','5:R5','6:R7','9:R11','10:R14','11:R16'].forEach(x=>{const[a,b]=x.split(':');if(!TEX['U'+a])TEX['U'+a]=TEX[b]});
 TEX.U1=String.raw`𝓋 = 𝓋_0 + a${D_}t`;TEX.U6=`p${D_}V = \\text{const}`;
 const TEXL={ru:{IX1:String.raw`F\ \text{растёт с ростом}\ I\ \text{и}\ N`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{IX1:String.raw`F\ \text{increases with}\ I\ \text{and}\ N`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
+/* formulele cardurilor din curriculumul actual care au pagină proprie (cheie: clasa + numărul) */
+const OTEX={VI1:String.raw`V = a\cdot b\cdot c`,VI2:String.raw`V = V_2 - V_1`,VI3:String.raw`\rho = \dfrac{m}{V}`,VI4:String.raw`T = t + 273`,
+ VII1:String.raw`v = \dfrac{d}{t}`,VII2:String.raw`F_{\text{el}} = k\,\Delta l`,VII3:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII4:String.raw`\rho = \rho_{\text{apă}}\dfrac{P}{P - P_1}`,VII6:String.raw`L = F\cdot d`,VII7:String.raw`\eta = \dfrac{L_{\text{u}}}{L_{\text{c}}}\cdot 100\,\%`,
+ VIII1:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,VIII2:String.raw`L = \dfrac{g\,T^2}{4\pi^2}`,VIII3:String.raw`c_1 = \dfrac{c_2 m_2 (t_2 - t)}{m_1 (t - t_1)}`,VIII4:String.raw`R = \dfrac{U}{I}`,VIII5:String.raw`P = U\cdot I`,
+ IX1:String.raw`n = \dfrac{\sin i}{\sin r}`,IX2:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`};
+const OTEXL={ru:{VII4:String.raw`\rho = \rho_{\text{воды}}\dfrac{P}{P - P_1}`,VII7:String.raw`\eta = \dfrac{A_{\text{п}}}{A_{\text{з}}}\cdot 100\,\%`},en:{VII4:String.raw`\rho = \rho_{\text{water}}\dfrac{P}{P - P_1}`,VII7:String.raw`\eta = \dfrac{W_{\text{u}}}{W_{\text{t}}}\cdot 100\,\%`}};
 const texOf=(k,L)=>(TEXL[L]&&TEXL[L][k])||TEX[k]||'';
 /* ---- notele fișelor: simbolurile cu indici și semnul „·” fără spații ---- */
 const NRO={
