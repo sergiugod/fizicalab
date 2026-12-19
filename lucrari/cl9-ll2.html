@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<title>Determinarea indicelui de refracție · Clasa a IX-a · FizicaLab</title>
+<title>Determinarea indicelui de refracție al unei substanțe · Clasa a IX-a · FizicaLab</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1d4a">
@@ -108,19 +108,35 @@
 .q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
 .warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+.ex6{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--teal);background:var(--card);border-radius:10px;line-height:1.75}.ex6 sub,.ex6 sup{font-size:.72em}
 </style>
 <style>
-.sim{height:clamp(520px,76vh,660px)}
-.tC input{width:100%;min-width:60px;text-align:center}
-.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
-.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .bsel{display:flex;gap:6px;flex-wrap:wrap}
 .bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
 .bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.figx svg{max-height:250px}
-.qsel{min-height:40px;max-width:100%}
-
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>2</strong><em data-tx="tileS">REFRACȚIA</em></div><div class="wrap">
@@ -132,67 +148,34 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="\dfrac{\sin i}{\sin r} = \dfrac{n_x}{n_{\text{aer}}}" data-tex-ru="\dfrac{\sin i}{\sin r} = \dfrac{n_x}{n_{\text{возд}}}"></div></div>
-      <p data-tx="teor.1"></p>
-      <div class="formula"><div data-tex="n = \dfrac{\sin i}{\sin r}" data-tex-ru="n = \dfrac{\sin i}{\sin r}"></div></div>
-      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div><div class="ex6" id="ex6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">n</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><rect x="0" y="100" width="320" height="100" fill="#bae6fd"/><line x1="160" y1="5" x2="160" y2="195" stroke="#334155" stroke-dasharray="5 4"/><line x1="70" y1="20" x2="160" y2="100" stroke="#dc2626" stroke-width="3"/><line x1="160" y1="100" x2="205" y2="190" stroke="#dc2626" stroke-width="3"/><path d="M160 60 A40 40 0 0 0 130 73" fill="none" stroke="#111"/><path d="M160 140 A40 40 0 0 0 178 136" fill="none" stroke="#111"/><text x="135" y="55" font-size="15" font-style="italic">i</text><text x="168" y="160" font-size="15" font-style="italic">r</text><text x="10" y="92" font-size="12">aer</text><text x="10" y="120" font-size="12">n</text></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">↘</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvO" aria-label="Refracția luminii"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sim"><canvas id="cvS" aria-label="Cerc gradat cu semicilindru dintr-un mediu transparent și laser"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
         <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="ctlH"></h3>
-          <label class="pr"><span data-tx="angL"></span><input type="range" id="ang" min="50" max="800" value="300"></label>
-          <div class="figbar" style="margin:0"><button class="btn alt" id="lasB" data-tx="lasB"></button><button class="btn primary" id="markB" data-tx="markB"></button></div>
-          <div class="th" style="font-size:13px;color:var(--mut)"><b data-tx="recL"></b> <span id="recI">–</span></div>
+          <h3 style="margin:0" data-tx9="ctlH"></h3>
+          <p style="margin:0;font-size:22px;font-weight:800">i = <output id="iOut">30°</output></p>
+          <div class="bsel"><button data-di="-5">−5°</button><button data-di="-1">−1°</button><button data-di="1">+1°</button><button data-di="5">+5°</button></div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx9="ctlP"></p>
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="ti"></th><th data-tx="tr"></th><th data-tx="tn"></th><th data-tx="tdn"></th><th data-tx="te"></th></tr><tr><td>1</td><td><input id="i1" inputmode="decimal"></td><td><input id="r1" inputmode="decimal"></td><td><input id="n1" inputmode="decimal"></td><td><input id="dn1" inputmode="decimal"></td><td><input id="e1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="i2" inputmode="decimal"></td><td><input id="r2" inputmode="decimal"></td><td><input id="n2" inputmode="decimal"></td><td><input id="dn2" inputmode="decimal"></td><td><input id="e2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="i3" inputmode="decimal"></td><td><input id="r3" inputmode="decimal"></td><td><input id="n3" inputmode="decimal"></td><td><input id="dn3" inputmode="decimal"></td><td><input id="e3" inputmode="decimal"></td></tr><tr><td colspan="3" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="nm" inputmode="decimal"></td><td><input id="dnm" inputmode="decimal"></td><td><input id="em" inputmode="decimal"></td></tr></table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
-        <div class="exr"><label><span data-tx="finn"></span><input id="nf" inputmode="decimal"></label><label><span data-tx="findn"></span><input id="dnf" inputmode="decimal"></label><label><span data-tx="fine"></span><input id="ef" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
-        <label class="cq"><span>3. <span data-tx="q.2"></span></span><textarea id="cc3" rows="2"></textarea></label>
-
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
@@ -200,11 +183,10 @@
     <div class="sim"><canvas id="cvD"></canvas></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="glass card ctl">
-        <label class="pr"><span><span data-tx="dN"></span> <output id="oN"></output></span><input type="range" id="dN" min="1" max="2.5" step="0.01" value="1.5"></label>
-        <label class="pr"><span><span data-tx="dI"></span> <output id="oI"></output></span><input type="range" id="dI" min="0" max="89" value="45"></label>
-        <label class="th" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" id="dRev"> <span data-tx="dRev"></span></label>
+        <label class="pr"><span><span data-tx9="dN"></span> <output id="oN"></output></span><input type="range" id="dN" min="130" max="170" value="150"></label>
+        <label class="pr"><span><span data-tx9="dI"></span> <output id="oI"></output></span><input type="range" id="dI" min="5" max="80" value="40"></label>
       </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx9="dIdeas"></p>
     </div>
   </template>
 </main>
@@ -304,9 +286,47 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
-/* ===== Clasa a IX-a · LL nr. 2: indicele de refracție ===== */
-const TX92={"ro": {"doc": "Determinarea indicelui de refracție · Clasa a IX-a", "tileS": "REFRACȚIA", "crumb": "<a href=\"../index.html\">Acasă</a> › Gimnaziu › Clasa a IX-a › Fenomene optice", "h1": "Lucrarea de laborator nr. 2. <span class=\"gtext\">Determinarea indicelui de refracție</span> al unui mediu necunoscut", "chips": ["Clasa a IX-a", "Curriculumul nou", "50 de variante", "Barem: 22 de puncte"], "scop": "Să se determine indicele de refracție al unui mediu necunoscut.", "mat": "Sursă de lumină îngustă (laser), mediu transparent necunoscut, raportor (cerc gradat).", "teor": ["Refracția luminii este fenomenul de schimbare a direcției de propagare a razei de lumină la trecerea ei prin suprafața de separare a două medii transparente. Legile refracției: I. Raza incidentă, raza refractată și normala în punctul de incidență sunt situate în același plan. II. Raportul dintre sinusul unghiului de incidență și sinusul unghiului de refracție este egal cu raportul invers al indicilor de refracție ai mediilor:", "Pentru aer <i>n</i><sub>aer</sub> = 1, deci indicele de refracție al mediului necunoscut se determină experimental conform relației:", "Erorile: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>med</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %, <i>n</i><sub>med</sub> = (<i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + <i>n</i><sub>3</sub>)/3."], "teorS": "sin <i>i</i>/sin <i>r</i> = <i>n</i><sub>x</sub>/<i>n</i><sub>aer</sub>; <i>n</i><sub>aer</sub> = 1 ⇒ <i>n</i> = sin <i>i</i>/sin <i>r</i>. Erori: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>med</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %.", "mers": ["Îndreptați raza laserului spre centrul raportorului, pe suprafața de separare aer – mediu necunoscut.", "Citiți pe raportor unghiul de incidență i și unghiul de refracție r (se măsoară de la normală). Folosiți lupele.", "Repetați de două ori, modificând unghiul de incidență, și înscrieți datele în tabel.", "Calculați n = sin i/sin r pentru fiecare măsurare, valoarea medie și erorile.", "Scrieți exemplele de calcul, rezultatul final și formulați concluziile."], "barem": [["Tabelul măsurărilor (i, r, n, n<sub>med</sub>)", 9], ["Erori (Δn, Δn<sub>med</sub>)", 4], ["Exemple de calcul (ε)", 3], ["Rezultatul final", 2], ["Concluzii", 1], ["Întrebarea 1", 2], ["Întrebările 2 și 3", 1]], "tparts": [["Concluzii", 1], ["Întrebarea 1", 2], ["Întrebările 2 și 3", 1]], "hd": {"tab": "Tabelul", "err": "Erori", "calc": "Calcule", "fin": "Rezultat final"}, "tN": "Nr.", "ti": "<i>i</i>, °", "tr": "<i>r</i>, °", "tn": "<i>n</i>", "tdn": "Δ<i>n</i>", "te": "<i>ε</i>, %", "tMed": "Valori medii", "finn": "<i>n</i><sub>med</sub>", "findn": "Δ<i>n</i><sub>med</sub>", "fine": "<i>ε</i><sub>med</sub>, %", "fc": [["Refracția", "Raza se apropie de normală la intrarea în mediul mai dens"], ["Legea refracției", "sin i / sin r = n"]], "retL": ["Unghiurile se măsoară de la normală, nu de la suprafață.", "sin 30° = 0,5; sin 90° = 1.", "Folosiți calculatorul în modul „grade” (DEG).", "n > 1 pentru orice mediu transparent față de aer."], "ctlH": "Experimentul", "angL": "Rotiți laserul (sau trageți-l pe desen)", "lasB": "Pornește / oprește laserul", "markB": "✓ Notez măsurarea", "lupaI": "Lupă: unghiul i", "lupaR": "Lupă: unghiul r", "air": "aer", "med": "mediul necunoscut", "recL": "Unghiuri de incidență măsurate:", "simHint": "Rotiți laserul trăgând de el sau cu cursorul. Citiți unghiurile i și r pe raportor (de la normală) – lupele măresc scala. Apăsați „Notez măsurarea” pentru fiecare dintre cele trei unghiuri.", "needL": "Notați cel puțin trei măsurări cu unghiuri de incidență diferite (cu cel puțin 5° între ele), cu laserul pornit.", "measH": "1. Tabelul măsurărilor", "measP": "Trei unghiuri de incidență diferite: i, r citite pe raportor; n = sin i/sin r; Δn = |n − n<sub>med</sub>|; ε = Δn/n · 100 %.", "resH": "2. Rezultatul final", "resP": "n = (n<sub>med</sub> ± Δn<sub>med</sub>); ε<sub>med</sub> = Δn<sub>med</sub>/n<sub>med</sub> · 100 %.", "conclH": "3. Concluzii", "conclP": "Ce valoare are indicele de refracție al mediului? Ce mediu ar putea fi (apă 1,33; gheață 1,31; sticlă 1,5; cuarț 1,46; diamant 2,42)?", "qH": "4. Întrebări și exerciții", "q": ["Care este relația pentru indicele de refracție dacă cunoaștem viteza luminii în mediul dat?", "Există raze de lumină care nu își schimbă direcția când trec din aer în apă? De ce?", "Prin ce se deosebește refracția de reflexie?"], "hMeas": "Citiți unghiurile cu precizia de 0,5°. n și Δn – cu 3 zecimale, ε – cu o zecimală.", "hConcl": "Folosiți termenii: refracție, unghi de incidență, unghi de refracție, indice de refracție.", "it": {"i": "Unghiul i", "r": "Unghiul r", "n": "n", "dn": "Δn", "e": "ε", "nm": "n<sub>med</sub>", "dnm": "Δn<sub>med</sub>", "fn": "n = n<sub>med</sub> ± Δn<sub>med</sub>", "fe": "ε<sub>med</sub>", "di": "Unghiuri i diferite", "row": "rândul"}, "keyNote": "Unghiul i este ales de elev; se acceptă r ± 0,7° față de valoarea calculată din i-ul elevului.", "kh": {"n": "n (mediul)", "r": "r pentru i = 30° / 45° / 60°, °"}, "dN": "Indicele de refracție al mediului", "dI": "Unghiul de incidență", "dIdeas": "Idei: arătați că la i = 0 raza nu se abate; comparați apa, sticla și diamantul la același unghi; trimiteți lumina din mediu spre aer și găsiți reflexia totală.", "dRev": "Lumina vine din mediu spre aer", "pdfTitle": "Lucrarea de laborator nr. 2", "pdfSub": "Determinarea indicelui de refracție al unui mediu necunoscut", "xs": [["A. Calculați", "<table><tr><td>i = 30°; r = 22°; n = ______</td><td>i = 60°; n = 1,5; r = ______°</td><td>n = 1,33; c = 3·10⁸ m/s; v = ______ m/s</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. O rază trece din aer în sticlă (n = 1,6) sub unghiul de incidență 50°. Aflați unghiul de refracție.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Viteza luminii într-un mediu este 2·10⁸ m/s. Aflați indicele de refracție al mediului.</p><div class=\"ln\"></div>"], ["C. Construiți", "<p class=\"q\">Construiți mersul razei de lumină care trece din aer în apă sub unghiul de 40°. Indicați normala, unghiurile i și r.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. La trecerea în apă raza se apropie de normală. ____ &nbsp; 2. Indicele de refracție al aerului este aproximativ 1. ____ &nbsp; 3. Unghiul de refracție se măsoară de la suprafață. ____</p>"], ["E. Gândește", "<p class=\"q\">1. De ce lingurița în paharul cu apă pare „frântă”?</p><div class=\"ln\"></div><p class=\"q\">2. De ce bazinul pare mai puțin adânc decât este în realitate?</p><div class=\"ln\"></div>"], ["F. Completați tabelul (n = 1,5)", "<table><tr><th>i, °</th><th>20</th><th>40</th><th>60</th><th>80</th></tr><tr><td>r, °</td><td></td><td></td><td></td><td></td></tr></table>"]]}, "ru": {"doc": "Определение показателя преломления · 9 класс", "tileS": "ПРЕЛОМЛЕНИЕ", "crumb": "<a href=\"../index.html\">Главная</a> › Гимназия › 9 класс › Оптические явления", "h1": "Лабораторная работа № 2. <span class=\"gtext\">Определение показателя преломления</span> неизвестной среды", "chips": ["9 класс", "Новый куррикулум", "50 вариантов", "Баллы: 22"], "scop": "Определить показатель преломления неизвестной среды.", "mat": "Узкий источник света (лазер), неизвестная прозрачная среда, транспортир (градуированный круг).", "teor": ["Преломление света — явление изменения направления распространения луча света при прохождении границы раздела двух прозрачных сред. Законы преломления: I. Падающий луч, преломлённый луч и нормаль в точке падения лежат в одной плоскости. II. Отношение синуса угла падения к синусу угла преломления равно обратному отношению показателей преломления сред:", "Для воздуха <i>n</i><sub>возд</sub> = 1, поэтому показатель преломления неизвестной среды определяют по формуле:", "Погрешности: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>ср</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %, <i>n</i><sub>ср</sub> = (<i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + <i>n</i><sub>3</sub>)/3."], "teorS": "sin <i>i</i>/sin <i>r</i> = <i>n</i><sub>x</sub>/<i>n</i><sub>возд</sub>; <i>n</i><sub>возд</sub> = 1 ⇒ <i>n</i> = sin <i>i</i>/sin <i>r</i>. Погрешности: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>ср</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %.", "mers": ["Направьте луч лазера в центр транспортира на границу воздух — неизвестная среда.", "Прочитайте по транспортиру угол падения i и угол преломления r (их отсчитывают от нормали). Используйте лупы.", "Повторите ещё два раза, меняя угол падения, и запишите данные в таблицу.", "Вычислите n = sin i/sin r для каждого измерения, среднее значение и погрешности.", "Запишите примеры вычислений, окончательный результат и выводы."], "barem": [["Таблица измерений (i, r, n, n<sub>ср</sub>)", 9], ["Погрешности (Δn, Δn<sub>ср</sub>)", 4], ["Примеры вычислений (ε)", 3], ["Окончательный результат", 2], ["Выводы", 1], ["Вопрос 1", 2], ["Вопросы 2 и 3", 1]], "tparts": [["Выводы", 1], ["Вопрос 1", 2], ["Вопросы 2 и 3", 1]], "hd": {"tab": "Таблица", "err": "Погрешности", "calc": "Вычисления", "fin": "Результат"}, "tN": "№", "ti": "<i>i</i>, °", "tr": "<i>r</i>, °", "tn": "<i>n</i>", "tdn": "Δ<i>n</i>", "te": "<i>ε</i>, %", "tMed": "Средние значения", "finn": "<i>n</i><sub>ср</sub>", "findn": "Δ<i>n</i><sub>ср</sub>", "fine": "<i>ε</i><sub>ср</sub>, %", "fc": [["Преломление", "При входе в более плотную среду луч приближается к нормали"], ["Закон преломления", "sin i / sin r = n"]], "retL": ["Углы отсчитывают от нормали, а не от поверхности.", "sin 30° = 0,5; sin 90° = 1.", "Калькулятор — в режиме «градусы» (DEG).", "Для любой прозрачной среды относительно воздуха n > 1."], "ctlH": "Опыт", "angL": "Поверните лазер (или тяните его на рисунке)", "lasB": "Включить / выключить лазер", "markB": "✓ Записываю измерение", "lupaI": "Лупа: угол i", "lupaR": "Лупа: угол r", "air": "воздух", "med": "неизвестная среда", "recL": "Измеренные углы падения:", "simHint": "Поворачивайте лазер мышью или ползунком. Прочитайте углы i и r по транспортиру (от нормали) — лупы увеличивают шкалу. Нажмите «Записываю измерение» для каждого из трёх углов.", "needL": "Запишите не менее трёх измерений с разными углами падения (не менее 5° между ними) при включённом лазере.", "measH": "1. Таблица измерений", "measP": "Три разных угла падения: i, r по транспортиру; n = sin i/sin r; Δn = |n − n<sub>ср</sub>|; ε = Δn/n · 100 %.", "resH": "2. Окончательный результат", "resP": "n = (n<sub>ср</sub> ± Δn<sub>ср</sub>); ε<sub>ср</sub> = Δn<sub>ср</sub>/n<sub>ср</sub> · 100 %.", "conclH": "3. Выводы", "conclP": "Каков показатель преломления среды? Какая это может быть среда (вода 1,33; лёд 1,31; стекло 1,5; кварц 1,46; алмаз 2,42)?", "qH": "4. Вопросы и упражнения", "q": ["Как выражается показатель преломления, если известна скорость света в данной среде?", "Существуют ли лучи, которые не меняют направления при переходе из воздуха в воду? Почему?", "Чем преломление отличается от отражения?"], "hMeas": "Читайте углы с точностью 0,5°. n и Δn — с 3 знаками, ε — с одним.", "hConcl": "Используйте термины: преломление, угол падения, угол преломления, показатель преломления.", "it": {"i": "Угол i", "r": "Угол r", "n": "n", "dn": "Δn", "e": "ε", "nm": "n<sub>ср</sub>", "dnm": "Δn<sub>ср</sub>", "fn": "n = n<sub>ср</sub> ± Δn<sub>ср</sub>", "fe": "ε<sub>ср</sub>", "di": "Разные углы i", "row": "строка"}, "keyNote": "Угол i выбирает ученик; допускается r ± 0,7° от значения, вычисленного по i ученика.", "kh": {"n": "n (среда)", "r": "r при i = 30° / 45° / 60°, °"}, "dN": "Показатель преломления среды", "dI": "Угол падения", "dIdeas": "Идеи: покажите, что при i = 0 луч не отклоняется; сравните воду, стекло и алмаз при одном угле; направьте свет из среды в воздух и найдите полное отражение.", "dRev": "Свет идёт из среды в воздух", "pdfTitle": "Лабораторная работа № 2", "pdfSub": "Определение показателя преломления неизвестной среды", "xs": [["А. Вычислите", "<table><tr><td>i = 30°; r = 22°; n = ______</td><td>i = 60°; n = 1,5; r = ______°</td><td>n = 1,33; c = 3·10⁸ м/с; v = ______ м/с</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Луч переходит из воздуха в стекло (n = 1,6) под углом падения 50°. Найдите угол преломления.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Скорость света в среде 2·10⁸ м/с. Найдите показатель преломления среды.</p><div class=\"ln\"></div>"], ["В. Постройте", "<p class=\"q\">Постройте ход луча, переходящего из воздуха в воду под углом 40°. Укажите нормаль, углы i и r.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. При переходе в воду луч приближается к нормали. ____ &nbsp; 2. Показатель преломления воздуха примерно равен 1. ____ &nbsp; 3. Угол преломления отсчитывают от поверхности. ____</p>"], ["Д. Подумайте", "<p class=\"q\">1. Почему ложка в стакане с водой кажется «сломанной»?</p><div class=\"ln\"></div><p class=\"q\">2. Почему бассейн кажется мельче, чем на самом деле?</p><div class=\"ln\"></div>"], ["Е. Заполните таблицу (n = 1,5)", "<table><tr><th>i, °</th><th>20</th><th>40</th><th>60</th><th>80</th></tr><tr><td>r, °</td><td></td><td></td><td></td><td></td></tr></table>"]]}, "en": {"doc": "Determining the refractive index · Grade 9", "tileS": "REFRACTION", "crumb": "<a href=\"../index.html\">Home</a> › Lower secondary › Grade 9 › Optical phenomena", "h1": "Laboratory work no. 2. <span class=\"gtext\">Determining the refractive index</span> of an unknown medium", "chips": ["Grade 9", "New curriculum", "50 variants", "Score: 22 points"], "scop": "To determine the refractive index of an unknown medium.", "mat": "Narrow light source (laser), unknown transparent medium, protractor (graduated circle).", "teor": ["Refraction of light is the change in the direction of a light ray as it crosses the boundary between two transparent media. Laws of refraction: I. The incident ray, the refracted ray and the normal at the point of incidence lie in one plane. II. The ratio of the sine of the angle of incidence to the sine of the angle of refraction equals the inverse ratio of the refractive indices of the media:", "For air <i>n</i><sub>air</sub> = 1, so the refractive index of the unknown medium is found experimentally from:", "Errors: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>mean</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %, <i>n</i><sub>mean</sub> = (<i>n</i><sub>1</sub> + <i>n</i><sub>2</sub> + <i>n</i><sub>3</sub>)/3."], "teorS": "sin <i>i</i>/sin <i>r</i> = <i>n</i><sub>x</sub>/<i>n</i><sub>air</sub>; <i>n</i><sub>air</sub> = 1 ⇒ <i>n</i> = sin <i>i</i>/sin <i>r</i>. Errors: Δ<i>n</i> = |<i>n</i> − <i>n</i><sub>mean</sub>|, <i>ε</i> = Δ<i>n</i>/<i>n</i> · 100 %.", "mers": ["Aim the laser beam at the centre of the protractor, on the air – unknown medium boundary.", "Read the angle of incidence i and the angle of refraction r on the protractor (measured from the normal). Use the magnifiers.", "Repeat twice more with different angles of incidence and write the data in the table.", "Calculate n = sin i/sin r for each measurement, the mean value and the errors.", "Write the sample calculations, the final result and your conclusions."], "barem": [["Table (i, r, n, n<sub>mean</sub>)", 9], ["Errors (Δn, Δn<sub>mean</sub>)", 4], ["Sample calculations (ε)", 3], ["Final result", 2], ["Conclusions", 1], ["Question 1", 2], ["Questions 2 and 3", 1]], "tparts": [["Conclusions", 1], ["Question 1", 2], ["Questions 2 and 3", 1]], "hd": {"tab": "Table", "err": "Errors", "calc": "Calculations", "fin": "Final result"}, "tN": "No.", "ti": "<i>i</i>, °", "tr": "<i>r</i>, °", "tn": "<i>n</i>", "tdn": "Δ<i>n</i>", "te": "<i>ε</i>, %", "tMed": "Mean values", "finn": "<i>n</i><sub>mean</sub>", "findn": "Δ<i>n</i><sub>mean</sub>", "fine": "<i>ε</i><sub>mean</sub>, %", "fc": [["Refraction", "The ray bends towards the normal entering a denser medium"], ["Law of refraction", "sin i / sin r = n"]], "retL": ["Angles are measured from the normal, not from the surface.", "sin 30° = 0.5; sin 90° = 1.", "Set the calculator to degrees (DEG).", "n > 1 for any transparent medium relative to air."], "ctlH": "Experiment", "angL": "Turn the laser (or drag it on the drawing)", "lasB": "Laser on / off", "markB": "✓ Record this measurement", "lupaI": "Magnifier: angle i", "lupaR": "Magnifier: angle r", "air": "air", "med": "unknown medium", "recL": "Angles of incidence measured:", "simHint": "Turn the laser by dragging it or with the slider. Read the angles i and r on the protractor (from the normal) – the magnifiers enlarge the scale. Press “Record this measurement” for each of the three angles.", "needL": "Record at least three measurements with different angles of incidence (at least 5° apart), with the laser on.", "measH": "1. Table of measurements", "measP": "Three different angles of incidence: i, r read on the protractor; n = sin i/sin r; Δn = |n − n<sub>mean</sub>|; ε = Δn/n · 100 %.", "resH": "2. Final result", "resP": "n = (n<sub>mean</sub> ± Δn<sub>mean</sub>); ε<sub>mean</sub> = Δn<sub>mean</sub>/n<sub>mean</sub> · 100 %.", "conclH": "3. Conclusions", "conclP": "What is the refractive index of the medium? Which medium could it be (water 1.33; ice 1.31; glass 1.5; quartz 1.46; diamond 2.42)?", "qH": "4. Questions and exercises", "q": ["How is the refractive index expressed if we know the speed of light in the medium?", "Are there rays that do not change direction when going from air into water? Why?", "How does refraction differ from reflection?"], "hMeas": "Read the angles to 0.5°. n and Δn to 3 decimals, ε to one.", "hConcl": "Use the terms: refraction, angle of incidence, angle of refraction, refractive index.", "it": {"i": "Angle i", "r": "Angle r", "n": "n", "dn": "Δn", "e": "ε", "nm": "n<sub>mean</sub>", "dnm": "Δn<sub>mean</sub>", "fn": "n = n<sub>mean</sub> ± Δn<sub>mean</sub>", "fe": "ε<sub>mean</sub>", "di": "Different angles i", "row": "row"}, "keyNote": "The angle i is chosen by the student; r ± 0.7° from the value computed from the student's i is accepted.", "kh": {"n": "n (medium)", "r": "r for i = 30° / 45° / 60°, °"}, "dN": "Refractive index of the medium", "dI": "Angle of incidence", "dIdeas": "Ideas: show that at i = 0 the ray is not deflected; compare water, glass and diamond at the same angle; send light from the medium into air and find total internal reflection.", "dRev": "Light goes from the medium into air", "pdfTitle": "Laboratory work no. 2", "pdfSub": "Determining the refractive index of an unknown medium", "xs": [["A. Calculate", "<table><tr><td>i = 30°; r = 22°; n = ______</td><td>i = 60°; n = 1.5; r = ______°</td><td>n = 1.33; c = 3·10⁸ m/s; v = ______ m/s</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. A ray passes from air into glass (n = 1.6) at an angle of incidence of 50°. Find the angle of refraction.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. The speed of light in a medium is 2·10⁸ m/s. Find its refractive index.</p><div class=\"ln\"></div>"], ["C. Construct", "<p class=\"q\">Draw the path of a ray passing from air into water at 40°. Mark the normal and the angles i and r.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. True or false?", "<p class=\"q\">1. Entering water, the ray bends towards the normal. ____ &nbsp; 2. The refractive index of air is about 1. ____ &nbsp; 3. The angle of refraction is measured from the surface. ____</p>"], ["E. Think", "<p class=\"q\">1. Why does a spoon in a glass of water look “broken”?</p><div class=\"ln\"></div><p class=\"q\">2. Why does a pool look shallower than it really is?</p><div class=\"ln\"></div>"], ["F. Complete the table (n = 1.5)", "<table><tr><th>i, °</th><th>20</th><th>40</th><th>60</th><th>80</th></tr><tr><td>r, °</td><td></td><td></td><td></td><td></td></tr></table>"]]}};
+/* ===== Textele paginii (laboratorul virtual și antetul), RO / RU / EN ===== */
 
+const TX9={
+ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],air:'aer',medium:'mediu necunoscut',setL:'Unghiuri de incidență folosite',lensI:'Lupă: unghiul de incidență i',lensR:'Lupă: unghiul de refracție r',
+ ctlH:'Unghiul de incidență',ctlP:'Trageți laserul cu mouse-ul pe cerc sau folosiți butoanele. Alegeți trei unghiuri de incidență, diferite cu cel puțin 5°.',
+ needB:'Alegeți trei unghiuri de incidență diferite (cu cel puțin 5° între ele) și citiți pentru fiecare unghiul de refracție.',
+ dN:'Indicele de refracție n:',dI:'Unghiul de incidență i:',dIdeas:'Idei pentru demonstrație: cu cât indicele de refracție e mai mare, cu atât raza se apropie mai mult de normală; la i = 0° raza nu-și schimbă direcția.'},
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],air:'воздух',medium:'неизвестная среда',setL:'Использовано углов падения',lensI:'Лупа: угол падения i',lensR:'Лупа: угол преломления r',
+ ctlH:'Угол падения',ctlP:'Перетащите лазер мышью по кругу или используйте кнопки. Выберите три угла падения, отличающиеся не менее чем на 5°.',
+ needB:'Выберите три разных угла падения (не менее 5° между ними) и для каждого снимите угол преломления.',
+ dN:'Показатель преломления n:',dI:'Угол падения i:',dIdeas:'Идеи для демонстрации: чем больше показатель преломления, тем сильнее луч прижимается к нормали; при i = 0° луч не меняет направления.'},
+en:{tabs:['Worksheet','Virtual lab','Teacher mode'],air:'air',medium:'unknown medium',setL:'Angles of incidence used',lensI:'Lens: angle of incidence i',lensR:'Lens: angle of refraction r',
+ ctlH:'Angle of incidence',ctlP:'Drag the laser around the circle with the mouse or use the buttons. Choose three angles of incidence at least 5° apart.',
+ needB:'Choose three different angles of incidence (at least 5° apart) and read the angle of refraction for each.',
+ dN:'Refractive index n:',dI:'Angle of incidence i:',dIdeas:'Ideas for a demonstration: the larger the refractive index, the closer the ray bends towards the normal; at i = 0° the ray does not change direction.'},
+CN_IX_2:{
+ ro:{doc:'Indicele de refracție al unei substanțe · Clasa a IX-a',tileT:'LUCRAREA',tileS:'REFRACȚIA',crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a IX-a › Fenomene optice',h1:'Lucrarea de laborator nr. 2. <span class="gtext">Determinarea indicelui de refracție</span> al unei substanțe',chips:['Clasa a IX-a','Curriculumul nou','50 de variante','Barem: {T} de puncte'],
+  simHint:'Trageți cu mouse-ul laserul pe cercul gradat (sau folosiți butoanele) ca să alegeți unghiul de incidență i. Citiți în lupe unghiul de incidență i și unghiul de refracție r, măsurate de la normală (linia punctată verticală). Faceți trei măsurări cu unghiuri de incidență diferite.',
+  retL:['Unghiurile se măsoară de la normală, nu de la suprafața de separare.','Valoarea diviziunii raportorului: 1°.','n = sin i / sin r; indicele de refracție nu are unitate de măsură.','La trecerea din aer într-un mediu mai dens raza se apropie de normală: r < i.']},
+ ru:{doc:'Показатель преломления вещества · 9 класс',tileT:'РАБОТА',tileS:'ПРЕЛОМЛЕНИЕ',crumb:'<a href="../index.html">Главная</a> › Гимназия › 9 класс › Оптические явления',h1:'Лабораторная работа № 2. <span class="gtext">Определение показателя преломления</span> вещества',chips:['9 класс','Новый куррикулум','50 вариантов','Баллы: {T}'],
+  simHint:'Перетащите мышью лазер по градуированному кругу (или используйте кнопки), чтобы выбрать угол падения i. Снимите в лупах угол падения i и угол преломления r, отсчитанные от нормали (вертикальная пунктирная линия). Выполните три измерения с разными углами падения.',
+  retL:['Углы отсчитывают от нормали, а не от поверхности раздела.','Цена деления транспортира: 1°.','n = sin i / sin r; показатель преломления не имеет единицы измерения.','При переходе из воздуха в более плотную среду луч приближается к нормали: r < i.']},
+ en:{doc:'Refractive index of a substance · Grade 9',tileT:'LAB',tileS:'REFRACTION',crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 9 › Optical phenomena',h1:'Laboratory work No. 2. <span class="gtext">Determining the refractive index</span> of a substance',chips:['Grade 9','New curriculum','50 variants','Score: {T} points'],
+  simHint:'Drag the laser around the graduated circle with the mouse (or use the buttons) to choose the angle of incidence i. Read in the lenses the angle of incidence i and the angle of refraction r, measured from the normal (the vertical dashed line). Make three measurements with different angles of incidence.',
+  retL:['Angles are measured from the normal, not from the boundary.','Division value of the protractor: 1°.','n = sin i / sin r; the refractive index has no unit.','Going from air into a denser medium, the ray bends towards the normal: r < i.']}},
+CA_IX_1:{
+ ro:{doc:'Indicele de refracție al unei substanțe transparente · Clasa a IX-a',tileT:'LUCRAREA',tileS:'REFRACȚIA',crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a IX-a',h1:'Lucrarea de laborator nr. 1. <span class="gtext">Determinarea indicelui de refracție</span> al unei substanțe transparente',chips:['Clasa a IX-a','Curriculumul actual','50 de variante','Barem: {T} de puncte'],
+  simHint:'Trageți cu mouse-ul laserul pe cercul gradat (sau folosiți butoanele) ca să alegeți unghiul de incidență i. Citiți în lupe unghiul de incidență i și unghiul de refracție r, măsurate de la normală (linia punctată verticală). Faceți trei măsurări cu unghiuri de incidență diferite.',
+  retL:['Unghiurile se măsoară de la normală, nu de la suprafața de separare.','Valoarea diviziunii raportorului: 1°.','n = sin i / sin r; Δn₁ = |n_med − n₁|.','Eroarea medie este media erorilor absolute.']},
+ ru:{doc:'Показатель преломления прозрачного вещества · 9 класс',tileT:'РАБОТА',tileS:'ПРЕЛОМЛЕНИЕ',crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 9 класс',h1:'Лабораторная работа № 1. <span class="gtext">Определение показателя преломления</span> прозрачного вещества',chips:['9 класс','Действующий куррикулум','50 вариантов','Баллы: {T}'],
+  simHint:'Перетащите мышью лазер по градуированному кругу (или используйте кнопки), чтобы выбрать угол падения i. Снимите в лупах угол падения i и угол преломления r, отсчитанные от нормали (вертикальная пунктирная линия). Выполните три измерения с разными углами падения.',
+  retL:['Углы отсчитывают от нормали, а не от поверхности раздела.','Цена деления транспортира: 1°.','n = sin i / sin r; Δn₁ = |n_ср − n₁|.','Средняя погрешность — среднее абсолютных погрешностей.']},
+ en:{doc:'Refractive index of a transparent substance · Grade 9',tileT:'LAB',tileS:'REFRACTION',crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 9',h1:'Laboratory work No. 1. <span class="gtext">Determining the refractive index</span> of a transparent substance',chips:['Grade 9','Current curriculum','50 variants','Score: {T} points'],
+  simHint:'Drag the laser around the graduated circle with the mouse (or use the buttons) to choose the angle of incidence i. Read in the lenses the angle of incidence i and the angle of refraction r, measured from the normal (the vertical dashed line). Make three measurements with different angles of incidence.',
+  retL:['Angles are measured from the normal, not from the boundary.','Division value of the protractor: 1°.','n = sin i / sin r; Δn₁ = |n_mean − n₁|.','The mean error is the mean of the absolute errors.']}}
+};
+window.TX9=TX9;window.CFG9={"key": "CN_IX_2", "CA": false, "LAB": "IX2", "salt": "fl-ix2-", "seed": 9920, "repP": "S92", "skey": "fizlab9-ix2", "win": "FL92", "file": "CN_IX_LL2_refractia"};
+</script>
+<script>
+/* ===== SPEC7: conținutul fișelor Word (aceeași sursă), clasa a IX-a ===== */
+const SPEC7={"S": {"CN_IX_2": {"key": "CN_IX_2", "cur": "CN", "nr": 2, "cls": "IX", "instr": ["raportor"], "tabPts": 12, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea indicelui de refracție al unei substanțe", "scop": "Să se determine indicele de refracție al unui mediu transparent necunoscut în raport cu aerul.", "mat": "sursă de lumină îngustă (laser), semicilindru dintr-un mediu transparent necunoscut, raportor (cerc gradat).", "teor": "Refracția luminii este schimbarea direcției razei la trecerea ei prin suprafața de separare a două medii transparente. Raza incidentă, raza refractată și normala sunt în același plan, iar raportul dintre sinusul unghiului de incidență *i* și sinusul unghiului de refracție *r* este constant pentru două medii date.", "f": "*n* = sin *i* / sin *r*   (1);    unghiurile *i* și *r* se măsoară de la normală", "ex": "**Exemplu rezolvat:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0,643;  sin 25° ≈ 0,423;  *n* = 0,643 / 0,423 ≈ 1,52.", "mers": ["Îndreptați raza laserului în centrul feței plane a semicilindrului, din aer.", "Citiți pe raportor unghiul de incidență *i* și unghiul de refracție *r*, de la normală.", "Repetați pentru încă două unghiuri de incidență, diferite cu cel puțin 5°.", "Calculați sin *i*, sin *r*, *n* (1) și valoarea medie *n*~med~."], "cols": ["Nr.", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Valoarea medie", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~med~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~med~ = ________________", "q": [["Cât este sin 30°?  ________________________", 1], ["Cum se exprimă indicele de refracție dacă se cunoaște viteza luminii în mediul dat?", 2], ["Există raze de lumină care nu își schimbă direcția când trec din aer în apă? De ce?", 2]]}, "ru": {"title": "Определение показателя преломления вещества", "scop": "Определить показатель преломления неизвестной прозрачной среды относительно воздуха.", "mat": "узкий источник света (лазер), полуцилиндр из неизвестной прозрачной среды, транспортир (градуированный круг).", "teor": "Преломление света — изменение направления луча при прохождении через границу раздела двух прозрачных сред. Падающий луч, преломлённый луч и нормаль лежат в одной плоскости, а отношение синуса угла падения *i* к синусу угла преломления *r* постоянно для двух данных сред.", "f": "*n* = sin *i* / sin *r*   (1);    углы *i* и *r* отсчитывают от нормали", "ex": "**Пример решения:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0,643;  sin 25° ≈ 0,423;  *n* = 0,643 / 0,423 ≈ 1,52.", "mers": ["Направьте луч лазера из воздуха в центр плоской грани полуцилиндра.", "Снимите по транспортиру угол падения *i* и угол преломления *r*, отсчитывая от нормали.", "Повторите ещё для двух углов падения, отличающихся не менее чем на 5°.", "Вычислите sin *i*, sin *r*, *n* (1) и среднее значение *n*~ср~."], "cols": ["№", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Среднее значение", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~ср~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~ср~ = ________________", "q": [["Чему равен sin 30°?  ________________________", 1], ["Как выразить показатель преломления, если известна скорость света в данной среде?", 2], ["Есть ли лучи, которые не меняют направления при переходе из воздуха в воду? Почему?", 2]]}, "en": {"title": "Determining the refractive index of a substance", "scop": "To determine the refractive index of an unknown transparent medium relative to air.", "mat": "narrow light source (laser), half-cylinder of an unknown transparent medium, protractor (graduated circle).", "teor": "Refraction of light is the change in the direction of a ray as it passes through the boundary between two transparent media. The incident ray, the refracted ray and the normal lie in one plane, and the ratio of the sine of the angle of incidence *i* to the sine of the angle of refraction *r* is constant for two given media.", "f": "*n* = sin *i* / sin *r*   (1);    the angles *i* and *r* are measured from the normal", "ex": "**Worked example:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0.643;  sin 25° ≈ 0.423;  *n* = 0.643 / 0.423 ≈ 1.52.", "mers": ["Aim the laser beam from the air at the centre of the flat face of the half-cylinder.", "Read the angle of incidence *i* and the angle of refraction *r* on the protractor, from the normal.", "Repeat for two more angles of incidence at least 5° apart.", "Calculate sin *i*, sin *r*, *n* (1) and the mean *n*~mean~."], "cols": ["No.", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Mean value", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~mean~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~mean~ = ________________", "q": [["What is sin 30°?  ________________________", 1], ["How is the refractive index expressed if the speed of light in the medium is known?", 2], ["Are there rays of light that do not change direction when they pass from air into water? Why?", 2]]}}, "CA_IX_1": {"key": "CA_IX_1", "cur": "CA", "nr": 1, "cls": "IX", "instr": ["raportor"], "tabPts": 18, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea indicelui de refracție al unei substanțe transparente", "scop": "Să se determine indicele de refracție al unui mediu transparent necunoscut și eroarea lui absolută.", "mat": "sursă de lumină îngustă (laser), semicilindru dintr-un mediu transparent necunoscut, raportor (cerc gradat).", "teor": "Raportul dintre sinusul unghiului de incidență *i* și sinusul unghiului de refracție *r* este constant pentru două medii date și este egal cu indicele de refracție relativ. Pentru aer *n*~aer~ = 1, deci raportul este chiar indicele de refracție al mediului.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~med~ − *n*~1~|   (2);    Δ*n*~med~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Exemplu rezolvat:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0,643 / 0,423 ≈ 1,52;  dacă *n*~med~ = 1,50, atunci Δ*n* = |1,50 − 1,52| = 0,02.", "mers": ["Îndreptați raza laserului în centrul feței plane a semicilindrului, din aer.", "Citiți pe raportor unghiul de incidență *i* și unghiul de refracție *r*, de la normală.", "Repetați pentru încă două unghiuri de incidență, diferite cu cel puțin 5°.", "Calculați *n* (1), *n*~med~ și erorile absolute (2), (3)."], "cols": ["Nr.", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Valoarea medie", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~med~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~med~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~med~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~med~ ± Δ*n*~med~ ) = ( ________ ± ________ )", "q": [["Cât este sin 30°?  ________________________", 1], ["Cum se exprimă indicele de refracție dacă se cunoaște viteza luminii în mediul dat?", 2], ["Prin ce se deosebește refracția de reflexia luminii?", 2]]}, "ru": {"title": "Определение показателя преломления прозрачного вещества", "scop": "Определить показатель преломления неизвестной прозрачной среды и его абсолютную погрешность.", "mat": "узкий источник света (лазер), полуцилиндр из неизвестной прозрачной среды, транспортир (градуированный круг).", "teor": "Отношение синуса угла падения *i* к синусу угла преломления *r* постоянно для двух данных сред и равно относительному показателю преломления. Для воздуха *n*~возд~ = 1, поэтому это отношение и есть показатель преломления среды.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~ср~ − *n*~1~|   (2);    Δ*n*~ср~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Пример решения:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0,643 / 0,423 ≈ 1,52;  если *n*~ср~ = 1,50, то Δ*n* = |1,50 − 1,52| = 0,02.", "mers": ["Направьте луч лазера из воздуха в центр плоской грани полуцилиндра.", "Снимите по транспортиру угол падения *i* и угол преломления *r*, отсчитывая от нормали.", "Повторите ещё для двух углов падения, отличающихся не менее чем на 5°.", "Вычислите *n* (1), *n*~ср~ и абсолютные погрешности (2), (3)."], "cols": ["№", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Среднее значение", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~ср~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~ср~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~ср~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~ср~ ± Δ*n*~ср~ ) = ( ________ ± ________ )", "q": [["Чему равен sin 30°?  ________________________", 1], ["Как выразить показатель преломления, если известна скорость света в данной среде?", 2], ["Чем преломление отличается от отражения света?", 2]]}, "en": {"title": "Determining the refractive index of a transparent substance", "scop": "To determine the refractive index of an unknown transparent medium and its absolute error.", "mat": "narrow light source (laser), half-cylinder of an unknown transparent medium, protractor (graduated circle).", "teor": "The ratio of the sine of the angle of incidence *i* to the sine of the angle of refraction *r* is constant for two given media and equals the relative refractive index. For air *n*~air~ = 1, so the ratio is the refractive index of the medium itself.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~mean~ − *n*~1~|   (2);    Δ*n*~mean~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Worked example:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0.643 / 0.423 ≈ 1.52;  if *n*~mean~ = 1.50, then Δ*n* = |1.50 − 1.52| = 0.02.", "mers": ["Aim the laser beam from the air at the centre of the flat face of the half-cylinder.", "Read the angle of incidence *i* and the angle of refraction *r* on the protractor, from the normal.", "Repeat for two more angles of incidence at least 5° apart.", "Calculate *n* (1), *n*~mean~ and the absolute errors (2), (3)."], "cols": ["No.", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Mean value", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~mean~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~mean~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~mean~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~mean~ ± Δ*n*~mean~ ) = ( ________ ± ________ )", "q": [["What is sin 30°?  ________________________", 1], ["How is the refractive index expressed if the speed of light in the medium is known?", 2], ["How does refraction differ from reflection of light?", 2]]}}}, "I": {"raportor": {"ro": "Raportorul (cercul gradat)", "ru": "Транспортир (градуированный круг)", "en": "Protractor (graduated circle)", "d": "*α*~0~", "e": "Δ*α*"}, "rigla": {"ro": "Rigla bancului optic", "ru": "Линейка оптической скамьи", "en": "Optical bench ruler", "d": "*a*~0~", "e": "Δ*a*"}, "dinamometru": {"ro": "Dinamometrul", "ru": "Динамометр", "en": "Spring balance", "d": "*F*~0~", "e": "Δ*F*"}, "ampermetru": {"ro": "Ampermetrul", "ru": "Амперметр", "en": "Ammeter", "d": "*I*~0~", "e": "Δ*I*"}}, "LAST": {"ro": ["Înscrieți toate datele măsurate și calculate în tabel.", "Formulați concluzia lucrării."], "ru": ["Запишите все измеренные и вычисленные данные в таблицу.", "Сформулируйте вывод по работе."], "en": ["Record all measured and calculated data in the table.", "Write the conclusion of the work."]}, "C": {"ro": {"lab": "Lucrarea de laborator nr.", "cur": {"CN": "CN", "CA": "CA"}, "cls": "Clasa a IX-a", "el": "Elevul", "dt": "Data", "cl": "Clasa", "scop": "Scopul lucrării:", "mat": "Materiale:", "teor": "Noțiuni teoretice:", "mers": "Modul de lucru", "s1": "Valoarea diviziunii și eroarea instrumentală", "div": "valoarea diviziunii:", "err": "eroarea instrumentală:", "s2": "Tabelul măsurărilor și determinărilor", "s3": "Exemplu de calcul", "s4": "Rezultatul final", "s5": "Concluzii", "s6": "Întrebări de verificare", "concl": "Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?", "P": "P", "p": "p", "sch": "Schema de convertire a punctelor în notă", "tot": "Punctaj total", "nota": "Nota", "puncte": "Puncte", "proc": "Procent"}, "ru": {"lab": "Лабораторная работа №", "cur": {"CN": "НК", "CA": "ДК"}, "cls": "9 класс", "el": "Ученик", "dt": "Дата", "cl": "Класс", "scop": "Цель работы:", "mat": "Оборудование:", "teor": "Теоретические сведения:", "mers": "Ход работы", "s1": "Цена деления и инструментальная погрешность", "div": "цена деления:", "err": "инструментальная погрешность:", "s2": "Таблица измерений и вычислений", "s3": "Пример вычисления", "s4": "Окончательный результат", "s5": "Выводы", "s6": "Контрольные вопросы", "concl": "Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?", "P": "Б", "p": "б", "sch": "Схема перевода баллов в отметку", "tot": "Всего баллов", "nota": "Отметка", "puncte": "Баллы", "proc": "Процент"}, "en": {"lab": "Laboratory work No.", "cur": {"CN": "NC", "CA": "CC"}, "cls": "Grade 9", "el": "Student", "dt": "Date", "cl": "Class", "scop": "Aim:", "mat": "Equipment:", "teor": "Theory:", "mers": "Procedure", "s1": "Division value and instrument error", "div": "division value:", "err": "instrument error:", "s2": "Table of measurements and results", "s3": "Sample calculation", "s4": "Final result", "s5": "Conclusions", "s6": "Check questions", "concl": "Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?", "P": "P", "p": "p", "sch": "Points-to-grade conversion scheme", "tot": "Total points", "nota": "Grade", "puncte": "Points", "proc": "Percent"}}};
 </script>
 <script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
@@ -541,102 +561,285 @@ window.LABK=K;return K};
 
 </script>
 <script>
-{
-/* ===== Clasa a IX-a · LL nr. 2: determinarea indicelui de refracție al unui mediu necunoscut ===== */
+/* ===== KIT7: lucrările de clasa a VII-a după șablonul unic (KIT6 + tabel cu 3 măsurări și rândul valorilor medii).
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT7=G=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let K;const T=k=>K.T(k);
-const fmt=(x,d)=>FL.fmt(x,d),D2R=Math.PI/180;
-/* unghiul de refracție (°) pentru i (°) și indicele n; null la reflexie totală */
-const rOf=(i,n,rev)=>{const s=rev?Math.sin(i*D2R)*n:Math.sin(i*D2R)/n;return s>1?null:Math.asin(s)/D2R};
+const SP=SPEC7,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const RFX=/(_{5,})\{[^}]+\}/g;Object.values(SP.S).forEach(S=>['ro','ru','en'].forEach(l=>{const t=S[l];if(t&&t.calc&&!t.calcR){t.calcR=t.calc;t.calc=t.calc.map(x=>x.replace(RFX,'$1'))}}));
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/[kк][gг]\/[mм]\^3\^/.test(u)?1:(/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3);
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else if(S.rows){const dU=c=>/,\s*[mм]$/.test(c)?4:unitD(c);[1,2,3].forEach(r=>S.ro.cols.forEach((c,j)=>{if(j)s2.push({id:`${p}t${r}_${j}`,d:dU(c),col:j,row:r,sec:'s2',pts:1})}));S.ro.medCols.forEach(j=>s2.push({id:`${p}tm_${j}`,d:dU(S.ro.cols[j]),col:j,row:'m',sec:'s2',pts:1}))}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp||S.graph)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];(S.ro.calcR||S.ro.calc).forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;let br=0,bs=0;
+    for(let b=0;b<nb;b++){let after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');const rm=/^\{([^}]+)\}/.exec(after);if(rm)after=after.slice(rm[0].length);
+      s3.push(rm?{id:`${p}k${i}_s${bs++}`,ref:rm[1],d:9,line:i,b,nb,sec:'s3'}:{id:`${p}k${i}_${br++}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT7: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));d('ex6',()=>mk(tx(mode,l).ex||''));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>'+(tx(mode,l).ex?'<span style="display:block;margin-top:4px">'+mk(tx(mode,l).ex)+'</span>':''));
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const f=st.s2.find(q=>q.row===r&&q.col===i+1);return f?`<td>${inp(f)}</td>`:`<td class="fix" style="background:var(--glass2)"></td>`}).join('')+'</tr>').join('');
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp||st.S.graph)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};st.s3.forEach(fd=>{if(!fd.ref)return;const k=fd.id.slice(st.p.length),R=fd.ref,tv=tr[R],sv=f[R],has=sv!=null&&sv!==''&&Number.isFinite(+sv),c=/^=/.test(R)?+R.slice(1):null;
+    tr[k]=c!=null?[c,Math.abs(c)*1e-6+1e-9]:[has?+sv:(tv?tv[0]:NaN),Math.max(tv?tv[1]:0,has?Math.abs(+sv)*1e-6+1e-9:0)]});const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);if(st.S.rows){const L=st.s2.map(chk);P.s2=Math.round(st.S.tabPts*L.filter(Boolean).length/L.length)}else st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if((st.S.temp||st.S.graph)&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp||st.S.graph)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2'&&st.S.rows)return plain(t.cols[fd.col])+' · '+(fd.row==='m'?plain(t.med):(t.cols[0]+' '+fd.row));
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(st.S.rows?(fd===st.s2[st.s2.length-1]?E.P.s2:''):(E.ok[k]?1:0)):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp||st.S.graph)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const fd=st.s2.find(q=>q.row===r&&q.col===i+1);return fd?`<td>${FL.esc(String(g(fd.id)))}</td>`:'<td style="background:#d9d9d9"></td>'}).join('')+'</tr>').join('');
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp||st.S.graph)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length);if(fd.ref){const v=/^=/.test(fd.ref)?+fd.ref.slice(1):fx[fd.ref];if(v!=null){fx[k]=v;f[fd.id]=v}return}const t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'9 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);const ee=$('#ex6');if(ee){const x=tx(mode).ex;ee.innerHTML=x?mk(x):'';ee.hidden=!x}
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+
+<script>
+/* ===== Indicele de refracție (clasa a IX-a): CN nr. 2 și CA nr. 1.
+   Cerc gradat (raportor, diviziunea 1°) cu un semicilindru dintr-un mediu transparent necunoscut în jumătatea de jos.
+   Raza laserului cade din aer în centrul feței plane; elevul trage laserul cu mouse-ul pe cerc (sau cu butoanele ±1°, ±5°)
+   și citește în lupe unghiul de incidență i și unghiul de refracție r, măsurate de la normală. ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TB=k=>FL.tr(TX9,k),fmt=(x,d)=>FL.fmt(x,d),RAD=Math.PI/180,IMIN=5,IMAX=80;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CFG=window.CFG9,CA=CFG.key==='CA_IX_1';
+const rOf=(n,i)=>Math.asin(Math.sin(i*RAD)/n)/RAD;
 class Refr{
-  /* o:{T, show, rev, noLens}; p:{n} */
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.i=30;this.on=true;this.drag=false;
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.i=30;this.drag=false;this.hold=0;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=false;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-    let last=0;const loop=now=>{requestAnimationFrame(loop);if(!this.p||!cv.offsetParent)return;if(now-last>40){last=now;this.draw()}};requestAnimationFrame(loop)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{if(this.drag){this.drag=false;this.o.onSet&&this.o.onSet(this.i)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  geo(){const W=this.W,H=this.H,R=Math.min(W*.36,H*.4);return{W,H,R,cx:W*.44,cy:H*.5}}
-  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  lp(g){const a=this.i*D2R,L=g.R+28;return[g.cx-Math.sin(a)*L,g.cy-Math.cos(a)*L]}
-  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo(),[lx,ly]=this.lp(g);if(Math.hypot(x-lx,y-ly)<40){this.drag=true;this.cv.setPointerCapture(e.pointerId);e.preventDefault()}}
-  pm(e){if(!this.drag)return;const [x,y]=this.xy(e),g=this.geo();let a=Math.atan2(g.cx-x,g.cy-y)/D2R;this.i=Math.max(5,Math.min(80,Math.round(a*10)/10));this.o.onI&&this.o.onI(this.i)}
-  ray(c,x1,y1,x2,y2,al){c.strokeStyle=`rgba(239,68,68,${al})`;c.lineWidth=6;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.strokeStyle=`rgba(255,220,220,${al})`;c.lineWidth=1.6;c.stroke()}
-  scene(c,g,dk,zoom){const p=this.p,rev=this.o.rev;
-    c.fillStyle=dk?'#0f172a':'#f8fafc';c.fillRect(-g.W,-g.H,g.W*3,g.H*3);c.fillStyle=dk?'rgba(56,189,248,.25)':'rgba(125,211,252,.55)';rev?c.fillRect(-g.W,-g.H,g.W*3,g.cy+g.H):c.fillRect(-g.W,g.cy,g.W*3,g.H*2);
-    /* raportorul: cerc gradat, 0° pe normală */c.strokeStyle=dk?'#cbd5e1':'#1e293b';c.lineWidth=1;c.beginPath();c.arc(g.cx,g.cy,g.R,0,7);c.stroke();
-    for(let q=0;q<4;q++)for(let d=0;d<=90;d+=.5){const sgnx=q%2?1:-1,sgny=q<2?-1:1,a=d*D2R,ux=Math.sin(a)*sgnx,uy=Math.cos(a)*sgny,l=d%10===0?16:d%5===0?11:d%1===0?7:4;c.lineWidth=d%10===0?1.4:.7;
-      c.beginPath();c.moveTo(g.cx+ux*g.R,g.cy+uy*g.R);c.lineTo(g.cx+ux*(g.R-l),g.cy+uy*(g.R-l));c.stroke();
-      if(zoom?d%1===0&&d>0:d%10===0&&d>0){c.fillStyle=dk?'#e2e8f0':'#111';c.font=zoom?`700 ${d%5?3.6:4.6}px Inter`:'700 11px Inter';c.textAlign='center';const rr=zoom?g.R-(d%5?12:20):g.R-27;c.fillText(String(d),g.cx+ux*rr,g.cy+uy*rr+(zoom?1.5:4));c.textAlign='left'}}
-    c.strokeStyle=dk?'#94a3b8':'#475569';c.setLineDash([6,5]);c.lineWidth=1.2;c.beginPath();c.moveTo(g.cx,g.cy-g.R-20);c.lineTo(g.cx,g.cy+g.R+20);c.stroke();c.setLineDash([]);
-    c.beginPath();c.moveTo(g.cx-g.R-30,g.cy);c.lineTo(g.cx+g.R+30,g.cy);c.stroke();
-    const [lx,ly]=this.lp(g),a=this.i*D2R;
-    if(this.on){const r=rOf(this.i,p.n,rev),L=g.R*1.2;this.ray(c,lx,ly,g.cx,g.cy,1);
-      if(r!=null){const b=r*D2R;this.ray(c,g.cx,g.cy,g.cx+Math.sin(b)*L,g.cy+Math.cos(b)*L,.95)}
-      const n1=rev?p.n:1,n2=rev?1:p.n,R0=((n1-n2)/(n1+n2))**2;this.ray(c,g.cx,g.cy,g.cx+Math.sin(a)*L,g.cy-Math.cos(a)*L,r==null?1:Math.min(.6,.12+R0*3))}
-    /* laserul */c.save();c.translate(lx,ly);c.rotate(Math.atan2(g.cy-ly,g.cx-lx)+Math.PI);c.fillStyle='#334155';c.beginPath();c.roundRect(-4,-10,58,20,5);c.fill();c.fillStyle=this.on?'#ef4444':'#64748b';c.beginPath();c.arc(-2,0,4,0,7);c.fill();c.restore()}
-  lens(c,g,dk,ang,down,lx,ly,lab){const R=62,Z=3,px=g.cx+Math.sin(ang*D2R)*(g.R-10),py=g.cy+(down?1:-1)*Math.cos(ang*D2R)*(g.R-10);
-    c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-px,-py);this.scene(c,g,dk,true);c.restore();
-    c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
-    c.fillStyle='rgba(6,42,42,.8)';c.font='700 11px Inter';const tw=c.measureText(lab).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+10,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lab,lx-tw/2,ly+R+24)}
-  draw(){const c=this.c,g=this.geo(),dk=FL.isDark(),p=this.p;if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,dk);
-    c.fillStyle=dk?'#e2e8f0':'#0b3b4f';c.font='700 13px Inter';if(this.o.T){c.fillText(this.o.T(this.o.rev?'med':'air'),12,22);c.fillText(this.o.T(this.o.rev?'air':'med'),12,g.H-12)}
-    if(!this.o.noLens&&this.on){const r=rOf(this.i,p.n,this.o.rev);this.lens(c,g,dk,-this.i,false,g.W-80,92,this.o.T('lupaI'));if(r!=null)this.lens(c,g,dk,r,true,g.W-80,g.H-118,this.o.T('lupaR'))}
-    if(this.o.show){const r=rOf(this.i,p.n,this.o.rev);c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,30,250,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`i = ${FL.fmt(this.i,1)}°  r = ${r==null?'—':FL.fmt(r,1)+'°'}  n = ${FL.fmt(p.n,2)}`,20,48)}}
+  set(p){this.p=p;this.i=30;this.o.onChange&&this.o.onChange()}
+  r(){return rOf(this.p.n,this.i)}
+  setI(v){this.i=Math.max(IMIN,Math.min(IMAX,Math.round(v*2)/2));this.o.onChange&&this.o.onChange()}
+  geo(){const W=this.W,H=this.H,R=Math.min(58,W*.11,(H-40)/7),cx=W*.38,cy=H*.5,Rd=Math.min(W*.3,H*.36);return{W,H,R,cx,cy,Rd}}
+  /* un punct pe cerc la unghiul a față de normală (sus: semn -, jos: semn +), partea s = -1 stânga, +1 dreapta */
+  pt(g,a,up,s,rr){const q=rr??g.Rd;return{x:g.cx+s*Math.sin(a*RAD)*q,y:g.cy+(up?-1:1)*Math.cos(a*RAD)*q}}
+  laser(g){return this.pt(g,this.i,true,-1,g.Rd+34)}
+  pd(e){if(!this.p||this.o.noDrag)return;const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,L=this.laser(g);
+    if(Math.hypot(x-L.x,y-L.y)<26||(Math.abs(Math.hypot(x-g.cx,y-g.cy)-g.Rd)<16&&x<g.cx&&y<g.cy)){this.drag=true;this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId);this.pm(e)}}
+  pm(e){const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(this.drag){const a=Math.atan2(g.cx-x,g.cy-y)/RAD;this.setI(a);return}
+    const L=this.laser(g);this.cv.style.cursor=this.p&&!this.o.noDrag&&Math.hypot(x-L.x,y-L.y)<26?'grab':''}
+  scene(c,g,zoom){const dk=!zoom&&FL.isDark(),Rd=g.Rd;
+    const bg=c.createLinearGradient(0,0,0,g.H);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.H*3);
+    /* discul raportorului */c.fillStyle='#f8fafc';c.beginPath();c.arc(g.cx,g.cy,Rd+22,0,7);c.fill();c.strokeStyle='#64748b';c.lineWidth=zoom?.3:1.2;c.stroke();
+    /* mediul necunoscut: semicilindru în jumătatea de jos */c.fillStyle='rgba(125,211,252,.45)';c.beginPath();c.moveTo(g.cx-Rd*.78,g.cy);c.arc(g.cx,g.cy,Rd*.78,0,Math.PI);c.closePath();c.fill();c.strokeStyle='#0284c7';c.lineWidth=zoom?.25:1;c.stroke();
+    /* normala și suprafața de separare */c.save();c.setLineDash(zoom?[1.2,.9]:[6,5]);c.strokeStyle='#475569';c.lineWidth=zoom?.2:1;c.beginPath();c.moveTo(g.cx,g.cy-Rd-20);c.lineTo(g.cx,g.cy+Rd+20);c.moveTo(g.cx-Rd-20,g.cy);c.lineTo(g.cx+Rd+20,g.cy);c.stroke();c.restore();
+    /* scala: 0° pe normală, 90° pe suprafață, în fiecare sfert, diviziunea 1° */c.strokeStyle='#111';c.fillStyle='#111';c.font=`700 ${zoom?2.6:9}px Inter`;c.textAlign='center';
+    for(const up of [true,false])for(const s of [-1,1])for(let a=0;a<=90;a++){const L=a%10===0?12:a%5===0?8:5,p1=this.pt(g,a,up,s,Rd+20),p2=this.pt(g,a,up,s,Rd+20-L);c.lineWidth=zoom?(a%5?.12:.25):(a%10?.5:1);c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.stroke();
+      if(a%10===0||(zoom&&a%5===0)){const q=this.pt(g,a,up,s,Rd+20-(zoom?11:20));c.fillText(String(a),q.x,q.y+(zoom?.9:3))}}
+    c.textAlign='left';
+    if(!zoom){c.fillStyle='#0f172a';c.font='700 12px Inter';c.fillText(TB('air'),g.cx+Rd*.45,g.cy-12);c.fillText(TB('medium'),g.cx+Rd*.28,g.cy+22)}
+    /* razele */const i=this.i,r=this.r(),A=this.pt(g,i,true,-1,Rd+34),B=this.pt(g,r,false,1,Rd+22),Rf=this.pt(g,i,true,1,Rd+22);
+    c.strokeStyle='rgba(220,38,38,.35)';c.lineWidth=zoom?.4:1.4;c.beginPath();c.moveTo(g.cx,g.cy);c.lineTo(Rf.x,Rf.y);c.stroke();
+    c.strokeStyle='#dc2626';c.lineWidth=zoom?.6:2.4;c.beginPath();c.moveTo(A.x,A.y);c.lineTo(g.cx,g.cy);c.lineTo(B.x,B.y);c.stroke();
+    /* laserul */c.save();c.translate(A.x,A.y);c.rotate(Math.atan2(g.cy-A.y,g.cx-A.x));c.fillStyle='#334155';c.beginPath();c.roundRect(-34,-9,34,18,4);c.fill();c.fillStyle='#22c55e';c.beginPath();c.arc(-26,0,3,0,7);c.fill();c.restore()}
+  lens(c,g,cx,cy,fx,fy,label,z){const R=g.R;c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();c.translate(cx,cy);c.scale(z,z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
+    c.save();c.strokeStyle='#5eead4';c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.lineWidth=6;c.strokeStyle='rgba(6,42,42,.85)';c.beginPath();c.arc(cx,cy,R+4,0,7);c.stroke();
+    c.font='700 12px Inter, sans-serif';const tw=c.measureText(label).width,bx=Math.max(6,Math.min(cx-tw/2-10,g.W-tw-26));c.fillStyle='rgba(6,42,42,.85)';c.beginPath();c.roundRect(bx,cy+R+8,tw+20,22,9);c.fill();c.fillStyle='#e6fffa';c.fillText(label,bx+10,cy+R+23);c.restore()}
+  pill(c,x,y,txt,col){c.font='700 12px Inter, sans-serif';const tw=c.measureText(txt).width;c.fillStyle=col;c.beginPath();c.roundRect(x,y,tw+20,24,12);c.fill();c.fillStyle='#fff';c.fillText(txt,x+10,y+16)}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    this.pill(c,12,12,TB('setL')+': '+(this.o.nSet?this.o.nSet():0)+' / 3','rgba(6,42,42,.82)');
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,330,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';
+      c.fillText(`n=${fmt(this.p.n,2)}  i=${fmt(this.i,1)}°  r=${fmt(this.r(),1)}°`,22,g.H-16)}
+    if(this.o.noLens)return;const lx=g.W-g.R-20,st=2*g.R+44;
+    const a=this.pt(g,this.i,true,-1,g.Rd+14),b=this.pt(g,this.r(),false,1,g.Rd+14);
+    this.lens(c,g,lx,g.R+12,a.x,a.y,TB('lensI'),2.6);this.lens(c,g,lx,g.R+12+st,b.x,b.y,TB('lensR'),2.6)}
 }
-function variant(v,r){return{n:Math.round((1.30+r()*.45)*100)/100}}
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const sn=d=>Math.sin(d*D2R);
-const R3=[1,2,3],RC=['i','r','n','dn','e'],DEC={i:1,r:1,n:3,dn:3,e:1,nm:3,dnm:3,em:1,nf:3,dnf:3,ef:1};
-const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),'nm','dnm','em','nf','dnf','ef'];
-const mean=a=>(a[0]+a[1]+a[2])/3;
-function score(r,x){const f=r.f,ok={},is=R3.map(i=>f['i'+i]);ok.di=is.every(u=>u>=3&&u<=85)&&is.every((u,j)=>is.every((w,k)=>j===k||Math.abs(u-w)>=5));
-  R3.forEach(i=>{const o={},I=f['i'+i];o.ir=ok.di&&eq(f['r'+i],rOf(I,x.n),.7);const nq=sn(I)/sn(f['r'+i]);o.n=eq(f['n'+i],nq,.004+.002*nq);o.dn=eq(f['dn'+i],Math.abs(f['n'+i]-f.nm),.003);o.e=eq(f['e'+i],f['dn'+i]/f['n'+i]*100,.15);ok[i]=o});
-  ok.nm=eq(f.nm,mean(R3.map(i=>f['n'+i])),.003);ok.dnm=eq(f.dnm,mean(R3.map(i=>f['dn'+i])),.003);ok.fn=ok.nm&&eq(f.nf,f.nm,.003)&&eq(f.dnf,f.dnm,.003);ok.fe=eq(f.ef,f.dnf/f.nf*100,.15);
-  const s=k=>R3.filter(i=>ok[i][k]).length;
-  return{ok,P:{tab:2*s('ir')+s('n'),err:s('dn')+(ok.dnm?1:0),calc:s('e'),fin:(ok.fn?1:0)+(ok.fe?1:0)}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1');
-  rows.push([h.tab,I.di,R3.map(i=>v(f['i'+i],1)).join(' / '),ok.di,'≥ 5°',0]);
-  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.tab,`${I.r} (i = ${v(f['i'+i],1)}°)`+rw,v(f['r'+i],1),o.ir,v(rOf(f['i'+i],x.n),1)+' ± 0,7',o.ir?2:0],[h.tab,I.n+rw,v(f['n'+i],3),o.n,v(sn(f['i'+i])/sn(f['r'+i]),3),o.n?1:0])});
-  rows.push([h.fin,st(I.nm),v(f.nm,3),ok.nm,v(mean(R3.map(i=>f['n'+i])),3),0]);
-  R3.forEach(i=>rows.push([h.err,I.dn+`, ${I.row} ${i}`,v(f['dn'+i],3),ok[i].dn,v(Math.abs(f['n'+i]-f.nm),3),ok[i].dn?1:0]));
-  rows.push([h.err,st(I.dnm),v(f.dnm,3),ok.dnm,v(mean(R3.map(i=>f['dn'+i])),3),ok.dnm?1:0]);
-  R3.forEach(i=>rows.push([h.calc,I.e+`, ${I.row} ${i}`,v(f['e'+i],1),ok[i].e,v(f['dn'+i]/f['n'+i]*100,1),ok[i].e?1:0]));
-  rows.push([h.fin,st(I.fn),`${v(f.nf,3)} ± ${v(f.dnf,3)}`,ok.fn,`${v(f.nm,3)} ± ${v(f.dnm,3)}`,ok.fn?1:0],[h.fin,st(I.fe),v(f.ef,1),ok.fe,v(f.dnf/f.nf*100,1),ok.fe?1:0]);return rows}
-const rd=(x,d)=>Math.round(x*10**d)/10**d;
-function sample(x,good){const f={};[30,45,60].forEach((I,j)=>{const i=j+1,r=Math.round(rOf(I,x.n)*2)/2+(good||i!==2?0:2);Object.assign(f,{['i'+i]:I,['r'+i]:r,['n'+i]:rd(sn(I)/sn(r),3)})});
-  f.nm=rd(mean(R3.map(i=>f['n'+i])),3);R3.forEach(i=>{f['dn'+i]=rd(Math.abs(f['n'+i]-f.nm),3);f['e'+i]=rd(f['dn'+i]/f['n'+i]*100,1)});f.dnm=rd(mean(R3.map(i=>f['dn'+i])),3);f.em=rd(f.dnm/f.nm*100,1);
-  Object.assign(f,{nf:f.nm,dnf:f.dnm,ef:good?f.em:f.em+2});return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),med=FL.lang==='ru'?'ср':FL.lang==='en'?'mean':'med';
-  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
-  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(id==='cc0'?2:1);
-  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1]+B[1][1],h:`<table><tr>${['tN','ti','tr','tn','tdn','te'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${R3.map(row).join('')}<tr><td colspan="3" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('nm')}</td><td>${g('dnm')}</td><td>${g('em')}</td></tr></table>`},
-   {t:T('calcEx'),pts:B[2][1],h:`<p><i>n</i><sub>1</sub> = sin <i>i</i><sub>1</sub>/sin <i>r</i><sub>1</sub> = ${SH.v(g('n1'),60)}; &nbsp; <i>n</i><sub>${med}</sub> = ${SH.v(g('nm'),60)}; &nbsp; Δ<i>n</i><sub>1</sub> = ${SH.v(g('dn1'),60)}; &nbsp; <i>ε</i><sub>1</sub> = ${SH.v(g('e1'),50)} %</p>`},
-   {t:T('final'),pts:B[3][1],h:`<p><i>n</i> = ( ${SH.v(g('nf'),64)} ± ${SH.v(g('dnf'),60)} ); &nbsp; <i>ε</i><sub>${med}</sub> = ${SH.v(g('ef'),50)} %</p>`},
-   {t:T('concl'),pts:B[4][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[5][1],h:tx('cc1')},{t:`2–3. ${T('q.1')}`,pts:B[6][1],h:tx('cc2')+`<p class="q">3. ${T('q.2')}</p>`+tx('cc3')}]}
-let S,D=null,F1,recs=[];
-const distinct=()=>{const a=[];recs.forEach(u=>{if(a.every(w=>Math.abs(u-w)>=5))a.push(u)});return a};
-K=KIT({LAB:'IX2',salt:'fl-ix2-',seed:9200,repP:'R92',skey:'fizlab-ll92',file:'LL2_indicele_de_refractie_cl9',clsPh:'9 B',
-  TX:TX92,variant,total:22,NOTA_LO:[[0,1],[2,2],[3,3],[5,4],[8,5],[11,6],[14,7],[18,8],[20,9],[22,10]],
-  fields:IDS.map(id=>({id,d:DEC[id.replace(/\d$/,'')]})),texts:['cc0','cc1','cc2','cc3'],
-  cats:[['tab','hd.tab',9],['err','hd.err',4],['calc','hd.calc',3],['fin','hd.fin',2]],
+/* variantele: indicele de refracție al mediului necunoscut */
+function variant(v){const r=rng(9200+v*173);return{n:Math.round((1.3+r()*.4)*100)/100,seed:v*577}}
+const fin=Number.isFinite,av=a=>(a[0]+a[1]+a[2])/3,sn=d=>Math.sin(d*RAD);
+function truth(x,f){const o={};o.d0=[1,1e-4];o.e0=[.5,1e-4];const g=k=>fin(f[k])?f[k]:null;const ns=[];
+  for(let r=1;r<=3;r++){const is=g(`t${r}_1`),ok=is!==null&&is>=1&&is<=89,i=ok?is:[20,40,60][r-1];o[`t${r}_1`]=[i,1e-6];o[`t${r}_2`]=[rOf(x.n,i),.8];
+    const rs=g(`t${r}_2`)??rOf(x.n,i);
+    if(CA){const n=sn(i)/sn(rs);o[`t${r}_3`]=[n,.012];ns.push(g(`t${r}_3`)??n)}
+    else{o[`t${r}_3`]=[sn(i),.006];o[`t${r}_4`]=[sn(rs),.006];const a=g(`t${r}_3`)??sn(i),b=g(`t${r}_4`)??sn(rs),n=a/b;o[`t${r}_5`]=[n,.012];ns.push(g(`t${r}_5`)??n)}}
+  const nm=av(ns);
+  if(CA){o.tm_3=[nm,.008];const nms=g('tm_3')??nm,d=[1,2,3].map(r=>{const q=Math.abs(nms-ns[r-1]);o[`t${r}_4`]=[q,.006];return g(`t${r}_4`)??q});o.tm_4=[av(d),.006];
+    o.k0_0=o.t1_3;o.k1_0=o.tm_3;o.k2_0=[Math.abs((g('k1_0')??nms)-ns[0]),.006];o.k2_1=[g('tm_4')??av(d),.006];o.r0=[g('k1_0')??nms,.008];o.r1=[g('k2_1')??g('tm_4')??av(d),.006]}
+  else{o.tm_5=[nm,.008];o.k0_0=o.t1_5;o.k1_0=[g('tm_5')??nm,.008];o.r0=[g('k1_0')??g('tm_5')??nm,.008]}
+  o.q0=[.5,1e-6];return o}
+let K9,S,D=null,seen={};
+const PG=['doc','tileT','tileS','crumb','h1','chips','retL','simHint'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX9[l]||{},pg=(TX9[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
+  o.tabs=src.tabs;o.ret=FL.tr(KT,'ret');base[l]=o});
+/* o măsurare se socotește făcută când unghiul ales diferă cu cel puțin 5° de cele deja folosite */
+const angles=()=>Object.keys(seen).filter(k=>/^a/.test(k)).map(k=>+k.slice(1));
+const nSet=()=>angles().length;
+const mark=i=>{if(angles().every(a=>Math.abs(a-i)>=5)&&nSet()<3){seen['a'+i]=1;K9&&K9.K.save()}};
+function show(){const e=$('#iOut');if(e)e.textContent=fmt(S.i,1)+'°'}
+S=new Refr($('#cvS'),{onSet:i=>{mark(i);show()},onChange:show,nSet});
+$$('[data-di]').forEach(b=>b.onclick=()=>{S.setI(S.i+ +b.dataset.di);mark(S.i)});
+K9=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth,
+  iu:{'':{ro:['°'],ru:['°'],en:['°']}},kU:{'':{ro:[''],ru:[''],en:['']}},
   phet:['bending-light','Bending Light'],uconv:h=>h,
-  score,detRows,sample,sheet,need:()=>distinct().length>=3?null:T('needL'),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.n,h.r]},
-  keyRow:x=>[x.v,x.code,fmt(x.n,2),[30,45,60].map(I=>fmt(rOf(I,x.n),1)).join(' / ')],
-  setVar(V,keep){S.p=V;if(!keep){recs=[];S.i=30;S.on=true;$('#ang').value=300}recOut()},
-  stGet:()=>({recs,i:S.i,on:S.on}),stSet:o=>{recs=o.recs||[];S.i=o.i||30;S.on=o.on!==false;$('#ang').value=Math.round(S.i*10);recOut()},
-  applyTx(){demoOut();recOut()},
-  initDemo(){if(D)return;D=new Refr($('#cvD'),{T,show:true,noLens:true,noUI:true});D.p={n:1.5};['dN','dI'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dRev').addEventListener('change',demoSet);demoSet()}});
-function demoSet(){if(!D)return;D.p.n=+$('#dN').value;D.i=Math.max(.01,+$('#dI').value);D.o.rev=$('#dRev').checked;demoOut()}
-function demoOut(){if(!$('#oN'))return;$('#oN').textContent=FL.fmt(+$('#dN').value,2);$('#oI').textContent=$('#dI').value+'°'}
-function recOut(){const e=$('#recI');if(e)e.textContent=recs.length?distinct().map(u=>FL.fmt(u,1)+'°').join('; '):'–'}
-S=new Refr($('#cvO'),{T,onI:i=>{$('#ang').value=Math.round(i*10)},onChange:()=>K.save()});S.p={n:1.5};
-$('#ang').addEventListener('input',()=>{S.i=+$('#ang').value/10;K.save()});$('#lasB').onclick=()=>{S.on=!S.on;K.save()};
-$('#markB').onclick=()=>{if(!S.on)return;recs.push(S.i);if(recs.length>30)recs.shift();recOut();K.save()};
-F1=new Refr($('#cvF1'),{noLens:true,noUI:true});F1.p={n:1.33};F1.i=45;
-window.FL92={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
-K.start();
+  setVar(V,keep){S.set(V);if(!keep)seen={};show()},
+  stGet:()=>({i:S.i,seen}),stSet:o=>{if(fin(o.i))S.i=o.i;seen=o.seen||{};show()},
+  need:()=>nSet()>=3?null:TB('needB'),
+  keyHead:T=>[T('nr'),T('hd.code'),'n','r (i = 20° / 40° / 60°), °'],
+  keyRow:x=>[x.v,x.code,fmt(x.n,2),[20,40,60].map(i=>fmt(rOf(x.n,i),1)).join(' / ')],
+  initDemo(){if(D)return;D=new Refr($('#cvD'),{show:true,noDrag:true,nSet:()=>0});const go=()=>{const n=+$('#dN').value/100;D.set({n});D.setI(+$('#dI').value);$('#oN').textContent=fmt(n,2);$('#oI').textContent=$('#dI').value+'°'};
+    ['dN','dI'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
+  applyTx(){$$('[data-tx9]').forEach(e=>e.textContent=TB(e.dataset.tx9));show()}});
+window[CFG.win]={K7:K9,get K(){return K9.K},S,variant,truth,rOf,nSet};
+K9.K.start();
 }
+
+</script>
+<script>
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl9-ll2':{pdfReal:'CN_IX_LL2'},'cv9-ll1':{pdfReal:'CA_IX_LL1'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
 
 </script>
 </body>
