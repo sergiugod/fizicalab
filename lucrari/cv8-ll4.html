@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<title>Determinarea rezistenței electrice · Clasa a VIII-a · FizicaLab</title>
+<title>Rezistența electrică · Clasa a VIII-a · FizicaLab</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1d4a">
@@ -108,14 +108,35 @@
 .q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
 .warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+.ex6{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--teal);background:var(--card);border-radius:10px;line-height:1.75}.ex6 sub,.ex6 sup{font-size:.72em}
 </style>
 <style>
-.sim{height:clamp(520px,74vh,640px)}
-.tC input{width:100%;min-width:64px;text-align:center}
-.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}
-.exr input{width:100%}
-.figx svg{max-height:240px}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>4</strong><em data-tx="tileS">REZISTENȚA</em></div><div class="wrap">
@@ -127,81 +148,38 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="R = \dfrac{U}{I}" data-tex-ru="R = \dfrac{U}{I}"></div></div>
-      <p data-tx="teor.1"></p><p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div><div class="ex6" id="ex6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">⎓</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 210" font-family="Inter,Arial" fill="none">
-<g stroke="#111" stroke-width="2"><path d="M40 70 V100 M40 130 V180 H130 M160 180 H230 M262 180 H290 V70 H214 M170 70 H120 M84 70 H40"/>
-<path d="M152 70 V30 H178 M206 30 H232 V70"/>
-<line x1="28" y1="100" x2="52" y2="100"/><line x1="34" y1="110" x2="46" y2="110" stroke-width="4"/><line x1="40" y1="110" x2="40" y2="130"/>
-<circle cx="130" cy="180" r="3" fill="#111"/><line x1="130" y1="180" x2="158" y2="166"/><circle cx="160" cy="180" r="3" fill="#111"/>
-<rect x="230" y="172" width="32" height="16" fill="#fff"/><line x1="236" y1="200" x2="258" y2="164"/><path d="M254 164 L258 164 L258 168"/></g>
-<rect x="170" y="62" width="44" height="16" fill="#fff" stroke="#111" stroke-width="2"/><text x="192" y="98" font-size="13" text-anchor="middle" font-style="italic">R</text>
-<circle cx="102" cy="70" r="15" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="102" y="75" font-size="15" font-weight="800" text-anchor="middle" fill="#1d4ed8">A</text>
-<circle cx="192" cy="30" r="15" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="192" y="35" font-size="15" font-weight="800" text-anchor="middle" fill="#b91c1c">V</text>
-<text x="18" y="96" font-size="12" fill="#111">+</text><text x="18" y="125" font-size="12" fill="#111">−</text><text x="246" y="160" font-size="11" fill="#111" text-anchor="middle">Rr</text><text x="145" y="200" font-size="11" fill="#111" text-anchor="middle">K</text></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">A</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:250px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvC" aria-label="Circuit electric"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sim"><canvas id="cvS" aria-label="Circuit cu baterie, întrerupător, ampermetru, reostat, bec și voltmetru"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
         <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="asmH"></h3>
-          <div class="vrow"><label><span data-tx="ampL"></span><select id="ampS"></select></label><label><span data-tx="voltL"></span><select id="voltS"></select></label></div>
-          <button class="btn warm" id="swB" data-tx="swB"></button>
-          <label class="pr"><span data-tx="rheoL"></span><input type="range" id="rx" min="0" max="1000" value="500"></label>
-          <p class="note2" style="margin:0" data-tx="asmHint"></p>
-          <div class="th" style="font-weight:800;color:var(--teal)" id="recN"></div>
+          <h3 style="margin:0" data-tx8="asmH"></h3>
+          <label class="pr"><span data-tx8="ampL"></span><select id="ampS"></select></label>
+          <label class="pr"><span data-tx8="voltL"></span><select id="voltS"></select></label>
+          <h3 style="margin:6px 0 0;font-size:15px" data-tx8="ctlH"></h3>
+          <div class="bsel"><button id="btnSw" aria-pressed="false" data-tx8="close"></button></div>
+          <h3 style="margin:6px 0 0;font-size:15px" data-tx8="posH"></h3>
+          <div class="bsel" id="poss"><button data-p="1" aria-pressed="true">1</button><button data-p="2" aria-pressed="false">2</button><button data-p="3" aria-pressed="false">3</button></div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx8="posP"></p>
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC">
-          <tr><th data-tx="tN"></th><th data-tx="tU"></th><th data-tx="tI"></th><th data-tx="tR"></th><th data-tx="tdR"></th></tr>
-          <tr><td>1</td><td><input id="U1" inputmode="decimal"></td><td><input id="I1" inputmode="decimal"></td><td><input id="R1" inputmode="decimal"></td><td><input id="d1" inputmode="decimal"></td></tr>
-          <tr><td>2</td><td><input id="U2" inputmode="decimal"></td><td><input id="I2" inputmode="decimal"></td><td><input id="R2" inputmode="decimal"></td><td><input id="d2" inputmode="decimal"></td></tr>
-          <tr><td>3</td><td><input id="U3" inputmode="decimal"></td><td><input id="I3" inputmode="decimal"></td><td><input id="R3" inputmode="decimal"></td><td><input id="d3" inputmode="decimal"></td></tr>
-          <tr><td colspan="3" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="Rm" inputmode="decimal"></td><td><input id="dm" inputmode="decimal"></td></tr>
-        </table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
-        <div class="exr" style="max-width:420px"><label><span data-tx="finR"></span><input id="Rf" inputmode="decimal"></label><label><span data-tx="finD"></span><input id="df" inputmode="decimal"></label></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="3"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
@@ -209,12 +187,10 @@
     <div class="sim"><canvas id="cvD"></canvas></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="glass card ctl">
-        <label class="pr"><span><span data-tx="dR"></span> <output id="oR"></output></span><input type="range" id="dR" min="2" max="20" step="0.5" value="8"></label>
-        <div class="vrow"><label><span data-tx="ampL"></span><select id="dA"></select></label><label><span data-tx="voltL"></span><select id="dV"></select></label></div>
-        <label class="pr"><span data-tx="rheoL"></span><input type="range" id="dX" min="0" max="1000" value="500"></label>
-        <button class="btn warm" id="dSw" data-tx="swB"></button>
+        <label class="pr"><span><span data-tx8="dE"></span> <output id="oE"></output></span><input type="range" id="dE" min="30" max="60" value="45"></label>
+        <label class="pr"><span><span data-tx8="dP"></span> <output id="oP"></output></span><input type="range" id="dP" min="1" max="3" value="1"></label>
       </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx8="dIdeas"></p>
     </div>
   </template>
 </main>
@@ -314,122 +290,39 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
-/* texte comune pentru lucrările cu circuit electric */
-const CXT={
-ro:{aUnit:'amperi',vUnit:'volți',rheo:'Reostat',swOn:'închis',swOff:'deschis',slotS:'serie',slotP:'paralel',
- wShort:'Ampermetrul legat în paralel – scurtcircuit! Deschideți întrerupătorul.',wVser:'Voltmetrul legat în serie: curentul aproape lipsește.',wNoA:'Circuitul este întrerupt: în serie nu este legat niciun aparat.',wNoA2:'Ampermetrul nu este legat.',
- asmH:'Montarea circuitului',ampL:'Ampermetrul',voltL:'Voltmetrul',placeO:['nelegat','în serie','în paralel cu consumatorul'],swB:'Închide / deschide întrerupătorul',rheoL:'Cursorul reostatului',
- asmHint:'Ampermetrul se leagă în serie cu consumatorul, iar voltmetrul – în paralel cu el. Deplasați cursorul reostatului (și cu mouse-ul, pe desen).',
- needPos:'Faceți măsurări pentru trei poziții diferite ale cursorului reostatului, cu circuitul montat corect.',recL:n=>`Poziții măsurate: ${n} din 3`},
-ru:{aUnit:'амперы',vUnit:'вольты',rheo:'Реостат',swOn:'замкнут',swOff:'разомкнут',slotS:'посл.',slotP:'парал.',
- wShort:'Амперметр включён параллельно — короткое замыкание! Разомкните ключ.',wVser:'Вольтметр включён последовательно: тока почти нет.',wNoA:'Цепь разомкнута: последовательно не подключён ни один прибор.',wNoA2:'Амперметр не подключён.',
- asmH:'Сборка цепи',ampL:'Амперметр',voltL:'Вольтметр',placeO:['не подключён','последовательно','параллельно потребителю'],swB:'Замкнуть / разомкнуть ключ',rheoL:'Ползунок реостата',
- asmHint:'Амперметр включают последовательно с потребителем, а вольтметр — параллельно ему. Перемещайте ползунок реостата (можно и мышью на рисунке).',
- needPos:'Выполните измерения при трёх разных положениях ползунка реостата, при правильно собранной цепи.',recL:n=>`Измерено положений: ${n} из 3`},
-en:{aUnit:'amperes',vUnit:'volts',rheo:'Rheostat',swOn:'closed',swOff:'open',slotS:'series',slotP:'parallel',
- wShort:'Ammeter connected in parallel – short circuit! Open the switch.',wVser:'Voltmeter connected in series: there is almost no current.',wNoA:'The circuit is open: no meter is connected in series.',wNoA2:'The ammeter is not connected.',
- asmH:'Building the circuit',ampL:'Ammeter',voltL:'Voltmeter',placeO:['not connected','in series','in parallel with the load'],swB:'Close / open the switch',rheoL:'Rheostat slider',
- asmHint:'The ammeter is connected in series with the load and the voltmeter in parallel with it. Move the rheostat slider (also with the mouse, on the drawing).',
- needPos:'Take measurements for three different positions of the rheostat slider, with the circuit connected correctly.',recL:n=>`Positions measured: ${n} of 3`}};
-
+/* ===== Textele paginii (laboratorul virtual și antetul), RO / RU / EN ===== */
+const TX8={
+ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
+ asmH:'Montarea circuitului',ampL:'Ampermetrul',voltL:'Voltmetrul',placeO:['nelegat','în serie cu rezistorul','în paralel cu rezistorul'],asmNeed:'Trageți cu mouse-ul ampermetrul și voltmetrul în circuit.',wVs:'Voltmetrul e legat în serie: prin circuit aproape nu trece curent. Legați-l în paralel cu rezistorul.',wAp:'Ampermetrul nu se leagă în paralel cu rezistorul. Legați-l în serie.',simHint:'Montați mai întâi circuitul: trageți cu mouse-ul ampermetrul A și voltmetrul V de pe masă în locurile libere din circuit (sau alegeți locul din listele de alături). Apoi închideți circuitul (clic pe întrerupător sau butonul lui). Mutați cursorul reostatului în pozițiile 1, 2 și 3: trageți-l cu mouse-ul sau apăsați butoanele. Pentru fiecare poziție așteptați să se oprească acele și citiți în lupe tensiunea U și intensitatea I.',
+ ctlH:'Circuitul electric',close:'Închide circuitul',open:'Deschide circuitul',posH:'Poziția cursorului reostatului',posP:'Faceți câte o citire pentru fiecare poziție a cursorului.',
+ lensV:'Lupă: voltmetrul',lensA:'Lupă: ampermetrul',posN:'Poziția',swOn:'circuit închis',swOff:'circuit deschis',
+ needB:'Montați corect circuitul și citiți aparatele pentru toate cele trei poziții ale cursorului, cu circuitul închis.',
+ retL:['Ampermetrul se leagă în serie cu rezistorul, voltmetrul – în paralel cu rezistorul.','Citim după ce acul s-a oprit și privim perpendicular pe scală.','R = U / I; [R] = Ω = V / A.','Rezistența rezistorului nu depinde de tensiune și de intensitatea curentului.'],
+ dE:'Tensiunea bateriei:',dP:'Poziția cursorului:',dIdeas:'Idei pentru demonstrație: când mutăm cursorul reostatului, tensiunea și intensitatea se schimbă de același număr de ori, iar raportul U / I – rezistența rezistorului – rămâne același.'},
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
+ asmH:'Сборка цепи',ampL:'Амперметр',voltL:'Вольтметр',placeO:['не подключён','последовательно с резистором','параллельно резистору'],asmNeed:'Перетащите мышью амперметр и вольтметр в цепь.',wVs:'Вольтметр включён последовательно: ток в цепи почти не идёт. Включите его параллельно резистору.',wAp:'Амперметр не включают параллельно резистору. Включите его последовательно.',simHint:'Сначала соберите цепь: перетащите мышью амперметр A и вольтметр V со стола на свободные места в цепи (или выберите место в списках рядом). Затем замкните цепь (щёлкните по ключу или нажмите кнопку). Передвигайте ползунок реостата в положения 1, 2 и 3: перетаскивайте его мышью или нажимайте кнопки. Для каждого положения дождитесь, пока стрелки остановятся, и по лупам считайте напряжение U и силу тока I.',
+ ctlH:'Электрическая цепь',close:'Замкнуть цепь',open:'Разомкнуть цепь',posH:'Положение ползунка реостата',posP:'Снимите показания для каждого положения ползунка.',
+ lensV:'Лупа: вольтметр',lensA:'Лупа: амперметр',posN:'Положение',swOn:'цепь замкнута',swOff:'цепь разомкнута',
+ needB:'Правильно соберите цепь и снимите показания приборов для всех трёх положений ползунка при замкнутой цепи.',
+ retL:['Амперметр включают последовательно с резистором, вольтметр – параллельно резистору.','Отсчёт берём после остановки стрелки, глядя перпендикулярно шкале.','R = U / I; [R] = Ом = В / А.','Сопротивление резистора не зависит от напряжения и силы тока.'],
+ dE:'Напряжение батареи:',dP:'Положение ползунка:',dIdeas:'Идеи для демонстрации: при перемещении ползунка реостата напряжение и сила тока меняются в одно и то же число раз, а отношение U / I – сопротивление резистора – остаётся прежним.'},
+en:{tabs:['Worksheet','Virtual lab','Teacher mode'],
+ asmH:'Building the circuit',ampL:'Ammeter',voltL:'Voltmeter',placeO:['not connected','in series with the resistor','in parallel with the resistor'],asmNeed:'Drag the ammeter and the voltmeter into the circuit with the mouse.',wVs:'The voltmeter is in series: almost no current flows. Connect it in parallel with the resistor.',wAp:'The ammeter is not connected in parallel with the resistor. Connect it in series.',simHint:'First build the circuit: drag the ammeter A and the voltmeter V from the table to the free places in the circuit with the mouse (or choose the place in the lists alongside). Then close the circuit (click the switch or press its button). Move the rheostat slider to positions 1, 2 and 3: drag it with the mouse or press the buttons. For each position wait until the needles stop and read the voltage U and the current I in the magnifiers.',
+ ctlH:'Electric circuit',close:'Close the circuit',open:'Open the circuit',posH:'Position of the rheostat slider',posP:'Take one reading for each slider position.',
+ lensV:'Magnifier: voltmeter',lensA:'Magnifier: ammeter',posN:'Position',swOn:'circuit closed',swOff:'circuit open',
+ needB:'Build the circuit correctly and read the meters for all three slider positions with the circuit closed.',
+ retL:['The ammeter is connected in series with the resistor, the voltmeter in parallel with it.','Read after the needle has stopped, looking straight at the scale.','R = U / I; [R] = Ω = V / A.','The resistance of the resistor does not depend on the voltage or the current.'],
+ dE:'Battery voltage:',dP:'Slider position:',dIdeas:'Ideas for a demonstration: when the rheostat slider moves, the voltage and the current change by the same factor, and the ratio U / I – the resistance of the resistor – stays the same.'},
+CA_VIII_4:{
+ ro:{doc:'Rezistența electrică · Clasa a VIII-a',tileT:'LUCRAREA',tileS:'REZISTENȚA',crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a VIII-a',h1:'Lucrarea de laborator nr. 4. <span class="gtext">Determinarea rezistenței</span> electrice',chips:['Clasa a VIII-a','Curriculumul actual','50 de variante','Barem: {T} de puncte']},
+ ru:{doc:'Электрическое сопротивление · 8 класс',tileT:'РАБОТА',tileS:'СОПРОТИВЛЕНИЕ',crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 8 класс',h1:'Лабораторная работа № 4. <span class="gtext">Определение электрического</span> сопротивления',chips:['8 класс','Действующий куррикулум','50 вариантов','Баллы: {T}']},
+ en:{doc:'Electrical resistance · Grade 8',tileT:'LAB',tileS:'RESISTANCE',crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 8',h1:'Laboratory work No. 4. <span class="gtext">Determining electrical</span> resistance',chips:['Grade 8','Current curriculum','50 variants','Score: {T} points']}}
+};
+window.TX8=TX8;window.CFG8={"key": "CA_VIII_4", "CA": true, "LAB": "A84", "salt": "fl-a84-", "seed": 8840, "repP": "SA84", "skey": "fizlab8-a84", "win": "FLA84", "file": "CA_VIII_LL4_rezistenta"};
 </script>
 <script>
-/* ===== Curriculumul actual · Clasa a VIII-a · LL nr. 4: determinarea rezistenței electrice ===== */
-const TX84={
-ro:{doc:'Determinarea rezistenței electrice · Clasa a VIII-a',tileS:'REZISTENȚA',
- crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a VIII-a',
- h1:'Lucrarea de laborator nr. 4. <span class="gtext">Determinarea rezistenței</span> electrice',
- chips:['Clasa a VIII-a','Curriculumul actual','50 de variante','Barem: 26 de puncte'],
- scop:'Măsurarea tensiunii și a intensității curentului electric; determinarea rezistenței unei porțiuni de circuit.',
- mat:'Sursă de tensiune, rezistor, reostat, ampermetru, voltmetru, întrerupător, fire de conexiune.',
- teor:['<b>Rezistența</b> unui conductor este mărimea fizică egală cu raportul dintre tensiunea aplicată la capetele conductorului și intensitatea curentului:','Această mărime este constantă și depinde de materialul din care este confecționat conductorul și de dimensiunile lui. Rezistența poate fi măsurată indirect – raportând tensiunea la intensitatea curentului – sau direct, cu ohmmetrul.','În această lucrare se măsoară direct tensiunea <i>U</i> și intensitatea <i>I</i>, iar rezistența <i>R</i> – indirect. Erorile absolute: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>med</sub> − <i>R</i><sub>i</sub>|, Δ<i>R</i><sub>med</sub> – media lor.'],
- teorS:'Rezistența conductorului este raportul dintre tensiunea la capetele lui și intensitatea curentului: <i>R</i> = <i>U</i>/<i>I</i>. Ea nu depinde de <i>U</i> și <i>I</i>, ci de material și de dimensiuni. Erorile absolute: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>med</sub> − <i>R</i><sub>i</sub>|; Δ<i>R</i><sub>med</sub> este media lor.',
- mers:['Realizați montajul experimental din figură (ampermetrul în serie, voltmetrul în paralel cu rezistorul).','Măsurați intensitatea curentului și tensiunea la rezistor pentru trei poziții ale cursorului reostatului.','Calculați valorile rezistenței rezistorului, valoarea medie a rezistenței și erorile absolute.','Treceți rezultatele obținute în tabel.','Scrieți exemplele de calcul, rezultatul final și formulați concluziile de rigoare.'],
- barem:[['Măsurări și tabelul (U, I, R, R<sub>med</sub>)',10],['Exemple de calcul (erorile absolute)',4],['Rezultatul final',2],['Concluzii',4],['Întrebarea 1',3],['Întrebarea 2',3]],
- tparts:[['Concluzii',4],['Întrebarea 1',3],['Întrebarea 2',3]],
- hd:{meas:'U și I',calc:'R și R<sub>med</sub>',err:'Erori',fin:'Rezultat final'},
- tN:'Nr.',tU:'<i>U</i>, V',tI:'<i>I</i>, A',tR:'<i>R</i>, Ω',tdR:'Δ<i>R</i>, Ω',tMed:'Valori medii',
- fc:[['Schema','Ampermetrul în serie, voltmetrul în paralel'],['Aparatele','Citim acul în dreptul oglinzii']],
- retL:['Ampermetrul se leagă în serie, voltmetrul – în paralel cu porțiunea de circuit.','Montarea circuitului se face cu întrerupătorul deschis.','Rezistența rezistorului nu depinde de tensiune și de intensitate.','Citim acul privind perpendicular pe scală (acul își acoperă imaginea din oglindă).'],
- simHint:'Montați corect aparatele, închideți întrerupătorul și citiți ampermetrul și voltmetrul. Schimbați poziția cursorului reostatului și repetați – în total trei poziții.',
- measH:'1. Tabelul măsurărilor și determinărilor',measP:'Pentru fiecare poziție a cursorului: tensiunea U, intensitatea I, rezistența R = U/I și eroarea absolută ΔR. Apoi valorile medii.',
- exH:'2. Rezultatul final',exP:'Scrieți rezultatul sub forma R = (R<sub>med</sub> ± ΔR<sub>med</sub>) Ω.',finR:'<i>R</i><sub>med</sub>, Ω',finD:'Δ<i>R</i><sub>med</sub>, Ω',
- conclH:'3. Concluzii',conclP:'Ce valoare are rezistența rezistorului și cât de precis ați determinat-o? Depinde ea de tensiune?',
- qH:'4. Întrebări și exerciții',q:['Ce rol are reostatul în această lucrare?','De ce nu are sens determinarea valorilor medii ale tensiunii și intensității curentului în această lucrare?'],
- hMeas:'Ampermetrul are valoarea diviziunii 0,02 A, voltmetrul – 0,1 V. Așteptați ca acul să se oprească. R = U/I se calculează cu 2 zecimale.',hEx:'R<sub>med</sub> = (R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)/3; ΔR<sub>i</sub> = |R<sub>med</sub> − R<sub>i</sub>|; ΔR<sub>med</sub> = (ΔR<sub>1</sub> + ΔR<sub>2</sub> + ΔR<sub>3</sub>)/3.',hConcl:'Folosiți termenii: rezistență, tensiune, intensitate, eroare.',
- it:{U:'Tensiunea U',I:'Intensitatea I',R:'Rezistența R',Rm:'Rezistența medie',dR:'Eroarea ΔR',dRm:'Eroarea medie',Rf:'Rezultatul final: R<sub>med</sub>',dRf:'Rezultatul final: ΔR<sub>med</sub>',row:'rândul'},
- keyNote:'Valorile U și I depind de pozițiile alese de elev; la verificare se controlează ca perechea (U, I) să corespundă rezistorului din variantă (±0,02 A).',
- kh:{R:'R, Ω',E:'Sursa, V',ex:'Exemplu: U, V → I, A'},
- dR:'Rezistența rezistorului',dIdeas:'Idei: arătați că raportul U/I rămâne același la orice poziție a cursorului; legați greșit ampermetrul (în paralel) sau voltmetrul (în serie) și discutați ce se întâmplă.',
- pdfTitle:'Lucrarea de laborator nr. 4',pdfSub:'Determinarea rezistenței electrice',
- xs:[['A. Calculați rezistența','<table><tr><td>U = 4,5 V; I = 0,3 A; R = ______ Ω</td><td>U = 2,4 V; I = 0,6 A; R = ______ Ω</td></tr><tr><td>U = 220 V; I = 0,5 A; R = ______ Ω</td><td>U = 12 V; I = 200 mA; R = ______ Ω</td></tr></table>'],
-  ['B. Probleme','<p class="q">1. Prin spirala unui fierbător cu rezistența 44 Ω trece un curent de 5 A. Ce tensiune este aplicată?</p><div class="ln"></div><p class="q">2. La tensiunea 6 V prin rezistor trece curentul 0,25 A. Ce intensitate va avea curentul la tensiunea 9 V?</p><div class="ln"></div><div class="ln"></div>'],
-  ['C. Completați tabelul','<table><tr><th>U, V</th><td>1,5</td><td>3,0</td><td></td><td>6,0</td></tr><tr><th>I, A</th><td>0,1</td><td></td><td>0,3</td><td></td></tr><tr><th>R, Ω</th><td></td><td></td><td></td><td></td></tr></table>'],
-  ['D. Gândește','<p class="q">1. Ce se întâmplă dacă ampermetrul se leagă în paralel cu rezistorul? De ce?</p><div class="ln"></div><p class="q">2. De ce rezistența voltmetrului trebuie să fie foarte mare, iar a ampermetrului – foarte mică?</p><div class="ln"></div><div class="ln"></div>'],
-  ['E. Adevărat sau fals?','<p class="q">1. Dacă tensiunea se dublează, rezistența rezistorului se dublează. ____ &nbsp; 2. 1 Ω = 1 V/A. ____</p><p class="q">3. Rezistența depinde de materialul și dimensiunile conductorului. ____ &nbsp; 4. Voltmetrul se leagă în serie. ____</p>']]},
-ru:{doc:'Определение электрического сопротивления · 8 класс',tileS:'СОПРОТИВЛЕНИЕ',
- crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 8 класс',
- h1:'Лабораторная работа № 4. <span class="gtext">Определение электрического</span> сопротивления',
- chips:['8 класс','Действующий куррикулум','50 вариантов','Баллы: 26'],
- scop:'Измерение напряжения и силы тока; определение сопротивления участка цепи.',
- mat:'Источник напряжения, резистор, реостат, амперметр, вольтметр, ключ, соединительные провода.',
- teor:['<b>Сопротивление</b> проводника — физическая величина, равная отношению напряжения на концах проводника к силе тока:','Эта величина постоянна и зависит от материала проводника и его размеров. Сопротивление можно измерить косвенно — разделив напряжение на силу тока — или напрямую омметром.','В этой работе напряжение <i>U</i> и сила тока <i>I</i> измеряются прямо, а сопротивление <i>R</i> — косвенно. Абсолютные погрешности: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>ср</sub> − <i>R</i><sub>i</sub>|, Δ<i>R</i><sub>ср</sub> — их среднее.'],
- teorS:'Сопротивление проводника — отношение напряжения на его концах к силе тока: <i>R</i> = <i>U</i>/<i>I</i>. Оно не зависит от <i>U</i> и <i>I</i>, а зависит от материала и размеров. Абсолютные погрешности: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>ср</sub> − <i>R</i><sub>i</sub>|; Δ<i>R</i><sub>ср</sub> — их среднее.',
- mers:['Соберите установку по схеме (амперметр последовательно, вольтметр параллельно резистору).','Измерьте силу тока и напряжение на резисторе при трёх положениях ползунка реостата.','Вычислите сопротивление резистора, среднее значение сопротивления и абсолютные погрешности.','Занесите результаты в таблицу.','Запишите примеры вычислений, окончательный результат и сформулируйте выводы.'],
- barem:[['Измерения и таблица (U, I, R, R<sub>ср</sub>)',10],['Примеры вычислений (абсолютные погрешности)',4],['Окончательный результат',2],['Выводы',4],['Вопрос 1',3],['Вопрос 2',3]],
- tparts:[['Выводы',4],['Вопрос 1',3],['Вопрос 2',3]],
- hd:{meas:'U и I',calc:'R и R<sub>ср</sub>',err:'Погрешности',fin:'Результат'},
- tN:'№',tU:'<i>U</i>, В',tI:'<i>I</i>, А',tR:'<i>R</i>, Ом',tdR:'Δ<i>R</i>, Ом',tMed:'Средние значения',
- fc:[['Схема','Амперметр последовательно, вольтметр параллельно'],['Приборы','Читаем стрелку по зеркалу']],
- retL:['Амперметр включают последовательно, вольтметр — параллельно участку цепи.','Цепь собирают при разомкнутом ключе.','Сопротивление резистора не зависит от напряжения и силы тока.','Читаем стрелку, глядя перпендикулярно шкале (стрелка закрывает своё отражение в зеркале).'],
- simHint:'Правильно подключите приборы, замкните ключ и снимите показания амперметра и вольтметра. Измените положение ползунка реостата и повторите — всего три положения.',
- measH:'1. Таблица измерений и вычислений',measP:'Для каждого положения ползунка: напряжение U, сила тока I, сопротивление R = U/I и абсолютная погрешность ΔR. Затем средние значения.',
- exH:'2. Окончательный результат',exP:'Запишите результат в виде R = (R<sub>ср</sub> ± ΔR<sub>ср</sub>) Ом.',finR:'<i>R</i><sub>ср</sub>, Ом',finD:'Δ<i>R</i><sub>ср</sub>, Ом',
- conclH:'3. Выводы',conclP:'Каково сопротивление резистора и насколько точно вы его определили? Зависит ли оно от напряжения?',
- qH:'4. Вопросы и упражнения',q:['Какую роль играет реостат в этой работе?','Почему в этой работе не имеет смысла находить средние значения напряжения и силы тока?'],
- hMeas:'Цена деления амперметра 0,02 А, вольтметра — 0,1 В. Дождитесь, пока стрелка остановится. R = U/I вычисляйте с 2 знаками после запятой.',hEx:'R<sub>ср</sub> = (R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)/3; ΔR<sub>i</sub> = |R<sub>ср</sub> − R<sub>i</sub>|; ΔR<sub>ср</sub> = (ΔR<sub>1</sub> + ΔR<sub>2</sub> + ΔR<sub>3</sub>)/3.',hConcl:'Используйте термины: сопротивление, напряжение, сила тока, погрешность.',
- it:{U:'Напряжение U',I:'Сила тока I',R:'Сопротивление R',Rm:'Среднее сопротивление',dR:'Погрешность ΔR',dRm:'Средняя погрешность',Rf:'Результат: R<sub>ср</sub>',dRf:'Результат: ΔR<sub>ср</sub>',row:'строка'},
- keyNote:'Значения U и I зависят от положений, выбранных учеником; при проверке контролируется, что пара (U, I) соответствует резистору варианта (±0,02 А).',
- kh:{R:'R, Ом',E:'Источник, В',ex:'Пример: U, В → I, А'},
- dR:'Сопротивление резистора',dIdeas:'Идеи: покажите, что отношение U/I остаётся тем же при любом положении ползунка; подключите неправильно амперметр (параллельно) или вольтметр (последовательно) и обсудите, что происходит.',
- pdfTitle:'Лабораторная работа № 4',pdfSub:'Определение электрического сопротивления',
- xs:[['А. Вычислите сопротивление','<table><tr><td>U = 4,5 В; I = 0,3 А; R = ______ Ом</td><td>U = 2,4 В; I = 0,6 А; R = ______ Ом</td></tr><tr><td>U = 220 В; I = 0,5 А; R = ______ Ом</td><td>U = 12 В; I = 200 мА; R = ______ Ом</td></tr></table>'],
-  ['Б. Задачи','<p class="q">1. Через спираль чайника сопротивлением 44 Ом проходит ток 5 А. Какое напряжение приложено?</p><div class="ln"></div><p class="q">2. При напряжении 6 В через резистор проходит ток 0,25 А. Какой будет сила тока при напряжении 9 В?</p><div class="ln"></div><div class="ln"></div>'],
-  ['В. Заполните таблицу','<table><tr><th>U, В</th><td>1,5</td><td>3,0</td><td></td><td>6,0</td></tr><tr><th>I, А</th><td>0,1</td><td></td><td>0,3</td><td></td></tr><tr><th>R, Ом</th><td></td><td></td><td></td><td></td></tr></table>'],
-  ['Г. Подумайте','<p class="q">1. Что произойдёт, если амперметр подключить параллельно резистору? Почему?</p><div class="ln"></div><p class="q">2. Почему сопротивление вольтметра должно быть очень большим, а амперметра — очень малым?</p><div class="ln"></div><div class="ln"></div>'],
-  ['Д. Верно или неверно?','<p class="q">1. Если напряжение увеличить вдвое, сопротивление резистора увеличится вдвое. ____ &nbsp; 2. 1 Ом = 1 В/А. ____</p><p class="q">3. Сопротивление зависит от материала и размеров проводника. ____ &nbsp; 4. Вольтметр включают последовательно. ____</p>']]},
-en:{doc:'Determining electrical resistance · Grade 8',tileS:'RESISTANCE',
- crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 8',
- h1:'Laboratory work no. 4. <span class="gtext">Determining electrical</span> resistance',
- chips:['Grade 8','Current curriculum','50 variants','Score: 26 points'],
- scop:'To measure voltage and current and to determine the resistance of a part of a circuit.',
- mat:'Power supply, resistor, rheostat, ammeter, voltmeter, switch, connecting wires.',
- teor:['The <b>resistance</b> of a conductor is the physical quantity equal to the ratio of the voltage across the conductor to the current through it:','This quantity is constant and depends on the material of the conductor and its dimensions. Resistance can be measured indirectly – dividing the voltage by the current – or directly with an ohmmeter.','In this lab the voltage <i>U</i> and the current <i>I</i> are measured directly and the resistance <i>R</i> indirectly. Absolute errors: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>mean</sub> − <i>R</i><sub>i</sub>|, Δ<i>R</i><sub>mean</sub> is their mean.'],
- teorS:'The resistance of a conductor is the ratio of the voltage across it to the current: <i>R</i> = <i>U</i>/<i>I</i>. It does not depend on <i>U</i> and <i>I</i>, but on the material and dimensions. Absolute errors: Δ<i>R</i><sub>i</sub> = |<i>R</i><sub>mean</sub> − <i>R</i><sub>i</sub>|; Δ<i>R</i><sub>mean</sub> is their mean.',
- mers:['Build the circuit shown (ammeter in series, voltmeter in parallel with the resistor).','Measure the current and the voltage across the resistor for three positions of the rheostat slider.','Calculate the resistance, its mean value and the absolute errors.','Write the results in the table.','Write the sample calculations, the final result and your conclusions.'],
- barem:[['Measurements and table (U, I, R, R<sub>mean</sub>)',10],['Sample calculations (absolute errors)',4],['Final result',2],['Conclusions',4],['Question 1',3],['Question 2',3]],
- tparts:[['Conclusions',4],['Question 1',3],['Question 2',3]],
- hd:{meas:'U and I',calc:'R and R<sub>mean</sub>',err:'Errors',fin:'Final result'},
- tN:'No.',tU:'<i>U</i>, V',tI:'<i>I</i>, A',tR:'<i>R</i>, Ω',tdR:'Δ<i>R</i>, Ω',tMed:'Mean values',
- fc:[['Circuit','Ammeter in series, voltmeter in parallel'],['Meters','Read the pointer against the mirror']],
- retL:['The ammeter is connected in series, the voltmeter in parallel with the part of the circuit.','Build the circuit with the switch open.','The resistance of the resistor does not depend on the voltage or the current.','Read the pointer looking straight at the scale (the pointer hides its image in the mirror).'],
- simHint:'Connect the meters correctly, close the switch and read the ammeter and the voltmeter. Change the position of the rheostat slider and repeat – three positions in all.',
- measH:'1. Table of measurements and results',measP:'For each slider position: the voltage U, the current I, the resistance R = U/I and the absolute error ΔR. Then the mean values.',
- exH:'2. Final result',exP:'Write the result as R = (R<sub>mean</sub> ± ΔR<sub>mean</sub>) Ω.',finR:'<i>R</i><sub>mean</sub>, Ω',finD:'Δ<i>R</i><sub>mean</sub>, Ω',
- conclH:'3. Conclusions',conclP:'What is the resistance of the resistor and how accurately did you find it? Does it depend on the voltage?',
- qH:'4. Questions and exercises',q:['What is the role of the rheostat in this lab?','Why does it make no sense to find the mean values of the voltage and the current in this lab?'],
- hMeas:'The ammeter division is 0.02 A and the voltmeter division 0.1 V. Wait for the pointer to stop. Calculate R = U/I to 2 decimal places.',hEx:'R<sub>mean</sub> = (R<sub>1</sub> + R<sub>2</sub> + R<sub>3</sub>)/3; ΔR<sub>i</sub> = |R<sub>mean</sub> − R<sub>i</sub>|; ΔR<sub>mean</sub> = (ΔR<sub>1</sub> + ΔR<sub>2</sub> + ΔR<sub>3</sub>)/3.',hConcl:'Use the terms: resistance, voltage, current, error.',
- it:{U:'Voltage U',I:'Current I',R:'Resistance R',Rm:'Mean resistance',dR:'Error ΔR',dRm:'Mean error',Rf:'Final result: R<sub>mean</sub>',dRf:'Final result: ΔR<sub>mean</sub>',row:'row'},
- keyNote:'U and I depend on the positions chosen by the student; when checking, the pair (U, I) must match the resistor of the variant (±0.02 A).',
- kh:{R:'R, Ω',E:'Supply, V',ex:'Example: U, V → I, A'},
- dR:'Resistance of the resistor',dIdeas:'Ideas: show that the ratio U/I stays the same for any slider position; connect the ammeter (in parallel) or the voltmeter (in series) wrongly and discuss what happens.',
- pdfTitle:'Laboratory work no. 4',pdfSub:'Determining electrical resistance',
- xs:[['A. Calculate the resistance','<table><tr><td>U = 4.5 V; I = 0.3 A; R = ______ Ω</td><td>U = 2.4 V; I = 0.6 A; R = ______ Ω</td></tr><tr><td>U = 220 V; I = 0.5 A; R = ______ Ω</td><td>U = 12 V; I = 200 mA; R = ______ Ω</td></tr></table>'],
-  ['B. Problems','<p class="q">1. A current of 5 A flows through the 44 Ω element of a kettle. What voltage is applied?</p><div class="ln"></div><p class="q">2. At 6 V a current of 0.25 A flows through a resistor. What will the current be at 9 V?</p><div class="ln"></div><div class="ln"></div>'],
-  ['C. Complete the table','<table><tr><th>U, V</th><td>1.5</td><td>3.0</td><td></td><td>6.0</td></tr><tr><th>I, A</th><td>0.1</td><td></td><td>0.3</td><td></td></tr><tr><th>R, Ω</th><td></td><td></td><td></td><td></td></tr></table>'],
-  ['D. Think','<p class="q">1. What happens if the ammeter is connected in parallel with the resistor? Why?</p><div class="ln"></div><p class="q">2. Why must a voltmeter have a very large resistance and an ammeter a very small one?</p><div class="ln"></div><div class="ln"></div>'],
-  ['E. True or false?','<p class="q">1. If the voltage doubles, the resistance of the resistor doubles. ____ &nbsp; 2. 1 Ω = 1 V/A. ____</p><p class="q">3. Resistance depends on the material and dimensions of the conductor. ____ &nbsp; 4. A voltmeter is connected in series. ____</p>']]}};
-
+/* ===== SPEC7: conținutul fișelor Word (aceeași sursă), clasa a VIII-a ===== */
+const SPEC7={"S": {"CN_VIII_4": {"key": "CN_VIII_4", "cur": "CN", "nr": 4, "cls": "VIII", "instr": ["voltmetru", "ampermetru"], "tabPts": 8, "rows": ["1", "2", "3"], "ro": {"title": "Determinarea puterii unui bec electric", "scop": "Să se determine puterea unui bec electric, lucrul curentului și costul energiei electrice consumate.", "mat": "baterie de elemente galvanice, bec de tensiune joasă pe suport, voltmetru, ampermetru, reostat, întrerupător, fire de conexiune.", "teor": "Puterea curentului electric este egală cu produsul dintre tensiunea la bornele consumatorului și intensitatea curentului. Lucrul curentului (energia electrică consumată) este egal cu produsul dintre putere și timp; în practică energia electrică se măsoară în kilowatt-oră.", "f": "*P* = *U* · *I*   (1);    *L* = *P* · *t*   (2);    *p* = *p*~0~ · *L*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Exemplu rezolvat:** *U*~1~ = 4,0 V, *I*~1~ = 0,25 A:  *P*~1~ = 4,0 V · 0,25 A = 1,0 W;  *L*~1~ = 1,0 W · 86 400 s = 86 400 J = 0,024 kWh;  *p*~1~ = 3 lei/kWh · 0,024 kWh = 0,072 lei.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a voltmetrului și a ampermetrului.", "Montați circuitul: ampermetrul în serie cu becul, voltmetrul în paralel cu becul.", "Închideți circuitul și citiți indicațiile *U* și *I* pentru trei poziții ale cursorului reostatului.", "Calculați *P* (1), *L* (2) pentru *t* = 24 h = 86 400 s și costul *p* (3)."], "cols": ["Nr.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*L*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} V · _____{t1_2} A = ______ W;   *L*~1~ = *P*~1~ · *t* = _____{k0_0} W · _____{t1_4} s = ______ J", "*L*~1~ = _____{k0_1} J : 3 600 000 = ______ kWh;   *p*~1~ = *p*~0~ · *L*~1~ = 3 lei/kWh · _____{k1_0} kWh = ______ lei"], "res": "*P* = __________ W;      *L* = __________ kWh;      *p* = __________ lei   (poziția 1)", "q": [["Transformați 0,5 kWh în J:  ________________________", 1], ["Cum se schimbă puterea becului dacă mutăm cursorul reostatului astfel încât intensitatea curentului să crească? Argumentați.", 2], ["De ce un bec de 100 W consumă mai multă energie electrică decât unul de 40 W în același timp?", 2]]}, "ru": {"title": "Определение мощности электрической лампы", "scop": "Определить мощность лампы, работу тока и стоимость электроэнергии.", "mat": "батарея элементов, лампа на подставке, вольтметр, амперметр, реостат, ключ, провода.", "teor": "Мощность тока равна произведению напряжения на потребителе и силы тока. Работа тока (израсходованная энергия) равна произведению мощности и времени; на практике её измеряют в киловатт-часах.", "f": "*P* = *U* · *I*   (1);    *A* = *P* · *t*   (2);    *p* = *p*~0~ · *A*   (3);    1 кВт·ч = 3 600 000 Дж;    *p*~0~ = 3 лея/кВт·ч", "ex": "**Пример решения:** *U*~1~ = 4,0 В, *I*~1~ = 0,25 А:  *P*~1~ = 4,0 В · 0,25 А = 1,0 Вт;  *A*~1~ = 1,0 Вт · 86 400 с = 86 400 Дж = 0,024 кВт·ч;  *p*~1~ = 3 лея/кВт·ч · 0,024 кВт·ч = 0,072 лея.", "mers": ["Определите цену деления и инструментальную погрешность вольтметра и амперметра.", "Соберите цепь: амперметр последовательно с лампой, вольтметр параллельно лампе.", "Замкните цепь и считайте *U* и *I* для трёх положений ползунка реостата.", "Вычислите *P* (1), *A* (2) для *t* = 24 ч = 86 400 с и стоимость *p* (3)."], "cols": ["№", "*U*, В", "*I*, А", "*P*, Вт", "*t*, с", "*A*, Дж", "*p*, лей"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} В · _____{t1_2} А = ______ Вт;   *A*~1~ = *P*~1~ · *t* = _____{k0_0} Вт · _____{t1_4} с = ______ Дж", "*A*~1~ = _____{k0_1} Дж : 3 600 000 = ______ кВт·ч;   *p*~1~ = *p*~0~ · *A*~1~ = 3 лея/кВт·ч · _____{k1_0} кВт·ч = ______ лей"], "res": "*P* = __________ Вт;      *A* = __________ кВт·ч;      *p* = __________ лей   (положение 1)", "q": [["Переведите 0,5 кВт·ч в Дж:  ________________________", 1], ["Как изменится мощность лампы, если передвинуть ползунок реостата так, чтобы сила тока увеличилась? Обоснуйте.", 2], ["Почему лампа мощностью 100 Вт расходует больше электроэнергии, чем лампа 40 Вт, за одно и то же время?", 2]]}, "en": {"title": "Determining the power of an electric bulb", "scop": "To determine the power of an electric bulb, the work done by the current and the cost of the electric energy used.", "mat": "battery of cells, low-voltage bulb in a holder, voltmeter, ammeter, rheostat, switch, connecting wires.", "teor": "The power of an electric current equals the product of the voltage across the device and the current. The work done by the current (the electric energy used) equals power multiplied by time; in practice electric energy is measured in kilowatt-hours.", "f": "*P* = *U* · *I*   (1);    *W* = *P* · *t*   (2);    *p* = *p*~0~ · *W*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Worked example:** *U*~1~ = 4.0 V, *I*~1~ = 0.25 A:  *P*~1~ = 4.0 V · 0.25 A = 1.0 W;  *W*~1~ = 1.0 W · 86 400 s = 86 400 J = 0.024 kWh;  *p*~1~ = 3 lei/kWh · 0.024 kWh = 0.072 lei.", "mers": ["Find the division value and the instrumental error of the voltmeter and of the ammeter.", "Assemble the circuit: the ammeter in series with the bulb, the voltmeter in parallel with the bulb.", "Close the circuit and read *U* and *I* for three positions of the rheostat slider.", "Calculate *P* (1), *W* (2) for *t* = 24 h = 86 400 s and the cost *p* (3)."], "cols": ["No.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*W*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} V · _____{t1_2} A = ______ W;   *W*~1~ = *P*~1~ · *t* = _____{k0_0} W · _____{t1_4} s = ______ J", "*W*~1~ = _____{k0_1} J : 3 600 000 = ______ kWh;   *p*~1~ = *p*~0~ · *W*~1~ = 3 lei/kWh · _____{k1_0} kWh = ______ lei"], "res": "*P* = __________ W;      *W* = __________ kWh;      *p* = __________ lei   (position 1)", "q": [["Convert 0.5 kWh to J:  ________________________", 1], ["How does the power of the bulb change if we move the rheostat slider so that the current increases? Explain.", 2], ["Why does a 100 W bulb use more electric energy than a 40 W bulb in the same time?", 2]]}}, "CA_VIII_5": {"key": "CA_VIII_5", "cur": "CA", "nr": 5, "cls": "VIII", "instr": ["voltmetru", "ampermetru"], "tabPts": 8, "rows": ["1", "2", "3"], "ro": {"title": "Determinarea puterii unui bec electric", "scop": "Să se determine puterea unui bec electric, lucrul curentului și costul energiei electrice consumate.", "mat": "baterie de elemente galvanice, bec de tensiune joasă pe suport, voltmetru, ampermetru, reostat, întrerupător, fire de conexiune.", "teor": "Puterea curentului electric este egală cu produsul dintre tensiunea la bornele consumatorului și intensitatea curentului. Lucrul curentului (energia electrică consumată) este egal cu produsul dintre putere și timp; în practică energia electrică se măsoară în kilowatt-oră.", "f": "*P* = *U* · *I*   (1);    *L* = *P* · *t*   (2);    *p* = *p*~0~ · *L*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Exemplu rezolvat:** *U*~1~ = 4,0 V, *I*~1~ = 0,25 A:  *P*~1~ = 4,0 V · 0,25 A = 1,0 W;  *L*~1~ = 1,0 W · 86 400 s = 86 400 J = 0,024 kWh;  *p*~1~ = 3 lei/kWh · 0,024 kWh = 0,072 lei.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a voltmetrului și a ampermetrului.", "Montați circuitul: ampermetrul în serie cu becul, voltmetrul în paralel cu becul.", "Închideți circuitul și citiți indicațiile *U* și *I* pentru trei poziții ale cursorului reostatului.", "Calculați *P* (1), *L* (2) pentru *t* = 24 h = 86 400 s și costul *p* (3)."], "cols": ["Nr.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*L*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} V · _____{t1_2} A = ______ W;   *L*~1~ = *P*~1~ · *t* = _____{k0_0} W · _____{t1_4} s = ______ J", "*L*~1~ = _____{k0_1} J : 3 600 000 = ______ kWh;   *p*~1~ = *p*~0~ · *L*~1~ = 3 lei/kWh · _____{k1_0} kWh = ______ lei"], "res": "*P* = __________ W;      *L* = __________ kWh;      *p* = __________ lei   (poziția 1)", "q": [["Transformați 0,5 kWh în J:  ________________________", 1], ["Cum se schimbă puterea becului dacă mutăm cursorul reostatului astfel încât intensitatea curentului să crească? Argumentați.", 2], ["De ce un bec de 100 W consumă mai multă energie electrică decât unul de 40 W în același timp?", 2]]}, "ru": {"title": "Определение мощности электрической лампы", "scop": "Определить мощность лампы, работу тока и стоимость электроэнергии.", "mat": "батарея элементов, лампа на подставке, вольтметр, амперметр, реостат, ключ, провода.", "teor": "Мощность тока равна произведению напряжения на потребителе и силы тока. Работа тока (израсходованная энергия) равна произведению мощности и времени; на практике её измеряют в киловатт-часах.", "f": "*P* = *U* · *I*   (1);    *A* = *P* · *t*   (2);    *p* = *p*~0~ · *A*   (3);    1 кВт·ч = 3 600 000 Дж;    *p*~0~ = 3 лея/кВт·ч", "ex": "**Пример решения:** *U*~1~ = 4,0 В, *I*~1~ = 0,25 А:  *P*~1~ = 4,0 В · 0,25 А = 1,0 Вт;  *A*~1~ = 1,0 Вт · 86 400 с = 86 400 Дж = 0,024 кВт·ч;  *p*~1~ = 3 лея/кВт·ч · 0,024 кВт·ч = 0,072 лея.", "mers": ["Определите цену деления и инструментальную погрешность вольтметра и амперметра.", "Соберите цепь: амперметр последовательно с лампой, вольтметр параллельно лампе.", "Замкните цепь и считайте *U* и *I* для трёх положений ползунка реостата.", "Вычислите *P* (1), *A* (2) для *t* = 24 ч = 86 400 с и стоимость *p* (3)."], "cols": ["№", "*U*, В", "*I*, А", "*P*, Вт", "*t*, с", "*A*, Дж", "*p*, лей"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} В · _____{t1_2} А = ______ Вт;   *A*~1~ = *P*~1~ · *t* = _____{k0_0} Вт · _____{t1_4} с = ______ Дж", "*A*~1~ = _____{k0_1} Дж : 3 600 000 = ______ кВт·ч;   *p*~1~ = *p*~0~ · *A*~1~ = 3 лея/кВт·ч · _____{k1_0} кВт·ч = ______ лей"], "res": "*P* = __________ Вт;      *A* = __________ кВт·ч;      *p* = __________ лей   (положение 1)", "q": [["Переведите 0,5 кВт·ч в Дж:  ________________________", 1], ["Как изменится мощность лампы, если передвинуть ползунок реостата так, чтобы сила тока увеличилась? Обоснуйте.", 2], ["Почему лампа мощностью 100 Вт расходует больше электроэнергии, чем лампа 40 Вт, за одно и то же время?", 2]]}, "en": {"title": "Determining the power of an electric bulb", "scop": "To determine the power of an electric bulb, the work done by the current and the cost of the electric energy used.", "mat": "battery of cells, low-voltage bulb in a holder, voltmeter, ammeter, rheostat, switch, connecting wires.", "teor": "The power of an electric current equals the product of the voltage across the device and the current. The work done by the current (the electric energy used) equals power multiplied by time; in practice electric energy is measured in kilowatt-hours.", "f": "*P* = *U* · *I*   (1);    *W* = *P* · *t*   (2);    *p* = *p*~0~ · *W*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Worked example:** *U*~1~ = 4.0 V, *I*~1~ = 0.25 A:  *P*~1~ = 4.0 V · 0.25 A = 1.0 W;  *W*~1~ = 1.0 W · 86 400 s = 86 400 J = 0.024 kWh;  *p*~1~ = 3 lei/kWh · 0.024 kWh = 0.072 lei.", "mers": ["Find the division value and the instrumental error of the voltmeter and of the ammeter.", "Assemble the circuit: the ammeter in series with the bulb, the voltmeter in parallel with the bulb.", "Close the circuit and read *U* and *I* for three positions of the rheostat slider.", "Calculate *P* (1), *W* (2) for *t* = 24 h = 86 400 s and the cost *p* (3)."], "cols": ["No.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*W*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = _____{t1_1} V · _____{t1_2} A = ______ W;   *W*~1~ = *P*~1~ · *t* = _____{k0_0} W · _____{t1_4} s = ______ J", "*W*~1~ = _____{k0_1} J : 3 600 000 = ______ kWh;   *p*~1~ = *p*~0~ · *W*~1~ = 3 lei/kWh · _____{k1_0} kWh = ______ lei"], "res": "*P* = __________ W;      *W* = __________ kWh;      *p* = __________ lei   (position 1)", "q": [["Convert 0.5 kWh to J:  ________________________", 1], ["How does the power of the bulb change if we move the rheostat slider so that the current increases? Explain.", 2], ["Why does a 100 W bulb use more electric energy than a 40 W bulb in the same time?", 2]]}}, "CA_VIII_4": {"key": "CA_VIII_4", "cur": "CA", "nr": 4, "cls": "VIII", "instr": ["voltmetru", "ampermetru"], "tabPts": 14, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea rezistenței electrice", "scop": "Să se determine rezistența electrică a unui rezistor.", "mat": "sursă de curent (baterie), rezistor, voltmetru, ampermetru, reostat, întrerupător, fire de conexiune.", "teor": "Din legea lui Ohm pentru o porțiune de circuit, *I* = *U* / *R*, obținem formula de calcul al rezistenței: *R* = *U* / *I*. Rezistența rezistorului nu depinde de poziția cursorului reostatului: când crește tensiunea, crește în aceeași măsură și intensitatea curentului.", "f": "*R* = *U* / *I*   (1);    *R*~med~ = (*R*~1~ + *R*~2~ + *R*~3~) / 3   (2);    Δ*R* = |*R*~med~ − *R*|   (3);    [*R*]~SI~ = Ω = V/A", "ex": "**Exemplu rezolvat:** *U*~1~ = 3,0 V, *I*~1~ = 0,60 A:  *R*~1~ = 3,0 V / 0,60 A = 5,0 Ω.  Cu *R*~2~ = 4,9 Ω și *R*~3~ = 5,2 Ω: *R*~med~ = (5,0 + 4,9 + 5,2) / 3 ≈ 5,0 Ω;  Δ*R*~1~ = |5,0 − 5,0| = 0,0, Δ*R*~2~ = 0,1, Δ*R*~3~ = 0,2 (Ω); Δ*R*~med~ = (0,0 + 0,1 + 0,2) / 3 = 0,1 Ω.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a voltmetrului și a ampermetrului.", "Montați circuitul: ampermetrul în serie cu rezistorul, voltmetrul în paralel cu rezistorul.", "Închideți circuitul și citiți tensiunea *U* și intensitatea *I* pentru trei poziții ale cursorului reostatului.", "Calculați *R* (1), *R*~med~ (2), erorile absolute Δ*R* (3) și eroarea absolută medie Δ*R*~med~."], "cols": ["Nr.", "*U*, V", "*I*, A", "*R*, Ω", "Δ*R*, Ω"], "med": "Valori medii", "medCols": [3, 4], "calc": ["*R*~1~ = *U*~1~ / *I*~1~ = _____{t1_1} V / _____{t1_2} A = ______ Ω", "*R*~med~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ Ω", "Δ*R*~1~ = |*R*~med~ − *R*~1~| = |_____{k1_0} − _____{t1_3}| = ______ Ω;   Δ*R*~med~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ Ω"], "res": "*R* = ( *R*~med~ ± Δ*R*~med~ ) = ( ________ ± ________ ) Ω", "q": [["Transformați 2,5 kΩ în Ω:  ________________________", 1], ["Cum se leagă în circuit ampermetrul și voltmetrul față de rezistor? De ce?", 2], ["Se schimbă rezistența rezistorului dacă mutăm cursorul reostatului? Argumentați.", 2]]}, "ru": {"title": "Определение электрического сопротивления", "scop": "Определить электрическое сопротивление резистора.", "mat": "источник тока (батарея), резистор, вольтметр, амперметр, реостат, ключ, соединительные провода.", "teor": "Из закона Ома для участка цепи *I* = *U* / *R* получаем *R* = *U* / *I*. Сопротивление резистора не зависит от положения ползунка реостата.", "f": "*R* = *U* / *I*   (1);    *R*~ср~ = (*R*~1~ + *R*~2~ + *R*~3~) / 3   (2);    Δ*R* = |*R*~ср~ − *R*|   (3);    [*R*]~СИ~ = Ом = В/А", "ex": "**Пример решения:** *U*~1~ = 3,0 В, *I*~1~ = 0,60 А:  *R*~1~ = 3,0 В / 0,60 А = 5,0 Ом.  При *R*~2~ = 4,9 Ом и *R*~3~ = 5,2 Ом: *R*~ср~ = (5,0 + 4,9 + 5,2) / 3 ≈ 5,0 Ом;  Δ*R*~1~ = |5,0 − 5,0| = 0,0, Δ*R*~2~ = 0,1, Δ*R*~3~ = 0,2 (Ом); Δ*R*~ср~ = (0,0 + 0,1 + 0,2) / 3 = 0,1 Ом.", "mers": ["Определите цену деления и инструментальную погрешность вольтметра и амперметра.", "Соберите цепь: амперметр последовательно с резистором, вольтметр параллельно резистору.", "Замкните цепь и снимите *U* и *I* для трёх положений ползунка реостата.", "Вычислите *R* (1), *R*~ср~ (2), погрешности Δ*R* (3) и Δ*R*~ср~."], "cols": ["№", "*U*, В", "*I*, А", "*R*, Ом", "Δ*R*, Ом"], "med": "Средние значения", "medCols": [3, 4], "calc": ["*R*~1~ = *U*~1~ / *I*~1~ = _____{t1_1} В / _____{t1_2} А = ______ Ом", "*R*~ср~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ Ом", "Δ*R*~1~ = |*R*~ср~ − *R*~1~| = |_____{k1_0} − _____{t1_3}| = ______ Ом;   Δ*R*~ср~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ Ом"], "res": "*R* = ( *R*~ср~ ± Δ*R*~ср~ ) = ( ________ ± ________ ) Ом", "q": [["Переведите 2,5 кОм в Ом:  ________________________", 1], ["Как включают в цепь амперметр и вольтметр относительно резистора? Почему?", 2], ["Изменится ли сопротивление резистора, если передвинуть ползунок реостата? Обоснуйте.", 2]]}, "en": {"title": "Determining electrical resistance", "scop": "To determine the electrical resistance of a resistor.", "mat": "power supply (battery), resistor, voltmeter, ammeter, rheostat, switch, connecting wires.", "teor": "From Ohm's law for a part of a circuit, *I* = *U* / *R*, we get the formula for the resistance: *R* = *U* / *I*. The resistance of the resistor does not depend on the position of the rheostat slider: when the voltage increases, the current increases in the same proportion.", "f": "*R* = *U* / *I*   (1);    *R*~mean~ = (*R*~1~ + *R*~2~ + *R*~3~) / 3   (2);    Δ*R* = |*R*~mean~ − *R*|   (3);    [*R*]~SI~ = Ω = V/A", "ex": "**Worked example:** *U*~1~ = 3.0 V, *I*~1~ = 0.60 A:  *R*~1~ = 3.0 V / 0.60 A = 5.0 Ω.  With *R*~2~ = 4.9 Ω and *R*~3~ = 5.2 Ω: *R*~mean~ = (5.0 + 4.9 + 5.2) / 3 ≈ 5.0 Ω;  Δ*R*~1~ = |5.0 − 5.0| = 0.0, Δ*R*~2~ = 0.1, Δ*R*~3~ = 0.2 (Ω); Δ*R*~mean~ = (0.0 + 0.1 + 0.2) / 3 = 0.1 Ω.", "mers": ["Find the division value and the instrument error of the voltmeter and of the ammeter.", "Build the circuit: the ammeter in series with the resistor, the voltmeter in parallel with the resistor.", "Close the circuit and read the voltage *U* and the current *I* for three positions of the rheostat slider.", "Calculate *R* (1), *R*~mean~ (2), the absolute errors Δ*R* (3) and the mean absolute error Δ*R*~mean~."], "cols": ["No.", "*U*, V", "*I*, A", "*R*, Ω", "Δ*R*, Ω"], "med": "Mean values", "medCols": [3, 4], "calc": ["*R*~1~ = *U*~1~ / *I*~1~ = _____{t1_1} V / _____{t1_2} A = ______ Ω", "*R*~mean~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ Ω", "Δ*R*~1~ = |*R*~mean~ − *R*~1~| = |_____{k1_0} − _____{t1_3}| = ______ Ω;   Δ*R*~mean~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ Ω"], "res": "*R* = ( *R*~mean~ ± Δ*R*~mean~ ) = ( ________ ± ________ ) Ω", "q": [["Convert 2.5 kΩ to Ω:  ________________________", 1], ["How are the ammeter and the voltmeter connected relative to the resistor? Why?", 2], ["Does the resistance of the resistor change if we move the rheostat slider? Explain.", 2]]}}}, "I": {"voltmetru": {"ro": "Voltmetrul", "ru": "Вольтметр", "en": "Voltmeter", "d": "*U*~0~", "e": "Δ*U*"}, "ampermetru": {"ro": "Ampermetrul", "ru": "Амперметр", "en": "Ammeter", "d": "*I*~0~", "e": "Δ*I*"}}, "LAST": {"ro": ["Înscrieți toate datele măsurate și calculate în tabel.", "Formulați concluzia lucrării."], "ru": ["Запишите все измеренные и вычисленные данные в таблицу.", "Сформулируйте вывод по работе."], "en": ["Record all measured and calculated data in the table.", "Write the conclusion of the work."]}, "C": {"ro": {"lab": "Lucrarea de laborator nr.", "cur": {"CN": "CN", "CA": "CA"}, "cls": "Clasa a VIII-a", "el": "Elevul", "dt": "Data", "cl": "Clasa", "scop": "Scopul lucrării:", "mat": "Materiale:", "teor": "Noțiuni teoretice:", "mers": "Modul de lucru", "s1": "Valoarea diviziunii și eroarea instrumentală", "div": "valoarea diviziunii:", "err": "eroarea instrumentală:", "s2": "Tabelul măsurărilor și determinărilor", "s3": "Exemplu de calcul", "s4": "Rezultatul final", "s5": "Concluzii", "s6": "Întrebări de verificare", "concl": "Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?", "P": "P", "p": "p", "sch": "Schema de convertire a punctelor în notă", "tot": "Punctaj total", "nota": "Nota", "puncte": "Puncte", "proc": "Procent"}, "ru": {"lab": "Лабораторная работа №", "cur": {"CN": "НК", "CA": "ДК"}, "cls": "8 класс", "el": "Ученик", "dt": "Дата", "cl": "Класс", "scop": "Цель работы:", "mat": "Оборудование:", "teor": "Теоретические сведения:", "mers": "Ход работы", "s1": "Цена деления и инструментальная погрешность", "div": "цена деления:", "err": "инструментальная погрешность:", "s2": "Таблица измерений и вычислений", "s3": "Пример вычисления", "s4": "Окончательный результат", "s5": "Выводы", "s6": "Контрольные вопросы", "concl": "Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?", "P": "Б", "p": "б", "sch": "Схема перевода баллов в отметку", "tot": "Всего баллов", "nota": "Отметка", "puncte": "Баллы", "proc": "Процент"}, "en": {"lab": "Laboratory work No.", "cur": {"CN": "NC", "CA": "CC"}, "cls": "Grade 8", "el": "Student", "dt": "Date", "cl": "Class", "scop": "Aim:", "mat": "Equipment:", "teor": "Theory:", "mers": "Procedure", "s1": "Division value and instrument error", "div": "division value:", "err": "instrument error:", "s2": "Table of measurements and results", "s3": "Sample calculation", "s4": "Final result", "s5": "Conclusions", "s6": "Check questions", "concl": "Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?", "P": "P", "p": "p", "sch": "Points-to-grade conversion scheme", "tot": "Total points", "nota": "Grade", "puncte": "Points", "proc": "Percent"}}};
 </script>
 <script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
@@ -664,159 +557,322 @@ window.LABK=K;return K};
 
 </script>
 <script>
-/* ===== circuit electric comun: sursă, întrerupător, reostat, consumator (rezistor sau bec), ampermetru și voltmetru cu ac ===== */
+/* ===== KIT7: lucrările de clasa a VII-a după șablonul unic (KIT6 + tabel cu 3 măsurări și rândul valorilor medii).
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT7=G=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SP=SPEC7,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const RFX=/(_{5,})\{[^}]+\}/g;Object.values(SP.S).forEach(S=>['ro','ru','en'].forEach(l=>{const t=S[l];if(t&&t.calc&&!t.calcR){t.calcR=t.calc;t.calc=t.calc.map(x=>x.replace(RFX,'$1'))}}));
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/[kк][gг]\/[mм]\^3\^/.test(u)?1:(/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3);
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else if(S.rows){const dU=c=>/,\s*[mм]$/.test(c)?4:unitD(c);[1,2,3].forEach(r=>S.ro.cols.forEach((c,j)=>{if(j)s2.push({id:`${p}t${r}_${j}`,d:dU(c),col:j,row:r,sec:'s2',pts:1})}));S.ro.medCols.forEach(j=>s2.push({id:`${p}tm_${j}`,d:dU(S.ro.cols[j]),col:j,row:'m',sec:'s2',pts:1}))}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];(S.ro.calcR||S.ro.calc).forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;let br=0,bs=0;
+    for(let b=0;b<nb;b++){let after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');const rm=/^\{([^}]+)\}/.exec(after);if(rm)after=after.slice(rm[0].length);
+      s3.push(rm?{id:`${p}k${i}_s${bs++}`,ref:rm[1],d:9,line:i,b,nb,sec:'s3'}:{id:`${p}k${i}_${br++}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT7: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));d('ex6',()=>mk(tx(mode,l).ex||''));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>'+(tx(mode,l).ex?'<span style="display:block;margin-top:4px">'+mk(tx(mode,l).ex)+'</span>':''));
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const f=st.s2.find(q=>q.row===r&&q.col===i+1);return f?`<td>${inp(f)}</td>`:`<td class="fix" style="background:var(--glass2)"></td>`}).join('')+'</tr>').join('');
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};st.s3.forEach(fd=>{if(!fd.ref)return;const k=fd.id.slice(st.p.length),R=fd.ref,tv=tr[R],sv=f[R],has=sv!=null&&sv!==''&&Number.isFinite(+sv),c=/^=/.test(R)?+R.slice(1):null;
+    tr[k]=c!=null?[c,Math.abs(c)*1e-6+1e-9]:[has?+sv:(tv?tv[0]:NaN),Math.max(tv?tv[1]:0,has?Math.abs(+sv)*1e-6+1e-9:0)]});const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);if(st.S.rows){const L=st.s2.map(chk);P.s2=Math.round(st.S.tabPts*L.filter(Boolean).length/L.length)}else st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if(st.S.temp&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2'&&st.S.rows)return plain(t.cols[fd.col])+' · '+(fd.row==='m'?plain(t.med):(t.cols[0]+' '+fd.row));
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(st.S.rows?(fd===st.s2[st.s2.length-1]?E.P.s2:''):(E.ok[k]?1:0)):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const fd=st.s2.find(q=>q.row===r&&q.col===i+1);return fd?`<td>${FL.esc(String(g(fd.id)))}</td>`:'<td style="background:#d9d9d9"></td>'}).join('')+'</tr>').join('');
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length);if(fd.ref){const v=/^=/.test(fd.ref)?+fd.ref.slice(1):fx[fd.ref];if(v!=null){fx[k]=v;f[fd.id]=v}return}const t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'8 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);const ee=$('#ex6');if(ee){const x=tx(mode).ex;ee.innerHTML=x?mk(x):'';ee.hidden=!x}
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+
+<script>
+/* ===== Rezistența electrică a unui rezistor (clasa a VIII-a, curriculumul actual, nr. 4). Pornește de la circuitul cu becul; becul e înlocuit cu rezistorul R0 (legea lui Ohm).
+   Circuit: baterie, întrerupător, ampermetru, reostat cu trei poziții marcate, bec, voltmetru în paralel cu becul.
+   Elevul închide circuitul (clic pe întrerupător sau buton), mută cursorul reostatului (tragere cu mouse-ul sau butoane)
+   și citește în lupe voltmetrul și ampermetrul. Mici erori: frecarea acelor. ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TB=k=>FL.tr(TX8,k),fmt=(x,d)=>FL.fmt(x,d),UN=6.3,IN=.3,RI=1,TDAY=86400,P0=3;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const Ib=U=>IN*Math.pow(Math.max(U,0)/UN,.55);
+/* tensiunea pe bec pentru rezistența reostatului R (bisecție) */
+function solve(E,R,R0){const I=E/(RI+R+R0);return{U:I*R0,I}}
+const rd=(x,k)=>{const s=solve(x.E,x.R[k-1],x.R0);return{U:s.U+x.dU[k-1],I:s.I+x.dI[k-1]}};
 class Circ{
-  /* o:{kind:'R'|'B', aMax, aDiv, vMax, vDiv, T(k), onChange, show} ; p (varianta): {E, r, Rmax, R (rezistor) | Un, In (bec), gA, gV} */
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.p=null;this.x=.5;this.sw=false;this.slotA=0;this.slotV=0;this.na=0;this.nv=0;this.va=0;this.vv=0;this.drag=null;this.t=0;this.burn=false;
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.on=false;this.pos=1;this.sx=0;this.vU=0;this.vI=0;this.wU=0;this.wI=0;this.drag=null;this.at={A:null,V:null};this.tok=null;this.gl=0;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=null;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.t+=dt;this.step(dt);this.draw()};requestAnimationFrame(loop)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{if(this.tok){this.drop();return}if(this.drag){this.drag=null;this.setPos(Math.round(this.sx*2)+1)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  set(p){this.p=p;this.sw=false;this.na=0;this.nv=0;this.va=0;this.vv=0}
-  /* curentul prin bec pentru tensiunea U (filamentul se încălzește: I crește mai încet decât U) */
-  Ib(U){const p=this.p;return U<=0?0:p.In*Math.pow(U/p.Un,.58)}
-  /* rezolvarea circuitului: întoarce {I (prin ampermetru), U (la voltmetru), IL (prin consumator), UL, short, ok} */
-  solve(){const p=this.p,RA=.1,RV=2000,Rr=p.Rmax*this.x,a=this.slotA,v=this.slotV,res={I:0,U:0,IL:0,UL:0,short:false,ok:a===1&&v===2,open:!this.sw};
-    if(!this.sw||(a!==1&&v!==1)){res.open=true;return res}/* slotul în serie gol: circuitul este întrerupt */
-    const load=U=>this.o.kind==='B'?this.Ib(U):U/p.R,ser=p.r+Rr+(a===1?RA:0)+(v===1?RV:0);
-    const g=U=>load(U)+(a===2?U/RA:0)+(v===2?U/RV:0);
-    let lo=0,hi=p.E;for(let i=0;i<60;i++){const m=(lo+hi)/2;(p.E-ser*g(m)>m)?lo=m:hi=m}const U=(lo+hi)/2,It=g(U);
-    res.UL=U;res.IL=load(U);res.I=a===1?It:a===2?U/RA:0;res.U=v===2?U:v===1?It*RV:0;res.short=a===2&&res.I>this.o.aMax;return res}
-  step(dt){const s=this.solve(),p=this.p;this.s=s;
-    const ta=Math.min(s.I*(1+p.gA),this.o.aMax*1.08),tv=Math.min(s.U*(1+p.gV),this.o.vMax*1.08);
-    for(const [k,vk,tg] of [['na','va',ta],['nv','vv',tv]]){const w=9,z=.35;const acc=-w*w*(this[k]-tg)-2*z*w*this[vk];this[vk]+=acc*dt;this[k]+=this[vk]*dt}
-    if(this.o.onStable&&s.ok&&!s.open&&Math.abs(this.va)<.002&&Math.abs(this.vv)<.01)this.o.onStable(s)}
-  geo(){const W=this.W,H=this.H,R=Math.min(W*.2,H*.21,128),ay=R+18,ax=W*.27,vx=W*.73,bt=ay+R*.45+34;/* placa circuitului */
-    const L=W*.1,Rt=W*.9,T=bt+(this.o.kind==='B'?112:62),B=H-54;return{W,H,R,ay,ax,vx,L,Rt,T,B,midX:W*.5,ry:B,rx0:W*.52,rx1:W*.86,swx:W*.33}}
-  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo();
-    const cx=g.rx0+(g.rx1-g.rx0)*this.x;if(Math.abs(x-cx)<22&&Math.abs(y-(g.ry-30))<34){this.drag='r';this.cv.setPointerCapture(e.pointerId);e.preventDefault();return}
-    if(Math.abs(x-g.swx)<34&&Math.abs(y-g.B)<26){this.sw=!this.sw;this.o.onChange&&this.o.onChange();return}}
-  pm(e){if(this.drag!=='r')return;const [x]=this.xy(e),g=this.geo();this.x=Math.max(0,Math.min(1,(x-g.rx0)/(g.rx1-g.rx0)));this.o.onX&&this.o.onX(this.x)}
-  dial(c,cx,cy,R,max,div,val,lab,unit){const dk=FL.isDark(),a0=Math.PI*1.18,a1=Math.PI*1.82,ang=v=>a0+(a1-a0)*Math.max(-.02,Math.min(1.04,v/max));
-    c.fillStyle=dk?'#1f2a37':'#334155';c.beginPath();c.roundRect(cx-R*1.08,cy-R*1.02,R*2.16,R*1.5,14);c.fill();
-    c.fillStyle='#fbfaf5';c.beginPath();c.roundRect(cx-R,cy-R*.94,R*2,R*1.34,10);c.fill();
-    c.strokeStyle='#111';c.fillStyle='#111';const n=Math.round(max/div);
-    for(let i=0;i<=n;i++){const a=ang(i*div),maj=i%5===0,big=i%10===0,r1=R*.82,r2=r1-(big?R*.14:maj?R*.1:R*.06);c.lineWidth=big?1.6:maj?1.1:.7;c.beginPath();c.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);c.stroke();
-      if(big){c.font=`700 ${Math.max(10,R*.12)}px Inter, sans-serif`;c.textAlign='center';const rr=R*.58;c.fillText(FL.fmt(+(i*div).toFixed(3)),cx+Math.cos(a)*rr,cy+Math.sin(a)*rr+4)}}
-    c.strokeStyle='rgba(120,140,160,.55)';c.lineWidth=R*.05;c.beginPath();c.arc(cx,cy,R*.86,a0,a1);c.stroke();/* oglinda de sub ac */
-    c.font=`900 ${R*.24}px Inter, sans-serif`;c.textAlign='center';c.fillStyle=lab==='A'?'#1d4ed8':'#b91c1c';c.fillText(lab,cx-R*.62,cy+R*.3);c.font=`600 ${R*.1}px Inter, sans-serif`;c.fillStyle='#475569';c.fillText(unit,cx+R*.6,cy+R*.3);
-    const a=ang(val);c.strokeStyle='#111';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*R*.86,cy+Math.sin(a)*R*.86);c.stroke();c.fillStyle='#111';c.beginPath();c.arc(cx,cy,R*.07,0,7);c.fill();c.textAlign='left'}
-  wire(c,pts,on){c.strokeStyle=on?'#c2410c':'#b45309';c.lineWidth=3.2;c.lineJoin='round';c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
-  meter(c,x,y,lab,live){c.fillStyle='#1e293b';c.beginPath();c.arc(x,y,17,0,7);c.fill();c.fillStyle='#fbfaf5';c.beginPath();c.arc(x,y,13,0,7);c.fill();c.fillStyle=lab==='A'?'#1d4ed8':'#b91c1c';c.font='900 14px Inter, sans-serif';c.textAlign='center';c.fillText(lab,x,y+5);c.textAlign='left'}
-  slot(c,x,y,lab){c.setLineDash([4,4]);c.strokeStyle='#64748b';c.lineWidth=1.5;c.beginPath();c.arc(x,y,17,0,7);c.stroke();c.setLineDash([]);c.fillStyle='#64748b';c.font='700 11px Inter, sans-serif';c.textAlign='center';c.fillText(lab,x,y+4);c.textAlign='left'}
-  draw(){const c=this.c,g=this.geo(),p=this.p,dk=FL.isDark(),s=this.s||this.solve(),on=this.sw;if(g.W<80)return;c.clearRect(0,0,g.W,g.H);
-    const bg=c.createLinearGradient(0,0,0,g.H);bg.addColorStop(0,dk?'#122630':'#e3eeee');bg.addColorStop(1,dk?'#0b1a22':'#cfe0df');c.fillStyle=bg;c.fillRect(0,0,g.W,g.H);
-    const T=this.o.T;this.dial(c,g.ax,g.ay,g.R,this.o.aMax,this.o.aDiv,this.na,'A',T('aUnit'));this.dial(c,g.vx,g.ay,g.R,this.o.vMax,this.o.vDiv,this.nv,'V',T('vUnit'));
-    /* placa */c.fillStyle=dk?'#4a3524':'#c89b6d';c.beginPath();c.roundRect(g.L-26,g.T-30,g.Rt-g.L+52,g.B-g.T+62,14);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(g.L-26,g.T-30,g.Rt-g.L+52,3);
-    const lx=g.midX,ly=g.T,S1=[g.L+70,g.T],P1=[lx,g.T-0];
-    /* bucla principală: sursa (stânga jos) → întrerupător (jos) → reostat (jos dreapta) → dreapta sus → consumator (sus mijloc) → slotul S (sus stânga) → sursa */
-    const bx=g.L,by=(g.T+g.B)/2,slS=[g.L+(lx-g.L)*.45,g.T],loadL=lx-36,loadR=lx+36;
-    this.wire(c,[[bx,by-26],[bx,g.T],[slS[0]-17,g.T]],on);this.wire(c,[[slS[0]+17,g.T],[loadL,g.T]],on);this.wire(c,[[loadR,g.T],[g.Rt,g.T],[g.Rt,g.B],[g.rx1+14,g.B]],on);
-    this.wire(c,[[g.rx0-14,g.B],[g.swx+24,g.B]],on);this.wire(c,[[g.swx-24,g.B],[bx,g.B],[bx,by+26]],on);
-    if(!this.slotA&&!this.slotV)this.wire(c,[[slS[0]-17,g.T],[slS[0]+17,g.T]],false);
-    /* sursa */c.fillStyle='#0f172a';c.fillRect(bx-26,by-26,52,52);c.fillStyle='#facc15';c.font='800 12px Inter';c.textAlign='center';c.fillText(`${FL.fmt(4.5)} ${FL.lang==='ru'?'В':'V'}`,bx,by+5);c.fillStyle='#fff';c.fillText('+',bx,by-12);c.fillText('−',bx,by+22);c.textAlign='left';
-    /* întrerupătorul */c.fillStyle='#334155';c.beginPath();c.arc(g.swx-24,g.B,5,0,7);c.arc(g.swx+24,g.B,5,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=4;c.beginPath();c.moveTo(g.swx-24,g.B);const ang=on?0:-.55;c.lineTo(g.swx-24+48*Math.cos(ang),g.B+48*Math.sin(ang));c.stroke();
-    c.fillStyle=on?'#16a34a':'#dc2626';c.font='700 11px Inter';c.textAlign='center';c.fillText(T(on?'swOn':'swOff'),g.swx,g.B+24);c.textAlign='left';
-    /* reostatul: bobina și cursorul */const ry=g.B-30;c.fillStyle='#94a3b8';c.fillRect(g.rx0-14,ry-12,g.rx1-g.rx0+28,24);c.strokeStyle='#7c4a1e';c.lineWidth=1.2;for(let xx=g.rx0;xx<=g.rx1;xx+=4){c.beginPath();c.moveTo(xx,ry-12);c.lineTo(xx+2,ry+12);c.stroke()}
-    c.fillStyle='#475569';c.fillRect(g.rx0-14,ry-22,g.rx1-g.rx0+28,5);const cx=g.rx0+(g.rx1-g.rx0)*this.x;c.fillStyle='#1d4ed8';c.beginPath();c.roundRect(cx-9,ry-30,18,26,4);c.fill();c.fillStyle='#fff';c.fillRect(cx-1.5,ry-26,3,18);
-    c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();c.moveTo(g.rx0-14,ry);c.lineTo(g.rx0-14,g.B);c.moveTo(g.rx1+14,ry-20);c.lineTo(g.rx1+14,g.B);c.stroke();
-    c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 11px Inter';c.textAlign='center';c.fillText(T('rheo'),(g.rx0+g.rx1)/2,ry+30);c.textAlign='left';
-    /* consumatorul */
-    if(this.o.kind==='B'){const P=s.UL*s.IL,glow=Math.min(1,P/(p.Un*p.In)),gl=on?glow:0;
-      c.fillStyle='#475569';c.fillRect(lx-36,ly-6,72,12);c.fillStyle='#64748b';c.fillRect(lx-12,ly-30,24,26);
-      if(gl>.02){const rg=c.createRadialGradient(lx,ly-52,2,lx,ly-52,30+60*gl);rg.addColorStop(0,`rgba(255,240,170,${.85*gl})`);rg.addColorStop(1,'rgba(255,220,120,0)');c.fillStyle=rg;c.beginPath();c.arc(lx,ly-52,30+60*gl,0,7);c.fill()}
-      c.fillStyle=`rgba(255,255,255,${.35+.4*gl})`;c.strokeStyle='#94a3b8';c.lineWidth=1.2;c.beginPath();c.arc(lx,ly-52,22,0,7);c.fill();c.stroke();
-      c.strokeStyle=gl>.05?`rgb(255,${180+60*gl|0},${60+100*gl|0})`:'#555';c.lineWidth=1.6;c.beginPath();c.moveTo(lx-6,ly-30);c.lineTo(lx-6,ly-52);for(let i=0;i<6;i++)c.lineTo(lx-6+i*2.4,ly-52+(i%2?-4:4));c.lineTo(lx+6,ly-30);c.stroke();
-      c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 11px Inter';c.textAlign='center';c.fillText(`${FL.fmt(p.Un)} ${FL.lang==='ru'?'В':'V'}; ${FL.fmt(p.Inom||p.In)} ${FL.lang==='ru'?'А':'A'}`,lx,ly+22);c.textAlign='left'}
-    else{c.fillStyle='#e7d3a8';c.strokeStyle='#8b6b3a';c.lineWidth=1.2;c.beginPath();c.roundRect(lx-30,ly-9,60,18,8);c.fill();c.stroke();['#7c2d12','#111','#b91c1c','#d4a017'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(lx-18+i*10,ly-9,5,18)});
-      c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 12px Inter';c.textAlign='center';c.fillText('R',lx,ly+26);c.textAlign='left'}
-    /* slotul paralel: două fire de la bornele consumatorului */const pY=ly-(this.o.kind==='B'?104:56),pX=lx;
-    c.setLineDash(this.slotA===2||this.slotV===2?[]:[5,5]);this.wire(c,[[loadL,ly],[loadL,pY],[pX-17,pY]],on&&(this.slotA===2||this.slotV===2));this.wire(c,[[pX+17,pY],[loadR,pY],[loadR,ly]],on&&(this.slotA===2||this.slotV===2));c.setLineDash([]);
-    const who=sl=>this.slotA===sl&&this.slotV===sl?'AV':this.slotA===sl?'A':this.slotV===sl?'V':'';
-    const wS=who(1),wP=who(2);
-    if(wS){if(wS==='AV'){this.meter(c,slS[0]-20,g.T,'A');this.meter(c,slS[0]+20,g.T,'V')}else this.meter(c,slS[0],g.T,wS)}else this.slot(c,slS[0],g.T,T('slotS'));
-    if(wP){if(wP==='AV'){this.meter(c,pX-20,pY,'A');this.meter(c,pX+20,pY,'V')}else this.meter(c,pX,pY,wP)}else this.slot(c,pX,pY,T('slotP'));
-    /* avertismente */
-    let warn='';if(on&&s.short)warn=T('wShort');else if(on&&this.slotV===1)warn=T('wVser');else if(on&&s.open)warn=T('wNoA');else if(on&&!this.slotA)warn=T('wNoA2');
-    if(warn){c.font='700 13px Inter';const tw=c.measureText(warn).width;c.fillStyle='rgba(185,28,28,.92)';c.beginPath();c.roundRect(g.W/2-tw/2-12,g.ay+g.R*.5+2,tw+24,26,13);c.fill();c.fillStyle='#fff';c.fillText(warn,g.W/2-tw/2,g.ay+g.R*.5+19)}
-    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-40,Math.min(g.W-24,420),30,10);c.fill();c.fillStyle='#e6fffa';c.font='700 12.5px "JetBrains Mono", monospace';
-      c.fillText(`Rr = ${FL.fmt(p.Rmax*this.x,1)} Ω   U = ${FL.fmt(s.UL,2)} V   I = ${FL.fmt(s.IL,3)} A`+(this.o.kind==='B'?`   P = ${FL.fmt(s.UL*s.IL,2)} W`:''),22,g.H-20)}}
+  set(p,keepAt){this.p=p;this.on=false;this.pos=1;this.sx=0;this.vU=this.vI=this.wU=this.wI=0;this.gl=0;this.tok=null;if(!keepAt)this.at={A:null,V:null}}
+  ok(){return this.at.A==='S'&&this.at.V==='P'}
+  place(k,w){/* k: 'A' sau 'V'; w: null, 'S' sau 'P' */const o=k==='A'?'V':'A';if(w&&this.at[o]===w)this.at[o]=this.at[k];this.at[k]=w||null;this.o.onAsm&&this.o.onAsm(this.at)}
+  warn(){const a=this.at;if(a.V==='S')return'wVs';if(a.A==='P')return'wAp';if(!a.A||!a.V)return'asmNeed';return''}
+  setPos(k){k=Math.max(1,Math.min(3,k|0));this.pos=k;this.sx=(k-1)/2;this.o.onPos&&this.o.onPos(k)}
+  toggle(v){this.on=v==null?!this.on:!!v;this.o.onSwitch&&this.o.onSwitch(this.on)}
+  target(){if(!this.on||this.tok)return{U:0,I:0,B:0};const a=this.at;
+    if(a.V==='S')return{U:this.p.E*.99,I:0,B:0};/* voltmetrul în serie: curentul practic nu circulă, voltmetrul arată aproape t.e.m. */
+    if(a.A!=='S')return{U:0,I:0,B:0};/* firul de sus rămâne întrerupt */
+    const m=this.drag?solve(this.p.E,this.p.R[0]+(this.p.R[2]-this.p.R[0])*this.sx,this.p.R0):rd(this.p,this.pos);return{U:a.V==='P'?m.U:0,I:m.I,B:m.U*m.I}}
+  stable(){const t=this.target();return this.on&&this.ok()&&!this.tok&&!this.drag&&Math.abs(this.vU-t.U)<.003&&Math.abs(this.vI-t.I)<.0003&&Math.abs(this.wU)<.01&&Math.abs(this.wI)<.001}
+  step(dt){const t=this.target(),w=2*Math.PI*1.6,z=.35;this.gl+=(Math.max(0,Math.min(1,t.B/1.9))-this.gl)*Math.min(1,dt*8);for(const [v,vv,T] of [['vU','wU',t.U],['vI','wI',t.I]]){const a=-w*w*(this[v]-T)-2*z*w*this[vv];this[vv]+=a*dt;this[v]+=this[vv]*dt}
+    if(this.o.onStable&&this.stable())this.o.onStable(this.pos)}
+  geo(){const W=this.W,H=this.H,R=Math.min(60,W*.1,(H-40)/7),mr=Math.min(80,W*.13,H*.15),yT=H*.50,yb=H*.84,xL=W*.08,xR=W*.66;
+    return{W,H,R,yB:H-26,yT,ybw:yb,xL,xR,mV:{x:W*.18,y:mr+40,r:mr},mA:{x:W*.18+2.3*mr+16,y:mr+40,r:mr},rh:{x0:W*.30,x1:W*.56,y:yb},bulb:{x:xR,y:(yT+yb)/2},bat:{x:xL,y:(yT+yb)/2},sw:{x:W*.18,y:yb},sA:{x:W*.36,y:yT},sV:{x:xR+Math.min(80,W*.1),y:(yT+yb)/2},tA:{x:W-78,y:W>=520?yb:yT-56},tV:{x:W-34,y:W>=520?yb:yT-56}}}
+  tpos(g,k){if(this.tok&&this.tok.k===k)return{x:this.tok.x,y:this.tok.y};const w=this.at[k];return w==='S'?g.sA:w==='P'?g.sV:k==='A'?g.tA:g.tV}
+  hitTok(g,x,y){for(const k of ['A','V']){const p=this.tpos(g,k);if(Math.hypot(x-p.x,y-p.y)<22)return k}return null}
+  drop(){const g=this.geo(),t=this.tok;this.tok=null;let w=null;for(const [s,p] of [['S',g.sA],['P',g.sV]])if(Math.hypot(t.x-p.x,t.y-p.y)<40)w=s;this.place(t.k,w)}
+  pt(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  knob(g){return[g.rh.x0+18+(g.rh.x1-g.rh.x0-36)*this.sx,g.rh.y-22]}
+  pd(e){if(!this.p)return;const g=this.geo(),[x,y]=this.pt(e);
+    const k=this.o.noAsm?null:this.hitTok(g,x,y);if(k){this.tok={k,x,y};this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId);return}
+    if(Math.hypot(x-g.sw.x,y-g.sw.y)<30){this.toggle();return}
+    const [kx,ky]=this.knob(g);if(!this.o.noDrag&&Math.abs(x-kx)<18&&Math.abs(y-ky)<20){this.drag=1;this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId)}}
+  pm(e){const g=this.geo(),[x,y]=this.pt(e);
+    if(this.tok){this.tok.x=x;this.tok.y=y;return}
+    if(this.drag){this.sx=Math.max(0,Math.min(1,(x-g.rh.x0-18)/(g.rh.x1-g.rh.x0-36)));return}
+    const [kx,ky]=this.knob(g);this.cv.style.cursor=this.p&&(!this.o.noAsm&&this.hitTok(g,x,y)?'grab':Math.hypot(x-g.sw.x,y-g.sw.y)<30?'pointer':(!this.o.noDrag&&Math.abs(x-kx)<18&&Math.abs(y-ky)<20)?'ew-resize':'')||''}
+  meter(c,m,val,max,nd,lab,unit,lstep){const {x,y,r}=m;c.save();c.fillStyle='#e2e8f0';c.strokeStyle='#475569';c.lineWidth=3;c.beginPath();c.roundRect(x-r-10,y-r-14,2*r+20,r*1.35+20,12);c.fill();c.stroke();
+    const cx=x,cy=y+r*.55,R=r*1.15,a0=-Math.PI/2-.9,a1=-Math.PI/2+.9;c.fillStyle='#f8fafc';c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R*1.02,a0-.08,a1+.08);c.closePath();c.fill();
+    c.strokeStyle='#111';c.fillStyle='#111';c.textAlign='center';c.font=`700 ${Math.max(9,r*.15)}px Inter`;
+    for(let i=0;i<=nd;i++){const a=a0+(a1-a0)*i/nd,v=max*i/nd,big=Math.abs(v/lstep-Math.round(v/lstep))<1e-6,mid=i%5===0,L=big?R*.13:mid?R*.09:R*.05;c.lineWidth=big?1.4:mid?.9:.55;
+      c.beginPath();c.moveTo(cx+Math.cos(a)*R*.95,cy+Math.sin(a)*R*.95);c.lineTo(cx+Math.cos(a)*(R*.95-L),cy+Math.sin(a)*(R*.95-L));c.stroke();
+      if(big)c.fillText(FL.fmt(v,lstep<1?1:0).replace(/,0$/,''),cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72+4)}
+    c.font=`800 ${Math.max(12,r*.26)}px Inter`;c.fillText(lab,cx,cy-R*.32);c.font=`700 ${Math.max(9,r*.13)}px Inter`;c.fillText(unit,cx,cy-R*.15);
+    const a=a0+(a1-a0)*Math.max(-.02,Math.min(1.02,val/max));c.strokeStyle='#dc2626';c.lineWidth=1.6;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*R*.93,cy+Math.sin(a)*R*.93);c.stroke();
+    c.fillStyle='#111';c.beginPath();c.arc(cx,cy,4,0,7);c.fill();c.textAlign='left';c.restore();return{cx,cy,R,a}}
+  scene(c,g,zoom){const dk=!zoom&&FL.isDark();
+    const bg=c.createLinearGradient(0,0,0,g.yB);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.yB+g.H);
+    const tb=c.createLinearGradient(0,g.yB,0,g.H);tb.addColorStop(0,dk?'#7b5634':'#b98552');tb.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=tb;c.fillRect(-g.W,g.yB,g.W*3,g.H);
+    const {rh,bulb,bat,sw,mV,mA,sA,sV,xL,xR,yT}=g,yb=g.ybw,wire=dk?'#e2e8f0':'#334155';c.strokeStyle=wire;c.lineWidth=2;
+    /* schema: bateria (stânga), ampermetrul pe firul de sus, becul (dreapta) cu voltmetrul în paralel, reostatul și întrerupătorul pe firul de jos */
+    c.beginPath();c.moveTo(xL,bat.y-20);c.lineTo(xL,yT);c.lineTo(sA.x-16,yT);c.moveTo(sA.x+16,yT);c.lineTo(xR,yT);c.lineTo(xR,bulb.y-28);
+    c.moveTo(xR,bulb.y+26);c.lineTo(xR,yb);c.lineTo(rh.x1+16,yb);c.moveTo(rh.x0,yb);c.lineTo(sw.x+24,yb);c.moveTo(sw.x-24,yb);c.lineTo(xL,yb);c.lineTo(xL,bat.y+20);
+    const yv1=bulb.y-44,yv2=bulb.y+40;c.moveTo(xR,yv1);c.lineTo(sV.x,yv1);c.lineTo(sV.x,sV.y-16);c.moveTo(sV.x,sV.y+16);c.lineTo(sV.x,yv2);c.lineTo(xR,yv2);c.stroke();
+    c.fillStyle=wire;for(const [x,y] of [[xR,yv1],[xR,yv2]]){c.beginPath();c.arc(x,y,3.5,0,7);c.fill()}
+    /* locurile libere din circuit: două borne; la tragere, locul apropiat se luminează în verde */
+    for(const [s,p] of [['S',sA],['P',sV]]){const busy=['A','V'].some(k=>this.at[k]===s&&!(this.tok&&this.tok.k===k));if(busy)continue;const vert=s==='P';
+      c.fillStyle=wire;for(const d of [-16,16]){c.beginPath();c.arc(p.x+(vert?0:d),p.y+(vert?d:0),3.5,0,7);c.fill()}
+      const near=this.tok&&Math.hypot(this.tok.x-p.x,this.tok.y-p.y)<40;c.save();c.setLineDash([4,4]);c.strokeStyle=near?'#22c55e':(dk?'#94a3b8':'#64748b');c.lineWidth=near?3:1.5;c.beginPath();c.arc(p.x,p.y,22,0,7);c.stroke();c.restore()}
+    /* masa cu aparatele nelegate */if(!this.o.noAsm&&(!this.at.A||!this.at.V||this.tok)){const {tA,tV}=g;c.fillStyle=dk?'rgba(15,23,42,.55)':'rgba(255,255,255,.55)';c.beginPath();c.roundRect(tA.x-30,tA.y-28,tV.x-tA.x+60,62,12);c.fill()}
+    /* ampermetrul și voltmetrul: se trag cu mouse-ul în circuit */for(const k of ['A','V']){const p=this.tpos(g,k),w=this.at[k],dr=this.tok&&this.tok.k===k;
+      if(!w||dr){c.strokeStyle=k==='A'?'#ef4444':'#3b82f6';c.lineWidth=2;c.beginPath();c.moveTo(p.x-16,p.y);c.quadraticCurveTo(p.x-26,p.y+18,p.x-20,p.y+26);c.moveTo(p.x+16,p.y);c.quadraticCurveTo(p.x+26,p.y+18,p.x+20,p.y+26);c.stroke()}
+      c.fillStyle=dk?'#0f172a':'#f8fafc';c.strokeStyle=dr?'#22c55e':wire;c.lineWidth=dr?3:2;c.beginPath();c.arc(p.x,p.y,16,0,7);c.fill();c.stroke();c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 14px Inter';c.textAlign='center';c.fillText(k,p.x,p.y+5);c.textAlign='left'}
+    /* bateria (verticală) */c.fillStyle='#1e293b';c.beginPath();c.roundRect(xL-16,bat.y-22,32,44,5);c.fill();c.fillStyle='#fbbf24';c.fillRect(xL-16,bat.y-22,32,12);c.fillStyle='#fff';c.font='800 11px Inter';c.textAlign='center';c.fillText('+',xL,bat.y-13);c.fillText('−',xL,bat.y+17);c.textAlign='left';
+    /* întrerupătorul */c.fillStyle='#475569';c.beginPath();c.arc(sw.x-24,yb,4,0,7);c.arc(sw.x+24,yb,4,0,7);c.fill();c.strokeStyle=this.on?'#16a34a':'#b91c1c';c.lineWidth=4;c.beginPath();c.moveTo(sw.x-24,yb);
+    if(this.on)c.lineTo(sw.x+24,yb);else c.lineTo(sw.x+18,yb-20);c.stroke();
+    /* reostatul, notat schematic: dreptunghi (rezistor) și săgeata cursorului care îl atinge; cursorul e legat la borna din dreapta */
+    c.strokeStyle=wire;c.lineWidth=2;c.fillStyle=dk?'#0d222b':'#e6f0ef';c.beginPath();c.rect(rh.x0,yb-8,rh.x1-rh.x0,16);c.fill();c.stroke();
+    c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 11px Inter';c.textAlign='center';for(let k=0;k<3;k++){const x=rh.x0+18+(rh.x1-rh.x0-36)*k/2;c.fillRect(x-1,yb+10,2,6);c.fillText(String(k+1),x,yb+28)}
+    const [kx,ky]=this.knob(g),yS=yb-34,tR=rh.x1+16;c.strokeStyle=wire;c.lineWidth=2;c.beginPath();c.moveTo(kx,yb-10);c.lineTo(kx,yS);c.lineTo(tR,yS);c.lineTo(tR,yb);c.stroke();
+    c.fillStyle=wire;c.beginPath();c.moveTo(kx,yb-9);c.lineTo(kx-6,yb-21);c.lineTo(kx+6,yb-21);c.closePath();c.fill();c.beginPath();c.arc(tR,yb,3.5,0,7);c.fill();
+    /* mânerul cursorului, pentru tragere cu mouse-ul */c.fillStyle='#0f766e';c.beginPath();c.arc(kx,yS,7,0,7);c.fill();c.textAlign='left';
+    /* rezistorul, notat schematic: dreptunghi */c.fillStyle=dk?'#0d222b':'#e6f0ef';c.strokeStyle=wire;c.lineWidth=2;c.beginPath();c.rect(bulb.x-9,bulb.y-28,18,54);c.fill();c.stroke();c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 14px Inter';c.textAlign='right';c.fillText('R',bulb.x-16,bulb.y+5);c.textAlign='left';
+    /* aparatele de măsură */this.mVi=this.meter(c,mV,this.vU,6,30,'V',FL.lang==='ru'?'В':'V',1);this.mAi=this.meter(c,mA,this.vI,1,50,'A',FL.lang==='ru'?'А':'A',.2)}
+  lens(c,g,lx,ly,fx,fy,lbl,Z){const R=g.R;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#f1f5f9';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const tw=c.measureText(lbl).width,bx=Math.max(6,Math.min(lx-tw/2-10,g.W-tw-26));c.beginPath();c.roundRect(bx,ly+R+10,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,bx+10,ly+R+25)}
+  pill(c,x,y,txt,col){c.font='700 12px Inter, sans-serif';const tw=c.measureText(txt).width;c.fillStyle=col;c.beginPath();c.roundRect(x,y,tw+20,24,12);c.fill();c.fillStyle='#fff';c.fillText(txt,x+10,y+16)}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    this.pill(c,12,2*g.mV.r+70,TB('posN')+' '+this.pos+'  ·  '+(this.on?TB('swOn'):TB('swOff')),this.on?'rgba(6,42,42,.82)':'rgba(180,83,9,.92)');
+    const wk=this.o.noAsm?'':this.warn();if(wk)this.pill(c,12,2*g.mV.r+100,TB(wk),wk==='asmNeed'?'rgba(15,118,110,.9)':'rgba(185,28,28,.92)');
+    if(!this.o.noLens){const lx=g.W-g.R-22,tip=m=>[m.cx+Math.cos(m.a)*m.R*.86,m.cy+Math.sin(m.a)*m.R*.86];
+      const v=tip(this.mVi),a=tip(this.mAi);this.lens(c,g,lx,g.R+14,v[0],v[1],TB('lensV'),2.6);this.lens(c,g,lx,3*g.R+60,a[0],a[1],TB('lensA'),2.6)}
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,330,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';
+      c.fillText(`U=${fmt(this.vU,2)} V  I=${fmt(this.vI,3)} A  P=${fmt(this.vU*this.vI,2)} W`,22,g.H-16)}}
 }
-/* legarea comenzilor din pagină de circuit și înregistrarea pozițiilor măsurate */
-const CircUI=(S,T,save)=>{const $=s=>document.querySelector(s);let rec=[];
-  const fillSel=()=>['ampS','voltS'].forEach(id=>{const e=$('#'+id),v=e.value||'0';e.innerHTML=T('placeO').map((x,i)=>`<option value="${i}">${x}</option>`).join('');e.value=v});
-  const out=()=>{$('#recN').textContent=T('recL')(rec.length)};
-  S.o.onStable=s=>{const U=s.U;if(rec.every(u=>Math.abs(u-U)>.25)&&rec.length<6){rec.push(+U.toFixed(3));out();save()}};
-  $('#ampS').addEventListener('change',()=>{S.slotA=+$('#ampS').value;save()});$('#voltS').addEventListener('change',()=>{S.slotV=+$('#voltS').value;save()});
-  $('#swB').onclick=()=>{S.sw=!S.sw;save()};S.o.onChange=()=>save();
-  $('#rx').addEventListener('input',()=>{S.x=+$('#rx').value/1000;save()});S.o.onX=x=>{$('#rx').value=Math.round(x*1000)};
-  return{fillSel,out,stGet:()=>({x:S.x,sw:S.sw,a:S.slotA,v:S.slotV,rec}),stSet(o){S.x=o.x??.5;S.sw=!!o.sw;S.slotA=o.a||0;S.slotV=o.v||0;rec=o.rec||[];$('#ampS').value=S.slotA;$('#voltS').value=S.slotV;$('#rx').value=Math.round(S.x*1000);out()},
-    reset(){S.x=.5;S.sw=false;S.slotA=0;S.slotV=0;rec=[];$('#ampS').value=0;$('#voltS').value=0;$('#rx').value=500;out()},need:()=>rec.length>=3?null:T('needPos')}};
+/* variantele: t.e.m. a bateriei, rezistențele reostatului în cele trei poziții și abaterile acelor */
+function variant(v){const r=rng(9400+v*181),E=Math.round((4.5+r()*1.5)*10)/10,f=.85+r()*.3,R=[1.5,6,12].map(x=>Math.round(x*f*10)/10),R0=Math.round((4+r()*6)*10)/10;
+  const dU=[0,1,2].map(()=>Math.round((r()-.5)*8)/100),dI=[0,1,2].map(()=>Math.round((r()-.5)*8)/1000);return{E,R,R0,dU,dI,seed:v*577}}
+const fin=Number.isFinite;
+function truth(x,f){const o={};o.d0=[.2,1e-4];o.e0=[.1,1e-4];o.d1=[.02,1e-5];o.e1=[.01,1e-5];const g=k=>fin(f[k])?f[k]:null;const RR=[],dd=[];
+  for(let r=1;r<=3;r++){const m=rd(x,r);o[`t${r}_1`]=[m.U,.12];o[`t${r}_2`]=[m.I,.012];const U=g(`t${r}_1`)??m.U,I=g(`t${r}_2`)??m.I,R=U/I;o[`t${r}_3`]=[R,.05+.02*R];RR.push(g(`t${r}_3`)??R)}
+  const Rm=(RR[0]+RR[1]+RR[2])/3;o.tm_3=[Rm,.05+.01*Rm];const Rms=g('tm_3')??Rm;
+  for(let r=1;r<=3;r++){const d=Math.abs(Rms-RR[r-1]);o[`t${r}_4`]=[d,.06];dd.push(g(`t${r}_4`)??d)}
+  const dm=(dd[0]+dd[1]+dd[2])/3;o.tm_4=[dm,.05];const dms=g('tm_4')??dm;
+  o.k0_0=o.t1_3;o.k1_0=o.tm_3;o.k2_0=o.t1_4;o.k2_1=[dms,.05];o.r0=[Rms,.05+.01*Rms];o.r1=[dms,.08];o.q0=[2500,.5];return o}
+const CFG=window.CFG8;
+let K8,S,D=null,seen={};
+const PG=['doc','tileT','tileS','crumb','h1','chips','retL'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX8[l]||{},pg=(TX8[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
+  o.tabs=src.tabs;o.simHint=src.simHint;o.ret=FL.tr(KT,'ret');base[l]=o});
+const asmSel=()=>{const A=$('#ampS'),V=$('#voltS');if(!A||!S)return;A.value=S.at.A||'';V.value=S.at.V||''};
+const posBtns=()=>{asmSel();$$('#poss button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===S.pos)));const sb=$('#btnSw');if(sb){sb.setAttribute('aria-pressed',String(S.on));sb.textContent=S.on?TB('open'):TB('close')}};
+S=new Circ($('#cvS'),{onStable:k=>{if(!seen[k]){seen[k]=1;K8&&K8.K.save()}},onPos:()=>{posBtns();K8&&K8.K.save()},onSwitch:()=>{posBtns();K8&&K8.K.save()},onAsm:()=>{posBtns();K8&&K8.K.save()}});
+[['ampS','A'],['voltS','V']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.onchange=()=>S.place(k,e.value||null)});
+$$('#poss button').forEach(b=>b.onclick=()=>S.setPos(+b.dataset.p));$('#btnSw').onclick=()=>S.toggle();
+K8=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth,
+  iu:{'':{ro:['V','A'],ru:['В','А'],en:['V','A']}},kU:{'':{ro:['',''],ru:['',''],en:['','']}},
+  phet:['circuit-construction-kit-dc','Circuit Construction Kit: DC'],uconv:h=>h.replace(/(?<=[\d>]\s?)Ω/g,'Ом').replace(/(?<=[\d>]\s?)V\b/g,'В').replace(/(?<=[\d>]\s?)A\b/g,'А').replace(/(?<=[\d>]\s?)J\b/g,'Дж'),
+  setVar(V,keep){S.set(V,keep);if(!keep)seen={};posBtns()},
+  stGet:()=>({on:S.on,pos:S.pos,seen,at:S.at}),stSet:o=>{S.at=Object.assign({A:null,V:null},o.at||{});S.on=!!o.on;S.setPos(o.pos||1);const t=S.target();S.vU=t.U;S.vI=t.I;S.wU=S.wI=0;seen=o.seen||{};posBtns()},
+  need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
+  keyHead:T=>[T('nr'),T('hd.code'),'E, V','R, Ω','U₁ / U₂ / U₃, V','I₁ / I₂ / I₃, A','R₁ / R₂ / R₃, Ω'],
+  keyRow:x=>{const m=[1,2,3].map(k=>rd(x,k));return[x.v,x.code,fmt(x.E,1),fmt(x.R0,1),m.map(q=>fmt(q.U,2)).join(' / '),m.map(q=>fmt(q.I,3)).join(' / '),m.map(q=>fmt(q.U/q.I,2)).join(' / ')]},
+  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true});const go=()=>{const E=+$('#dE').value/10;D.set({E,R:[1.5,6,12],R0:5,dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.setPos(+$('#dP').value);$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=$('#dP').value};
+    ['dE','dP'].forEach(id=>$('#'+id).addEventListener('input',go));D.o.onPos=k=>{$('#dP').value=k;$('#oP').textContent=k};go()},
+  applyTx(){$$('[data-tx8]').forEach(e=>e.textContent=TB(e.dataset.tx8));['ampS','voltS'].forEach(id=>{const e=$('#'+id);if(e){const o=TB('placeO');e.innerHTML=['','S','P'].map((v,i)=>'<option value="'+v+'">'+o[i]+'</option>').join('')}});posBtns()}});
+window[CFG.win]={K8,get K(){return K8.K},S,variant,truth,rd,solve};
+K8.K.start();
+}
 
 </script>
 <script>
-{
-/* ===== Curriculumul actual · Clasa a VIII-a · LL nr. 4: determinarea rezistenței electrice ===== */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let K;const T=k=>{const v=FL.tr(CXT,k);return v!==undefined?v:K.T(k)};
-const fmt=(x,d)=>FL.fmt(x,d),RV=2000,RA=.1,EL=[4.7,5.6,6.8,8.2,10,12];
-const Reff=R=>R*RV/(R+RV);
-function variant(v,r){const R=Math.round(EL[Math.floor(r()*EL.length)]*(1+(r()-.5)*.08)*100)/100,E=Math.round(4.5*(1+(r()-.5)*.04)*100)/100;
-  return{R,E,r:Math.round((.6+r()*.4)*100)/100,Rmax:15,gA:Math.round((r()-.5)*3)/100,gV:Math.round((r()-.5)*3)/100}}
-/* citirile aparatelor pentru o poziție a cursorului (circuit corect) */
-const at=(x,X)=>{const Re=Reff(x.R),I=x.E/(x.r+x.Rmax*X+RA+Re),U=I*Re;return{U:U*(1+x.gV),I:I*(1+x.gA)}};
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const IDS=['U1','I1','R1','d1','U2','I2','R2','d2','U3','I3','R3','d3','Rm','dm','Rf','df'];
-const DEC={U:2,I:3,R:2,d:2};
-function score(r,x){const f=r.f,ok={p:[],R:[],d:[]};const seen=[];
-  for(let i=1;i<=3;i++){const U=f['U'+i],I=f['I'+i],Ut=U/(1+x.gV),Ie=Ut*(1/x.R+1/RV)*(1+x.gA);
-    const dup=seen.some(u=>Math.abs(u-U)<.15);ok.p[i-1]=!dup&&U>.1&&U<=x.E&&eq(I,Ie,.012+.02*Ie);if(Number.isFinite(U))seen.push(U);
-    const o=U/I;ok.R[i-1]=eq(f['R'+i],o,.02+.015*o)}
-  const m=(f.R1+f.R2+f.R3)/3;ok.Rm=eq(f.Rm,m,.02+.01*m);
-  for(let i=1;i<=3;i++)ok.d[i-1]=eq(f['d'+i],Math.abs(f.Rm-f['R'+i]),.03+.02*Math.abs(f.Rm-f['R'+i]));
-  const dm=(f.d1+f.d2+f.d3)/3;ok.dm=eq(f.dm,dm,.03);ok.Rf=eq(f.Rf,f.Rm,.02);ok.df=eq(f.df,f.dm,.02);
-  const s=a=>a.filter(Boolean).length;
-  return{ok,P:{meas:2*s(ok.p),calc:s(ok.R)+(ok.Rm?1:0),err:s(ok.d)+(ok.dm?1:0),fin:(ok.Rf?1:0)+(ok.df?1:0)}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1');
-  for(let i=1;i<=3;i++){const Ut=f['U'+i]/(1+x.gV),Ie=Ut*(1/x.R+1/RV)*(1+x.gA);rows.push([st(h.meas),`${I.U}, ${I.row} ${i}`,v(f['U'+i],2),ok.p[i-1],'≤ '+v(x.E,2),ok.p[i-1]?1:0]);rows.push([st(h.meas),`${I.I}, ${I.row} ${i}`,v(f['I'+i],3),ok.p[i-1],v(Ie,3)+' ± 0,02',ok.p[i-1]?1:0])}
-  for(let i=1;i<=3;i++)rows.push([st(h.calc),`${I.R}, ${I.row} ${i}`,v(f['R'+i],2),ok.R[i-1],v(f['U'+i]/f['I'+i],2),ok.R[i-1]?1:0]);
-  rows.push([st(h.calc),I.Rm,v(f.Rm,2),ok.Rm,v((f.R1+f.R2+f.R3)/3,2),ok.Rm?1:0]);
-  for(let i=1;i<=3;i++)rows.push([h.err,`${I.dR}, ${I.row} ${i}`,v(f['d'+i],2),ok.d[i-1],v(Math.abs(f.Rm-f['R'+i]),2),ok.d[i-1]?1:0]);
-  rows.push([h.err,I.dRm,v(f.dm,2),ok.dm,v((f.d1+f.d2+f.d3)/3,2),ok.dm?1:0]);
-  rows.push([h.fin,st(I.Rf),v(f.Rf,2),ok.Rf,v(f.Rm,2),ok.Rf?1:0]);rows.push([h.fin,st(I.dRf),v(f.df,2),ok.df,v(f.dm,2),ok.df?1:0]);return rows}
-function sample(x,good){const f={},R=[];[.1,.5,.9].forEach((X,i)=>{const q=at(x,X),U=Math.round(q.U*20)/20,I=Math.round(q.I*100)/100+(good||i!==1?0:.08);f['U'+(i+1)]=U;f['I'+(i+1)]=I;R.push(Math.round(U/I*100)/100);f['R'+(i+1)]=R[i]});
-  f.Rm=Math.round((R[0]+R[1]+R[2])/3*100)/100;[1,2,3].forEach(i=>f['d'+i]=Math.round(Math.abs(f.Rm-f['R'+i])*100)/100);f.dm=Math.round((f.d1+f.d2+f.d3)/3*100)/100;f.Rf=f.Rm;f.df=good?f.dm:f.dm+.5;return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),med=FL.lang==='ru'?'ср':FL.lang==='en'?'mean':'med',om=FL.lang==='ru'?'Ом':'Ω';
-  const row=i=>`<tr><td>${i}</td><td>${g('U'+i)}</td><td>${g('I'+i)}</td><td>${g('R'+i)}</td><td>${g('d'+i)}</td></tr>`;
-  const ans=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(id==='cc0'?3:2);
-  return[{t:T('tabH'),pts:B[0][1],h:`<table><tr><th>${T('tN')}</th><th>${T('tU')}</th><th>${T('tI')}</th><th>${T('tR')}</th><th>${T('tdR')}</th></tr>${row(1)}${row(2)}${row(3)}<tr><td colspan="3" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('Rm')}</td><td>${g('dm')}</td></tr></table>`},
-   {t:T('calcEx'),pts:B[1][1],h:`<p><i>R</i><sub>1</sub> = ${SH.v(g('R1'),70)} ${om}; &nbsp; Δ<i>R</i><sub>1</sub> = ${SH.v(g('d1'),70)} ${om}</p><p><i>R</i><sub>${med}</sub> = ${SH.v(g('Rm'),70)} ${om}; &nbsp; Δ<i>R</i><sub>${med}</sub> = ${SH.v(g('dm'),70)} ${om}</p>`},
-   {t:T('final'),pts:B[2][1],h:`<p><i>R</i> = ( ${SH.v(g('Rf'),70)} ± ${SH.v(g('df'),60)} ) ${om}</p>`},
-   {t:T('concl'),pts:B[3][1],h:ans('cc0')},
-   {t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[4][1],h:ans('cc1')},{t:`2. ${T('q.1')}`,pts:B[5][1],h:ans('cc2')}]}
-let S,D=null,F1=null,ui;
-K=KIT({LAB:'A84',salt:'fl-a84-',seed:8400,repP:'R84',skey:'fizlab-lc84',file:'LL4_rezistenta_cl8',clsPh:'8 B',
-  TX:TX84,variant,total:26,NOTA_LO:[[0,1],[1,2],[3,3],[5,4],[7,5],[11,6],[16,7],[20,8],[23,9],[25,10]],
-  fields:IDS.map(id=>({id,d:DEC[id[0]]||2})),texts:['cc0','cc1','cc2'],
-  cats:[['meas','hd.meas',6],['calc','hd.calc',4],['err','hd.err',4],['fin','hd.fin',2]],
-  phet:['circuit-construction-kit-dc','Circuit Construction Kit: DC'],uconv:h=>h.replace(/(?<=[\d>]\s?)V\b/g,'В').replace(/(?<=[\d>]\s?)A\b/g,'А').replace(/Ω/g,'Ом'),
-  score,detRows,sample,sheet,need:()=>ui.need(),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.R,h.E,`${h.ex} (Rr = 0)`,`${h.ex} (Rr = 7,5 Ω)`,`${h.ex} (Rr = 15 Ω)`]},
-  keyRow:x=>[x.v,x.code,fmt(x.R,2),fmt(x.E,2),...[0,.5,1].map(X=>{const q=at(x,X);return`${fmt(q.U,2)} → ${fmt(q.I,3)}`})],
-  setVar(V,keep){S.set(V);if(!keep)ui.reset()},stGet:()=>ui.stGet(),stSet:o=>ui.stSet(o),
-  applyTx(){ui.fillSel();ui.out();if($('#dA')){['dA','dV'].forEach(id=>{const e=$('#'+id),v=e.value||(id==='dA'?'1':'2');e.innerHTML=T('placeO').map((x,i)=>`<option value="${i}">${x}</option>`).join('');e.value=v})}demoOut()},
-  initDemo(){if(D)return;D=new Circ($('#cvD'),{kind:'R',aMax:1,aDiv:.02,vMax:6,vDiv:.1,T,show:true});D.set({R:8,E:4.5,r:.8,Rmax:15,gA:0,gV:0});D.slotA=1;D.slotV=2;D.sw=true;
-    ['dR','dX'].forEach(id=>$('#'+id).addEventListener('input',demoSet));['dA','dV'].forEach(id=>$('#'+id).addEventListener('change',demoSet));$('#dSw').onclick=()=>{D.sw=!D.sw};demoSet()}});
-Object.keys(TX84).forEach(l=>Object.assign(TX84[l],CXT[l]));
-function demoSet(){if(!D)return;D.p.R=+$('#dR').value;D.x=+$('#dX').value/1000;D.slotA=+$('#dA').value;D.slotV=+$('#dV').value;demoOut()}
-function demoOut(){if($('#oR'))$('#oR').textContent=FL.fmt(+$('#dR').value,1)+(FL.lang==='ru'?' Ом':' Ω')}
-S=new Circ($('#cvC'),{kind:'R',aMax:1,aDiv:.02,vMax:6,vDiv:.1,T});
-ui=CircUI(S,T,()=>K.save());
-F1=new Circ($('#cvF1'),{kind:'R',aMax:1,aDiv:.02,vMax:6,vDiv:.1,T,noUI:true});F1.set({R:8.2,E:4.5,r:.8,Rmax:15,gA:0,gV:0});F1.slotA=1;F1.slotV=2;F1.sw=true;F1.x=.3;
-window.FL84={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant,at};
-K.start();
-}
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl8-ll4':{pdfReal:'CN_VIII_LL4'},'cv8-ll5':{pdfReal:'CA_VIII_LL5'},'cv8-ll4':{pdfReal:'CA_VIII_LL4'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
 
 </script>
 </body>
