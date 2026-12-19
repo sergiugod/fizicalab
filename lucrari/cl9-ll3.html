@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<title>Distanța focală a lentilei convergente · Clasa a IX-a · FizicaLab</title>
+<title>Determinarea distanței focale a unei lentile convergente · Clasa a IX-a · FizicaLab</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1d4a">
@@ -108,19 +108,35 @@
 .q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
 .warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+.ex6{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--teal);background:var(--card);border-radius:10px;line-height:1.75}.ex6 sub,.ex6 sup{font-size:.72em}
 </style>
 <style>
-.sim{height:clamp(520px,76vh,660px)}
-.tC input{width:100%;min-width:60px;text-align:center}
-.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
-.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .bsel{display:flex;gap:6px;flex-wrap:wrap}
 .bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
 .bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.figx svg{max-height:250px}
-.qsel{min-height:40px;max-width:100%}
-
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>3</strong><em data-tx="tileS">LENTILA</em></div><div class="wrap">
@@ -132,67 +148,37 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}" data-tex-ru="\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}"></div></div>
-      <p data-tx="teor.1"></p>
-      <div class="formula"><div data-tex="F = \dfrac{d\cdot f}{d+f},\qquad D = \dfrac{1}{F}" data-tex-ru="F = \dfrac{d\cdot f}{d+f},\qquad D = \dfrac{1}{F}"></div></div>
-      <p data-tx="teor.2"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div><div class="ex6" id="ex6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">F</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><line x1="10" y1="100" x2="310" y2="100" stroke="#334155"/><path d="M150 30 Q165 100 150 170 Q135 100 150 30Z" fill="#bae6fd" stroke="#0369a1"/><line x1="50" y1="100" x2="50" y2="60" stroke="#c2410c" stroke-width="4"/><path d="M50 56 l-6 10 h12z" fill="#c2410c"/><line x1="50" y1="60" x2="150" y2="60" stroke="#dc2626" stroke-width="1.5"/><line x1="150" y1="60" x2="275" y2="135" stroke="#dc2626" stroke-width="1.5"/><line x1="50" y1="60" x2="275" y2="135" stroke="#dc2626" stroke-width="1.5"/><line x1="275" y1="100" x2="275" y2="135" stroke="#1d4ed8" stroke-width="4"/><circle cx="210" cy="100" r="3"/><circle cx="90" cy="100" r="3"/><text x="85" y="118" font-size="12">F</text><text x="205" y="118" font-size="12">F</text><text x="90" y="190" font-size="13" font-style="italic">d</text><text x="205" y="190" font-size="13" font-style="italic">f</text><path d="M50 180 H150 M150 180 H275" stroke="#111" stroke-width="1"/></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">D</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvB" aria-label="Banc optic"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sim"><canvas id="cvS" aria-label="Banc optic cu riglă, obiect luminos, lentilă convergentă și ecran"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
         <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="ctlH"></h3>
-          <label class="pr"><span data-tx="lensL"></span><input type="range" id="xl" min="120" max="600" value="300"></label>
-          <label class="pr"><span data-tx="scrL"></span><input type="range" id="xs" min="200" max="1000" value="700"></label>
-          <button class="btn primary" id="markB" data-tx="markB"></button>
-          <div class="th" style="font-size:13px;color:var(--mut)"><b data-tx="recL"></b> <span id="recD">–</span></div><div class="th" style="font-size:13px;color:var(--orange);font-weight:700" id="msg"></div>
+          <h3 style="margin:0" data-tx9="ctlH"></h3>
+          <p style="margin:0;font-weight:800"><span data-tx9="lensB"></span>: <output id="lOut"></output></p>
+          <div class="bsel"><button data-mv="L:-0.01">−1 cm</button><button data-mv="L:-0.001">−1 mm</button><button data-mv="L:0.001">+1 mm</button><button data-mv="L:0.01">+1 cm</button></div>
+          <p style="margin:0;font-weight:800"><span data-tx9="scrB"></span>: <output id="sOut"></output></p>
+          <div class="bsel"><button data-mv="S:-0.01">−1 cm</button><button data-mv="S:-0.001">−1 mm</button><button data-mv="S:0.001">+1 mm</button><button data-mv="S:0.01">+1 cm</button></div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx9="ctlP"></p>
+          <p class="th" style="margin:0;color:#15803d;font-weight:700" id="sMsg" aria-live="polite"></p>
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="td"></th><th data-tx="tf"></th><th data-tx="tF"></th><th data-tx="tdF"></th><th data-tx="tD"></th><th data-tx="tdD"></th></tr><tr><td>1</td><td><input id="d1" inputmode="decimal"></td><td><input id="f1" inputmode="decimal"></td><td><input id="F1" inputmode="decimal"></td><td><input id="dF1" inputmode="decimal"></td><td><input id="D1" inputmode="decimal"></td><td><input id="dD1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="d2" inputmode="decimal"></td><td><input id="f2" inputmode="decimal"></td><td><input id="F2" inputmode="decimal"></td><td><input id="dF2" inputmode="decimal"></td><td><input id="D2" inputmode="decimal"></td><td><input id="dD2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="d3" inputmode="decimal"></td><td><input id="f3" inputmode="decimal"></td><td><input id="F3" inputmode="decimal"></td><td><input id="dF3" inputmode="decimal"></td><td><input id="D3" inputmode="decimal"></td><td><input id="dD3" inputmode="decimal"></td></tr><tr><td colspan="3" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="Fm" inputmode="decimal"></td><td><input id="dFm" inputmode="decimal"></td><td><input id="Dm" inputmode="decimal"></td><td><input id="dDm" inputmode="decimal"></td></tr></table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
-        <div class="exr"><label><span data-tx="finF"></span><input id="Ff" inputmode="decimal"></label><label><span data-tx="findF"></span><input id="dFf" inputmode="decimal"></label><label><span data-tx="fineF"></span><input id="eF" inputmode="decimal"></label><label><span data-tx="finD"></span><input id="Df" inputmode="decimal"></label><label><span data-tx="findD"></span><input id="dDf" inputmode="decimal"></label><label><span data-tx="fineD"></span><input id="eD" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
-
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
@@ -200,10 +186,10 @@
     <div class="sim"><canvas id="cvD"></canvas></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="glass card ctl">
-        <label class="pr"><span><span data-tx="dF"></span> <output id="oF"></output></span><input type="range" id="dFs" min="5" max="25" value="12"></label>
-        <label class="pr"><span><span data-tx="dd"></span> <output id="od"></output></span><input type="range" id="dds" min="3" max="60" value="30"></label>
+        <label class="pr"><span><span data-tx9="dF"></span> <output id="oF"></output></span><input type="range" id="dF" min="80" max="150" value="120"></label>
+        <label class="pr"><span><span data-tx9="dD"></span> <output id="oD"></output></span><input type="range" id="dD" min="16" max="45" value="30"></label>
       </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx9="dIdeas"></p>
     </div>
   </template>
 </main>
@@ -303,9 +289,50 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
-/* ===== Clasa a IX-a · LL nr. 3: distanța focală a lentilei convergente ===== */
-const TX93={"ro": {"doc": "Distanța focală a lentilei convergente · Clasa a IX-a", "tileS": "LENTILA", "crumb": "<a href=\"../index.html\">Acasă</a> › Gimnaziu › Clasa a IX-a › Fenomene optice", "h1": "Lucrarea de laborator nr. 3. <span class=\"gtext\">Determinarea distanței focale</span> a unei lentile convergente", "chips": ["Clasa a IX-a", "Curriculumul nou", "50 de variante", "Barem: 30 de puncte"], "scop": "Să se determine distanța focală și convergența unei lentile convergente.", "mat": "Lentilă convergentă, sursă de lumină (obiect luminos), ecran, banc optic cu riglă.", "teor": ["Lentila convergentă adună razele paralele cu axa optică principală într-un punct numit focar. Distanța dintre centrul lentilei și focar este distanța focală <i>F</i>, iar inversul ei este convergența lentilei <i>D</i> (în dioptrii, m⁻¹). Dacă obiectul se află la distanța <i>d</i> de lentilă, iar imaginea clară pe ecran – la distanța <i>f</i>, atunci:", "De aici distanța focală și convergența:", "Erorile: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>med</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>med</sub>|, <i>ε</i> = Δ<i>F</i><sub>med</sub>/<i>F</i><sub>med</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (m⁻¹). Erori: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>med</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>med</sub>|, <i>ε</i> = Δ<i>F</i><sub>med</sub>/<i>F</i><sub>med</sub> · 100 %.", "mers": ["Așezați pe banc obiectul luminos (la diviziunea 0), lentila și ecranul pe aceeași axă.", "Fixați lentila la o anumită distanță d de obiect (mai mare decât distanța focală).", "Deplasați ecranul până obțineți imaginea clară a obiectului; citiți pe riglă distanța f dintre lentilă și ecran.", "Repetați pentru încă două poziții ale lentilei.", "Calculați F = d·f/(d + f), D = 1/F, valorile medii și erorile.", "Scrieți rezultatul final și formulați concluziile."], "barem": [["Măsurări și tabelul (d, f, F, D, valori medii)", 14], ["Erori (ΔF, ΔD)", 8], ["Rezultatul final", 4], ["Concluzii", 2], ["Întrebarea 1", 1], ["Întrebarea 2", 1]], "tparts": [["Concluzii", 2], ["Întrebarea 1", 1], ["Întrebarea 2", 1]], "hd": {"tab": "Măsurări", "err": "Erori", "fin": "Rezultat final"}, "tN": "Nr.", "td": "<i>d</i>, m", "tf": "<i>f</i>, m", "tF": "<i>F</i>, m", "tdF": "Δ<i>F</i>, m", "tD": "<i>D</i>, m⁻¹", "tdD": "Δ<i>D</i>, m⁻¹", "tMed": "Valori medii", "finF": "<i>F</i><sub>med</sub>, m", "findF": "Δ<i>F</i><sub>med</sub>, m", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>med</sub>, m⁻¹", "findD": "Δ<i>D</i><sub>med</sub>, m⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["Formula lentilei", "1/F = 1/d + 1/f"], ["Imaginea pe ecran", "Reală, răsturnată"]], "retL": ["Distanțele se exprimă în metri: 1 cm = 0,01 m.", "Imaginea clară apare doar dacă d > F.", "Dioptria: 1 dpt = 1 m⁻¹.", "Imaginea reală este răsturnată."], "ctlH": "Experimentul", "lensL": "Poziția lentilei", "scrL": "Poziția ecranului", "markB": "✓ Imaginea e clară – notez", "scrV": "Ecranul (vedere din față)", "lupaL": "Lupă: lentila", "lupaS": "Lupă: ecranul", "obj": "obiect", "recL": "Poziții notate ale lentilei (d):", "noSharp": "Imaginea nu este clară – deplasați ecranul.", "simHint": "Obiectul luminos este la diviziunea 0. Așezați lentila (cursorul sau trăgând de ea), apoi mutați ecranul până imaginea devine clară. Citiți pozițiile pe riglă cu lupele și apăsați „Notez”. Repetați pentru trei poziții ale lentilei.", "needL": "Notați imaginea clară pentru cel puțin trei poziții diferite ale lentilei (la cel puțin 3 cm una de alta).", "measH": "1. Tabelul măsurărilor", "measP": "d – distanța obiect–lentilă, f – distanța lentilă–ecran (în metri); F = d·f/(d + f); D = 1/F; erorile și valorile medii.", "resH": "2. Rezultatul final", "resP": "F = (F<sub>med</sub> ± ΔF<sub>med</sub>) m, ε<sub>F</sub>; D = (D<sub>med</sub> ± ΔD<sub>med</sub>) m⁻¹, ε<sub>D</sub>.", "conclH": "3. Concluzii", "conclP": "Ce distanță focală și ce convergență are lentila? Cum se schimbă f când lentila se apropie de obiect?", "qH": "4. Întrebări și exerciții", "q": ["Cum influențează distanța dintre sursă și lentilă precizia determinării distanței focale?", "Cum se poate verifica dacă focarele lentilei sunt situate simetric față de centrul acesteia?"], "hMeas": "Citiți pozițiile cu precizia de 1 mm. F – cu 3 zecimale (m), D – cu 2 zecimale.", "hConcl": "Folosiți termenii: lentilă convergentă, distanță focală, convergență, imagine reală.", "it": {"d": "Distanța d", "f": "Distanța f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>med</sub>", "Dm": "D<sub>med</sub>", "dFm": "ΔF<sub>med</sub>", "dDm": "ΔD<sub>med</sub>", "fF": "F = F<sub>med</sub> ± ΔF<sub>med</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>med</sub> ± ΔD<sub>med</sub>", "eD": "ε<sub>D</sub>", "row": "rândul"}, "keyNote": "d este ales de elev; se acceptă f ± (6 mm + 2 %) față de imaginea clară pentru d-ul elevului.", "kh": {"F": "F, m", "D": "D, m⁻¹", "f": "f pentru d = 0,25 / 0,35 / 0,45 m"}, "dF": "Distanța focală a lentilei", "dd": "Distanța obiect – lentilă", "dIdeas": "Idei: aduceți obiectul la 2F (imaginea egală cu obiectul), între F și 2F (imagine mărită) și în focar (imaginea dispare la infinit); pentru d < F imaginea pe ecran nu se obține.", "pdfTitle": "Lucrarea de laborator nr. 3", "pdfSub": "Determinarea distanței focale și a convergenței unei lentile convergente", "xs": [["A. Calculați", "<table><tr><td>F = 0,2 m; D = ______ m⁻¹</td><td>D = 4 m⁻¹; F = ______ m</td><td>d = 0,3 m; f = 0,6 m; F = ______ m</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. Obiectul se află la 40 cm de lentila cu F = 10 cm. La ce distanță se formează imaginea? Este ea mărită sau micșorată?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Ce convergență are o lupă cu distanța focală de 5 cm?</p><div class=\"ln\"></div>"], ["C. Construiți", "<p class=\"q\">Construiți imaginea unui obiect situat între F și 2F al lentilei convergente. Caracterizați imaginea.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. Lentila convergentă are convergența pozitivă. ____ &nbsp; 2. Când obiectul este în focar, imaginea este clară pe ecran. ____ &nbsp; 3. Imaginea reală se poate obține pe ecran. ____</p>"], ["E. Gândește", "<p class=\"q\">1. Unde se folosesc lentilele convergente? Dați trei exemple.</p><div class=\"ln\"></div><p class=\"q\">2. De ce cu o lupă se poate aprinde hârtia la soare?</p><div class=\"ln\"></div>"], ["F. Exprimați în SI", "<table><tr><td>25 cm = ______ m</td><td>8 mm = ______ m</td><td>D = 2,5 dpt ⇒ F = ______ cm</td></tr></table>"]]}, "ru": {"doc": "Фокусное расстояние собирающей линзы · 9 класс", "tileS": "ЛИНЗА", "crumb": "<a href=\"../index.html\">Главная</a> › Гимназия › 9 класс › Оптические явления", "h1": "Лабораторная работа № 3. <span class=\"gtext\">Определение фокусного расстояния</span> собирающей линзы", "chips": ["9 класс", "Новый куррикулум", "50 вариантов", "Баллы: 30"], "scop": "Определить фокусное расстояние и оптическую силу собирающей линзы.", "mat": "Собирающая линза, источник света (светящийся предмет), экран, оптическая скамья с линейкой.", "teor": ["Собирающая линза собирает лучи, параллельные главной оптической оси, в точке, называемой фокусом. Расстояние от центра линзы до фокуса — фокусное расстояние <i>F</i>, а обратная ему величина — оптическая сила линзы <i>D</i> (в диоптриях, м⁻¹). Если предмет находится на расстоянии <i>d</i> от линзы, а чёткое изображение на экране — на расстоянии <i>f</i>, то:", "Отсюда фокусное расстояние и оптическая сила:", "Погрешности: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>ср</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>ср</sub>|, <i>ε</i> = Δ<i>F</i><sub>ср</sub>/<i>F</i><sub>ср</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (м⁻¹). Погрешности: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>ср</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>ср</sub>|, <i>ε</i> = Δ<i>F</i><sub>ср</sub>/<i>F</i><sub>ср</sub> · 100 %.", "mers": ["Расположите на скамье светящийся предмет (у деления 0), линзу и экран на одной оси.", "Закрепите линзу на некотором расстоянии d от предмета (больше фокусного).", "Перемещайте экран до получения чёткого изображения; прочитайте по линейке расстояние f от линзы до экрана.", "Повторите для ещё двух положений линзы.", "Вычислите F = d·f/(d + f), D = 1/F, средние значения и погрешности.", "Запишите окончательный результат и выводы."], "barem": [["Измерения и таблица (d, f, F, D, средние)", 14], ["Погрешности (ΔF, ΔD)", 8], ["Окончательный результат", 4], ["Выводы", 2], ["Вопрос 1", 1], ["Вопрос 2", 1]], "tparts": [["Выводы", 2], ["Вопрос 1", 1], ["Вопрос 2", 1]], "hd": {"tab": "Измерения", "err": "Погрешности", "fin": "Результат"}, "tN": "№", "td": "<i>d</i>, м", "tf": "<i>f</i>, м", "tF": "<i>F</i>, м", "tdF": "Δ<i>F</i>, м", "tD": "<i>D</i>, м⁻¹", "tdD": "Δ<i>D</i>, м⁻¹", "tMed": "Средние значения", "finF": "<i>F</i><sub>ср</sub>, м", "findF": "Δ<i>F</i><sub>ср</sub>, м", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>ср</sub>, м⁻¹", "findD": "Δ<i>D</i><sub>ср</sub>, м⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["Формула линзы", "1/F = 1/d + 1/f"], ["Изображение на экране", "Действительное, перевёрнутое"]], "retL": ["Расстояния выражают в метрах: 1 см = 0,01 м.", "Чёткое изображение получается только при d > F.", "Диоптрия: 1 дптр = 1 м⁻¹.", "Действительное изображение перевёрнуто."], "ctlH": "Опыт", "lensL": "Положение линзы", "scrL": "Положение экрана", "markB": "✓ Изображение чёткое — записываю", "scrV": "Экран (вид спереди)", "lupaL": "Лупа: линза", "lupaS": "Лупа: экран", "obj": "предмет", "recL": "Записанные положения линзы (d):", "noSharp": "Изображение нечёткое — передвиньте экран.", "simHint": "Светящийся предмет стоит у деления 0. Установите линзу (ползунком или перетаскиванием), затем двигайте экран до чёткого изображения. Прочитайте положения по линейке с помощью луп и нажмите «Записываю». Повторите для трёх положений линзы.", "needL": "Запишите чёткое изображение не менее чем для трёх разных положений линзы (не ближе 3 см друг к другу).", "measH": "1. Таблица измерений", "measP": "d — расстояние предмет–линза, f — расстояние линза–экран (в метрах); F = d·f/(d + f); D = 1/F; погрешности и средние значения.", "resH": "2. Окончательный результат", "resP": "F = (F<sub>ср</sub> ± ΔF<sub>ср</sub>) м, ε<sub>F</sub>; D = (D<sub>ср</sub> ± ΔD<sub>ср</sub>) м⁻¹, ε<sub>D</sub>.", "conclH": "3. Выводы", "conclP": "Каковы фокусное расстояние и оптическая сила линзы? Как изменяется f при приближении линзы к предмету?", "qH": "4. Вопросы и упражнения", "q": ["Как расстояние между источником и линзой влияет на точность определения фокусного расстояния?", "Как проверить, что фокусы линзы расположены симметрично относительно её центра?"], "hMeas": "Читайте положения с точностью 1 мм. F — с 3 знаками (м), D — с 2 знаками.", "hConcl": "Используйте термины: собирающая линза, фокусное расстояние, оптическая сила, действительное изображение.", "it": {"d": "Расстояние d", "f": "Расстояние f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>ср</sub>", "Dm": "D<sub>ср</sub>", "dFm": "ΔF<sub>ср</sub>", "dDm": "ΔD<sub>ср</sub>", "fF": "F = F<sub>ср</sub> ± ΔF<sub>ср</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>ср</sub> ± ΔD<sub>ср</sub>", "eD": "ε<sub>D</sub>", "row": "строка"}, "keyNote": "d выбирает ученик; допускается f ± (6 мм + 2 %) от чёткого изображения для d ученика.", "kh": {"F": "F, м", "D": "D, м⁻¹", "f": "f при d = 0,25 / 0,35 / 0,45 м"}, "dF": "Фокусное расстояние линзы", "dd": "Расстояние предмет — линза", "dIdeas": "Идеи: поставьте предмет в 2F (изображение равно предмету), между F и 2F (увеличенное) и в фокус (изображение уходит в бесконечность); при d < F изображения на экране нет.", "pdfTitle": "Лабораторная работа № 3", "pdfSub": "Определение фокусного расстояния и оптической силы собирающей линзы", "xs": [["А. Вычислите", "<table><tr><td>F = 0,2 м; D = ______ м⁻¹</td><td>D = 4 м⁻¹; F = ______ м</td><td>d = 0,3 м; f = 0,6 м; F = ______ м</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Предмет находится на расстоянии 40 см от линзы с F = 10 см. На каком расстоянии получится изображение? Увеличенное оно или уменьшенное?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Какова оптическая сила лупы с фокусным расстоянием 5 см?</p><div class=\"ln\"></div>"], ["В. Постройте", "<p class=\"q\">Постройте изображение предмета, находящегося между F и 2F собирающей линзы. Охарактеризуйте изображение.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["Г. Верно или неверно?", "<p class=\"q\">1. Оптическая сила собирающей линзы положительна. ____ &nbsp; 2. Когда предмет в фокусе, изображение на экране чёткое. ____ &nbsp; 3. Действительное изображение можно получить на экране. ____</p>"], ["Д. Подумайте", "<p class=\"q\">1. Где применяют собирающие линзы? Приведите три примера.</p><div class=\"ln\"></div><p class=\"q\">2. Почему лупой можно зажечь бумагу на солнце?</p><div class=\"ln\"></div>"], ["Е. Выразите в СИ", "<table><tr><td>25 см = ______ м</td><td>8 мм = ______ м</td><td>D = 2,5 дптр ⇒ F = ______ см</td></tr></table>"]]}, "en": {"doc": "Focal length of a converging lens · Grade 9", "tileS": "THE LENS", "crumb": "<a href=\"../index.html\">Home</a> › Lower secondary › Grade 9 › Optical phenomena", "h1": "Laboratory work no. 3. <span class=\"gtext\">Determining the focal length</span> of a converging lens", "chips": ["Grade 9", "New curriculum", "50 variants", "Score: 30 points"], "scop": "To determine the focal length and the power of a converging lens.", "mat": "Converging lens, light source (luminous object), screen, optical bench with a ruler.", "teor": ["A converging lens brings rays parallel to the principal axis together at a point called the focus. The distance from the centre of the lens to the focus is the focal length <i>F</i>; its inverse is the power of the lens <i>D</i> (in dioptres, m⁻¹). If the object is at a distance <i>d</i> from the lens and the sharp image on the screen at a distance <i>f</i>, then:", "Hence the focal length and the power:", "Errors: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>mean</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>mean</sub>|, <i>ε</i> = Δ<i>F</i><sub>mean</sub>/<i>F</i><sub>mean</sub> · 100 %."], "teorS": "1/<i>F</i> = 1/<i>d</i> + 1/<i>f</i> ⇒ <i>F</i> = <i>d</i>·<i>f</i>/(<i>d</i> + <i>f</i>); <i>D</i> = 1/<i>F</i> (m⁻¹). Errors: Δ<i>F</i> = |<i>F</i> − <i>F</i><sub>mean</sub>|, Δ<i>D</i> = |<i>D</i> − <i>D</i><sub>mean</sub>|, <i>ε</i> = Δ<i>F</i><sub>mean</sub>/<i>F</i><sub>mean</sub> · 100 %.", "mers": ["Place the luminous object (at the 0 mark), the lens and the screen on the bench, on the same axis.", "Fix the lens at some distance d from the object (greater than the focal length).", "Move the screen until the image is sharp; read on the ruler the distance f between the lens and the screen.", "Repeat for two more positions of the lens.", "Calculate F = d·f/(d + f), D = 1/F, the mean values and the errors.", "Write the final result and your conclusions."], "barem": [["Measurements and table (d, f, F, D, means)", 14], ["Errors (ΔF, ΔD)", 8], ["Final result", 4], ["Conclusions", 2], ["Question 1", 1], ["Question 2", 1]], "tparts": [["Conclusions", 2], ["Question 1", 1], ["Question 2", 1]], "hd": {"tab": "Measurements", "err": "Errors", "fin": "Final result"}, "tN": "No.", "td": "<i>d</i>, m", "tf": "<i>f</i>, m", "tF": "<i>F</i>, m", "tdF": "Δ<i>F</i>, m", "tD": "<i>D</i>, m⁻¹", "tdD": "Δ<i>D</i>, m⁻¹", "tMed": "Mean values", "finF": "<i>F</i><sub>mean</sub>, m", "findF": "Δ<i>F</i><sub>mean</sub>, m", "fineF": "<i>ε</i><sub>F</sub>, %", "finD": "<i>D</i><sub>mean</sub>, m⁻¹", "findD": "Δ<i>D</i><sub>mean</sub>, m⁻¹", "fineD": "<i>ε</i><sub>D</sub>, %", "fc": [["The lens formula", "1/F = 1/d + 1/f"], ["The image on the screen", "Real, inverted"]], "retL": ["Distances are written in metres: 1 cm = 0.01 m.", "A sharp image appears only if d > F.", "Dioptre: 1 D = 1 m⁻¹.", "A real image is inverted."], "ctlH": "Experiment", "lensL": "Lens position", "scrL": "Screen position", "markB": "✓ The image is sharp – record", "scrV": "The screen (front view)", "lupaL": "Magnifier: lens", "lupaS": "Magnifier: screen", "obj": "object", "recL": "Recorded lens positions (d):", "noSharp": "The image is not sharp – move the screen.", "simHint": "The luminous object is at the 0 mark. Place the lens (with the slider or by dragging it), then move the screen until the image is sharp. Read the positions on the ruler with the magnifiers and press “Record”. Repeat for three lens positions.", "needL": "Record a sharp image for at least three different lens positions (at least 3 cm apart).", "measH": "1. Table of measurements", "measP": "d – object–lens distance, f – lens–screen distance (in metres); F = d·f/(d + f); D = 1/F; the errors and mean values.", "resH": "2. Final result", "resP": "F = (F<sub>mean</sub> ± ΔF<sub>mean</sub>) m, ε<sub>F</sub>; D = (D<sub>mean</sub> ± ΔD<sub>mean</sub>) m⁻¹, ε<sub>D</sub>.", "conclH": "3. Conclusions", "conclP": "What are the focal length and the power of the lens? How does f change as the lens moves closer to the object?", "qH": "4. Questions and exercises", "q": ["How does the distance between the source and the lens affect the precision of the focal length?", "How can you check that the foci of the lens are symmetric about its centre?"], "hMeas": "Read the positions to 1 mm. F to 3 decimals (m), D to 2 decimals.", "hConcl": "Use the terms: converging lens, focal length, power, real image.", "it": {"d": "Distance d", "f": "Distance f", "F": "F", "D": "D", "dF": "ΔF", "dD": "ΔD", "Fm": "F<sub>mean</sub>", "Dm": "D<sub>mean</sub>", "dFm": "ΔF<sub>mean</sub>", "dDm": "ΔD<sub>mean</sub>", "fF": "F = F<sub>mean</sub> ± ΔF<sub>mean</sub>", "eF": "ε<sub>F</sub>", "fD": "D = D<sub>mean</sub> ± ΔD<sub>mean</sub>", "eD": "ε<sub>D</sub>", "row": "row"}, "keyNote": "d is chosen by the student; f ± (6 mm + 2 %) from the sharp image for the student's d is accepted.", "kh": {"F": "F, m", "D": "D, m⁻¹", "f": "f for d = 0.25 / 0.35 / 0.45 m"}, "dF": "Focal length of the lens", "dd": "Object – lens distance", "dIdeas": "Ideas: put the object at 2F (image the same size), between F and 2F (magnified) and at the focus (the image goes to infinity); for d < F there is no image on the screen.", "pdfTitle": "Laboratory work no. 3", "pdfSub": "Determining the focal length and the power of a converging lens", "xs": [["A. Calculate", "<table><tr><td>F = 0.2 m; D = ______ m⁻¹</td><td>D = 4 m⁻¹; F = ______ m</td><td>d = 0.3 m; f = 0.6 m; F = ______ m</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. An object is 40 cm from a lens with F = 10 cm. Where is the image formed? Is it magnified or diminished?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. What is the power of a magnifying glass with a focal length of 5 cm?</p><div class=\"ln\"></div>"], ["C. Construct", "<p class=\"q\">Construct the image of an object placed between F and 2F of a converging lens. Describe the image.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"], ["D. True or false?", "<p class=\"q\">1. A converging lens has a positive power. ____ &nbsp; 2. When the object is at the focus, the image on the screen is sharp. ____ &nbsp; 3. A real image can be formed on a screen. ____</p>"], ["E. Think", "<p class=\"q\">1. Where are converging lenses used? Give three examples.</p><div class=\"ln\"></div><p class=\"q\">2. Why can a magnifying glass set paper on fire in the sun?</p><div class=\"ln\"></div>"], ["F. Express in SI units", "<table><tr><td>25 cm = ______ m</td><td>8 mm = ______ m</td><td>D = 2.5 D ⇒ F = ______ cm</td></tr></table>"]]}};
+/* ===== Textele paginii (laboratorul virtual și antetul), RO / RU / EN ===== */
 
+const TX9={
+ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],labO:'obiect',labL:'lentilă',labS:'ecran',setL:'Poziții ale lentilei măsurate',sharp:'imagine clară',blurry:'imagine ștearsă',
+ lensL:'Lupă: rigla la lentilă',lensS:'Lupă: rigla la ecran',lensI:'Lupă: imaginea pe ecran',
+ ctlH:'Lentila și ecranul',lensB:'Lentila',scrB:'Ecranul',ctlP:'Trageți cu mouse-ul lentila și ecranul pe banc sau folosiți butoanele. Pentru fiecare poziție a lentilei căutați imaginea clară pe ecran.',
+ needB:'Obțineți imaginea clară pentru trei poziții ale lentilei, diferite cu cel puțin 3 cm.',
+ dF:'Distanța focală F:',dD:'Distanța de la obiect la lentilă d:',dIdeas:'Idei pentru demonstrație: când lentila se apropie de focar, imaginea se îndepărtează și crește; la d = 2F imaginea are aceeași mărime ca obiectul.'},
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],labO:'предмет',labL:'линза',labS:'экран',setL:'Измерено положений линзы',sharp:'чёткое изображение',blurry:'размытое изображение',
+ lensL:'Лупа: линейка у линзы',lensS:'Лупа: линейка у экрана',lensI:'Лупа: изображение на экране',
+ ctlH:'Линза и экран',lensB:'Линза',scrB:'Экран',ctlP:'Перетащите мышью линзу и экран по скамье или используйте кнопки. Для каждого положения линзы найдите чёткое изображение на экране.',
+ needB:'Получите чёткое изображение для трёх положений линзы, отличающихся не менее чем на 3 см.',
+ dF:'Фокусное расстояние F:',dD:'Расстояние от предмета до линзы d:',dIdeas:'Идеи для демонстрации: когда линза приближается к фокусу, изображение удаляется и растёт; при d = 2F изображение равно предмету.'},
+en:{tabs:['Worksheet','Virtual lab','Teacher mode'],labO:'object',labL:'lens',labS:'screen',setL:'Lens positions measured',sharp:'sharp image',blurry:'blurred image',
+ lensL:'Lens: ruler at the lens',lensS:'Lens: ruler at the screen',lensI:'Lens: image on the screen',
+ ctlH:'Lens and screen',lensB:'Lens',scrB:'Screen',ctlP:'Drag the lens and the screen along the bench with the mouse or use the buttons. For each position of the lens find the sharp image on the screen.',
+ needB:'Get a sharp image for three positions of the lens at least 3 cm apart.',
+ dF:'Focal length F:',dD:'Object to lens distance d:',dIdeas:'Ideas for a demonstration: as the lens approaches the focus, the image moves away and grows; at d = 2F the image is the same size as the object.'},
+CN_IX_3:{
+ ro:{doc:'Distanța focală a unei lentile convergente · Clasa a IX-a',tileT:'LUCRAREA',tileS:'LENTILA',crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a IX-a › Fenomene optice',h1:'Lucrarea de laborator nr. 3. <span class="gtext">Determinarea distanței focale</span> a unei lentile convergente',chips:['Clasa a IX-a','Curriculumul nou','50 de variante','Barem: {T} de puncte'],
+  simHint:'Obiectul luminos este la diviziunea 0 a riglei. Trageți cu mouse-ul lentila la o anumită distanță d de obiect, apoi trageți ecranul până când imaginea din lupa de jos devine clară (eticheta de sus se face verde). Citiți în lupe poziția lentilei d și poziția ecranului; f = poziția ecranului − d. Repetați pentru încă două poziții ale lentilei.',
+  retL:['Distanțele se citesc pe riglă în dreptul liniilor roșii ale călăreților.','Valoarea diviziunii riglei: 1 mm.','1/F = 1/d + 1/f; F = d · f / (d + f).','D = 1/F; [D] = m⁻¹ = dioptrie.']},
+ ru:{doc:'Фокусное расстояние собирающей линзы · 9 класс',tileT:'РАБОТА',tileS:'ЛИНЗА',crumb:'<a href="../index.html">Главная</a> › Гимназия › 9 класс › Оптические явления',h1:'Лабораторная работа № 3. <span class="gtext">Определение фокусного расстояния</span> собирающей линзы',chips:['9 класс','Новый куррикулум','50 вариантов','Баллы: {T}'],
+  simHint:'Светящийся предмет стоит у деления 0 линейки. Перетащите мышью линзу на некоторое расстояние d от предмета, затем перемещайте экран, пока изображение в нижней лупе не станет чётким (верхняя метка станет зелёной). Снимите в лупах положение линзы d и положение экрана; f = положение экрана − d. Повторите ещё для двух положений линзы.',
+  retL:['Расстояния читают по линейке напротив красных черт рейтеров.','Цена деления линейки: 1 мм.','1/F = 1/d + 1/f; F = d · f / (d + f).','D = 1/F; [D] = м⁻¹ = диоптрия.']},
+ en:{doc:'Focal length of a converging lens · Grade 9',tileT:'LAB',tileS:'LENS',crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 9 › Optical phenomena',h1:'Laboratory work No. 3. <span class="gtext">Determining the focal length</span> of a converging lens',chips:['Grade 9','New curriculum','50 variants','Score: {T} points'],
+  simHint:'The luminous object stands at division 0 of the ruler. Drag the lens to some distance d from the object, then move the screen until the image in the bottom lens becomes sharp (the top label turns green). Read in the lenses the position of the lens d and the position of the screen; f = screen position − d. Repeat for two more positions of the lens.',
+  retL:['Read the distances on the ruler at the red marks of the holders.','Division value of the ruler: 1 mm.','1/F = 1/d + 1/f; F = d · f / (d + f).','D = 1/F; [D] = m⁻¹ = dioptre.']}},
+CA_IX_2:{
+ ro:{doc:'Distanța focală a unei lentile convergente · Clasa a IX-a',tileT:'LUCRAREA',tileS:'LENTILA',crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a IX-a',h1:'Lucrarea de laborator nr. 2. <span class="gtext">Determinarea distanței focale</span> a unei lentile convergente',chips:['Clasa a IX-a','Curriculumul actual','50 de variante','Barem: {T} de puncte'],
+  simHint:'Obiectul luminos este la diviziunea 0 a riglei. Trageți cu mouse-ul lentila la o anumită distanță d de obiect, apoi trageți ecranul până când imaginea din lupa de jos devine clară (eticheta de sus se face verde). Citiți în lupe poziția lentilei d și poziția ecranului; f = poziția ecranului − d. Repetați pentru încă două poziții ale lentilei.',
+  retL:['Distanțele se citesc pe riglă în dreptul liniilor roșii ale călăreților.','1/F = 1/d + 1/f; F = d · f / (d + f); D = 1/F.','ΔF₁ = |F_med − F₁|; ΔD₁ = |D_med − D₁|.','Eroarea medie este media erorilor absolute.']},
+ ru:{doc:'Фокусное расстояние собирающей линзы · 9 класс',tileT:'РАБОТА',tileS:'ЛИНЗА',crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 9 класс',h1:'Лабораторная работа № 2. <span class="gtext">Определение фокусного расстояния</span> собирающей линзы',chips:['9 класс','Действующий куррикулум','50 вариантов','Баллы: {T}'],
+  simHint:'Светящийся предмет стоит у деления 0 линейки. Перетащите мышью линзу на некоторое расстояние d от предмета, затем перемещайте экран, пока изображение в нижней лупе не станет чётким (верхняя метка станет зелёной). Снимите в лупах положение линзы d и положение экрана; f = положение экрана − d. Повторите ещё для двух положений линзы.',
+  retL:['Расстояния читают по линейке напротив красных черт рейтеров.','1/F = 1/d + 1/f; F = d · f / (d + f); D = 1/F.','ΔF₁ = |F_ср − F₁|; ΔD₁ = |D_ср − D₁|.','Средняя погрешность — среднее абсолютных погрешностей.']},
+ en:{doc:'Focal length of a converging lens · Grade 9',tileT:'LAB',tileS:'LENS',crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 9',h1:'Laboratory work No. 2. <span class="gtext">Determining the focal length</span> of a converging lens',chips:['Grade 9','Current curriculum','50 variants','Score: {T} points'],
+  simHint:'The luminous object stands at division 0 of the ruler. Drag the lens to some distance d from the object, then move the screen until the image in the bottom lens becomes sharp (the top label turns green). Read in the lenses the position of the lens d and the position of the screen; f = screen position − d. Repeat for two more positions of the lens.',
+  retL:['Read the distances on the ruler at the red marks of the holders.','1/F = 1/d + 1/f; F = d · f / (d + f); D = 1/F.','ΔF₁ = |F_mean − F₁|; ΔD₁ = |D_mean − D₁|.','The mean error is the mean of the absolute errors.']}}
+};
+window.TX9=TX9;window.CFG9={"key": "CN_IX_3", "CA": false, "LAB": "IX3", "salt": "fl-ix3-", "seed": 9930, "repP": "S93", "skey": "fizlab9-ix3", "win": "FL93", "file": "CN_IX_LL3_lentila"};
+</script>
+<script>
+/* ===== SPEC7: conținutul fișelor Word (aceeași sursă), clasa a IX-a ===== */
+const SPEC7={"S": {"CN_IX_2": {"key": "CN_IX_2", "cur": "CN", "nr": 2, "cls": "IX", "instr": ["raportor"], "tabPts": 12, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea indicelui de refracție al unei substanțe", "scop": "Să se determine indicele de refracție al unui mediu transparent necunoscut în raport cu aerul.", "mat": "sursă de lumină îngustă (laser), semicilindru dintr-un mediu transparent necunoscut, raportor (cerc gradat).", "teor": "Refracția luminii este schimbarea direcției razei la trecerea ei prin suprafața de separare a două medii transparente. Raza incidentă, raza refractată și normala sunt în același plan, iar raportul dintre sinusul unghiului de incidență *i* și sinusul unghiului de refracție *r* este constant pentru două medii date.", "f": "*n* = sin *i* / sin *r*   (1);    unghiurile *i* și *r* se măsoară de la normală", "ex": "**Exemplu rezolvat:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0,643;  sin 25° ≈ 0,423;  *n* = 0,643 / 0,423 ≈ 1,52.", "mers": ["Îndreptați raza laserului în centrul feței plane a semicilindrului, din aer.", "Citiți pe raportor unghiul de incidență *i* și unghiul de refracție *r*, de la normală.", "Repetați pentru încă două unghiuri de incidență, diferite cu cel puțin 5°.", "Calculați sin *i*, sin *r*, *n* (1) și valoarea medie *n*~med~."], "cols": ["Nr.", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Valoarea medie", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~med~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~med~ = ________________", "q": [["Cât este sin 30°?  ________________________", 1], ["Cum se exprimă indicele de refracție dacă se cunoaște viteza luminii în mediul dat?", 2], ["Există raze de lumină care nu își schimbă direcția când trec din aer în apă? De ce?", 2]]}, "ru": {"title": "Определение показателя преломления вещества", "scop": "Определить показатель преломления неизвестной прозрачной среды относительно воздуха.", "mat": "узкий источник света (лазер), полуцилиндр из неизвестной прозрачной среды, транспортир (градуированный круг).", "teor": "Преломление света — изменение направления луча при прохождении через границу раздела двух прозрачных сред. Падающий луч, преломлённый луч и нормаль лежат в одной плоскости, а отношение синуса угла падения *i* к синусу угла преломления *r* постоянно для двух данных сред.", "f": "*n* = sin *i* / sin *r*   (1);    углы *i* и *r* отсчитывают от нормали", "ex": "**Пример решения:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0,643;  sin 25° ≈ 0,423;  *n* = 0,643 / 0,423 ≈ 1,52.", "mers": ["Направьте луч лазера из воздуха в центр плоской грани полуцилиндра.", "Снимите по транспортиру угол падения *i* и угол преломления *r*, отсчитывая от нормали.", "Повторите ещё для двух углов падения, отличающихся не менее чем на 5°.", "Вычислите sin *i*, sin *r*, *n* (1) и среднее значение *n*~ср~."], "cols": ["№", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Среднее значение", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~ср~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~ср~ = ________________", "q": [["Чему равен sin 30°?  ________________________", 1], ["Как выразить показатель преломления, если известна скорость света в данной среде?", 2], ["Есть ли лучи, которые не меняют направления при переходе из воздуха в воду? Почему?", 2]]}, "en": {"title": "Determining the refractive index of a substance", "scop": "To determine the refractive index of an unknown transparent medium relative to air.", "mat": "narrow light source (laser), half-cylinder of an unknown transparent medium, protractor (graduated circle).", "teor": "Refraction of light is the change in the direction of a ray as it passes through the boundary between two transparent media. The incident ray, the refracted ray and the normal lie in one plane, and the ratio of the sine of the angle of incidence *i* to the sine of the angle of refraction *r* is constant for two given media.", "f": "*n* = sin *i* / sin *r*   (1);    the angles *i* and *r* are measured from the normal", "ex": "**Worked example:** *i* = 40°, *r* = 25°:  sin 40° ≈ 0.643;  sin 25° ≈ 0.423;  *n* = 0.643 / 0.423 ≈ 1.52.", "mers": ["Aim the laser beam from the air at the centre of the flat face of the half-cylinder.", "Read the angle of incidence *i* and the angle of refraction *r* on the protractor, from the normal.", "Repeat for two more angles of incidence at least 5° apart.", "Calculate sin *i*, sin *r*, *n* (1) and the mean *n*~mean~."], "cols": ["No.", "*i*, °", "*r*, °", "sin *i*", "sin *r*", "*n*"], "med": "Mean value", "medCols": [5], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = _____{t1_3} / _____{t1_4} = ______", "*n*~mean~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______"], "res": "*n* = *n*~mean~ = ________________", "q": [["What is sin 30°?  ________________________", 1], ["How is the refractive index expressed if the speed of light in the medium is known?", 2], ["Are there rays of light that do not change direction when they pass from air into water? Why?", 2]]}}, "CA_IX_1": {"key": "CA_IX_1", "cur": "CA", "nr": 1, "cls": "IX", "instr": ["raportor"], "tabPts": 18, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea indicelui de refracție al unei substanțe transparente", "scop": "Să se determine indicele de refracție al unui mediu transparent necunoscut și eroarea lui absolută.", "mat": "sursă de lumină îngustă (laser), semicilindru dintr-un mediu transparent necunoscut, raportor (cerc gradat).", "teor": "Raportul dintre sinusul unghiului de incidență *i* și sinusul unghiului de refracție *r* este constant pentru două medii date și este egal cu indicele de refracție relativ. Pentru aer *n*~aer~ = 1, deci raportul este chiar indicele de refracție al mediului.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~med~ − *n*~1~|   (2);    Δ*n*~med~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Exemplu rezolvat:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0,643 / 0,423 ≈ 1,52;  dacă *n*~med~ = 1,50, atunci Δ*n* = |1,50 − 1,52| = 0,02.", "mers": ["Îndreptați raza laserului în centrul feței plane a semicilindrului, din aer.", "Citiți pe raportor unghiul de incidență *i* și unghiul de refracție *r*, de la normală.", "Repetați pentru încă două unghiuri de incidență, diferite cu cel puțin 5°.", "Calculați *n* (1), *n*~med~ și erorile absolute (2), (3)."], "cols": ["Nr.", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Valoarea medie", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~med~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~med~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~med~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~med~ ± Δ*n*~med~ ) = ( ________ ± ________ )", "q": [["Cât este sin 30°?  ________________________", 1], ["Cum se exprimă indicele de refracție dacă se cunoaște viteza luminii în mediul dat?", 2], ["Prin ce se deosebește refracția de reflexia luminii?", 2]]}, "ru": {"title": "Определение показателя преломления прозрачного вещества", "scop": "Определить показатель преломления неизвестной прозрачной среды и его абсолютную погрешность.", "mat": "узкий источник света (лазер), полуцилиндр из неизвестной прозрачной среды, транспортир (градуированный круг).", "teor": "Отношение синуса угла падения *i* к синусу угла преломления *r* постоянно для двух данных сред и равно относительному показателю преломления. Для воздуха *n*~возд~ = 1, поэтому это отношение и есть показатель преломления среды.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~ср~ − *n*~1~|   (2);    Δ*n*~ср~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Пример решения:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0,643 / 0,423 ≈ 1,52;  если *n*~ср~ = 1,50, то Δ*n* = |1,50 − 1,52| = 0,02.", "mers": ["Направьте луч лазера из воздуха в центр плоской грани полуцилиндра.", "Снимите по транспортиру угол падения *i* и угол преломления *r*, отсчитывая от нормали.", "Повторите ещё для двух углов падения, отличающихся не менее чем на 5°.", "Вычислите *n* (1), *n*~ср~ и абсолютные погрешности (2), (3)."], "cols": ["№", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Среднее значение", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~ср~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~ср~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~ср~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~ср~ ± Δ*n*~ср~ ) = ( ________ ± ________ )", "q": [["Чему равен sin 30°?  ________________________", 1], ["Как выразить показатель преломления, если известна скорость света в данной среде?", 2], ["Чем преломление отличается от отражения света?", 2]]}, "en": {"title": "Determining the refractive index of a transparent substance", "scop": "To determine the refractive index of an unknown transparent medium and its absolute error.", "mat": "narrow light source (laser), half-cylinder of an unknown transparent medium, protractor (graduated circle).", "teor": "The ratio of the sine of the angle of incidence *i* to the sine of the angle of refraction *r* is constant for two given media and equals the relative refractive index. For air *n*~air~ = 1, so the ratio is the refractive index of the medium itself.", "f": "*n* = sin *i* / sin *r*   (1);    Δ*n*~1~ = |*n*~mean~ − *n*~1~|   (2);    Δ*n*~mean~ = (Δ*n*~1~ + Δ*n*~2~ + Δ*n*~3~) / 3   (3)", "ex": "**Worked example:** *i* = 40°, *r* = 25°:  *n* = sin 40° / sin 25° ≈ 0.643 / 0.423 ≈ 1.52;  if *n*~mean~ = 1.50, then Δ*n* = |1.50 − 1.52| = 0.02.", "mers": ["Aim the laser beam from the air at the centre of the flat face of the half-cylinder.", "Read the angle of incidence *i* and the angle of refraction *r* on the protractor, from the normal.", "Repeat for two more angles of incidence at least 5° apart.", "Calculate *n* (1), *n*~mean~ and the absolute errors (2), (3)."], "cols": ["No.", "*i*, °", "*r*, °", "*n*", "Δ*n*"], "med": "Mean value", "medCols": [3, 4], "calc": ["*n*~1~ = sin *i*~1~ / sin *r*~1~ = sin _____{t1_1}° / sin _____{t1_2}° = ______", "*n*~mean~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______", "Δ*n*~1~ = |*n*~mean~ − *n*~1~| = |_____{k1_0} − _____{t1_3}| = ______;   Δ*n*~mean~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______"], "res": "*n* = ( *n*~mean~ ± Δ*n*~mean~ ) = ( ________ ± ________ )", "q": [["What is sin 30°?  ________________________", 1], ["How is the refractive index expressed if the speed of light in the medium is known?", 2], ["How does refraction differ from reflection of light?", 2]]}}, "CN_IX_3": {"key": "CN_IX_3", "cur": "CN", "nr": 3, "cls": "IX", "instr": ["rigla"], "tabPts": 12, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea distanței focale a unei lentile convergente", "scop": "Să se determine distanța focală și convergența unei lentile convergente.", "mat": "banc optic cu riglă, obiect luminos, lentilă convergentă, ecran.", "teor": "Lentila convergentă adună razele paralele cu axa optică principală în focar. Dacă obiectul se află la distanța *d* > *F* de lentilă, pe ecranul aflat la distanța *f* de lentilă se obține imaginea lui clară, reală și răsturnată. Distanțele sunt legate prin formula lentilei subțiri.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = m⁻¹ = dioptrie", "ex": "**Exemplu rezolvat:** *d* = 0,250 m, *f* = 0,375 m:  *F* = 0,250 m · 0,375 m / (0,250 m + 0,375 m) = 0,150 m;  *D* = 1 / 0,150 m ≈ 6,67 m⁻¹.", "mers": ["Așezați lentila la o distanță *d* de obiect, mai mare decât distanța focală.", "Deplasați ecranul până obțineți imaginea clară a obiectului; măsurați distanța *f* de la lentilă la ecran.", "Repetați pentru încă două poziții ale lentilei.", "Calculați *F* (1), *D* (2) și valorile medii."], "cols": ["Nr.", "*d*, m", "*f*, m", "*F*, m", "*D*, m⁻¹"], "med": "Valoarea medie", "medCols": [3, 4], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ m;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} m = ______ m⁻¹", "*F*~med~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ m;   *D*~med~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ m⁻¹"], "res": "*F* = *F*~med~ = ____________ m;      *D* = *D*~med~ = ____________ m⁻¹", "q": [["Transformați 25 cm în m:  ________________________", 1], ["Cum se schimbă distanța până la imagine când lentila se apropie de obiect?", 2], ["De ce imaginea de pe ecran este răsturnată?", 2]]}, "ru": {"title": "Определение фокусного расстояния собирающей линзы", "scop": "Определить фокусное расстояние и оптическую силу собирающей линзы.", "mat": "оптическая скамья с линейкой, светящийся предмет, собирающая линза, экран.", "teor": "Если предмет находится на расстоянии *d* > *F* от линзы, на экране на расстоянии *f* от линзы получается его чёткое, действительное и перевёрнутое изображение. Расстояния связаны формулой тонкой линзы.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = м⁻¹ = диоптрия", "ex": "**Пример решения:** *d* = 0,250 м, *f* = 0,375 м:  *F* = 0,250 м · 0,375 м / (0,250 м + 0,375 м) = 0,150 м;  *D* = 1 / 0,150 м ≈ 6,67 м⁻¹.", "mers": ["Поставьте линзу на расстоянии *d* > *F* от предмета.", "Перемещайте экран до чёткого изображения; измерьте расстояние *f* от линзы до экрана.", "Повторите ещё для двух положений линзы.", "Вычислите *F* (1), *D* (2) и средние значения."], "cols": ["№", "*d*, м", "*f*, м", "*F*, м", "*D*, м⁻¹"], "med": "Среднее значение", "medCols": [3, 4], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ м;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} м = ______ м⁻¹", "*F*~ср~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ м;   *D*~ср~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ м⁻¹"], "res": "*F* = *F*~ср~ = ____________ м;      *D* = *D*~ср~ = ____________ м⁻¹", "q": [["Переведите 25 см в м:  ________________________", 1], ["Как меняется расстояние до изображения, когда линза приближается к предмету?", 2], ["Почему изображение на экране перевёрнутое?", 2]]}, "en": {"title": "Determining the focal length of a converging lens", "scop": "To determine the focal length and the power of a converging lens.", "mat": "optical bench with a ruler, luminous object, converging lens, screen.", "teor": "A converging lens brings rays parallel to the principal axis together at the focus. If the object is at a distance *d* > *F* from the lens, a sharp, real and inverted image forms on a screen at a distance *f* from the lens. The distances are related by the thin lens formula.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = m⁻¹ = dioptre", "ex": "**Worked example:** *d* = 0.250 m, *f* = 0.375 m:  *F* = 0.250 m · 0.375 m / (0.250 m + 0.375 m) = 0.150 m;  *D* = 1 / 0.150 m ≈ 6.67 m⁻¹.", "mers": ["Place the lens at a distance *d* from the object, greater than the focal length.", "Move the screen until you get a sharp image of the object; measure the distance *f* from the lens to the screen.", "Repeat for two more positions of the lens.", "Calculate *F* (1), *D* (2) and the mean values."], "cols": ["No.", "*d*, m", "*f*, m", "*F*, m", "*D*, m⁻¹"], "med": "Mean value", "medCols": [3, 4], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ m;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} m = ______ m⁻¹", "*F*~mean~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ m;   *D*~mean~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ m⁻¹"], "res": "*F* = *F*~mean~ = ____________ m;      *D* = *D*~mean~ = ____________ m⁻¹", "q": [["Convert 25 cm to m:  ________________________", 1], ["How does the image distance change when the lens moves closer to the object?", 2], ["Why is the image on the screen inverted?", 2]]}}, "CA_IX_2": {"key": "CA_IX_2", "cur": "CA", "nr": 2, "cls": "IX", "instr": ["rigla"], "tabPts": 18, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea distanței focale a unei lentile convergente", "scop": "Să se determine distanța focală și convergența unei lentile convergente și erorile lor absolute.", "mat": "banc optic cu riglă, obiect luminos, lentilă convergentă, ecran.", "teor": "Lentila convergentă adună razele paralele cu axa optică principală în focar. Dacă obiectul se află la distanța *d* > *F* de lentilă, pe ecranul aflat la distanța *f* de lentilă se obține imaginea lui clară, reală și răsturnată. Distanțele sunt legate prin formula lentilei subțiri.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = m⁻¹ = dioptrie;    Δ*F*~1~ = |*F*~med~ − *F*~1~|   (3)", "ex": "**Exemplu rezolvat:** *d* = 0,250 m, *f* = 0,375 m:  *F* = 0,250 m · 0,375 m / (0,250 m + 0,375 m) = 0,150 m;  *D* = 1 / 0,150 m ≈ 6,67 m⁻¹.", "mers": ["Așezați lentila la o distanță *d* de obiect, mai mare decât distanța focală.", "Deplasați ecranul până obțineți imaginea clară a obiectului; măsurați distanța *f* de la lentilă la ecran.", "Repetați pentru încă două poziții ale lentilei.", "Calculați *F* (1), *D* (2), valorile medii și erorile absolute (3)."], "cols": ["Nr.", "*d*, m", "*f*, m", "*F*, m", "Δ*F*, m", "*D*, m⁻¹", "Δ*D*, m⁻¹"], "med": "Valoarea medie", "medCols": [3, 4, 5, 6], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ m;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} m = ______ m⁻¹", "*F*~med~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ m;   *D*~med~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______ m⁻¹", "Δ*F*~1~ = |*F*~med~ − *F*~1~| = |_____{k1_0} m − _____{t1_3} m| = ______ m;   Δ*F*~med~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ m"], "res": "*F* = ( ________ ± ________ ) m;      *D* = ( ________ ± ________ ) m⁻¹", "q": [["Transformați 25 cm în m:  ________________________", 1], ["Cum influențează distanța dintre obiect și lentilă precizia determinării distanței focale?", 2], ["Cum se poate verifica dacă focarele lentilei sunt situate simetric față de centrul ei?", 2]]}, "ru": {"title": "Определение фокусного расстояния собирающей линзы", "scop": "Определить фокусное расстояние и оптическую силу линзы и их абсолютные погрешности.", "mat": "оптическая скамья с линейкой, светящийся предмет, собирающая линза, экран.", "teor": "Если предмет находится на расстоянии *d* > *F* от линзы, на экране на расстоянии *f* от линзы получается его чёткое, действительное и перевёрнутое изображение. Расстояния связаны формулой тонкой линзы.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = м⁻¹ = диоптрия;    Δ*F*~1~ = |*F*~ср~ − *F*~1~|   (3)", "ex": "**Пример решения:** *d* = 0,250 м, *f* = 0,375 м:  *F* = 0,250 м · 0,375 м / (0,250 м + 0,375 м) = 0,150 м;  *D* = 1 / 0,150 м ≈ 6,67 м⁻¹.", "mers": ["Поставьте линзу на расстоянии *d* > *F* от предмета.", "Перемещайте экран до чёткого изображения; измерьте расстояние *f* от линзы до экрана.", "Повторите ещё для двух положений линзы.", "Вычислите *F* (1), *D* (2), средние значения и абсолютные погрешности (3)."], "cols": ["№", "*d*, м", "*f*, м", "*F*, м", "Δ*F*, м", "*D*, м⁻¹", "Δ*D*, м⁻¹"], "med": "Среднее значение", "medCols": [3, 4, 5, 6], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ м;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} м = ______ м⁻¹", "*F*~ср~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ м;   *D*~ср~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______ м⁻¹", "Δ*F*~1~ = |*F*~ср~ − *F*~1~| = |_____{k1_0} м − _____{t1_3} м| = ______ м;   Δ*F*~ср~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ м"], "res": "*F* = ( ________ ± ________ ) м;      *D* = ( ________ ± ________ ) м⁻¹", "q": [["Переведите 25 см в м:  ________________________", 1], ["Как расстояние между предметом и линзой влияет на точность определения фокусного расстояния?", 2], ["Как проверить, расположены ли фокусы линзы симметрично относительно её центра?", 2]]}, "en": {"title": "Determining the focal length of a converging lens", "scop": "To determine the focal length and the power of a converging lens and their absolute errors.", "mat": "optical bench with a ruler, luminous object, converging lens, screen.", "teor": "A converging lens brings rays parallel to the principal axis together at the focus. If the object is at a distance *d* > *F* from the lens, a sharp, real and inverted image forms on a screen at a distance *f* from the lens. The distances are related by the thin lens formula.", "f": "1/*F* = 1/*d* + 1/*f*,  *F* = *d* · *f* / (*d* + *f*)   (1);    *D* = 1/*F*   (2);    [*D*] = m⁻¹ = dioptre;    Δ*F*~1~ = |*F*~mean~ − *F*~1~|   (3)", "ex": "**Worked example:** *d* = 0.250 m, *f* = 0.375 m:  *F* = 0.250 m · 0.375 m / (0.250 m + 0.375 m) = 0.150 m;  *D* = 1 / 0.150 m ≈ 6.67 m⁻¹.", "mers": ["Place the lens at a distance *d* from the object, greater than the focal length.", "Move the screen until you get a sharp image of the object; measure the distance *f* from the lens to the screen.", "Repeat for two more positions of the lens.", "Calculate *F* (1), *D* (2), the mean values and the absolute errors (3)."], "cols": ["No.", "*d*, m", "*f*, m", "*F*, m", "Δ*F*, m", "*D*, m⁻¹", "Δ*D*, m⁻¹"], "med": "Mean value", "medCols": [3, 4, 5, 6], "calc": ["*F*~1~ = *d*~1~ · *f*~1~ / (*d*~1~ + *f*~1~) = _____{t1_1} · _____{t1_2} / (_____{t1_1} + _____{t1_2}) = ______ m;   *D*~1~ = 1 / *F*~1~ = 1 / _____{k0_0} m = ______ m⁻¹", "*F*~mean~ = (_____{t1_3} + _____{t2_3} + _____{t3_3}) / 3 = ______ m;   *D*~mean~ = (_____{t1_5} + _____{t2_5} + _____{t3_5}) / 3 = ______ m⁻¹", "Δ*F*~1~ = |*F*~mean~ − *F*~1~| = |_____{k1_0} m − _____{t1_3} m| = ______ m;   Δ*F*~mean~ = (_____{t1_4} + _____{t2_4} + _____{t3_4}) / 3 = ______ m"], "res": "*F* = ( ________ ± ________ ) m;      *D* = ( ________ ± ________ ) m⁻¹", "q": [["Convert 25 cm to m:  ________________________", 1], ["How does the distance between the object and the lens affect the accuracy of the focal length?", 2], ["How can you check whether the foci of the lens are symmetric about its centre?", 2]]}}}, "I": {"raportor": {"ro": "Raportorul (cercul gradat)", "ru": "Транспортир (градуированный круг)", "en": "Protractor (graduated circle)", "d": "*α*~0~", "e": "Δ*α*"}, "rigla": {"ro": "Rigla bancului optic", "ru": "Линейка оптической скамьи", "en": "Optical bench ruler", "d": "*a*~0~", "e": "Δ*a*"}, "dinamometru": {"ro": "Dinamometrul", "ru": "Динамометр", "en": "Spring balance", "d": "*F*~0~", "e": "Δ*F*"}, "ampermetru": {"ro": "Ampermetrul", "ru": "Амперметр", "en": "Ammeter", "d": "*I*~0~", "e": "Δ*I*"}}, "LAST": {"ro": ["Înscrieți toate datele măsurate și calculate în tabel.", "Formulați concluzia lucrării."], "ru": ["Запишите все измеренные и вычисленные данные в таблицу.", "Сформулируйте вывод по работе."], "en": ["Record all measured and calculated data in the table.", "Write the conclusion of the work."]}, "C": {"ro": {"lab": "Lucrarea de laborator nr.", "cur": {"CN": "CN", "CA": "CA"}, "cls": "Clasa a IX-a", "el": "Elevul", "dt": "Data", "cl": "Clasa", "scop": "Scopul lucrării:", "mat": "Materiale:", "teor": "Noțiuni teoretice:", "mers": "Modul de lucru", "s1": "Valoarea diviziunii și eroarea instrumentală", "div": "valoarea diviziunii:", "err": "eroarea instrumentală:", "s2": "Tabelul măsurărilor și determinărilor", "s3": "Exemplu de calcul", "s4": "Rezultatul final", "s5": "Concluzii", "s6": "Întrebări de verificare", "concl": "Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?", "P": "P", "p": "p", "sch": "Schema de convertire a punctelor în notă", "tot": "Punctaj total", "nota": "Nota", "puncte": "Puncte", "proc": "Procent"}, "ru": {"lab": "Лабораторная работа №", "cur": {"CN": "НК", "CA": "ДК"}, "cls": "9 класс", "el": "Ученик", "dt": "Дата", "cl": "Класс", "scop": "Цель работы:", "mat": "Оборудование:", "teor": "Теоретические сведения:", "mers": "Ход работы", "s1": "Цена деления и инструментальная погрешность", "div": "цена деления:", "err": "инструментальная погрешность:", "s2": "Таблица измерений и вычислений", "s3": "Пример вычисления", "s4": "Окончательный результат", "s5": "Выводы", "s6": "Контрольные вопросы", "concl": "Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?", "P": "Б", "p": "б", "sch": "Схема перевода баллов в отметку", "tot": "Всего баллов", "nota": "Отметка", "puncte": "Баллы", "proc": "Процент"}, "en": {"lab": "Laboratory work No.", "cur": {"CN": "NC", "CA": "CC"}, "cls": "Grade 9", "el": "Student", "dt": "Date", "cl": "Class", "scop": "Aim:", "mat": "Equipment:", "teor": "Theory:", "mers": "Procedure", "s1": "Division value and instrument error", "div": "division value:", "err": "instrument error:", "s2": "Table of measurements and results", "s3": "Sample calculation", "s4": "Final result", "s5": "Conclusions", "s6": "Check questions", "concl": "Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?", "P": "P", "p": "p", "sch": "Points-to-grade conversion scheme", "tot": "Total points", "nota": "Grade", "puncte": "Points", "proc": "Percent"}}};
 </script>
 <script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
@@ -540,107 +567,301 @@ window.LABK=K;return K};
 
 </script>
 <script>
-{
-/* ===== Clasa a IX-a · LL nr. 3: distanța focală a unei lentile convergente (banc optic) ===== */
+/* ===== KIT7: lucrările de clasa a VII-a după șablonul unic (KIT6 + tabel cu 3 măsurări și rândul valorilor medii).
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT7=G=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let K;const T=k=>K.T(k);
-const fmt=(x,d)=>FL.fmt(x,d);
-/* distanța imaginii (m) pentru obiectul la d (m) și lentila cu F (m); null dacă d ≤ F */
-const fOf=(d,F)=>d>F*1.0005?d*F/(d-F):null;
-const tolF=f=>.006+.02*f;
+const SP=SPEC7,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const RFX=/(_{5,})\{[^}]+\}/g;Object.values(SP.S).forEach(S=>['ro','ru','en'].forEach(l=>{const t=S[l];if(t&&t.calc&&!t.calcR){t.calcR=t.calc;t.calc=t.calc.map(x=>x.replace(RFX,'$1'))}}));
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/[kк][gг]\/[mм]\^3\^/.test(u)?1:(/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3);
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else if(S.rows){const dU=c=>/,\s*[mм]$/.test(c)?4:unitD(c);[1,2,3].forEach(r=>S.ro.cols.forEach((c,j)=>{if(j)s2.push({id:`${p}t${r}_${j}`,d:dU(c),col:j,row:r,sec:'s2',pts:1})}));S.ro.medCols.forEach(j=>s2.push({id:`${p}tm_${j}`,d:dU(S.ro.cols[j]),col:j,row:'m',sec:'s2',pts:1}))}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp||S.graph)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];(S.ro.calcR||S.ro.calc).forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;let br=0,bs=0;
+    for(let b=0;b<nb;b++){let after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');const rm=/^\{([^}]+)\}/.exec(after);if(rm)after=after.slice(rm[0].length);
+      s3.push(rm?{id:`${p}k${i}_s${bs++}`,ref:rm[1],d:9,line:i,b,nb,sec:'s3'}:{id:`${p}k${i}_${br++}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT7: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));d('ex6',()=>mk(tx(mode,l).ex||''));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>'+(tx(mode,l).ex?'<span style="display:block;margin-top:4px">'+mk(tx(mode,l).ex)+'</span>':''));
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const f=st.s2.find(q=>q.row===r&&q.col===i+1);return f?`<td>${inp(f)}</td>`:`<td class="fix" style="background:var(--glass2)"></td>`}).join('')+'</tr>').join('');
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp||st.S.graph)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};st.s3.forEach(fd=>{if(!fd.ref)return;const k=fd.id.slice(st.p.length),R=fd.ref,tv=tr[R],sv=f[R],has=sv!=null&&sv!==''&&Number.isFinite(+sv),c=/^=/.test(R)?+R.slice(1):null;
+    tr[k]=c!=null?[c,Math.abs(c)*1e-6+1e-9]:[has?+sv:(tv?tv[0]:NaN),Math.max(tv?tv[1]:0,has?Math.abs(+sv)*1e-6+1e-9:0)]});const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);if(st.S.rows){const L=st.s2.map(chk);P.s2=Math.round(st.S.tabPts*L.filter(Boolean).length/L.length)}else st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if((st.S.temp||st.S.graph)&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp||st.S.graph)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2'&&st.S.rows)return plain(t.cols[fd.col])+' · '+(fd.row==='m'?plain(t.med):(t.cols[0]+' '+fd.row));
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(st.S.rows?(fd===st.s2[st.s2.length-1]?E.P.s2:''):(E.ok[k]?1:0)):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp||st.S.graph)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const fd=st.s2.find(q=>q.row===r&&q.col===i+1);return fd?`<td>${FL.esc(String(g(fd.id)))}</td>`:'<td style="background:#d9d9d9"></td>'}).join('')+'</tr>').join('');
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp||st.S.graph)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length);if(fd.ref){const v=/^=/.test(fd.ref)?+fd.ref.slice(1):fx[fd.ref];if(v!=null){fx[k]=v;f[fd.id]=v}return}const t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'9 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);const ee=$('#ex6');if(ee){const x=tx(mode).ex;ee.innerHTML=x?mk(x):'';ee.hidden=!x}
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+
+<script>
+/* ===== Distanța focală a lentilei convergente (clasa a IX-a): CN nr. 3 și CA nr. 2.
+   Banc optic cu riglă (0–100 cm, diviziunea 1 mm): obiect luminos (săgeată) la diviziunea 0, lentilă și ecran pe călăreți.
+   Elevul trage cu mouse-ul lentila și ecranul (sau folosește butoanele) până când imaginea de pe ecran devine clară,
+   apoi citește în lupe pozițiile lentilei (d) și ecranului (d + f). Imaginea se vede în lupa ecranului, mai clară sau mai ștearsă. ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TB=k=>FL.tr(TX9,k),fmt=(x,d)=>FL.fmt(x,d),LB=1.0,HO=.03,SHARP=.003;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const CFG=window.CFG9,CA=CFG.key==='CA_IX_2';
+const fOf=(F,d)=>d*F/(d-F);
 class Bench{
-  /* o:{T, show, noUI, noLens}; p:{F (m)}; pozițiile lentilei și ecranului în mm */
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.xL=300;this.xS=700;this.drag=null;
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.xl=.3;this.xs=.8;this.drag=null;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=null;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-    let last=0;const loop=now=>{requestAnimationFrame(loop);if(!this.p||!cv.offsetParent)return;if(now-last>40){last=now;this.draw()}};requestAnimationFrame(loop)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{if(this.drag){this.drag=null;this.o.onMove&&this.o.onMove(this)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);if(!cv.offsetParent||!this.p)return;this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  geo(){const W=this.W,H=this.H,x0=30,sx=(W-60)/1000;return{W,H,x0,sx,yR:H*.74,X:mm=>x0+mm*sx}}
-  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo();if(y<g.yR-140||y>g.yR+20)return;const dl=Math.abs(x-g.X(this.xL)),ds=Math.abs(x-g.X(this.xS));if(Math.min(dl,ds)<24){this.drag=dl<ds?'L':'S';this.cv.setPointerCapture(e.pointerId);e.preventDefault()}}
-  pm(e){if(!this.drag)return;const [x]=this.xy(e),g=this.geo(),mm=Math.round((x-g.x0)/g.sx);if(this.drag==='L')this.xL=Math.max(60,Math.min(this.xS-20,mm));else this.xS=Math.max(this.xL+20,Math.min(1000,mm));this.o.onMove&&this.o.onMove()}
-  fI(){return fOf(this.xL/1000,this.p.F)}
-  sharp(){const f=this.fI();return f!=null&&Math.abs((this.xS-this.xL)/1000-f)<=tolF(f)}
-  bench(c,g,dk,zoom){const yR=g.yR;c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(-g.W,yR-200,g.W*3,400);
-    c.fillStyle='#475569';c.fillRect(g.x0-10,yR,g.W-40,12);c.fillStyle='#fef3c7';c.fillRect(g.x0-4,yR+12,1000*g.sx+8,30);c.strokeStyle='#92400e';c.lineWidth=zoom?.25:1;c.strokeRect(g.x0-4,yR+12,1000*g.sx+8,30);
-    c.strokeStyle='#111';c.fillStyle='#111';for(let mm=0;mm<=1000;mm+=zoom?1:10){const x=g.X(mm),l=zoom?(mm%10===0?7:mm%5===0?5:3):(mm%100===0?16:mm%50===0?12:mm%10===0?8:4);c.lineWidth=zoom?(mm%10?.12:.25):(mm%100?.6:1.2);c.beginPath();c.moveTo(x,yR+12);c.lineTo(x,yR+12+l);c.stroke();
-      if(zoom?mm%10===0:mm%100===0){c.font=zoom?'700 3.2px Inter':'700 10px Inter';c.textAlign='center';c.fillText(String(mm/10),x+(zoom?.4:0),yR+(zoom?27.5:39));c.textAlign='left'}}
-    /* obiectul luminos la 0 */const xo=g.X(0);c.fillStyle='#334155';c.fillRect(xo-8,yR-70,16,70);c.fillStyle='#fde047';c.fillRect(xo-3,yR-110,6,40);c.beginPath();c.moveTo(xo-9,yR-104);c.lineTo(xo,yR-120);c.lineTo(xo+9,yR-104);c.fill();
-    /* razele */const f=this.fI(),xl=g.X(this.xL),xs=g.X(this.xS),yA=yR-80,h=34;c.strokeStyle='rgba(250,204,21,.55)';c.lineWidth=zoom?.3:1.2;
-    if(f!=null){const xi=g.X(this.xL+f*1000),m=f*1000/this.xL,yi=yA+h*m;[[yA-h+4,-26],[yA-h+4,0],[yA-h+4,26]].forEach(([y0,dy])=>{c.beginPath();c.moveTo(xo,yA-h+4);c.lineTo(xl,yA+dy);const t=(xs-xl)/(xi-xl);c.lineTo(xl+(xs-xl),yA+dy+(yi-(yA+dy))*t);c.stroke()})}
-    /* lentila */c.fillStyle='rgba(125,211,252,.55)';c.strokeStyle='#0369a1';c.lineWidth=zoom?.4:1.5;c.beginPath();c.ellipse(xl,yA,7,44,0,0,7);c.fill();c.stroke();c.fillStyle='#334155';c.fillRect(xl-3,yA+44,6,yR-yA-44);c.fillStyle='#1d4ed8';c.beginPath();c.moveTo(xl,yR+12);c.lineTo(xl-5,yR+4);c.lineTo(xl+5,yR+4);c.fill();
-    /* ecranul */c.fillStyle='#f8fafc';c.strokeStyle='#334155';c.fillRect(xs-3,yA-60,6,120);c.strokeRect(xs-3,yA-60,6,120);c.fillStyle='#334155';c.fillRect(xs-3,yA+60,6,yR-yA-60);c.fillStyle='#dc2626';c.beginPath();c.moveTo(xs,yR+12);c.lineTo(xs-5,yR+4);c.lineTo(xs+5,yR+4);c.fill();
-    if(this.o.T&&!zoom){c.fillStyle=dk?'#e2e8f0':'#334155';c.font='700 11px Inter';c.fillText(this.o.T('obj'),xo+12,yR-100)}}
-  /* vederea din față a ecranului: imaginea răsturnată, mărită f/d, încețoșată */
-  front(c,x,y,w,h,dk){c.fillStyle='#fdfcf7';c.fillRect(x,y,w,h);c.strokeStyle='#334155';c.lineWidth=2;c.strokeRect(x,y,w,h);const f=this.fI(),s=(this.xS-this.xL)/1000;
-    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();
-    if(f==null){c.fillStyle='rgba(250,204,21,.25)';c.fillRect(x,y,w,h)}else{const d=this.xL/1000,m=f/d,blur=Math.abs(s-f)/f*25*1000*.02,mm=Math.min(2.4,Math.max(.2,m));
-      c.translate(x+w/2,y+h/2);c.filter=`blur(${Math.min(30,blur*2.2).toFixed(1)}px)`;c.rotate(Math.PI);const k=Math.min(h*.3,46*mm);c.fillStyle='#f59e0b';c.fillRect(-k*.12,-k,k*.24,k*1.6);c.beginPath();c.moveTo(-k*.4,-k*.7);c.lineTo(0,-k*1.25);c.lineTo(k*.4,-k*.7);c.fill();c.fillRect(k*.12,-k*.2,k*.45,k*.22);c.filter='none'}
-    c.restore();if(this.o.T){c.fillStyle=dk?'#e2e8f0':'#0b3b4f';c.font='700 11px Inter';c.fillText(this.o.T('scrV'),x,y-6)}}
-  lens(c,g,dk,mm,lx,ly,lab){const R=66,Z=6,px=g.X(mm),py=g.yR+19;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.translate(lx,ly);c.scale(Z,Z);c.translate(-px,-py);this.bench(c,g,dk,true);c.restore();
-    c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();
-    c.fillStyle='rgba(6,42,42,.8)';c.font='700 11px Inter';const tw=c.measureText(lab).width;c.beginPath();c.roundRect(lx-tw/2-8,ly+R+10,tw+16,20,10);c.fill();c.fillStyle='#e6fffa';c.fillText(lab,lx-tw/2,ly+R+24)}
-  draw(){const c=this.c,g=this.geo(),dk=FL.isDark();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);c.fillStyle=dk?'#0f172a':'#eef2f7';c.fillRect(0,0,g.W,g.H);this.bench(c,g,dk,false);
-    const fw=Math.min(230,g.W*.34);this.front(c,g.W-fw-16,26,fw,fw*.75,dk);
-    if(!this.o.noLens){this.lens(c,g,dk,this.xL,90,120,this.o.T('lupaL'));this.lens(c,g,dk,this.xS,250,120,this.o.T('lupaS'))}
-    if(this.o.show){const f=this.fI();c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,360,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`F=${FL.fmt(this.p.F,3)} m d=${FL.fmt(this.xL/1000,3)} m f=${f==null?'—':FL.fmt(f,3)+' m'}`,20,g.H-16)}}
+  set(p){this.p=p;this.xl=Math.round(Math.min(.45,p.F*2.6)*1000)/1000;this.xs=.95;this.o.onChange&&this.o.onChange()}
+  img(){return this.xl+fOf(this.p.F,this.xl)}          /* poziția imaginii clare */
+  blur(){return Math.abs(this.xs-this.img())}             /* cât de departe e ecranul de imaginea clară, m */
+  sharp(){return this.xl>this.p.F*1.05&&this.blur()<SHARP}
+  setL(v){this.xl=Math.max(.05,Math.min(this.xs-.03,Math.round(v*1000)/1000));this.o.onChange&&this.o.onChange()}
+  setS(v){this.xs=Math.max(this.xl+.03,Math.min(LB,Math.round(v*1000)/1000));this.o.onChange&&this.o.onChange()}
+  geo(){const W=this.W,H=this.H,R=Math.min(52,W*.1,(H-40)/8.4),x0=W*.05,k=(W*.68)/LB,yb=H*.6;return{W,H,R,x0,k,yb}}
+  X(g,x){return g.x0+x*g.k}
+  pd(e){if(!this.p||this.o.noDrag)return;const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(y<g.yb-140||y>g.yb+40)return;const dl=Math.abs(x-this.X(g,this.xl)),ds=Math.abs(x-this.X(g,this.xs));
+    if(Math.min(dl,ds)<22){this.drag={w:dl<=ds?'L':'S',ox:x-this.X(g,dl<=ds?this.xl:this.xs)};this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId)}}
+  pm(e){const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(this.drag){const v=(x-this.drag.ox-g.x0)/g.k;if(this.drag.w==='L')this.setL(v);else this.setS(v);return}
+    const near=y>g.yb-140&&y<g.yb+40&&(Math.abs(x-this.X(g,this.xl))<22||Math.abs(x-this.X(g,this.xs))<22);this.cv.style.cursor=this.p&&!this.o.noDrag&&near?'grab':''}
+  /* imaginea pe ecran: săgeată răsturnată, ștearsă după cât de departe e ecranul de imaginea clară */
+  screenImg(c,g,zoom){const xs=this.X(g,this.xs),F=this.p.F,d=this.xl;if(d<=F*1.01)return;const f=fOf(F,d),m=f/d,h=Math.min(.09,HO*m)*g.k,bl=Math.min(14,this.blur()*g.k*.9*HO/Math.max(.02,Math.min(d,f))*10);
+    c.save();c.beginPath();c.rect(xs-3,g.yb-112,6,104);c.clip();c.restore();
+    const y0=g.yb-60;c.save();c.globalAlpha=Math.max(.15,1-bl/10);c.strokeStyle='#f59e0b';c.lineWidth=(zoom?.7:2)+bl*.6;c.lineCap='round';
+    c.beginPath();c.moveTo(xs-6,y0);c.lineTo(xs-6,y0+h);c.moveTo(xs-6,y0+h);c.lineTo(xs-6-Math.min(4,h*.3),y0+h-Math.min(5,h*.3));c.moveTo(xs-6,y0+h);c.lineTo(xs-6+Math.min(4,h*.3),y0+h-Math.min(5,h*.3));c.stroke();c.restore()}
+  scene(c,g,zoom){const dk=!zoom&&FL.isDark(),yb=g.yb;
+    const bg=c.createLinearGradient(0,0,0,g.H);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.H*3);
+    /* bancul și rigla */c.fillStyle='#475569';c.fillRect(g.x0-14,yb,LB*g.k+28,12);c.fillStyle='#fde68a';c.fillRect(g.x0-6,yb+12,LB*g.k+12,26);c.strokeStyle='#92400e';c.lineWidth=zoom?.2:1;c.strokeRect(g.x0-6,yb+12,LB*g.k+12,26);
+    c.fillStyle='#111';c.strokeStyle='#111';c.font=`700 ${zoom?2.4:9}px Inter`;c.textAlign='center';
+    for(let mm=0;mm<=LB*1000;mm+=zoom?1:5){const x=this.X(g,mm/1000),cm=mm%10===0,big=mm%100===0;const L=cm?(big?14:9):mm%5===0?6:4;c.lineWidth=zoom?(cm?.18:.1):(big?1:cm?.6:.35);c.beginPath();c.moveTo(x,yb+12);c.lineTo(x,yb+12+L);c.stroke();
+      if((zoom&&cm)||(!zoom&&big))c.fillText(String(mm/10),x,yb+(zoom?30:34))}
+    c.textAlign='left';if(!zoom){c.font='800 9px Inter';c.fillText('cm',this.X(g,LB)+10,yb+34)}
+    /* axa optică */c.save();c.setLineDash(zoom?[1,1]:[6,5]);c.strokeStyle=dk?'#94a3b8':'#64748b';c.lineWidth=zoom?.15:.8;c.beginPath();c.moveTo(g.x0-10,yb-60);c.lineTo(this.X(g,LB)+10,yb-60);c.stroke();c.restore();
+    /* obiectul luminos la 0 */const xo=this.X(g,0);c.fillStyle='#334155';c.fillRect(xo-16,yb-90,14,90);c.fillStyle='#fde047';c.beginPath();c.arc(xo-9,yb-60,5,0,7);c.fill();
+    const ho=HO*g.k;c.strokeStyle='#f59e0b';c.lineWidth=zoom?.6:2.4;c.beginPath();c.moveTo(xo,yb-60);c.lineTo(xo,yb-60-ho);c.lineTo(xo-4,yb-60-ho+6);c.moveTo(xo,yb-60-ho);c.lineTo(xo+4,yb-60-ho+6);c.stroke();
+    /* lentila */const xl=this.X(g,this.xl);c.fillStyle='#64748b';c.fillRect(xl-3,yb-40,6,40);c.fillStyle='rgba(125,211,252,.55)';c.strokeStyle='#0284c7';c.lineWidth=zoom?.25:1.2;c.beginPath();c.ellipse(xl,yb-60,7,34,0,0,7);c.fill();c.stroke();
+    c.strokeStyle='#dc2626';c.lineWidth=zoom?.2:1.2;c.beginPath();c.moveTo(xl,yb+2);c.lineTo(xl,yb+14);c.stroke();
+    /* ecranul */const xs=this.X(g,this.xs);c.fillStyle='#64748b';c.fillRect(xs-3,yb-8,6,8);c.fillStyle='#f8fafc';c.strokeStyle='#94a3b8';c.lineWidth=zoom?.25:1;c.beginPath();c.roundRect(xs-5,yb-112,10,104,2);c.fill();c.stroke();
+    c.strokeStyle='#dc2626';c.lineWidth=zoom?.2:1.2;c.beginPath();c.moveTo(xs,yb+2);c.lineTo(xs,yb+14);c.stroke();
+    this.screenImg(c,g,zoom);
+    if(!zoom){c.fillStyle=dk?'#e2e8f0':'#0f172a';c.font='700 11px Inter';c.textAlign='center';c.fillText(TB('labO'),xo-6,yb-98);c.fillText(TB('labL'),xl,yb-100);c.fillText(TB('labS'),xs,yb-118);c.textAlign='left'}}
+  /* lupa ecranului: imaginea văzută din față, mărită */
+  face(c,g,cx,cy){const R=g.R,F=this.p.F,d=this.xl;c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();c.fillStyle='#f8fafc';c.fillRect(cx-R,cy-R,2*R,2*R);
+    if(d>F*1.01){const f=fOf(F,d),m=f/d,h=Math.min(1.6*R,HO*m*R/HO*.6),bl=Math.min(18,this.blur()*600);c.filter=`blur(${bl.toFixed(1)}px)`;c.globalAlpha=Math.max(.2,1-bl/22);
+      c.strokeStyle='#d97706';c.lineWidth=4;c.lineCap='round';const x=cx,y0=cy-h/2;c.beginPath();c.moveTo(x,y0);c.lineTo(x,y0+h);c.moveTo(x,y0+h);c.lineTo(x-8,y0+h-10);c.moveTo(x,y0+h);c.lineTo(x+8,y0+h-10);c.stroke();c.filter='none';c.globalAlpha=1}
+    c.restore();c.save();c.strokeStyle='#5eead4';c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.lineWidth=6;c.strokeStyle='rgba(6,42,42,.85)';c.beginPath();c.arc(cx,cy,R+4,0,7);c.stroke();c.restore()}
+  lens(c,g,cx,cy,fx,fy,label,z,fn){const R=g.R;c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();
+    if(fn)fn();else{c.translate(cx,cy);c.scale(z,z);c.translate(-fx,-fy);this.scene(c,g,true)}c.restore();
+    if(!fn){c.save();c.strokeStyle='#5eead4';c.lineWidth=3;c.beginPath();c.arc(cx,cy,R,0,7);c.stroke();c.lineWidth=6;c.strokeStyle='rgba(6,42,42,.85)';c.beginPath();c.arc(cx,cy,R+4,0,7);c.stroke();c.restore()}
+    c.save();c.font='700 12px Inter, sans-serif';const tw=c.measureText(label).width,bx=Math.max(6,Math.min(cx-tw/2-10,g.W-tw-26));c.fillStyle='rgba(6,42,42,.85)';c.beginPath();c.roundRect(bx,cy+R+8,tw+20,22,9);c.fill();c.fillStyle='#e6fffa';c.fillText(label,bx+10,cy+R+23);c.restore()}
+  pill(c,x,y,txt,col){c.font='700 12px Inter, sans-serif';const tw=c.measureText(txt).width;c.fillStyle=col;c.beginPath();c.roundRect(x,y,tw+20,24,12);c.fill();c.fillStyle='#fff';c.fillText(txt,x+10,y+16)}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    this.pill(c,12,12,TB('setL')+': '+(this.o.nSet?this.o.nSet():0)+' / 3  ·  '+(this.sharp()?TB('sharp'):TB('blurry')),this.sharp()?'rgba(21,128,61,.92)':'rgba(6,42,42,.82)');
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,360,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';
+      c.fillText(`F=${fmt(this.p.F,3)} m  d=${fmt(this.xl,3)} m  f=${fmt(fOf(this.p.F,this.xl),3)} m`,22,g.H-16)}
+    if(this.o.noLens)return;const lx=g.W-g.R-20,st=2*g.R+40;
+    this.lens(c,g,lx,g.R+12,this.X(g,this.xl),g.yb+20,TB('lensL'),5);this.lens(c,g,lx,g.R+12+st,this.X(g,this.xs),g.yb+20,TB('lensS'),5);
+    this.lens(c,g,lx,g.R+12+2*st,0,0,TB('lensI'),1,()=>this.face(c,g,lx,g.R+12+2*st))}
 }
-function variant(v,r){return{F:Math.round((.08+r()*.08)*1000)/1000}}
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const R3=[1,2,3],RC=['d','f','F','dF','D','dD'],DEC={d:3,f:3,F:3,dF:3,D:2,dD:2,Fm:3,dFm:3,Dm:2,dDm:2,Ff:3,dFf:3,eF:1,Df:2,dDf:2,eD:1};
-const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),'Fm','dFm','Dm','dDm','Ff','dFf','eF','Df','dDf','eD'];
-const mean=a=>(a[0]+a[1]+a[2])/3;
-function score(r,x){const f=r.f,ok={},ds=R3.map(i=>f['d'+i]);ok.dd=ds.every(d=>d>x.F*1.05&&d<.95)&&ds.every((u,j)=>ds.every((w,k)=>j===k||Math.abs(u-w)>=.03));
-  R3.forEach(i=>{const o={},d=f['d'+i],fe=fOf(d,x.F);o.d=ok.dd;o.f=ok.dd&&fe!=null&&eq(f['f'+i],fe,tolF(fe));o.fe=fe;const Fq=d*f['f'+i]/(d+f['f'+i]);o.F=eq(f['F'+i],Fq,.0015+.005*Fq);o.D=eq(f['D'+i],1/f['F'+i],.02+.005/f['F'+i]);
-    o.dF=eq(f['dF'+i],Math.abs(f['F'+i]-f.Fm),.0012);o.dD=eq(f['dD'+i],Math.abs(f['D'+i]-f.Dm),.03);ok[i]=o});
-  ok.Fm=eq(f.Fm,mean(R3.map(i=>f['F'+i])),.0012);ok.Dm=eq(f.Dm,mean(R3.map(i=>f['D'+i])),.03);ok.dFm=eq(f.dFm,mean(R3.map(i=>f['dF'+i])),.0012);ok.dDm=eq(f.dDm,mean(R3.map(i=>f['dD'+i])),.03);
-  ok.fF=eq(f.Ff,f.Fm,.0012)&&eq(f.dFf,f.dFm,.0012);ok.eF=eq(f.eF,f.dFf/f.Ff*100,.2);ok.fD=eq(f.Df,f.Dm,.03)&&eq(f.dDf,f.dDm,.03);ok.eD=eq(f.eD,f.dDf/f.Df*100,.2);
-  const s=k=>R3.filter(i=>ok[i][k]).length;
-  return{ok,P:{tab:s('d')+s('f')+s('F')+s('D')+(ok.Fm?1:0)+(ok.Dm?1:0),err:s('dF')+s('dD')+(ok.dFm?1:0)+(ok.dDm?1:0),fin:[ok.fF,ok.eF,ok.fD,ok.eD].filter(Boolean).length}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1');
-  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`,d=f['d'+i],F=f['F'+i];rows.push([h.tab,I.d+rw,v(d,3),o.d,'> F; ≥ 3 cm',o.d?1:0],[h.tab,I.f+rw,v(f['f'+i],3),o.f,o.fe==null?'—':v(o.fe,3)+' ± '+v(tolF(o.fe),3),o.f?1:0],
-    [h.tab,I.F+rw,v(F,3),o.F,v(d*f['f'+i]/(d+f['f'+i]),3),o.F?1:0],[h.tab,I.D+rw,v(f['D'+i],2),o.D,v(1/F,2),o.D?1:0])});
-  rows.push([h.tab,st(I.Fm),v(f.Fm,3),ok.Fm,v(mean(R3.map(i=>f['F'+i])),3),ok.Fm?1:0],[h.tab,st(I.Dm),v(f.Dm,2),ok.Dm,v(mean(R3.map(i=>f['D'+i])),2),ok.Dm?1:0]);
-  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.err,I.dF+rw,v(f['dF'+i],3),o.dF,v(Math.abs(f['F'+i]-f.Fm),3),o.dF?1:0],[h.err,I.dD+rw,v(f['dD'+i],2),o.dD,v(Math.abs(f['D'+i]-f.Dm),2),o.dD?1:0])});
-  rows.push([h.err,st(I.dFm),v(f.dFm,3),ok.dFm,v(mean(R3.map(i=>f['dF'+i])),3),ok.dFm?1:0],[h.err,st(I.dDm),v(f.dDm,2),ok.dDm,v(mean(R3.map(i=>f['dD'+i])),2),ok.dDm?1:0]);
-  rows.push([h.fin,st(I.fF),`${v(f.Ff,3)} ± ${v(f.dFf,3)}`,ok.fF,`${v(f.Fm,3)} ± ${v(f.dFm,3)}`,ok.fF?1:0],[h.fin,st(I.eF),v(f.eF,1),ok.eF,v(f.dFf/f.Ff*100,1),ok.eF?1:0],
-    [h.fin,st(I.fD),`${v(f.Df,2)} ± ${v(f.dDf,2)}`,ok.fD,`${v(f.Dm,2)} ± ${v(f.dDm,2)}`,ok.fD?1:0],[h.fin,st(I.eD),v(f.eD,1),ok.eD,v(f.dDf/f.Df*100,1),ok.eD?1:0]);return rows}
-const rd=(x,d)=>Math.round(x*10**d)/10**d;
-function sample(x,good){const f={};[.25,.35,.45].forEach((d,j)=>{const i=j+1,fi=rd(fOf(d,x.F)+[.002,-.003,.004][j]+(good||i!==2?0:.05),3),F=rd(d*fi/(d+fi),3);Object.assign(f,{['d'+i]:d,['f'+i]:fi,['F'+i]:F,['D'+i]:rd(1/F,2)})});
-  f.Fm=rd(mean(R3.map(i=>f['F'+i])),3);f.Dm=rd(mean(R3.map(i=>f['D'+i])),2);R3.forEach(i=>{f['dF'+i]=rd(Math.abs(f['F'+i]-f.Fm),3);f['dD'+i]=rd(Math.abs(f['D'+i]-f.Dm),2)});
-  f.dFm=rd(mean(R3.map(i=>f['dF'+i])),3);f.dDm=rd(mean(R3.map(i=>f['dD'+i])),2);Object.assign(f,{Ff:f.Fm,dFf:f.dFm,eF:rd(f.dFm/f.Fm*100,1),Df:f.Dm,dDf:f.dDm,eD:rd(f.dDm/f.Dm*100,1)+(good?0:3)});return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',m=ru?'м':'m',med=ru?'ср':FL.lang==='en'?'mean':'med';
-  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
-  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(id==='cc0'?2:1);
-  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1],h:`<table><tr>${['tN','td','tf','tF','tdF','tD','tdD'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${R3.map(row).join('')}<tr><td colspan="3" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('Fm')}</td><td>${g('dFm')}</td><td>${g('Dm')}</td><td>${g('dDm')}</td></tr></table>`},
-   {t:T('calcEx'),pts:B[1][1],h:`<p><i>F</i><sub>1</sub> = <i>d</i><sub>1</sub><i>f</i><sub>1</sub>/(<i>d</i><sub>1</sub> + <i>f</i><sub>1</sub>) = ${SH.v(g('F1'),60)} ${m}; &nbsp; <i>D</i><sub>1</sub> = 1/<i>F</i><sub>1</sub> = ${SH.v(g('D1'),60)} ${m}⁻¹; &nbsp; Δ<i>F</i><sub>1</sub> = ${SH.v(g('dF1'),60)} ${m}; &nbsp; Δ<i>D</i><sub>1</sub> = ${SH.v(g('dD1'),60)} ${m}⁻¹</p>`},
-   {t:T('final'),pts:B[2][1],h:`<p><i>F</i> = ( ${SH.v(g('Ff'),64)} ± ${SH.v(g('dFf'),60)} ) ${m}, &nbsp; <i>ε</i><sub>F</sub> = ${SH.v(g('eF'),50)} %</p><p><i>D</i> = ( ${SH.v(g('Df'),64)} ± ${SH.v(g('dDf'),60)} ) ${m}⁻¹, &nbsp; <i>ε</i><sub>D</sub> = ${SH.v(g('eD'),50)} %</p>`},
-   {t:T('concl'),pts:B[3][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[4][1],h:tx('cc1')},{t:`2. ${T('q.1')}`,pts:B[5][1],h:tx('cc2')}]}
-let S,D=null,F1,recs=[];
-const distinct=()=>{const a=[];recs.forEach(u=>{if(a.every(w=>Math.abs(u-w)>=30))a.push(u)});return a};
-K=KIT({LAB:'IX3',salt:'fl-ix3-',seed:9300,repP:'R93',skey:'fizlab-ll93',file:'LL3_distanta_focala_cl9',clsPh:'9 B',
-  TX:TX93,variant,total:30,NOTA_LO:[[0,1],[2,2],[3,3],[6,4],[8,5],[13,6],[18,7],[23,8],[27,9],[29,10]],
-  fields:IDS.map(id=>({id,d:DEC[id.replace(/\d$/,'')]??DEC[id]})),texts:['cc0','cc1','cc2'],
-  cats:[['tab','hd.tab',14],['err','hd.err',8],['fin','hd.fin',4]],
-  phet:['geometric-optics-basics','Geometric Optics: Basics'],uconv:h=>h.replace(/(?<=[\d>]\s?)m⁻¹/g,'м⁻¹').replace(/(?<=[\d>]\s?)m\b/g,'м'),
-  score,detRows,sample,sheet,need:()=>distinct().length>=3?null:T('needL'),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.F,h.D,h.f]},
-  keyRow:x=>[x.v,x.code,fmt(x.F,3),fmt(1/x.F,2),[.25,.35,.45].map(d=>fmt(fOf(d,x.F),3)).join(' / ')],
-  setVar(V,keep){S.p=V;if(!keep){recs=[];S.xL=300;S.xS=700;sync()}recOut()},
-  stGet:()=>({recs,xL:S.xL,xS:S.xS}),stSet:o=>{recs=o.recs||[];S.xL=o.xL||300;S.xS=o.xS||700;sync();recOut()},
-  applyTx(){demoOut();recOut()},
-  initDemo(){if(D)return;D=new Bench($('#cvD'),{T,show:true,noLens:true,noUI:true});D.p={F:.12};['dFs','dds'].forEach(id=>$('#'+id).addEventListener('input',demoSet));demoSet()}});
-function demoSet(){if(!D)return;D.p.F=+$('#dFs').value/100;D.xL=+$('#dds').value*10;const f=D.fI();D.xS=f==null?1000:Math.min(1000,D.xL+f*1000);demoOut()}
-function demoOut(){if(!$('#oF'))return;$('#oF').textContent=$('#dFs').value+(FL.lang==='ru'?' см':' cm');$('#od').textContent=$('#dds').value+(FL.lang==='ru'?' см':' cm')}
-function recOut(){const e=$('#recD');if(e)e.textContent=recs.length?distinct().map(u=>FL.fmt(u/10,1)+(FL.lang==='ru'?' см':' cm')).join('; '):'–'}
-function sync(){$('#xl').value=S.xL;$('#xs').value=S.xS}
-S=new Bench($('#cvB'),{T,onMove:()=>{sync();$('#msg').textContent=''},onChange:()=>K.save()});S.p={F:.12};
-$('#xl').addEventListener('input',()=>{S.xL=Math.min(+$('#xl').value,S.xS-20);$('#msg').textContent='';K.save()});$('#xs').addEventListener('input',()=>{S.xS=Math.max(+$('#xs').value,S.xL+20);$('#msg').textContent='';K.save()});
-$('#markB').onclick=()=>{if(S.sharp()){recs.push(S.xL);if(recs.length>30)recs.shift();$('#msg').textContent='';recOut();K.save()}else $('#msg').textContent=T('noSharp')};
-F1=new Bench($('#cvF1'),{noLens:true,noUI:true});F1.p={F:.12};F1.xL=200;F1.xS=500;
-window.FL93={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
-K.start();
+/* variantele: distanța focală a lentilei */
+function variant(v){const r=rng(9300+v*173);return{F:Math.round((.08+r()*.07)*1000)/1000,seed:v*577}}
+const fin=Number.isFinite,av=a=>(a[0]+a[1]+a[2])/3,tl=(v,a,b)=>[v,a+b*Math.abs(v)];
+function truth(x,f){const o={};o.d0=[1,1e-4];o.e0=[.5,1e-4];const g=k=>fin(f[k])?f[k]:null;const Fs=[],Ds=[];
+  for(let r=1;r<=3;r++){const ds=g(`t${r}_1`),ok=ds!==null&&ds>x.F*1.05&&ds<.9,d=ok?ds:[.2,.28,.4][r-1];o[`t${r}_1`]=[d,1e-6];const ft=fOf(x.F,d);o[`t${r}_2`]=tl(ft,.004,.02);
+    const fs=g(`t${r}_2`)??ft,F=d*fs/(d+fs);o[`t${r}_3`]=tl(F,.0015,.005);const Fv=g(`t${r}_3`)??F;Fs.push(Fv);
+    if(CA){const D=1/Fv;o[`t${r}_5`]=tl(D,.05,.01);Ds.push(g(`t${r}_5`)??D)}else{const D=1/Fv;o[`t${r}_4`]=tl(D,.05,.01);Ds.push(g(`t${r}_4`)??D)}}
+  const Fm=av(Fs),Dm=av(Ds);
+  if(CA){o.tm_3=tl(Fm,.0015,.005);o.tm_5=tl(Dm,.05,.01);const Fms=g('tm_3')??Fm,Dms=g('tm_5')??Dm;
+    const dF=[1,2,3].map(r=>{const q=Math.abs(Fms-Fs[r-1]);o[`t${r}_4`]=[q,.0015];return g(`t${r}_4`)??q}),dD=[1,2,3].map(r=>{const q=Math.abs(Dms-Ds[r-1]);o[`t${r}_6`]=[q,.06];return g(`t${r}_6`)??q});
+    o.tm_4=[av(dF),.0015];o.tm_6=[av(dD),.06];o.k0_0=o.t1_3;const F1=g('k0_0')||Fs[0];o.k0_1=tl(1/F1,.05,.01);o.k1_0=o.tm_3;o.k1_1=o.tm_5;o.k2_0=[Math.abs((g('k1_0')??Fms)-Fs[0]),.0015];o.k2_1=[g('tm_4')??av(dF),.0015];
+    o.r0=tl(g('k1_0')??Fms,.0015,.005);o.r1=[g('k2_1')??g('tm_4')??av(dF),.0015];o.r2=tl(g('k1_1')??Dms,.05,.01);o.r3=[g('tm_6')??av(dD),.06]}
+  else{o.tm_3=tl(Fm,.0015,.005);o.tm_4=tl(Dm,.05,.01);o.k0_0=o.t1_3;const F1=g('k0_0')||Fs[0];o.k0_1=tl(1/F1,.05,.01);o.k1_0=tl(g('tm_3')??Fm,.0015,.005);o.k1_1=tl(g('tm_4')??Dm,.05,.01);o.r0=tl(g('k1_0')??g('tm_3')??Fm,.0015,.005);o.r1=tl(g('k1_1')??g('tm_4')??Dm,.05,.01)}
+  o.q0=[.25,1e-6];return o}
+let K9,S,D=null,seen={};
+const PG=['doc','tileT','tileS','crumb','h1','chips','retL','simHint'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX9[l]||{},pg=(TX9[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
+  o.tabs=src.tabs;o.ret=FL.tr(KT,'ret');base[l]=o});
+/* o măsurare se socotește făcută când imaginea e clară, cu lentila la cel puțin 3 cm de pozițiile folosite deja */
+const poss=()=>Object.keys(seen).filter(k=>/^p/.test(k)).map(k=>+k.slice(1));
+const nSet=()=>poss().length;
+const mark=s=>{if(!s.sharp())return;const p=Math.round(s.xl*1000);if(poss().every(q=>Math.abs(q-p)>=30)&&nSet()<3){seen['p'+p]=1;K9&&K9.K.save()}};
+function show(){if(!S||!S.p)return;const a=$('#lOut'),b=$('#sOut');if(a)a.textContent=fmt(S.xl*100,1)+' cm';if(b)b.textContent=fmt(S.xs*100,1)+' cm';const m=$('#sMsg');if(m)m.textContent=S.sharp()?TB('sharp'):''}
+S=new Bench($('#cvS'),{onMove:s=>{mark(s);show()},onChange:show,nSet});
+$$('[data-mv]').forEach(b=>b.onclick=()=>{const [w,dv]=b.dataset.mv.split(':');if(w==='L')S.setL(S.xl+ +dv);else S.setS(S.xs+ +dv);mark(S);show()});
+K9=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth,
+  iu:{'':{ro:['mm'],ru:['мм'],en:['mm']}},kU:{'':{ro:[''],ru:[''],en:['']}},
+  phet:['geometric-optics-basics','Geometric Optics: Basics'],uconv:h=>h.replace(/(?<=[\d>]\s?)m\b/g,'м'),
+  setVar(V,keep){S.set(V);if(!keep)seen={};show()},
+  stGet:()=>({xl:S.xl,xs:S.xs,seen}),stSet:o=>{if(fin(o.xl))S.xl=o.xl;if(fin(o.xs))S.xs=o.xs;seen=o.seen||{};show()},
+  need:()=>nSet()>=3?null:TB('needB'),
+  keyHead:T=>[T('nr'),T('hd.code'),'F, m','D, m⁻¹','f (d = 0,20 / 0,28 / 0,40 m), m'],
+  keyRow:x=>[x.v,x.code,fmt(x.F,3),fmt(1/x.F,2),[.2,.28,.4].map(d=>fmt(fOf(x.F,d),3)).join(' / ')],
+  initDemo(){if(D)return;D=new Bench($('#cvD'),{show:true,noDrag:true,nSet:()=>0});const go=()=>{const F=+$('#dF').value/1000;D.set({F});D.setL(+$('#dD').value/100);D.setS(D.img());$('#oF').textContent=fmt(F*100,1)+' cm';$('#oD').textContent=$('#dD').value+' cm'};
+    ['dF','dD'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
+  applyTx(){$$('[data-tx9]').forEach(e=>e.textContent=TB(e.dataset.tx9));show()}});
+window[CFG.win]={K7:K9,get K(){return K9.K},S,variant,truth,fOf,nSet};
+K9.K.start();
 }
+
+</script>
+<script>
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl9-ll2':{pdfReal:'CN_IX_LL2'},'cv9-ll1':{pdfReal:'CA_IX_LL1'},'cl9-ll3':{pdfReal:'CN_IX_LL3'},'cv9-ll2':{pdfReal:'CA_IX_LL2'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
 
 </script>
 </body>
