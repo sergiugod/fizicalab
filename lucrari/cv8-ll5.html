@@ -108,14 +108,35 @@
 .q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
 .warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+.ex6{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--teal);background:var(--card);border-radius:10px;line-height:1.75}.ex6 sub,.ex6 sup{font-size:.72em}
 </style>
 <style>
-.sim{height:clamp(540px,76vh,660px)}
-.tC input{width:100%;min-width:64px;text-align:center}
-.exrow{display:grid;grid-template-columns:90px repeat(4,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:10px}
-@media(max-width:700px){.exrow{grid-template-columns:repeat(2,minmax(0,1fr))}.exrow b{grid-column:1/-1}}
-.exrow label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exrow input{width:100%}
-.figx svg{max-height:240px}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.bsel{display:flex;gap:6px;flex-wrap:wrap}
+.bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
   <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>5</strong><em data-tx="tileS">PUTEREA</em></div><div class="wrap">
@@ -127,83 +148,38 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="P = U\cdot I,\qquad L = P\cdot t" data-tex-ru="P = U\cdot I,\qquad A = P\cdot t"></div></div>
-      <p data-tx="teor.1"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div><div class="ex6" id="ex6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">⎓</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 210" font-family="Inter,Arial" fill="none">
-<g stroke="#111" stroke-width="2"><path d="M40 70 V100 M40 130 V180 H130 M160 180 H230 M262 180 H290 V70 H204 M180 70 H120 M84 70 H40"/>
-<path d="M162 70 V30 H178 M206 30 H222 V70"/>
-<line x1="28" y1="100" x2="52" y2="100"/><line x1="34" y1="110" x2="46" y2="110" stroke-width="4"/><line x1="40" y1="110" x2="40" y2="130"/>
-<circle cx="130" cy="180" r="3" fill="#111"/><line x1="130" y1="180" x2="158" y2="166"/><circle cx="160" cy="180" r="3" fill="#111"/>
-<rect x="230" y="172" width="32" height="16" fill="#fff"/><line x1="236" y1="200" x2="258" y2="164"/><path d="M254 164 L258 164 L258 168"/></g>
-<circle cx="192" cy="70" r="12" fill="#fff" stroke="#111" stroke-width="2"/><line x1="184" y1="62" x2="200" y2="78" stroke="#111" stroke-width="2"/><line x1="200" y1="62" x2="184" y2="78" stroke="#111" stroke-width="2"/>
-<circle cx="102" cy="70" r="15" fill="#fff" stroke="#1d4ed8" stroke-width="2"/><text x="102" y="75" font-size="15" font-weight="800" text-anchor="middle" fill="#1d4ed8">A</text>
-<circle cx="192" cy="30" r="15" fill="#fff" stroke="#b91c1c" stroke-width="2"/><text x="192" y="35" font-size="15" font-weight="800" text-anchor="middle" fill="#b91c1c">V</text>
-<text x="18" y="96" font-size="12" fill="#111">+</text><text x="18" y="125" font-size="12" fill="#111">−</text><text x="246" y="160" font-size="11" fill="#111" text-anchor="middle">Rr</text><text x="145" y="200" font-size="11" fill="#111" text-anchor="middle">K</text></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">W</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:250px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvC" aria-label="Circuit cu bec"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sim"><canvas id="cvS" aria-label="Circuit cu baterie, întrerupător, ampermetru, reostat, bec și voltmetru"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
         <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="asmH"></h3>
-          <div class="vrow"><label><span data-tx="ampL"></span><select id="ampS"></select></label><label><span data-tx="voltL"></span><select id="voltS"></select></label></div>
-          <button class="btn warm" id="swB" data-tx="swB"></button>
-          <label class="pr"><span data-tx="rheoL"></span><input type="range" id="rx" min="0" max="1000" value="500"></label>
-          <p class="note2" style="margin:0" data-tx="asmHint"></p>
-          <div class="th" style="font-weight:800;color:var(--teal)" id="recN"></div>
+          <h3 style="margin:0" data-tx8="asmH"></h3>
+          <label class="pr"><span data-tx8="ampL"></span><select id="ampS"></select></label>
+          <label class="pr"><span data-tx8="voltL"></span><select id="voltS"></select></label>
+          <h3 style="margin:6px 0 0;font-size:15px" data-tx8="ctlH"></h3>
+          <div class="bsel"><button id="btnSw" aria-pressed="false" data-tx8="close"></button></div>
+          <h3 style="margin:6px 0 0;font-size:15px" data-tx8="posH"></h3>
+          <div class="bsel" id="poss"><button data-p="1" aria-pressed="true">1</button><button data-p="2" aria-pressed="false">2</button><button data-p="3" aria-pressed="false">3</button></div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx8="posP"></p>
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC">
-          <tr><th data-tx="tN"></th><th data-tx="tU"></th><th data-tx="tI"></th><th data-tx="tP"></th><th data-tx="tt"></th><th data-tx="tL"></th><th data-tx="tp"></th></tr>
-<tr><td>1</td><td><input id="U1" inputmode="decimal"></td><td><input id="I1" inputmode="decimal"></td><td><input id="P1" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="L1" inputmode="decimal"></td><td><input id="p1" inputmode="decimal"></td></tr>
-<tr><td>2</td><td><input id="U2" inputmode="decimal"></td><td><input id="I2" inputmode="decimal"></td><td><input id="P2" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="L2" inputmode="decimal"></td><td><input id="p2" inputmode="decimal"></td></tr>
-<tr><td>3</td><td><input id="U3" inputmode="decimal"></td><td><input id="I3" inputmode="decimal"></td><td><input id="P3" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="L3" inputmode="decimal"></td><td><input id="p3" inputmode="decimal"></td></tr>
-        </table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="exH"></h3></div><p class="hint" data-tx="exP"></p>
-<div class="exrow"><b><span data-tx="row"></span> 1</b><label><span data-tx="exL.0"></span><input id="eP1" inputmode="decimal"></label><label><span data-tx="exL.1"></span><input id="eL1" inputmode="decimal"></label><label><span data-tx="exL.2"></span><input id="eK1" inputmode="decimal"></label><label><span data-tx="exL.3"></span><input id="ep1" inputmode="decimal"></label></div>
-<div class="exrow"><b><span data-tx="row"></span> 2</b><label><span data-tx="exL.0"></span><input id="eP2" inputmode="decimal"></label><label><span data-tx="exL.1"></span><input id="eL2" inputmode="decimal"></label><label><span data-tx="exL.2"></span><input id="eK2" inputmode="decimal"></label><label><span data-tx="exL.3"></span><input id="ep2" inputmode="decimal"></label></div>
-<div class="exrow"><b><span data-tx="row"></span> 3</b><label><span data-tx="exL.0"></span><input id="eP3" inputmode="decimal"></label><label><span data-tx="exL.1"></span><input id="eL3" inputmode="decimal"></label><label><span data-tx="exL.2"></span><input id="eK3" inputmode="decimal"></label><label><span data-tx="exL.3"></span><input id="ep3" inputmode="decimal"></label></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hEx"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">3</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="3"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">4</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span>1. <span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-        <label class="cq"><span>2. <span data-tx="q.1"></span></span><textarea id="cc2" rows="2"></textarea></label>
-        <label class="cq"><span>3. <span data-tx="q.2"></span></span><textarea id="cc3" rows="2"></textarea></label>
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
@@ -211,11 +187,10 @@
     <div class="sim"><canvas id="cvD"></canvas></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="glass card ctl">
-        <div class="vrow"><label><span data-tx="ampL"></span><select id="dA"></select></label><label><span data-tx="voltL"></span><select id="dV"></select></label></div>
-        <label class="pr"><span data-tx="rheoL"></span><input type="range" id="dX" min="0" max="1000" value="200"></label>
-        <button class="btn warm" id="dSw" data-tx="swB"></button>
+        <label class="pr"><span><span data-tx8="dE"></span> <output id="oE"></output></span><input type="range" id="dE" min="30" max="60" value="45"></label>
+        <label class="pr"><span><span data-tx8="dP"></span> <output id="oP"></output></span><input type="range" id="dP" min="1" max="3" value="1"></label>
       </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx8="dIdeas"></p>
     </div>
   </template>
 </main>
@@ -315,30 +290,43 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
-/* texte comune pentru lucrările cu circuit electric */
-const CXT={
-ro:{aUnit:'amperi',vUnit:'volți',rheo:'Reostat',swOn:'închis',swOff:'deschis',slotS:'serie',slotP:'paralel',
- wShort:'Ampermetrul legat în paralel – scurtcircuit! Deschideți întrerupătorul.',wVser:'Voltmetrul legat în serie: curentul aproape lipsește.',wNoA:'Circuitul este întrerupt: în serie nu este legat niciun aparat.',wNoA2:'Ampermetrul nu este legat.',
- asmH:'Montarea circuitului',ampL:'Ampermetrul',voltL:'Voltmetrul',placeO:['nelegat','în serie','în paralel cu consumatorul'],swB:'Închide / deschide întrerupătorul',rheoL:'Cursorul reostatului',
- asmHint:'Ampermetrul se leagă în serie cu consumatorul, iar voltmetrul – în paralel cu el. Deplasați cursorul reostatului (și cu mouse-ul, pe desen).',
- needPos:'Faceți măsurări pentru trei poziții diferite ale cursorului reostatului, cu circuitul montat corect.',recL:n=>`Poziții măsurate: ${n} din 3`},
-ru:{aUnit:'амперы',vUnit:'вольты',rheo:'Реостат',swOn:'замкнут',swOff:'разомкнут',slotS:'посл.',slotP:'парал.',
- wShort:'Амперметр включён параллельно — короткое замыкание! Разомкните ключ.',wVser:'Вольтметр включён последовательно: тока почти нет.',wNoA:'Цепь разомкнута: последовательно не подключён ни один прибор.',wNoA2:'Амперметр не подключён.',
- asmH:'Сборка цепи',ampL:'Амперметр',voltL:'Вольтметр',placeO:['не подключён','последовательно','параллельно потребителю'],swB:'Замкнуть / разомкнуть ключ',rheoL:'Ползунок реостата',
- asmHint:'Амперметр включают последовательно с потребителем, а вольтметр — параллельно ему. Перемещайте ползунок реостата (можно и мышью на рисунке).',
- needPos:'Выполните измерения при трёх разных положениях ползунка реостата, при правильно собранной цепи.',recL:n=>`Измерено положений: ${n} из 3`},
-en:{aUnit:'amperes',vUnit:'volts',rheo:'Rheostat',swOn:'closed',swOff:'open',slotS:'series',slotP:'parallel',
- wShort:'Ammeter connected in parallel – short circuit! Open the switch.',wVser:'Voltmeter connected in series: there is almost no current.',wNoA:'The circuit is open: no meter is connected in series.',wNoA2:'The ammeter is not connected.',
- asmH:'Building the circuit',ampL:'Ammeter',voltL:'Voltmeter',placeO:['not connected','in series','in parallel with the load'],swB:'Close / open the switch',rheoL:'Rheostat slider',
- asmHint:'The ammeter is connected in series with the load and the voltmeter in parallel with it. Move the rheostat slider (also with the mouse, on the drawing).',
- needPos:'Take measurements for three different positions of the rheostat slider, with the circuit connected correctly.',recL:n=>`Positions measured: ${n} of 3`}};
-
+/* ===== Textele paginii (laboratorul virtual și antetul), RO / RU / EN ===== */
+const TX8={
+ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
+ asmH:'Montarea circuitului',ampL:'Ampermetrul',voltL:'Voltmetrul',placeO:['nelegat','în serie cu becul','în paralel cu becul'],asmNeed:'Trageți cu mouse-ul ampermetrul și voltmetrul în circuit.',wVs:'Voltmetrul e legat în serie: becul nu se aprinde. Legați-l în paralel cu becul.',wAp:'Ampermetrul nu se leagă în paralel cu becul. Legați-l în serie.',simHint:'Montați mai întâi circuitul: trageți cu mouse-ul ampermetrul A și voltmetrul V de pe masă în locurile libere din circuit (sau alegeți locul din listele de alături). Apoi închideți circuitul (clic pe întrerupător sau butonul lui). Mutați cursorul reostatului în pozițiile 1, 2 și 3: trageți-l cu mouse-ul sau apăsați butoanele. Pentru fiecare poziție așteptați să se oprească acele și citiți în lupe tensiunea U și intensitatea I.',
+ ctlH:'Circuitul electric',close:'Închide circuitul',open:'Deschide circuitul',posH:'Poziția cursorului reostatului',posP:'Faceți câte o citire pentru fiecare poziție. Strălucirea becului arată cum se schimbă puterea.',
+ lensV:'Lupă: voltmetrul',lensA:'Lupă: ampermetrul',posN:'Poziția',swOn:'circuit închis',swOff:'circuit deschis',
+ needB:'Montați corect circuitul și citiți aparatele pentru toate cele trei poziții ale cursorului, cu circuitul închis.',
+ retL:['Ampermetrul se leagă în serie cu becul, voltmetrul – în paralel cu becul.','Citim după ce acul s-a oprit și privim perpendicular pe scală.','P = U · I; [P] = W = V · A.','1 kWh = 3 600 000 J; t = 24 h = 86 400 s.'],
+ dE:'Tensiunea bateriei:',dP:'Poziția cursorului:',dIdeas:'Idei pentru demonstrație: când rezistența reostatului scade, intensitatea și tensiunea pe bec cresc, iar becul strălucește mai tare; puterea crește mai repede decât tensiunea.'},
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
+ asmH:'Сборка цепи',ampL:'Амперметр',voltL:'Вольтметр',placeO:['не подключён','последовательно с лампой','параллельно лампе'],asmNeed:'Перетащите мышью амперметр и вольтметр в цепь.',wVs:'Вольтметр включён последовательно: лампа не горит. Включите его параллельно лампе.',wAp:'Амперметр не включают параллельно лампе. Включите его последовательно.',simHint:'Сначала соберите цепь: перетащите мышью амперметр A и вольтметр V со стола на свободные места в цепи (или выберите место в списках рядом). Затем замкните цепь (щёлкните по ключу или нажмите кнопку). Передвигайте ползунок реостата в положения 1, 2 и 3: перетаскивайте его мышью или нажимайте кнопки. Для каждого положения дождитесь, пока стрелки остановятся, и по лупам считайте напряжение U и силу тока I.',
+ ctlH:'Электрическая цепь',close:'Замкнуть цепь',open:'Разомкнуть цепь',posH:'Положение ползунка реостата',posP:'Снимите показания для каждого положения. Яркость лампы показывает, как меняется мощность.',
+ lensV:'Лупа: вольтметр',lensA:'Лупа: амперметр',posN:'Положение',swOn:'цепь замкнута',swOff:'цепь разомкнута',
+ needB:'Правильно соберите цепь и снимите показания приборов для всех трёх положений ползунка при замкнутой цепи.',
+ retL:['Амперметр включают последовательно с лампой, вольтметр – параллельно лампе.','Отсчёт берём после остановки стрелки, глядя перпендикулярно шкале.','P = U · I; [P] = Вт = В · А.','1 кВт·ч = 3 600 000 Дж; t = 24 ч = 86 400 с.'],
+ dE:'Напряжение батареи:',dP:'Положение ползунка:',dIdeas:'Идеи для демонстрации: при уменьшении сопротивления реостата сила тока и напряжение на лампе растут, и лампа горит ярче; мощность растёт быстрее, чем напряжение.'},
+en:{tabs:['Worksheet','Virtual lab','Teacher mode'],
+ asmH:'Building the circuit',ampL:'Ammeter',voltL:'Voltmeter',placeO:['not connected','in series with the bulb','in parallel with the bulb'],asmNeed:'Drag the ammeter and the voltmeter into the circuit with the mouse.',wVs:'The voltmeter is in series: the bulb does not light. Connect it in parallel with the bulb.',wAp:'The ammeter is not connected in parallel with the bulb. Connect it in series.',simHint:'First build the circuit: drag the ammeter A and the voltmeter V from the table to the free places in the circuit with the mouse (or choose the place in the lists alongside). Then close the circuit (click the switch or press its button). Move the rheostat slider to positions 1, 2 and 3: drag it with the mouse or press the buttons. For each position wait until the needles stop and read the voltage U and the current I in the magnifiers.',
+ ctlH:'Electric circuit',close:'Close the circuit',open:'Open the circuit',posH:'Position of the rheostat slider',posP:'Take one reading for each position. The brightness of the bulb shows how the power changes.',
+ lensV:'Magnifier: voltmeter',lensA:'Magnifier: ammeter',posN:'Position',swOn:'circuit closed',swOff:'circuit open',
+ needB:'Build the circuit correctly and read the meters for all three slider positions with the circuit closed.',
+ retL:['The ammeter is connected in series with the bulb, the voltmeter in parallel with it.','Read after the needle has stopped, looking straight at the scale.','P = U · I; [P] = W = V · A.','1 kWh = 3 600 000 J; t = 24 h = 86 400 s.'],
+ dE:'Battery voltage:',dP:'Slider position:',dIdeas:'Ideas for a demonstration: when the rheostat resistance decreases, the current and the voltage across the bulb increase and the bulb glows brighter; the power grows faster than the voltage.'},
+CN_VIII_4:{
+ ro:{doc:'Puterea unui bec electric · Clasa a VIII-a',tileT:'LUCRAREA',tileS:'PUTEREA',crumb:'<a href="../index.html">Acasă</a> › Gimnaziu › Clasa a VIII-a › Electrocinetică',h1:'Lucrarea de laborator nr. 4. <span class="gtext">Determinarea puterii</span> unui bec electric',chips:['Clasa a VIII-a','Curriculumul nou','50 de variante','Barem: {T} de puncte']},
+ ru:{doc:'Мощность электрической лампы · 8 класс',tileT:'РАБОТА',tileS:'МОЩНОСТЬ',crumb:'<a href="../index.html">Главная</a> › Гимназия › 8 класс › Электрокинетика',h1:'Лабораторная работа № 4. <span class="gtext">Определение мощности</span> электрической лампы',chips:['8 класс','Новый куррикулум','50 вариантов','Баллы: {T}']},
+ en:{doc:'Power of an electric bulb · Grade 8',tileT:'LAB',tileS:'POWER',crumb:'<a href="../index.html">Home</a> › Lower secondary › Grade 8 › Electrokinetics',h1:'Laboratory work No. 4. <span class="gtext">Determining the power</span> of an electric bulb',chips:['Grade 8','New curriculum','50 variants','Score: {T} points']}},
+CA_VIII_5:{
+ ro:{doc:'Puterea unui bec electric · Clasa a VIII-a',tileT:'LUCRAREA',tileS:'PUTEREA',crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a VIII-a',h1:'Lucrarea de laborator nr. 5. <span class="gtext">Determinarea puterii</span> unui bec electric',chips:['Clasa a VIII-a','Curriculumul actual','50 de variante','Barem: {T} de puncte']},
+ ru:{doc:'Мощность электрической лампы · 8 класс',tileT:'РАБОТА',tileS:'МОЩНОСТЬ',crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 8 класс',h1:'Лабораторная работа № 5. <span class="gtext">Определение мощности</span> электрической лампы',chips:['8 класс','Действующий куррикулум','50 вариантов','Баллы: {T}']},
+ en:{doc:'Power of an electric bulb · Grade 8',tileT:'LAB',tileS:'POWER',crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 8',h1:'Laboratory work No. 5. <span class="gtext">Determining the power</span> of an electric bulb',chips:['Grade 8','Current curriculum','50 variants','Score: {T} points']}}
+};
+window.TX8=TX8;window.CFG8={"key": "CA_VIII_5", "CA": true, "LAB": "A85", "salt": "fl-a85-", "seed": 8877, "repP": "SA85", "skey": "fizlab8-a85", "win": "FLA85", "file": "CA_VIII_LL5_puterea_becului"};
 </script>
 <script>
-/* ===== Curriculumul actual · Clasa a VIII-a · LL nr. 5 (din ll84) ===== */
-
-const TX88o={"ro":{"doc":"Determinarea puterii unui bec electric · Clasa a VIII-a","tileS":"PUTEREA","crumb":"<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VIII-a","h1":"Lucrarea de laborator nr. 5. <span class=\"gtext\">Determinarea puterii</span> unui bec electric","chips":["Clasa a VIII-a","Curriculumul actual","50 de variante","Barem: 40 de puncte"],"scop":"Determinarea puterii unui bec electric.","mat":"Sursă de tensiune, bec electric, reostat, ampermetru, voltmetru, întrerupător, fire de conexiune.","teor":["<b>Puterea</b> unui dispozitiv electric este mărimea fizică egală cu produsul dintre tensiunea aplicată la bornele dispozitivului și intensitatea curentului electric ce trece prin el. În SI puterea se măsoară în wați (W).","Lucrul curentului electric efectuat în timpul <i>t</i> este <i>L</i> = <i>P</i>·<i>t</i>. Energia electrică se plătește în kilowați-oră: 1 kW·h = 3 600 000 J. Costul energiei: <i>p</i> = <i>L</i>(kW·h)·<i>p</i><sub>0</sub>, unde <i>p</i><sub>0</sub> = 3 lei/(kW·h)."],"teorS":"Puterea unui dispozitiv electric: <i>P</i> = <i>U</i>·<i>I</i>, în wați (W). Lucrul curentului: <i>L</i> = <i>P</i>·<i>t</i>; 1 kW·h = 3 600 000 J. Costul energiei: <i>p</i> = <i>L</i>(kW·h)·<i>p</i><sub>0</sub>, <i>p</i><sub>0</sub> = 3 lei/(kW·h).","mers":["Montați circuitul conform schemei din figură.","Închideți circuitul și notați indicațiile aparatelor în tabel.","Calculați puterea curentului ce trece prin bec și treceți rezultatul în tabel.","Calculați lucrul curentului L, efectuat timp de 24 h.","Calculați costul energiei electrice p consumate de bec în acest interval de timp (p<sub>0</sub> = 3 lei/kW·h).","Repetați punctele 2–5 pentru alte două poziții ale cursorului reostatului.","Treceți rezultatele obținute în tabel.","Scrieți exemplele de calcul, rezultatul final și formulați concluziile de rigoare."],"barem":[["Tabelul măsurărilor și determinărilor",18],["Exemple de calcul",12],["Concluzii",4],["Întrebarea 1",2],["Întrebarea 2",2],["Întrebarea 3",2]],"tparts":[["Concluzii",4],["Întrebarea 1",2],["Întrebarea 2",2],["Întrebarea 3",2]],"hd":{"tab":"Tabelul","ex":"Exemple de calcul"},"tN":"Nr.","tU":"<i>U</i>, V","tI":"<i>I</i>, A","tP":"<i>P</i>, W","tt":"<i>t</i>, s","tL":"<i>L</i>, J","tp":"<i>p</i>, lei","exL":["<i>P</i>, W","<i>L</i>, J","<i>L</i>, kW·h","<i>p</i>, lei"],"fc":[["Schema","Ampermetrul în serie, voltmetrul în paralel cu becul"],["Aparatele","Citim acul în dreptul oglinzii"]],"retL":["P = U·I; 1 W = 1 V·1 A.","24 h = 86 400 s; 1 kW·h = 3 600 000 J.","Cu cât tensiunea la bec este mai mare, cu atât becul luminează mai puternic.","Filamentul se încălzește, de aceea rezistența becului nu este constantă."],"simHint":"Montați corect aparatele, închideți întrerupătorul și citiți ampermetrul și voltmetrul. Schimbați poziția cursorului reostatului și repetați – în total trei poziții. Observați cum luminează becul.","measH":"1. Tabelul măsurărilor și determinărilor","measP":"Pentru fiecare poziție a cursorului: U și I (citite), P = U·I, t = 24 h în secunde, L = P·t și costul p.","exH":"2. Exemple de calcul","exP":"Pentru fiecare rând scrieți P, lucrul L în jouli și în kilowați-oră și costul p.","row":"Rândul","conclH":"3. Concluzii","conclP":"Cum depinde puterea becului de tensiune? Cât costă funcționarea becului timp de o zi?","qH":"4. Întrebări și exerciții","q":["Ce rol are reostatul în această lucrare?","De ce nu are sens determinarea valorilor medii ale puterii becului în această lucrare?","Dacă ați calcula rezistența electrică a becului folosind datele din lucrare, ar avea aceasta o valoare constantă? De ce?"],"hMeas":"Ampermetrul are valoarea diviziunii 0,01 A, voltmetrul – 0,1 V. P se calculează cu 3 zecimale; t = 24 · 3600 s.","hEx":"L(kW·h) = L(J) : 3 600 000; p = L(kW·h) · 3 lei.","hConcl":"Folosiți termenii: putere, tensiune, intensitate, lucrul curentului, cost.","it":{"U":"Tensiunea U","I":"Intensitatea I","P":"Puterea P","t":"Timpul t","L":"Lucrul L (J)","Lk":"Lucrul L (kW·h)","p":"Costul p","row":"rândul","tab":"tabel","ex":"exemplu"},"keyNote":"Valorile U și I depind de pozițiile alese de elev; la verificare se controlează ca perechea (U, I) să corespundă becului din variantă (±0,01 A).","kh":{"bulb":"Becul","E":"Sursa, V","ex":"Exemplu: U, V → I, A"},"dUn":"Tensiunea nominală a becului","dIdeas":"Idei: arătați cum crește luminozitatea odată cu puterea; calculați R = U/I la diferite tensiuni și arătați că rezistența filamentului crește când acesta se încălzește.","pdfTitle":"Lucrarea de laborator nr. 5","pdfSub":"Determinarea puterii unui bec electric","xs":[["A. Calculați","<table><tr><td>U = 220 V; I = 0,45 A; P = ______ W</td><td>U = 12 V; P = 36 W; I = ______ A</td></tr><tr><td>P = 60 W; t = 5 h; L = ______ kW·h</td><td>L = 1,8 kW·h; p = ______ lei</td></tr></table>"],["B. Probleme","<p class=\"q\">1. Un bec de 100 W funcționează câte 6 ore pe zi. Cât costă energia consumată într-o lună (30 de zile)?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Un bec LED de 10 W luminează la fel ca un bec cu incandescență de 75 W. Câți bani se economisesc într-un an, dacă becul funcționează 4 ore pe zi?</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["C. Completați tabelul","<table><tr><th>Aparatul</th><th>P, W</th><th>t</th><th>L, kW·h</th><th>p, lei</th></tr><tr><td>Fierbător</td><td>2000</td><td>15 min</td><td></td><td></td></tr><tr><td>Televizor</td><td>120</td><td>3 h</td><td></td><td></td></tr><tr><td>Frigider</td><td>150</td><td>24 h</td><td></td><td></td></tr></table>"],["D. Gândește","<p class=\"q\">1. Pe un bec scrie „220 V; 60 W”. Ce înseamnă aceste valori?</p><div class=\"ln\"></div><p class=\"q\">2. De ce becul luminează slab când tensiunea este mică?</p><div class=\"ln\"></div>"]]},"ru":{"doc":"Определение мощности электрической лампы · 8 класс","tileS":"МОЩНОСТЬ","crumb":"<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 8 класс","h1":"Лабораторная работа № 5. <span class=\"gtext\">Определение мощности</span> электрической лампы","chips":["8 класс","Действующий куррикулум","50 вариантов","Баллы: 40"],"scop":"Определение мощности электрической лампы.","mat":"Источник напряжения, лампа, реостат, амперметр, вольтметр, ключ, соединительные провода.","teor":["<b>Мощность</b> электрического устройства — физическая величина, равная произведению напряжения на зажимах устройства и силы тока, проходящего через него. В СИ мощность измеряется в ваттах (Вт).","Работа электрического тока за время <i>t</i>: <i>A</i> = <i>P</i>·<i>t</i>. Электроэнергию оплачивают в киловатт-часах: 1 кВт·ч = 3 600 000 Дж. Стоимость энергии: <i>p</i> = <i>A</i>(кВт·ч)·<i>p</i><sub>0</sub>, где <i>p</i><sub>0</sub> = 3 лея/(кВт·ч)."],"teorS":"Мощность электрического устройства: <i>P</i> = <i>U</i>·<i>I</i>, в ваттах (Вт). Работа тока: <i>A</i> = <i>P</i>·<i>t</i>; 1 кВт·ч = 3 600 000 Дж. Стоимость энергии: <i>p</i> = <i>A</i>(кВт·ч)·<i>p</i><sub>0</sub>, <i>p</i><sub>0</sub> = 3 лея/(кВт·ч).","mers":["Соберите цепь по схеме.","Замкните цепь и запишите показания приборов в таблицу.","Вычислите мощность тока, проходящего через лампу, и запишите результат в таблицу.","Вычислите работу тока A за 24 ч.","Вычислите стоимость электроэнергии p, потреблённой лампой за это время (p<sub>0</sub> = 3 лея/кВт·ч).","Повторите пункты 2–5 ещё для двух положений ползунка реостата.","Занесите результаты в таблицу.","Запишите примеры вычислений, окончательный результат и сформулируйте выводы."],"barem":[["Таблица измерений и вычислений",18],["Примеры вычислений",12],["Выводы",4],["Вопрос 1",2],["Вопрос 2",2],["Вопрос 3",2]],"tparts":[["Выводы",4],["Вопрос 1",2],["Вопрос 2",2],["Вопрос 3",2]],"hd":{"tab":"Таблица","ex":"Примеры вычислений"},"tN":"№","tU":"<i>U</i>, В","tI":"<i>I</i>, А","tP":"<i>P</i>, Вт","tt":"<i>t</i>, с","tL":"<i>A</i>, Дж","tp":"<i>p</i>, лей","exL":["<i>P</i>, Вт","<i>A</i>, Дж","<i>A</i>, кВт·ч","<i>p</i>, лей"],"fc":[["Схема","Амперметр последовательно, вольтметр параллельно лампе"],["Приборы","Читаем стрелку по зеркалу"]],"retL":["P = U·I; 1 Вт = 1 В·1 А.","24 ч = 86 400 с; 1 кВт·ч = 3 600 000 Дж.","Чем больше напряжение на лампе, тем ярче она светит.","Нить накала нагревается, поэтому сопротивление лампы непостоянно."],"simHint":"Правильно подключите приборы, замкните ключ и снимите показания амперметра и вольтметра. Измените положение ползунка реостата и повторите — всего три положения. Наблюдайте, как светит лампа.","measH":"1. Таблица измерений и вычислений","measP":"Для каждого положения ползунка: U и I (показания), P = U·I, t = 24 ч в секундах, A = P·t и стоимость p.","exH":"2. Примеры вычислений","exP":"Для каждой строки запишите P, работу A в джоулях и в киловатт-часах и стоимость p.","row":"Строка","conclH":"3. Выводы","conclP":"Как мощность лампы зависит от напряжения? Сколько стоит работа лампы в течение суток?","qH":"4. Вопросы и упражнения","q":["Какую роль играет реостат в этой работе?","Почему в этой работе не имеет смысла находить среднее значение мощности лампы?","Если вычислить сопротивление лампы по данным работы, будет ли оно постоянным? Почему?"],"hMeas":"Цена деления амперметра 0,01 А, вольтметра — 0,1 В. P вычисляйте с 3 знаками после запятой; t = 24 · 3600 с.","hEx":"A(кВт·ч) = A(Дж) : 3 600 000; p = A(кВт·ч) · 3 лея.","hConcl":"Используйте термины: мощность, напряжение, сила тока, работа тока, стоимость.","it":{"U":"Напряжение U","I":"Сила тока I","P":"Мощность P","t":"Время t","L":"Работа A (Дж)","Lk":"Работа A (кВт·ч)","p":"Стоимость p","row":"строка","tab":"таблица","ex":"пример"},"keyNote":"Значения U и I зависят от положений, выбранных учеником; при проверке контролируется, что пара (U, I) соответствует лампе варианта (±0,01 А).","kh":{"bulb":"Лампа","E":"Источник, В","ex":"Пример: U, В → I, А"},"dUn":"Номинальное напряжение лампы","dIdeas":"Идеи: покажите, как растёт яркость вместе с мощностью; вычислите R = U/I при разных напряжениях и покажите, что сопротивление нити растёт при нагревании.","pdfTitle":"Лабораторная работа № 5","pdfSub":"Определение мощности электрической лампы","xs":[["А. Вычислите","<table><tr><td>U = 220 В; I = 0,45 А; P = ______ Вт</td><td>U = 12 В; P = 36 Вт; I = ______ А</td></tr><tr><td>P = 60 Вт; t = 5 ч; A = ______ кВт·ч</td><td>A = 1,8 кВт·ч; p = ______ лей</td></tr></table>"],["Б. Задачи","<p class=\"q\">1. Лампа мощностью 100 Вт работает по 6 часов в день. Сколько стоит энергия, потреблённая за месяц (30 дней)?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Светодиодная лампа 10 Вт светит так же, как лампа накаливания 75 Вт. Сколько денег экономится за год, если лампа работает 4 часа в день?</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["В. Заполните таблицу","<table><tr><th>Прибор</th><th>P, Вт</th><th>t</th><th>A, кВт·ч</th><th>p, лей</th></tr><tr><td>Чайник</td><td>2000</td><td>15 мин</td><td></td><td></td></tr><tr><td>Телевизор</td><td>120</td><td>3 ч</td><td></td><td></td></tr><tr><td>Холодильник</td><td>150</td><td>24 ч</td><td></td><td></td></tr></table>"],["Г. Подумайте","<p class=\"q\">1. На лампе написано «220 В; 60 Вт». Что означают эти значения?</p><div class=\"ln\"></div><p class=\"q\">2. Почему при малом напряжении лампа светит слабо?</p><div class=\"ln\"></div>"]]},"en":{"doc":"Determining the power of an electric bulb · Grade 8","tileS":"POWER","crumb":"<a href=\"../index.html\">Home</a> › Current curriculum › Grade 8","h1":"Laboratory work no. 5. <span class=\"gtext\">Determining the power</span> of an electric bulb","chips":["Grade 8","Current curriculum","50 variants","Score: 40 points"],"scop":"To determine the power of an electric bulb.","mat":"Power supply, bulb, rheostat, ammeter, voltmeter, switch, connecting wires.","teor":["The <b>power</b> of an electrical device is the physical quantity equal to the product of the voltage across the device and the current through it. In SI, power is measured in watts (W).","The work done by the current in time <i>t</i> is <i>W</i> = <i>P</i>·<i>t</i>. Electrical energy is paid for in kilowatt-hours: 1 kW·h = 3,600,000 J. Energy cost: <i>p</i> = <i>W</i>(kW·h)·<i>p</i><sub>0</sub>, where <i>p</i><sub>0</sub> = 3 lei/(kW·h)."],"teorS":"Power of an electrical device: <i>P</i> = <i>U</i>·<i>I</i>, in watts (W). Work of the current: <i>W</i> = <i>P</i>·<i>t</i>; 1 kW·h = 3,600,000 J. Energy cost: <i>p</i> = <i>W</i>(kW·h)·<i>p</i><sub>0</sub>, <i>p</i><sub>0</sub> = 3 lei/(kW·h).","mers":["Build the circuit shown in the diagram.","Close the circuit and write the meter readings in the table.","Calculate the power of the current through the bulb and write it in the table.","Calculate the work W done by the current in 24 h.","Calculate the cost p of the energy used by the bulb in that time (p<sub>0</sub> = 3 lei/kW·h).","Repeat steps 2–5 for two other positions of the rheostat slider.","Write the results in the table.","Write the sample calculations, the final result and your conclusions."],"barem":[["Table of measurements and results",18],["Sample calculations",12],["Conclusions",4],["Question 1",2],["Question 2",2],["Question 3",2]],"tparts":[["Conclusions",4],["Question 1",2],["Question 2",2],["Question 3",2]],"hd":{"tab":"Table","ex":"Sample calculations"},"tN":"No.","tU":"<i>U</i>, V","tI":"<i>I</i>, A","tP":"<i>P</i>, W","tt":"<i>t</i>, s","tL":"<i>W</i>, J","tp":"<i>p</i>, lei","exL":["<i>P</i>, W","<i>W</i>, J","<i>W</i>, kW·h","<i>p</i>, lei"],"fc":[["Circuit","Ammeter in series, voltmeter in parallel with the bulb"],["Meters","Read the pointer against the mirror"]],"retL":["P = U·I; 1 W = 1 V·1 A.","24 h = 86,400 s; 1 kW·h = 3,600,000 J.","The higher the voltage across the bulb, the brighter it shines.","The filament heats up, so the resistance of the bulb is not constant."],"simHint":"Connect the meters correctly, close the switch and read the ammeter and the voltmeter. Change the position of the rheostat slider and repeat – three positions in all. Watch how the bulb glows.","measH":"1. Table of measurements and results","measP":"For each slider position: U and I (readings), P = U·I, t = 24 h in seconds, W = P·t and the cost p.","exH":"2. Sample calculations","exP":"For each row write P, the work W in joules and in kilowatt-hours and the cost p.","row":"Row","conclH":"3. Conclusions","conclP":"How does the power of the bulb depend on the voltage? How much does it cost to run the bulb for a day?","qH":"4. Questions and exercises","q":["What is the role of the rheostat in this lab?","Why does it make no sense to find the mean power of the bulb in this lab?","If you calculated the resistance of the bulb from your data, would it be constant? Why?"],"hMeas":"The ammeter division is 0.01 A and the voltmeter division 0.1 V. Calculate P to 3 decimal places; t = 24 · 3600 s.","hEx":"W(kW·h) = W(J) : 3,600,000; p = W(kW·h) · 3 lei.","hConcl":"Use the terms: power, voltage, current, work of the current, cost.","it":{"U":"Voltage U","I":"Current I","P":"Power P","t":"Time t","L":"Work W (J)","Lk":"Work W (kW·h)","p":"Cost p","row":"row","tab":"table","ex":"sample"},"keyNote":"U and I depend on the positions chosen by the student; when checking, the pair (U, I) must match the bulb of the variant (±0.01 A).","kh":{"bulb":"Bulb","E":"Supply, V","ex":"Example: U, V → I, A"},"dUn":"Rated voltage of the bulb","dIdeas":"Ideas: show how the brightness grows with the power; calculate R = U/I at different voltages and show that the filament resistance grows as it heats up.","pdfTitle":"Laboratory work no. 5","pdfSub":"Determining the power of an electric bulb","xs":[["A. Calculate","<table><tr><td>U = 220 V; I = 0.45 A; P = ______ W</td><td>U = 12 V; P = 36 W; I = ______ A</td></tr><tr><td>P = 60 W; t = 5 h; W = ______ kW·h</td><td>W = 1.8 kW·h; p = ______ lei</td></tr></table>"],["B. Problems","<p class=\"q\">1. A 100 W bulb is on for 6 hours a day. How much does the energy used in a month (30 days) cost?</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. A 10 W LED bulb gives as much light as a 75 W filament bulb. How much money is saved in a year if the bulb is on 4 hours a day?</p><div class=\"ln\"></div><div class=\"ln\"></div>"],["C. Complete the table","<table><tr><th>Appliance</th><th>P, W</th><th>t</th><th>W, kW·h</th><th>p, lei</th></tr><tr><td>Kettle</td><td>2000</td><td>15 min</td><td></td><td></td></tr><tr><td>TV set</td><td>120</td><td>3 h</td><td></td><td></td></tr><tr><td>Fridge</td><td>150</td><td>24 h</td><td></td><td></td></tr></table>"],["D. Think","<p class=\"q\">1. A bulb is marked “220 V; 60 W”. What do these values mean?</p><div class=\"ln\"></div><p class=\"q\">2. Why does the bulb glow dimly when the voltage is low?</p><div class=\"ln\"></div>"]]}};
-
+/* ===== SPEC7: conținutul fișelor Word (aceeași sursă), clasa a VIII-a ===== */
+const SPEC7={"S": {"CN_VIII_4": {"key": "CN_VIII_4", "cur": "CN", "nr": 4, "cls": "VIII", "instr": ["voltmetru", "ampermetru"], "tabPts": 8, "rows": ["1", "2", "3"], "ro": {"title": "Determinarea puterii unui bec electric", "scop": "Să se determine puterea unui bec electric, lucrul curentului și costul energiei electrice consumate.", "mat": "baterie de elemente galvanice, bec de tensiune joasă pe suport, voltmetru, ampermetru, reostat, întrerupător, fire de conexiune.", "teor": "Puterea curentului electric este egală cu produsul dintre tensiunea la bornele consumatorului și intensitatea curentului. Lucrul curentului (energia electrică consumată) este egal cu produsul dintre putere și timp; în practică energia electrică se măsoară în kilowatt-oră.", "f": "*P* = *U* · *I*   (1);    *L* = *P* · *t*   (2);    *p* = *p*~0~ · *L*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Exemplu rezolvat:** *U*~1~ = 4,0 V, *I*~1~ = 0,25 A:  *P*~1~ = 4,0 V · 0,25 A = 1,0 W;  *L*~1~ = 1,0 W · 86 400 s = 86 400 J = 0,024 kWh;  *p*~1~ = 3 lei/kWh · 0,024 kWh = 0,072 lei.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a voltmetrului și a ampermetrului.", "Montați circuitul: ampermetrul în serie cu becul, voltmetrul în paralel cu becul.", "Închideți circuitul și citiți indicațiile *U* și *I* pentru trei poziții ale cursorului reostatului.", "Calculați *P* (1), *L* (2) pentru *t* = 24 h = 86 400 s și costul *p* (3)."], "cols": ["Nr.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*L*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ W;      *L*~1~ = *P*~1~ · *t* = ______ J", "*L*~1~ = ______ kWh;      *p*~1~ = *p*~0~ · *L*~1~ = ______ lei"], "res": "*P* = __________ W;      *L* = __________ kWh;      *p* = __________ lei   (poziția 1)", "q": [["Transformați 0,5 kWh în J:  ________________________", 1], ["Cum se schimbă puterea becului dacă mutăm cursorul reostatului astfel încât intensitatea curentului să crească? Argumentați.", 2], ["De ce un bec de 100 W consumă mai multă energie electrică decât unul de 40 W în același timp?", 2]]}, "ru": {"title": "Определение мощности электрической лампы", "scop": "Определить мощность лампы, работу тока и стоимость электроэнергии.", "mat": "батарея элементов, лампа на подставке, вольтметр, амперметр, реостат, ключ, провода.", "teor": "Мощность тока равна произведению напряжения на потребителе и силы тока. Работа тока (израсходованная энергия) равна произведению мощности и времени; на практике её измеряют в киловатт-часах.", "f": "*P* = *U* · *I*   (1);    *A* = *P* · *t*   (2);    *p* = *p*~0~ · *A*   (3);    1 кВт·ч = 3 600 000 Дж;    *p*~0~ = 3 лея/кВт·ч", "ex": "**Пример решения:** *U*~1~ = 4,0 В, *I*~1~ = 0,25 А:  *P*~1~ = 4,0 В · 0,25 А = 1,0 Вт;  *A*~1~ = 1,0 Вт · 86 400 с = 86 400 Дж = 0,024 кВт·ч;  *p*~1~ = 3 лея/кВт·ч · 0,024 кВт·ч = 0,072 лея.", "mers": ["Определите цену деления и инструментальную погрешность вольтметра и амперметра.", "Соберите цепь: амперметр последовательно с лампой, вольтметр параллельно лампе.", "Замкните цепь и считайте *U* и *I* для трёх положений ползунка реостата.", "Вычислите *P* (1), *A* (2) для *t* = 24 ч = 86 400 с и стоимость *p* (3)."], "cols": ["№", "*U*, В", "*I*, А", "*P*, Вт", "*t*, с", "*A*, Дж", "*p*, лей"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ Вт;      *A*~1~ = *P*~1~ · *t* = ______ Дж", "*A*~1~ = ______ кВт·ч;      *p*~1~ = *p*~0~ · *A*~1~ = ______ лей"], "res": "*P* = __________ Вт;      *A* = __________ кВт·ч;      *p* = __________ лей   (положение 1)", "q": [["Переведите 0,5 кВт·ч в Дж:  ________________________", 1], ["Как изменится мощность лампы, если передвинуть ползунок реостата так, чтобы сила тока увеличилась? Обоснуйте.", 2], ["Почему лампа мощностью 100 Вт расходует больше электроэнергии, чем лампа 40 Вт, за одно и то же время?", 2]]}, "en": {"title": "Determining the power of an electric bulb", "scop": "To determine the power of an electric bulb, the work done by the current and the cost of the electric energy used.", "mat": "battery of cells, low-voltage bulb in a holder, voltmeter, ammeter, rheostat, switch, connecting wires.", "teor": "The power of an electric current equals the product of the voltage across the device and the current. The work done by the current (the electric energy used) equals power multiplied by time; in practice electric energy is measured in kilowatt-hours.", "f": "*P* = *U* · *I*   (1);    *W* = *P* · *t*   (2);    *p* = *p*~0~ · *W*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Worked example:** *U*~1~ = 4.0 V, *I*~1~ = 0.25 A:  *P*~1~ = 4.0 V · 0.25 A = 1.0 W;  *W*~1~ = 1.0 W · 86 400 s = 86 400 J = 0.024 kWh;  *p*~1~ = 3 lei/kWh · 0.024 kWh = 0.072 lei.", "mers": ["Find the division value and the instrumental error of the voltmeter and of the ammeter.", "Assemble the circuit: the ammeter in series with the bulb, the voltmeter in parallel with the bulb.", "Close the circuit and read *U* and *I* for three positions of the rheostat slider.", "Calculate *P* (1), *W* (2) for *t* = 24 h = 86 400 s and the cost *p* (3)."], "cols": ["No.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*W*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ W;      *W*~1~ = *P*~1~ · *t* = ______ J", "*W*~1~ = ______ kWh;      *p*~1~ = *p*~0~ · *W*~1~ = ______ lei"], "res": "*P* = __________ W;      *W* = __________ kWh;      *p* = __________ lei   (position 1)", "q": [["Convert 0.5 kWh to J:  ________________________", 1], ["How does the power of the bulb change if we move the rheostat slider so that the current increases? Explain.", 2], ["Why does a 100 W bulb use more electric energy than a 40 W bulb in the same time?", 2]]}}, "CA_VIII_5": {"key": "CA_VIII_5", "cur": "CA", "nr": 5, "cls": "VIII", "instr": ["voltmetru", "ampermetru"], "tabPts": 8, "rows": ["1", "2", "3"], "ro": {"title": "Determinarea puterii unui bec electric", "scop": "Să se determine puterea unui bec electric, lucrul curentului și costul energiei electrice consumate.", "mat": "baterie de elemente galvanice, bec de tensiune joasă pe suport, voltmetru, ampermetru, reostat, întrerupător, fire de conexiune.", "teor": "Puterea curentului electric este egală cu produsul dintre tensiunea la bornele consumatorului și intensitatea curentului. Lucrul curentului (energia electrică consumată) este egal cu produsul dintre putere și timp; în practică energia electrică se măsoară în kilowatt-oră.", "f": "*P* = *U* · *I*   (1);    *L* = *P* · *t*   (2);    *p* = *p*~0~ · *L*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Exemplu rezolvat:** *U*~1~ = 4,0 V, *I*~1~ = 0,25 A:  *P*~1~ = 4,0 V · 0,25 A = 1,0 W;  *L*~1~ = 1,0 W · 86 400 s = 86 400 J = 0,024 kWh;  *p*~1~ = 3 lei/kWh · 0,024 kWh = 0,072 lei.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a voltmetrului și a ampermetrului.", "Montați circuitul: ampermetrul în serie cu becul, voltmetrul în paralel cu becul.", "Închideți circuitul și citiți indicațiile *U* și *I* pentru trei poziții ale cursorului reostatului.", "Calculați *P* (1), *L* (2) pentru *t* = 24 h = 86 400 s și costul *p* (3)."], "cols": ["Nr.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*L*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ W;      *L*~1~ = *P*~1~ · *t* = ______ J", "*L*~1~ = ______ kWh;      *p*~1~ = *p*~0~ · *L*~1~ = ______ lei"], "res": "*P* = __________ W;      *L* = __________ kWh;      *p* = __________ lei   (poziția 1)", "q": [["Transformați 0,5 kWh în J:  ________________________", 1], ["Cum se schimbă puterea becului dacă mutăm cursorul reostatului astfel încât intensitatea curentului să crească? Argumentați.", 2], ["De ce un bec de 100 W consumă mai multă energie electrică decât unul de 40 W în același timp?", 2]]}, "ru": {"title": "Определение мощности электрической лампы", "scop": "Определить мощность лампы, работу тока и стоимость электроэнергии.", "mat": "батарея элементов, лампа на подставке, вольтметр, амперметр, реостат, ключ, провода.", "teor": "Мощность тока равна произведению напряжения на потребителе и силы тока. Работа тока (израсходованная энергия) равна произведению мощности и времени; на практике её измеряют в киловатт-часах.", "f": "*P* = *U* · *I*   (1);    *A* = *P* · *t*   (2);    *p* = *p*~0~ · *A*   (3);    1 кВт·ч = 3 600 000 Дж;    *p*~0~ = 3 лея/кВт·ч", "ex": "**Пример решения:** *U*~1~ = 4,0 В, *I*~1~ = 0,25 А:  *P*~1~ = 4,0 В · 0,25 А = 1,0 Вт;  *A*~1~ = 1,0 Вт · 86 400 с = 86 400 Дж = 0,024 кВт·ч;  *p*~1~ = 3 лея/кВт·ч · 0,024 кВт·ч = 0,072 лея.", "mers": ["Определите цену деления и инструментальную погрешность вольтметра и амперметра.", "Соберите цепь: амперметр последовательно с лампой, вольтметр параллельно лампе.", "Замкните цепь и считайте *U* и *I* для трёх положений ползунка реостата.", "Вычислите *P* (1), *A* (2) для *t* = 24 ч = 86 400 с и стоимость *p* (3)."], "cols": ["№", "*U*, В", "*I*, А", "*P*, Вт", "*t*, с", "*A*, Дж", "*p*, лей"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ Вт;      *A*~1~ = *P*~1~ · *t* = ______ Дж", "*A*~1~ = ______ кВт·ч;      *p*~1~ = *p*~0~ · *A*~1~ = ______ лей"], "res": "*P* = __________ Вт;      *A* = __________ кВт·ч;      *p* = __________ лей   (положение 1)", "q": [["Переведите 0,5 кВт·ч в Дж:  ________________________", 1], ["Как изменится мощность лампы, если передвинуть ползунок реостата так, чтобы сила тока увеличилась? Обоснуйте.", 2], ["Почему лампа мощностью 100 Вт расходует больше электроэнергии, чем лампа 40 Вт, за одно и то же время?", 2]]}, "en": {"title": "Determining the power of an electric bulb", "scop": "To determine the power of an electric bulb, the work done by the current and the cost of the electric energy used.", "mat": "battery of cells, low-voltage bulb in a holder, voltmeter, ammeter, rheostat, switch, connecting wires.", "teor": "The power of an electric current equals the product of the voltage across the device and the current. The work done by the current (the electric energy used) equals power multiplied by time; in practice electric energy is measured in kilowatt-hours.", "f": "*P* = *U* · *I*   (1);    *W* = *P* · *t*   (2);    *p* = *p*~0~ · *W*   (3);    1 kWh = 3 600 000 J;    *p*~0~ = 3 lei/kWh", "ex": "**Worked example:** *U*~1~ = 4.0 V, *I*~1~ = 0.25 A:  *P*~1~ = 4.0 V · 0.25 A = 1.0 W;  *W*~1~ = 1.0 W · 86 400 s = 86 400 J = 0.024 kWh;  *p*~1~ = 3 lei/kWh · 0.024 kWh = 0.072 lei.", "mers": ["Find the division value and the instrumental error of the voltmeter and of the ammeter.", "Assemble the circuit: the ammeter in series with the bulb, the voltmeter in parallel with the bulb.", "Close the circuit and read *U* and *I* for three positions of the rheostat slider.", "Calculate *P* (1), *W* (2) for *t* = 24 h = 86 400 s and the cost *p* (3)."], "cols": ["No.", "*U*, V", "*I*, A", "*P*, W", "*t*, s", "*W*, J", "*p*, lei"], "med": "", "medCols": [], "calc": ["*P*~1~ = *U*~1~ · *I*~1~ = ______ W;      *W*~1~ = *P*~1~ · *t* = ______ J", "*W*~1~ = ______ kWh;      *p*~1~ = *p*~0~ · *W*~1~ = ______ lei"], "res": "*P* = __________ W;      *W* = __________ kWh;      *p* = __________ lei   (position 1)", "q": [["Convert 0.5 kWh to J:  ________________________", 1], ["How does the power of the bulb change if we move the rheostat slider so that the current increases? Explain.", 2], ["Why does a 100 W bulb use more electric energy than a 40 W bulb in the same time?", 2]]}}}, "I": {"voltmetru": {"ro": "Voltmetrul", "ru": "Вольтметр", "en": "Voltmeter", "d": "*U*~0~", "e": "Δ*U*"}, "ampermetru": {"ro": "Ampermetrul", "ru": "Амперметр", "en": "Ammeter", "d": "*I*~0~", "e": "Δ*I*"}}, "LAST": {"ro": ["Înscrieți toate datele măsurate și calculate în tabel.", "Formulați concluzia lucrării."], "ru": ["Запишите все измеренные и вычисленные данные в таблицу.", "Сформулируйте вывод по работе."], "en": ["Record all measured and calculated data in the table.", "Write the conclusion of the work."]}, "C": {"ro": {"lab": "Lucrarea de laborator nr.", "cur": {"CN": "CN", "CA": "CA"}, "cls": "Clasa a VIII-a", "el": "Elevul", "dt": "Data", "cl": "Clasa", "scop": "Scopul lucrării:", "mat": "Materiale:", "teor": "Noțiuni teoretice:", "mers": "Modul de lucru", "s1": "Valoarea diviziunii și eroarea instrumentală", "div": "valoarea diviziunii:", "err": "eroarea instrumentală:", "s2": "Tabelul măsurărilor și determinărilor", "s3": "Exemplu de calcul", "s4": "Rezultatul final", "s5": "Concluzii", "s6": "Întrebări de verificare", "concl": "Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?", "P": "P", "p": "p", "sch": "Schema de convertire a punctelor în notă", "tot": "Punctaj total", "nota": "Nota", "puncte": "Puncte", "proc": "Procent"}, "ru": {"lab": "Лабораторная работа №", "cur": {"CN": "НК", "CA": "ДК"}, "cls": "8 класс", "el": "Ученик", "dt": "Дата", "cl": "Класс", "scop": "Цель работы:", "mat": "Оборудование:", "teor": "Теоретические сведения:", "mers": "Ход работы", "s1": "Цена деления и инструментальная погрешность", "div": "цена деления:", "err": "инструментальная погрешность:", "s2": "Таблица измерений и вычислений", "s3": "Пример вычисления", "s4": "Окончательный результат", "s5": "Выводы", "s6": "Контрольные вопросы", "concl": "Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?", "P": "Б", "p": "б", "sch": "Схема перевода баллов в отметку", "tot": "Всего баллов", "nota": "Отметка", "puncte": "Баллы", "proc": "Процент"}, "en": {"lab": "Laboratory work No.", "cur": {"CN": "NC", "CA": "CC"}, "cls": "Grade 8", "el": "Student", "dt": "Date", "cl": "Class", "scop": "Aim:", "mat": "Equipment:", "teor": "Theory:", "mers": "Procedure", "s1": "Division value and instrument error", "div": "division value:", "err": "instrument error:", "s2": "Table of measurements and results", "s3": "Sample calculation", "s4": "Final result", "s5": "Conclusions", "s6": "Check questions", "concl": "Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?", "P": "P", "p": "p", "sch": "Points-to-grade conversion scheme", "tot": "Total points", "nota": "Grade", "puncte": "Points", "proc": "Percent"}}};
 </script>
 <script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
@@ -573,158 +561,321 @@ window.LABK=K;return K};
 
 </script>
 <script>
-/* ===== circuit electric comun: sursă, întrerupător, reostat, consumator (rezistor sau bec), ampermetru și voltmetru cu ac ===== */
+/* ===== KIT7: lucrările de clasa a VII-a după șablonul unic (KIT6 + tabel cu 3 măsurări și rândul valorilor medii).
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT7=G=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SP=SPEC7,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/[kк][gг]\/[mм]\^3\^/.test(u)?1:(/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3);
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else if(S.rows){const dU=c=>/,\s*[mм]$/.test(c)?4:unitD(c);[1,2,3].forEach(r=>S.ro.cols.forEach((c,j)=>{if(j)s2.push({id:`${p}t${r}_${j}`,d:dU(c),col:j,row:r,sec:'s2',pts:1})}));S.ro.medCols.forEach(j=>s2.push({id:`${p}tm_${j}`,d:dU(S.ro.cols[j]),col:j,row:'m',sec:'s2',pts:1}))}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];S.ro.calc.forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;
+    for(let b=0;b<nb;b++){const after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');s3.push({id:`${p}k${i}_${b}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT7: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));d('ex6',()=>mk(tx(mode,l).ex||''));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>'+(tx(mode,l).ex?'<span style="display:block;margin-top:4px">'+mk(tx(mode,l).ex)+'</span>':''));
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const f=st.s2.find(q=>q.row===r&&q.col===i+1);return f?`<td>${inp(f)}</td>`:`<td class="fix" style="background:var(--glass2)"></td>`}).join('')+'</tr>').join('');
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);if(st.S.rows){const L=st.s2.map(chk);P.s2=Math.round(st.S.tabPts*L.filter(Boolean).length/L.length)}else st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if(st.S.temp&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2'&&st.S.rows)return plain(t.cols[fd.col])+' · '+(fd.row==='m'?plain(t.med):(t.cols[0]+' '+fd.row));
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(st.S.rows?(fd===st.s2[st.s2.length-1]?E.P.s2:''):(E.ok[k]?1:0)):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr>`+(st.S.ro.medCols.length?[1,2,3,'m']:[1,2,3]).map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const fd=st.s2.find(q=>q.row===r&&q.col===i+1);return fd?`<td>${FL.esc(String(g(fd.id)))}</td>`:'<td style="background:#d9d9d9"></td>'}).join('')+'</tr>').join('');
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'8 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);const ee=$('#ex6');if(ee){const x=tx(mode).ex;ee.innerHTML=x?mk(x):'';ee.hidden=!x}
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+
+<script>
+/* ===== Puterea unui bec electric (clasa a VIII-a, CN nr. 4 / CA nr. 5).
+   Circuit: baterie, întrerupător, ampermetru, reostat cu trei poziții marcate, bec, voltmetru în paralel cu becul.
+   Elevul închide circuitul (clic pe întrerupător sau buton), mută cursorul reostatului (tragere cu mouse-ul sau butoane)
+   și citește în lupe voltmetrul și ampermetrul. Mici erori: frecarea acelor. ===== */
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TB=k=>FL.tr(TX8,k),fmt=(x,d)=>FL.fmt(x,d),UN=6.3,IN=.3,RI=1,TDAY=86400,P0=3;
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const Ib=U=>IN*Math.pow(Math.max(U,0)/UN,.55);
+/* tensiunea pe bec pentru rezistența reostatului R (bisecție) */
+function solve(E,R){let a=0,b=E;for(let i=0;i<60;i++){const m=(a+b)/2;if(m+Ib(m)*(RI+R)>E)b=m;else a=m}const U=(a+b)/2;return{U,I:Ib(U)}}
+const rd=(x,k)=>{const s=solve(x.E,x.R[k-1]);return{U:s.U+x.dU[k-1],I:s.I+x.dI[k-1]}};
 class Circ{
-  /* o:{kind:'R'|'B', aMax, aDiv, vMax, vDiv, T(k), onChange, show} ; p (varianta): {E, r, Rmax, R (rezistor) | Un, In (bec), gA, gV} */
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.p=null;this.x=.5;this.sw=false;this.slotA=0;this.slotV=0;this.na=0;this.nv=0;this.va=0;this.vv=0;this.drag=null;this.t=0;this.burn=false;
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.on=false;this.pos=1;this.sx=0;this.vU=0;this.vI=0;this.wU=0;this.wI=0;this.drag=null;this.at={A:null,V:null};this.tok=null;this.gl=0;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag){this.drag=null;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.t+=dt;this.step(dt);this.draw()};requestAnimationFrame(loop)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{if(this.tok){this.drop();return}if(this.drag){this.drag=null;this.setPos(Math.round(this.sx*2)+1)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  set(p){this.p=p;this.sw=false;this.na=0;this.nv=0;this.va=0;this.vv=0}
-  /* curentul prin bec pentru tensiunea U (filamentul se încălzește: I crește mai încet decât U) */
-  Ib(U){const p=this.p;return U<=0?0:p.In*Math.pow(U/p.Un,.58)}
-  /* rezolvarea circuitului: întoarce {I (prin ampermetru), U (la voltmetru), IL (prin consumator), UL, short, ok} */
-  solve(){const p=this.p,RA=.1,RV=2000,Rr=p.Rmax*this.x,a=this.slotA,v=this.slotV,res={I:0,U:0,IL:0,UL:0,short:false,ok:a===1&&v===2,open:!this.sw};
-    if(!this.sw||(a!==1&&v!==1)){res.open=true;return res}/* slotul în serie gol: circuitul este întrerupt */
-    const load=U=>this.o.kind==='B'?this.Ib(U):U/p.R,ser=p.r+Rr+(a===1?RA:0)+(v===1?RV:0);
-    const g=U=>load(U)+(a===2?U/RA:0)+(v===2?U/RV:0);
-    let lo=0,hi=p.E;for(let i=0;i<60;i++){const m=(lo+hi)/2;(p.E-ser*g(m)>m)?lo=m:hi=m}const U=(lo+hi)/2,It=g(U);
-    res.UL=U;res.IL=load(U);res.I=a===1?It:a===2?U/RA:0;res.U=v===2?U:v===1?It*RV:0;res.short=a===2&&res.I>this.o.aMax;return res}
-  step(dt){const s=this.solve(),p=this.p;this.s=s;
-    const ta=Math.min(s.I*(1+p.gA),this.o.aMax*1.08),tv=Math.min(s.U*(1+p.gV),this.o.vMax*1.08);
-    for(const [k,vk,tg] of [['na','va',ta],['nv','vv',tv]]){const w=9,z=.35;const acc=-w*w*(this[k]-tg)-2*z*w*this[vk];this[vk]+=acc*dt;this[k]+=this[vk]*dt}
-    if(this.o.onStable&&s.ok&&!s.open&&Math.abs(this.va)<.002&&Math.abs(this.vv)<.01)this.o.onStable(s)}
-  geo(){const W=this.W,H=this.H,R=Math.min(W*.2,H*.21,128),ay=R+18,ax=W*.27,vx=W*.73,bt=ay+R*.45+34;/* placa circuitului */
-    const L=W*.1,Rt=W*.9,T=bt+(this.o.kind==='B'?112:62),B=H-54;return{W,H,R,ay,ax,vx,L,Rt,T,B,midX:W*.5,ry:B,rx0:W*.52,rx1:W*.86,swx:W*.33}}
-  xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-  pd(e){if(this.o.noUI)return;const [x,y]=this.xy(e),g=this.geo();
-    const cx=g.rx0+(g.rx1-g.rx0)*this.x;if(Math.abs(x-cx)<22&&Math.abs(y-(g.ry-30))<34){this.drag='r';this.cv.setPointerCapture(e.pointerId);e.preventDefault();return}
-    if(Math.abs(x-g.swx)<34&&Math.abs(y-g.B)<26){this.sw=!this.sw;this.o.onChange&&this.o.onChange();return}}
-  pm(e){if(this.drag!=='r')return;const [x]=this.xy(e),g=this.geo();this.x=Math.max(0,Math.min(1,(x-g.rx0)/(g.rx1-g.rx0)));this.o.onX&&this.o.onX(this.x)}
-  dial(c,cx,cy,R,max,div,val,lab,unit){const dk=FL.isDark(),a0=Math.PI*1.18,a1=Math.PI*1.82,ang=v=>a0+(a1-a0)*Math.max(-.02,Math.min(1.04,v/max));
-    c.fillStyle=dk?'#1f2a37':'#334155';c.beginPath();c.roundRect(cx-R*1.08,cy-R*1.02,R*2.16,R*1.5,14);c.fill();
-    c.fillStyle='#fbfaf5';c.beginPath();c.roundRect(cx-R,cy-R*.94,R*2,R*1.34,10);c.fill();
-    c.strokeStyle='#111';c.fillStyle='#111';const n=Math.round(max/div);
-    for(let i=0;i<=n;i++){const a=ang(i*div),maj=i%5===0,big=i%10===0,r1=R*.82,r2=r1-(big?R*.14:maj?R*.1:R*.06);c.lineWidth=big?1.6:maj?1.1:.7;c.beginPath();c.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);c.lineTo(cx+Math.cos(a)*r2,cy+Math.sin(a)*r2);c.stroke();
-      if(big){c.font=`700 ${Math.max(10,R*.12)}px Inter, sans-serif`;c.textAlign='center';const rr=R*.58;c.fillText(FL.fmt(+(i*div).toFixed(3)),cx+Math.cos(a)*rr,cy+Math.sin(a)*rr+4)}}
-    c.strokeStyle='rgba(120,140,160,.55)';c.lineWidth=R*.05;c.beginPath();c.arc(cx,cy,R*.86,a0,a1);c.stroke();/* oglinda de sub ac */
-    c.font=`900 ${R*.24}px Inter, sans-serif`;c.textAlign='center';c.fillStyle=lab==='A'?'#1d4ed8':'#b91c1c';c.fillText(lab,cx-R*.62,cy+R*.3);c.font=`600 ${R*.1}px Inter, sans-serif`;c.fillStyle='#475569';c.fillText(unit,cx+R*.6,cy+R*.3);
-    const a=ang(val);c.strokeStyle='#111';c.lineWidth=2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*R*.86,cy+Math.sin(a)*R*.86);c.stroke();c.fillStyle='#111';c.beginPath();c.arc(cx,cy,R*.07,0,7);c.fill();c.textAlign='left'}
-  wire(c,pts,on){c.strokeStyle=on?'#c2410c':'#b45309';c.lineWidth=3.2;c.lineJoin='round';c.beginPath();pts.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
-  meter(c,x,y,lab,live){c.fillStyle='#1e293b';c.beginPath();c.arc(x,y,17,0,7);c.fill();c.fillStyle='#fbfaf5';c.beginPath();c.arc(x,y,13,0,7);c.fill();c.fillStyle=lab==='A'?'#1d4ed8':'#b91c1c';c.font='900 14px Inter, sans-serif';c.textAlign='center';c.fillText(lab,x,y+5);c.textAlign='left'}
-  slot(c,x,y,lab){c.setLineDash([4,4]);c.strokeStyle='#64748b';c.lineWidth=1.5;c.beginPath();c.arc(x,y,17,0,7);c.stroke();c.setLineDash([]);c.fillStyle='#64748b';c.font='700 11px Inter, sans-serif';c.textAlign='center';c.fillText(lab,x,y+4);c.textAlign='left'}
-  draw(){const c=this.c,g=this.geo(),p=this.p,dk=FL.isDark(),s=this.s||this.solve(),on=this.sw;if(g.W<80)return;c.clearRect(0,0,g.W,g.H);
-    const bg=c.createLinearGradient(0,0,0,g.H);bg.addColorStop(0,dk?'#122630':'#e3eeee');bg.addColorStop(1,dk?'#0b1a22':'#cfe0df');c.fillStyle=bg;c.fillRect(0,0,g.W,g.H);
-    const T=this.o.T;this.dial(c,g.ax,g.ay,g.R,this.o.aMax,this.o.aDiv,this.na,'A',T('aUnit'));this.dial(c,g.vx,g.ay,g.R,this.o.vMax,this.o.vDiv,this.nv,'V',T('vUnit'));
-    /* placa */c.fillStyle=dk?'#4a3524':'#c89b6d';c.beginPath();c.roundRect(g.L-26,g.T-30,g.Rt-g.L+52,g.B-g.T+62,14);c.fill();c.fillStyle='rgba(255,255,255,.12)';c.fillRect(g.L-26,g.T-30,g.Rt-g.L+52,3);
-    const lx=g.midX,ly=g.T,S1=[g.L+70,g.T],P1=[lx,g.T-0];
-    /* bucla principală: sursa (stânga jos) → întrerupător (jos) → reostat (jos dreapta) → dreapta sus → consumator (sus mijloc) → slotul S (sus stânga) → sursa */
-    const bx=g.L,by=(g.T+g.B)/2,slS=[g.L+(lx-g.L)*.45,g.T],loadL=lx-36,loadR=lx+36;
-    this.wire(c,[[bx,by-26],[bx,g.T],[slS[0]-17,g.T]],on);this.wire(c,[[slS[0]+17,g.T],[loadL,g.T]],on);this.wire(c,[[loadR,g.T],[g.Rt,g.T],[g.Rt,g.B],[g.rx1+14,g.B]],on);
-    this.wire(c,[[g.rx0-14,g.B],[g.swx+24,g.B]],on);this.wire(c,[[g.swx-24,g.B],[bx,g.B],[bx,by+26]],on);
-    if(!this.slotA&&!this.slotV)this.wire(c,[[slS[0]-17,g.T],[slS[0]+17,g.T]],false);
-    /* sursa */c.fillStyle='#0f172a';c.fillRect(bx-26,by-26,52,52);c.fillStyle='#facc15';c.font='800 12px Inter';c.textAlign='center';c.fillText(`${FL.fmt(4.5)} ${FL.lang==='ru'?'В':'V'}`,bx,by+5);c.fillStyle='#fff';c.fillText('+',bx,by-12);c.fillText('−',bx,by+22);c.textAlign='left';
-    /* întrerupătorul */c.fillStyle='#334155';c.beginPath();c.arc(g.swx-24,g.B,5,0,7);c.arc(g.swx+24,g.B,5,0,7);c.fill();c.strokeStyle='#111';c.lineWidth=4;c.beginPath();c.moveTo(g.swx-24,g.B);const ang=on?0:-.55;c.lineTo(g.swx-24+48*Math.cos(ang),g.B+48*Math.sin(ang));c.stroke();
-    c.fillStyle=on?'#16a34a':'#dc2626';c.font='700 11px Inter';c.textAlign='center';c.fillText(T(on?'swOn':'swOff'),g.swx,g.B+24);c.textAlign='left';
-    /* reostatul: bobina și cursorul */const ry=g.B-30;c.fillStyle='#94a3b8';c.fillRect(g.rx0-14,ry-12,g.rx1-g.rx0+28,24);c.strokeStyle='#7c4a1e';c.lineWidth=1.2;for(let xx=g.rx0;xx<=g.rx1;xx+=4){c.beginPath();c.moveTo(xx,ry-12);c.lineTo(xx+2,ry+12);c.stroke()}
-    c.fillStyle='#475569';c.fillRect(g.rx0-14,ry-22,g.rx1-g.rx0+28,5);const cx=g.rx0+(g.rx1-g.rx0)*this.x;c.fillStyle='#1d4ed8';c.beginPath();c.roundRect(cx-9,ry-30,18,26,4);c.fill();c.fillStyle='#fff';c.fillRect(cx-1.5,ry-26,3,18);
-    c.strokeStyle='#111';c.lineWidth=1.5;c.beginPath();c.moveTo(g.rx0-14,ry);c.lineTo(g.rx0-14,g.B);c.moveTo(g.rx1+14,ry-20);c.lineTo(g.rx1+14,g.B);c.stroke();
-    c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 11px Inter';c.textAlign='center';c.fillText(T('rheo'),(g.rx0+g.rx1)/2,ry+30);c.textAlign='left';
-    /* consumatorul */
-    if(this.o.kind==='B'){const P=s.UL*s.IL,glow=Math.min(1,P/(p.Un*p.In)),gl=on?glow:0;
-      c.fillStyle='#475569';c.fillRect(lx-36,ly-6,72,12);c.fillStyle='#64748b';c.fillRect(lx-12,ly-30,24,26);
-      if(gl>.02){const rg=c.createRadialGradient(lx,ly-52,2,lx,ly-52,30+60*gl);rg.addColorStop(0,`rgba(255,240,170,${.85*gl})`);rg.addColorStop(1,'rgba(255,220,120,0)');c.fillStyle=rg;c.beginPath();c.arc(lx,ly-52,30+60*gl,0,7);c.fill()}
-      c.fillStyle=`rgba(255,255,255,${.35+.4*gl})`;c.strokeStyle='#94a3b8';c.lineWidth=1.2;c.beginPath();c.arc(lx,ly-52,22,0,7);c.fill();c.stroke();
-      c.strokeStyle=gl>.05?`rgb(255,${180+60*gl|0},${60+100*gl|0})`:'#555';c.lineWidth=1.6;c.beginPath();c.moveTo(lx-6,ly-30);c.lineTo(lx-6,ly-52);for(let i=0;i<6;i++)c.lineTo(lx-6+i*2.4,ly-52+(i%2?-4:4));c.lineTo(lx+6,ly-30);c.stroke();
-      c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 11px Inter';c.textAlign='center';c.fillText(`${FL.fmt(p.Un)} ${FL.lang==='ru'?'В':'V'}; ${FL.fmt(p.Inom||p.In)} ${FL.lang==='ru'?'А':'A'}`,lx,ly+22);c.textAlign='left'}
-    else{c.fillStyle='#e7d3a8';c.strokeStyle='#8b6b3a';c.lineWidth=1.2;c.beginPath();c.roundRect(lx-30,ly-9,60,18,8);c.fill();c.stroke();['#7c2d12','#111','#b91c1c','#d4a017'].forEach((col,i)=>{c.fillStyle=col;c.fillRect(lx-18+i*10,ly-9,5,18)});
-      c.fillStyle=dk?'#e2e8f0':'#1e293b';c.font='700 12px Inter';c.textAlign='center';c.fillText('R',lx,ly+26);c.textAlign='left'}
-    /* slotul paralel: două fire de la bornele consumatorului */const pY=ly-(this.o.kind==='B'?104:56),pX=lx;
-    c.setLineDash(this.slotA===2||this.slotV===2?[]:[5,5]);this.wire(c,[[loadL,ly],[loadL,pY],[pX-17,pY]],on&&(this.slotA===2||this.slotV===2));this.wire(c,[[pX+17,pY],[loadR,pY],[loadR,ly]],on&&(this.slotA===2||this.slotV===2));c.setLineDash([]);
-    const who=sl=>this.slotA===sl&&this.slotV===sl?'AV':this.slotA===sl?'A':this.slotV===sl?'V':'';
-    const wS=who(1),wP=who(2);
-    if(wS){if(wS==='AV'){this.meter(c,slS[0]-20,g.T,'A');this.meter(c,slS[0]+20,g.T,'V')}else this.meter(c,slS[0],g.T,wS)}else this.slot(c,slS[0],g.T,T('slotS'));
-    if(wP){if(wP==='AV'){this.meter(c,pX-20,pY,'A');this.meter(c,pX+20,pY,'V')}else this.meter(c,pX,pY,wP)}else this.slot(c,pX,pY,T('slotP'));
-    /* avertismente */
-    let warn='';if(on&&s.short)warn=T('wShort');else if(on&&this.slotV===1)warn=T('wVser');else if(on&&s.open)warn=T('wNoA');else if(on&&!this.slotA)warn=T('wNoA2');
-    if(warn){c.font='700 13px Inter';const tw=c.measureText(warn).width;c.fillStyle='rgba(185,28,28,.92)';c.beginPath();c.roundRect(g.W/2-tw/2-12,g.ay+g.R*.5+2,tw+24,26,13);c.fill();c.fillStyle='#fff';c.fillText(warn,g.W/2-tw/2,g.ay+g.R*.5+19)}
-    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-40,Math.min(g.W-24,420),30,10);c.fill();c.fillStyle='#e6fffa';c.font='700 12.5px "JetBrains Mono", monospace';
-      c.fillText(`Rr = ${FL.fmt(p.Rmax*this.x,1)} Ω   U = ${FL.fmt(s.UL,2)} V   I = ${FL.fmt(s.IL,3)} A`+(this.o.kind==='B'?`   P = ${FL.fmt(s.UL*s.IL,2)} W`:''),22,g.H-20)}}
+  set(p,keepAt){this.p=p;this.on=false;this.pos=1;this.sx=0;this.vU=this.vI=this.wU=this.wI=0;this.gl=0;this.tok=null;if(!keepAt)this.at={A:null,V:null}}
+  ok(){return this.at.A==='S'&&this.at.V==='P'}
+  place(k,w){/* k: 'A' sau 'V'; w: null, 'S' sau 'P' */const o=k==='A'?'V':'A';if(w&&this.at[o]===w)this.at[o]=this.at[k];this.at[k]=w||null;this.o.onAsm&&this.o.onAsm(this.at)}
+  warn(){const a=this.at;if(a.V==='S')return'wVs';if(a.A==='P')return'wAp';if(!a.A||!a.V)return'asmNeed';return''}
+  setPos(k){k=Math.max(1,Math.min(3,k|0));this.pos=k;this.sx=(k-1)/2;this.o.onPos&&this.o.onPos(k)}
+  toggle(v){this.on=v==null?!this.on:!!v;this.o.onSwitch&&this.o.onSwitch(this.on)}
+  target(){if(!this.on||this.tok)return{U:0,I:0,B:0};const a=this.at;
+    if(a.V==='S')return{U:this.p.E*.99,I:0,B:0};/* voltmetrul în serie: curentul practic nu circulă, voltmetrul arată aproape t.e.m. */
+    if(a.A!=='S')return{U:0,I:0,B:0};/* firul de sus rămâne întrerupt */
+    const m=this.drag?solve(this.p.E,this.p.R[0]+(this.p.R[2]-this.p.R[0])*this.sx):rd(this.p,this.pos);return{U:a.V==='P'?m.U:0,I:m.I,B:m.U*m.I}}
+  stable(){const t=this.target();return this.on&&this.ok()&&!this.tok&&!this.drag&&Math.abs(this.vU-t.U)<.003&&Math.abs(this.vI-t.I)<.0003&&Math.abs(this.wU)<.01&&Math.abs(this.wI)<.001}
+  step(dt){const t=this.target(),w=2*Math.PI*1.6,z=.35;this.gl+=(Math.max(0,Math.min(1,t.B/1.9))-this.gl)*Math.min(1,dt*8);for(const [v,vv,T] of [['vU','wU',t.U],['vI','wI',t.I]]){const a=-w*w*(this[v]-T)-2*z*w*this[vv];this[vv]+=a*dt;this[v]+=this[vv]*dt}
+    if(this.o.onStable&&this.stable())this.o.onStable(this.pos)}
+  geo(){const W=this.W,H=this.H,R=Math.min(60,W*.1,(H-40)/7),mr=Math.min(80,W*.13,H*.15),yT=H*.50,yb=H*.84,xL=W*.08,xR=W*.66;
+    return{W,H,R,yB:H-26,yT,ybw:yb,xL,xR,mV:{x:W*.18,y:mr+40,r:mr},mA:{x:W*.18+2.3*mr+16,y:mr+40,r:mr},rh:{x0:W*.30,x1:W*.56,y:yb},bulb:{x:xR,y:(yT+yb)/2},bat:{x:xL,y:(yT+yb)/2},sw:{x:W*.18,y:yb},sA:{x:W*.36,y:yT},sV:{x:xR+Math.min(80,W*.1),y:(yT+yb)/2},tA:{x:W-78,y:W>=520?yb:yT-56},tV:{x:W-34,y:W>=520?yb:yT-56}}}
+  tpos(g,k){if(this.tok&&this.tok.k===k)return{x:this.tok.x,y:this.tok.y};const w=this.at[k];return w==='S'?g.sA:w==='P'?g.sV:k==='A'?g.tA:g.tV}
+  hitTok(g,x,y){for(const k of ['A','V']){const p=this.tpos(g,k);if(Math.hypot(x-p.x,y-p.y)<22)return k}return null}
+  drop(){const g=this.geo(),t=this.tok;this.tok=null;let w=null;for(const [s,p] of [['S',g.sA],['P',g.sV]])if(Math.hypot(t.x-p.x,t.y-p.y)<40)w=s;this.place(t.k,w)}
+  pt(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  knob(g){return[g.rh.x0+18+(g.rh.x1-g.rh.x0-36)*this.sx,g.rh.y-22]}
+  pd(e){if(!this.p)return;const g=this.geo(),[x,y]=this.pt(e);
+    const k=this.o.noAsm?null:this.hitTok(g,x,y);if(k){this.tok={k,x,y};this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId);return}
+    if(Math.hypot(x-g.sw.x,y-g.sw.y)<30){this.toggle();return}
+    const [kx,ky]=this.knob(g);if(!this.o.noDrag&&Math.abs(x-kx)<18&&Math.abs(y-ky)<20){this.drag=1;this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId)}}
+  pm(e){const g=this.geo(),[x,y]=this.pt(e);
+    if(this.tok){this.tok.x=x;this.tok.y=y;return}
+    if(this.drag){this.sx=Math.max(0,Math.min(1,(x-g.rh.x0-18)/(g.rh.x1-g.rh.x0-36)));return}
+    const [kx,ky]=this.knob(g);this.cv.style.cursor=this.p&&(!this.o.noAsm&&this.hitTok(g,x,y)?'grab':Math.hypot(x-g.sw.x,y-g.sw.y)<30?'pointer':(!this.o.noDrag&&Math.abs(x-kx)<18&&Math.abs(y-ky)<20)?'ew-resize':'')||''}
+  meter(c,m,val,max,nd,lab,unit,lstep){const {x,y,r}=m;c.save();c.fillStyle='#e2e8f0';c.strokeStyle='#475569';c.lineWidth=3;c.beginPath();c.roundRect(x-r-10,y-r-14,2*r+20,r*1.35+20,12);c.fill();c.stroke();
+    const cx=x,cy=y+r*.55,R=r*1.15,a0=-Math.PI/2-.9,a1=-Math.PI/2+.9;c.fillStyle='#f8fafc';c.beginPath();c.moveTo(cx,cy);c.arc(cx,cy,R*1.02,a0-.08,a1+.08);c.closePath();c.fill();
+    c.strokeStyle='#111';c.fillStyle='#111';c.textAlign='center';c.font=`700 ${Math.max(9,r*.15)}px Inter`;
+    for(let i=0;i<=nd;i++){const a=a0+(a1-a0)*i/nd,v=max*i/nd,big=Math.abs(v/lstep-Math.round(v/lstep))<1e-6,mid=i%5===0,L=big?R*.13:mid?R*.09:R*.05;c.lineWidth=big?1.4:mid?.9:.55;
+      c.beginPath();c.moveTo(cx+Math.cos(a)*R*.95,cy+Math.sin(a)*R*.95);c.lineTo(cx+Math.cos(a)*(R*.95-L),cy+Math.sin(a)*(R*.95-L));c.stroke();
+      if(big)c.fillText(FL.fmt(v,lstep<1?1:0).replace(/,0$/,''),cx+Math.cos(a)*R*.72,cy+Math.sin(a)*R*.72+4)}
+    c.font=`800 ${Math.max(12,r*.26)}px Inter`;c.fillText(lab,cx,cy-R*.32);c.font=`700 ${Math.max(9,r*.13)}px Inter`;c.fillText(unit,cx,cy-R*.15);
+    const a=a0+(a1-a0)*Math.max(-.02,Math.min(1.02,val/max));c.strokeStyle='#dc2626';c.lineWidth=1.6;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a)*R*.93,cy+Math.sin(a)*R*.93);c.stroke();
+    c.fillStyle='#111';c.beginPath();c.arc(cx,cy,4,0,7);c.fill();c.textAlign='left';c.restore();return{cx,cy,R,a}}
+  scene(c,g,zoom){const dk=!zoom&&FL.isDark();
+    const bg=c.createLinearGradient(0,0,0,g.yB);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.yB+g.H);
+    const tb=c.createLinearGradient(0,g.yB,0,g.H);tb.addColorStop(0,dk?'#7b5634':'#b98552');tb.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=tb;c.fillRect(-g.W,g.yB,g.W*3,g.H);
+    const {rh,bulb,bat,sw,mV,mA,sA,sV,xL,xR,yT}=g,yb=g.ybw,wire=dk?'#e2e8f0':'#334155';c.strokeStyle=wire;c.lineWidth=2;
+    /* schema: bateria (stânga), ampermetrul pe firul de sus, becul (dreapta) cu voltmetrul în paralel, reostatul și întrerupătorul pe firul de jos */
+    c.beginPath();c.moveTo(xL,bat.y-20);c.lineTo(xL,yT);c.lineTo(sA.x-16,yT);c.moveTo(sA.x+16,yT);c.lineTo(xR,yT);c.lineTo(xR,bulb.y-28);
+    c.moveTo(xR,bulb.y+26);c.lineTo(xR,yb);c.lineTo(rh.x1,yb);c.moveTo(rh.x0,yb);c.lineTo(sw.x+24,yb);c.moveTo(sw.x-24,yb);c.lineTo(xL,yb);c.lineTo(xL,bat.y+20);
+    const yv1=bulb.y-44,yv2=bulb.y+40;c.moveTo(xR,yv1);c.lineTo(sV.x,yv1);c.lineTo(sV.x,sV.y-16);c.moveTo(sV.x,sV.y+16);c.lineTo(sV.x,yv2);c.lineTo(xR,yv2);c.stroke();
+    c.fillStyle=wire;for(const [x,y] of [[xR,yv1],[xR,yv2]]){c.beginPath();c.arc(x,y,3.5,0,7);c.fill()}
+    /* locurile libere din circuit: două borne; la tragere, locul apropiat se luminează în verde */
+    for(const [s,p] of [['S',sA],['P',sV]]){const busy=['A','V'].some(k=>this.at[k]===s&&!(this.tok&&this.tok.k===k));if(busy)continue;const vert=s==='P';
+      c.fillStyle=wire;for(const d of [-16,16]){c.beginPath();c.arc(p.x+(vert?0:d),p.y+(vert?d:0),3.5,0,7);c.fill()}
+      const near=this.tok&&Math.hypot(this.tok.x-p.x,this.tok.y-p.y)<40;c.save();c.setLineDash([4,4]);c.strokeStyle=near?'#22c55e':(dk?'#94a3b8':'#64748b');c.lineWidth=near?3:1.5;c.beginPath();c.arc(p.x,p.y,22,0,7);c.stroke();c.restore()}
+    /* masa cu aparatele nelegate */if(!this.o.noAsm&&(!this.at.A||!this.at.V||this.tok)){const {tA,tV}=g;c.fillStyle=dk?'rgba(15,23,42,.55)':'rgba(255,255,255,.55)';c.beginPath();c.roundRect(tA.x-30,tA.y-28,tV.x-tA.x+60,62,12);c.fill()}
+    /* ampermetrul și voltmetrul: se trag cu mouse-ul în circuit */for(const k of ['A','V']){const p=this.tpos(g,k),w=this.at[k],dr=this.tok&&this.tok.k===k;
+      if(!w||dr){c.strokeStyle=k==='A'?'#ef4444':'#3b82f6';c.lineWidth=2;c.beginPath();c.moveTo(p.x-16,p.y);c.quadraticCurveTo(p.x-26,p.y+18,p.x-20,p.y+26);c.moveTo(p.x+16,p.y);c.quadraticCurveTo(p.x+26,p.y+18,p.x+20,p.y+26);c.stroke()}
+      c.fillStyle=dk?'#0f172a':'#f8fafc';c.strokeStyle=dr?'#22c55e':wire;c.lineWidth=dr?3:2;c.beginPath();c.arc(p.x,p.y,16,0,7);c.fill();c.stroke();c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 14px Inter';c.textAlign='center';c.fillText(k,p.x,p.y+5);c.textAlign='left'}
+    /* bateria (verticală) */c.fillStyle='#1e293b';c.beginPath();c.roundRect(xL-16,bat.y-22,32,44,5);c.fill();c.fillStyle='#fbbf24';c.fillRect(xL-16,bat.y-22,32,12);c.fillStyle='#fff';c.font='800 11px Inter';c.textAlign='center';c.fillText('+',xL,bat.y-13);c.fillText('−',xL,bat.y+17);c.textAlign='left';
+    /* întrerupătorul */c.fillStyle='#475569';c.beginPath();c.arc(sw.x-24,yb,4,0,7);c.arc(sw.x+24,yb,4,0,7);c.fill();c.strokeStyle=this.on?'#16a34a':'#b91c1c';c.lineWidth=4;c.beginPath();c.moveTo(sw.x-24,yb);
+    if(this.on)c.lineTo(sw.x+24,yb);else c.lineTo(sw.x+18,yb-20);c.stroke();
+    /* reostatul: bobina, cursorul și cele trei poziții marcate */c.fillStyle='#78350f';c.beginPath();c.roundRect(rh.x0,yb-10,rh.x1-rh.x0,20,6);c.fill();c.strokeStyle='#b45309';c.lineWidth=1;
+    for(let x=rh.x0+8;x<rh.x1-6;x+=4){c.beginPath();c.moveTo(x,yb-9);c.lineTo(x+2,yb+9);c.stroke()}
+    c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 11px Inter';c.textAlign='center';for(let k=0;k<3;k++){const x=rh.x0+18+(rh.x1-rh.x0-36)*k/2;c.fillRect(x-1,yb+12,2,6);c.fillText(String(k+1),x,yb+30)}
+    const [kx,ky]=this.knob(g);c.fillStyle='#64748b';c.fillRect(rh.x0,ky-14,rh.x1-rh.x0,4);c.fillStyle='#0f766e';c.beginPath();c.roundRect(kx-12,ky-16,24,22,5);c.fill();c.fillRect(kx-2,ky+6,4,yb-ky-14);c.textAlign='left';
+    /* becul cu strălucirea proporțională cu puterea */const gl=this.gl;
+    if(gl>.02){const gr=c.createRadialGradient(bulb.x,bulb.y-6,2,bulb.x,bulb.y-6,60);gr.addColorStop(0,`rgba(253,224,71,${.85*gl})`);gr.addColorStop(1,'rgba(253,224,71,0)');c.fillStyle=gr;c.beginPath();c.arc(bulb.x,bulb.y-6,60,0,7);c.fill()}
+    c.fillStyle=`rgba(255,250,220,${.55+.4*gl})`;c.strokeStyle='#94a3b8';c.lineWidth=1.5;c.beginPath();c.arc(bulb.x,bulb.y-8,18,0,7);c.fill();c.stroke();
+    c.strokeStyle=gl>.05?'#f59e0b':'#57534e';c.lineWidth=1.2;c.beginPath();c.moveTo(bulb.x-6,bulb.y+4);c.lineTo(bulb.x-4,bulb.y-12);c.lineTo(bulb.x+4,bulb.y-12);c.lineTo(bulb.x+6,bulb.y+4);c.stroke();
+    c.fillStyle='#78716c';c.fillRect(bulb.x-10,bulb.y+8,20,16);
+    /* aparatele de măsură */this.mVi=this.meter(c,mV,this.vU,6,30,'V',FL.lang==='ru'?'В':'V',1);this.mAi=this.meter(c,mA,this.vI,1,50,'A',FL.lang==='ru'?'А':'A',.2)}
+  lens(c,g,lx,ly,fx,fy,lbl,Z){const R=g.R;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#f1f5f9';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const tw=c.measureText(lbl).width,bx=Math.max(6,Math.min(lx-tw/2-10,g.W-tw-26));c.beginPath();c.roundRect(bx,ly+R+10,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,bx+10,ly+R+25)}
+  pill(c,x,y,txt,col){c.font='700 12px Inter, sans-serif';const tw=c.measureText(txt).width;c.fillStyle=col;c.beginPath();c.roundRect(x,y,tw+20,24,12);c.fill();c.fillStyle='#fff';c.fillText(txt,x+10,y+16)}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    this.pill(c,12,2*g.mV.r+70,TB('posN')+' '+this.pos+'  ·  '+(this.on?TB('swOn'):TB('swOff')),this.on?'rgba(6,42,42,.82)':'rgba(180,83,9,.92)');
+    const wk=this.o.noAsm?'':this.warn();if(wk)this.pill(c,12,2*g.mV.r+100,TB(wk),wk==='asmNeed'?'rgba(15,118,110,.9)':'rgba(185,28,28,.92)');
+    if(!this.o.noLens){const lx=g.W-g.R-22,tip=m=>[m.cx+Math.cos(m.a)*m.R*.86,m.cy+Math.sin(m.a)*m.R*.86];
+      const v=tip(this.mVi),a=tip(this.mAi);this.lens(c,g,lx,g.R+14,v[0],v[1],TB('lensV'),2.6);this.lens(c,g,lx,3*g.R+60,a[0],a[1],TB('lensA'),2.6)}
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,g.H-34,330,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';
+      c.fillText(`U=${fmt(this.vU,2)} V  I=${fmt(this.vI,3)} A  P=${fmt(this.vU*this.vI,2)} W`,22,g.H-16)}}
 }
-/* legarea comenzilor din pagină de circuit și înregistrarea pozițiilor măsurate */
-const CircUI=(S,T,save)=>{const $=s=>document.querySelector(s);let rec=[];
-  const fillSel=()=>['ampS','voltS'].forEach(id=>{const e=$('#'+id),v=e.value||'0';e.innerHTML=T('placeO').map((x,i)=>`<option value="${i}">${x}</option>`).join('');e.value=v});
-  const out=()=>{$('#recN').textContent=T('recL')(rec.length)};
-  S.o.onStable=s=>{const U=s.U;if(rec.every(u=>Math.abs(u-U)>.25)&&rec.length<6){rec.push(+U.toFixed(3));out();save()}};
-  $('#ampS').addEventListener('change',()=>{S.slotA=+$('#ampS').value;save()});$('#voltS').addEventListener('change',()=>{S.slotV=+$('#voltS').value;save()});
-  $('#swB').onclick=()=>{S.sw=!S.sw;save()};S.o.onChange=()=>save();
-  $('#rx').addEventListener('input',()=>{S.x=+$('#rx').value/1000;save()});S.o.onX=x=>{$('#rx').value=Math.round(x*1000)};
-  return{fillSel,out,stGet:()=>({x:S.x,sw:S.sw,a:S.slotA,v:S.slotV,rec}),stSet(o){S.x=o.x??.5;S.sw=!!o.sw;S.slotA=o.a||0;S.slotV=o.v||0;rec=o.rec||[];$('#ampS').value=S.slotA;$('#voltS').value=S.slotV;$('#rx').value=Math.round(S.x*1000);out()},
-    reset(){S.x=.5;S.sw=false;S.slotA=0;S.slotV=0;rec=[];$('#ampS').value=0;$('#voltS').value=0;$('#rx').value=500;out()},need:()=>rec.length>=3?null:T('needPos')}};
+/* variantele: t.e.m. a bateriei, rezistențele reostatului în cele trei poziții și abaterile acelor */
+function variant(v){const r=rng(8400+v*163+(window.CFG8&&window.CFG8.CA?7001:0)),E=Math.round((4.5+r()*1.5)*10)/10,f=.85+r()*.3,R=[1.5,6,12].map(x=>Math.round(x*f*10)/10);
+  const dU=[0,1,2].map(()=>Math.round((r()-.5)*8)/100),dI=[0,1,2].map(()=>Math.round((r()-.5)*8)/1000);return{E,R,dU,dI,seed:v*577}}
+const fin=Number.isFinite;
+function truth(x,f){const o={};o.d0=[.2,1e-4];o.e0=[.1,1e-4];o.d1=[.02,1e-5];o.e1=[.01,1e-5];const g=k=>fin(f[k])?f[k]:null;
+  for(let r=1;r<=3;r++){const m=rd(x,r);o[`t${r}_1`]=[m.U,.12];o[`t${r}_2`]=[m.I,.012];const U=g(`t${r}_1`)??m.U,I=g(`t${r}_2`)??m.I,P=U*I;o[`t${r}_3`]=[P,.01+.015*P];
+    o[`t${r}_4`]=[TDAY,1];const Ps=g(`t${r}_3`)??P,ts=g(`t${r}_4`)??TDAY,L=Ps*ts;o[`t${r}_5`]=[L,50+.01*L];const Ls=g(`t${r}_5`)??L,p=P0*Ls/3.6e6;o[`t${r}_6`]=[p,.002+.02*p]}
+  const P1=g('t1_3')??o.t1_3[0],L1=g('t1_5')??o.t1_5[0],kWh=(g('k1_0')??L1/3.6e6);
+  o.k0_0=[P1,.01+.015*P1];o.k0_1=[L1,50+.01*L1];o.k1_0=[L1/3.6e6,.0005+.02*L1/3.6e6];o.k1_1=[P0*kWh,.002+.02*P0*kWh];
+  o.r0=[P1,.01+.015*P1];o.r1=[L1/3.6e6,.0005+.02*L1/3.6e6];o.r2=[P0*L1/3.6e6,.002+.02*P0*L1/3.6e6];o.q0=[1.8e6,1];return o}
+const CFG=window.CFG8;
+let K8,S,D=null,seen={};
+const PG=['doc','tileT','tileS','crumb','h1','chips','retL'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX8[l]||{},pg=(TX8[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
+  o.tabs=src.tabs;o.simHint=src.simHint;o.ret=FL.tr(KT,'ret');base[l]=o});
+const asmSel=()=>{const A=$('#ampS'),V=$('#voltS');if(!A||!S)return;A.value=S.at.A||'';V.value=S.at.V||''};
+const posBtns=()=>{asmSel();$$('#poss button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.p===S.pos)));const sb=$('#btnSw');if(sb){sb.setAttribute('aria-pressed',String(S.on));sb.textContent=S.on?TB('open'):TB('close')}};
+S=new Circ($('#cvS'),{onStable:k=>{if(!seen[k]){seen[k]=1;K8&&K8.K.save()}},onPos:()=>{posBtns();K8&&K8.K.save()},onSwitch:()=>{posBtns();K8&&K8.K.save()},onAsm:()=>{posBtns();K8&&K8.K.save()}});
+[['ampS','A'],['voltS','V']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.onchange=()=>S.place(k,e.value||null)});
+$$('#poss button').forEach(b=>b.onclick=()=>S.setPos(+b.dataset.p));$('#btnSw').onclick=()=>S.toggle();
+K8=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth,
+  iu:{'':{ro:['V','A'],ru:['В','А'],en:['V','A']}},kU:{'':{ro:['',''],ru:['',''],en:['','']}},
+  phet:['circuit-construction-kit-dc','Circuit Construction Kit: DC'],uconv:h=>h.replace(/(?<=[\d>]\s?)kWh\b/g,'кВт·ч').replace(/(?<=[\d>]\s?)W\b/g,'Вт').replace(/(?<=[\d>]\s?)V\b/g,'В').replace(/(?<=[\d>]\s?)A\b/g,'А').replace(/(?<=[\d>]\s?)J\b/g,'Дж'),
+  setVar(V,keep){S.set(V,keep);if(!keep)seen={};posBtns()},
+  stGet:()=>({on:S.on,pos:S.pos,seen,at:S.at}),stSet:o=>{S.at=Object.assign({A:null,V:null},o.at||{});S.on=!!o.on;S.setPos(o.pos||1);const t=S.target();S.vU=t.U;S.vI=t.I;S.wU=S.wI=0;seen=o.seen||{};posBtns()},
+  need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
+  keyHead:T=>[T('nr'),T('hd.code'),'E, V','R₁ / R₂ / R₃, Ω','U₁ / U₂ / U₃, V','I₁ / I₂ / I₃, A','P₁, W'],
+  keyRow:x=>{const m=[1,2,3].map(k=>rd(x,k));return[x.v,x.code,fmt(x.E,1),x.R.map(r=>fmt(r,1)).join(' / '),m.map(q=>fmt(q.U,2)).join(' / '),m.map(q=>fmt(q.I,3)).join(' / '),fmt(m[0].U*m[0].I,2)]},
+  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true});const go=()=>{const E=+$('#dE').value/10;D.set({E,R:[1.5,6,12],dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.setPos(+$('#dP').value);$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=$('#dP').value};
+    ['dE','dP'].forEach(id=>$('#'+id).addEventListener('input',go));D.o.onPos=k=>{$('#dP').value=k;$('#oP').textContent=k};go()},
+  applyTx(){$$('[data-tx8]').forEach(e=>e.textContent=TB(e.dataset.tx8));['ampS','voltS'].forEach(id=>{const e=$('#'+id);if(e){const o=TB('placeO');e.innerHTML=['','S','P'].map((v,i)=>'<option value="'+v+'">'+o[i]+'</option>').join('')}});posBtns()}});
+window[CFG.win]={K8,get K(){return K8.K},S,variant,truth,rd,solve};
+K8.K.start();
+}
 
 </script>
 <script>
-{
-/* ===== Clasa a VIII-a · LL nr. 4: determinarea puterii unui bec electric ===== */
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let K;const T=k=>{const v=FL.tr(CXT,k);return v!==undefined?v:K.T(k)};
-const fmt=(x,d)=>FL.fmt(x,d),RV=2000,RA=.1,TS=86400,KWH=3.6e6,P0=3;
-function variant(v,r){const In=[.26,.28,.3][Math.floor(r()*3)];
-  return{Un:3.5,In,k:1+(r()-.5)*.06,E:Math.round(4.5*(1+(r()-.5)*.04)*100)/100,r:Math.round((.6+r()*.4)*100)/100,Rmax:20,gA:Math.round((r()-.5)*3)/100,gV:Math.round((r()-.5)*3)/100}}
-/* curentul real prin bec (fiecare bec diferă puțin de valorile nominale) */
-const Ib=(x,U)=>U<=0?0:x.In*x.k*Math.pow(U/x.Un,.58);
-const at=(x,X)=>{const ser=x.r+x.Rmax*X+RA;let lo=0,hi=x.E;for(let i=0;i<60;i++){const m=(lo+hi)/2;(x.E-ser*(Ib(x,m)+m/RV)>m)?lo=m:hi=m}const U=(lo+hi)/2;return{U:U*(1+x.gV),I:(Ib(x,U)+U/RV)*(1+x.gA)}};
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const R3=[1,2,3],COLS=['U','I','P','t','L','p'],EXC=['eP','eL','eK','ep'];
-const IDS=[...R3.flatMap(i=>COLS.map(k=>k+i)),...R3.flatMap(i=>EXC.map(k=>k+i))];
-const DEC={U:2,I:3,P:3,t:0,L:0,p:3,eP:3,eL:0,eK:4,ep:3};
-const tolr=(v,rel,abs)=>abs+rel*Math.abs(v);
-function score(r,x){const f=r.f,ok={};const seen=[];let tab=0,ex=0;
-  R3.forEach(i=>{const U=f['U'+i],I=f['I'+i],Ut=U/(1+x.gV),Ie=(Ib(x,Ut)+Ut/RV)*(1+x.gA),dup=seen.some(u=>Math.abs(u-U)<.15);if(Number.isFinite(U))seen.push(U);
-    const o={};o.pair=!dup&&U>.1&&U<=x.E&&eq(I,Ie,.01+.02*Ie);
-    o.P=eq(f['P'+i],U*I,tolr(U*I,.015,.005));o.t=eq(f['t'+i],TS,1);const L=f['P'+i]*f['t'+i];o.L=eq(f['L'+i],L,tolr(L,.015,1));const p=f['L'+i]/KWH*P0;o.p=eq(f['p'+i],p,tolr(p,.02,.001));
-    o.eP=eq(f['eP'+i],U*I,tolr(U*I,.015,.005));const eL=f['eP'+i]*TS;o.eL=eq(f['eL'+i],eL,tolr(eL,.015,1));const eK=f['eL'+i]/KWH;o.eK=eq(f['eK'+i],eK,tolr(eK,.02,.0002));const ep=f['eK'+i]*P0;o.ep=eq(f['ep'+i],ep,tolr(ep,.02,.001));
-    ok[i]=o;tab+=(o.pair?2:0)+(o.P?1:0)+(o.t?1:0)+(o.L?1:0)+(o.p?1:0);ex+=(o.eP?1:0)+(o.eL?1:0)+(o.eK?1:0)+(o.ep?1:0)});
-  return{ok,P:{tab,ex}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–';
-  R3.forEach(i=>{const o=ok[i],U=f['U'+i],Ut=U/(1+x.gV),Ie=(Ib(x,Ut)+Ut/RV)*(1+x.gA),rw=`, ${I.row} ${i}`;
-    rows.push([h.tab,I.U+rw,v(U,2),o.pair,'≤ '+v(x.E,2),o.pair?1:0],[h.tab,I.I+rw,v(f['I'+i],3),o.pair,v(Ie,3)+' ± 0,01',o.pair?1:0],
-      [h.tab,I.P+rw,v(f['P'+i],3),o.P,v(U*f['I'+i],3),o.P?1:0],[h.tab,I.t+rw,v(f['t'+i],0),o.t,'86 400',o.t?1:0],
-      [h.tab,I.L+rw,v(f['L'+i],0),o.L,v(f['P'+i]*f['t'+i],0),o.L?1:0],[h.tab,I.p+rw,v(f['p'+i],3),o.p,v(f['L'+i]/KWH*P0,3),o.p?1:0])});
-  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.ex,I.P+rw,v(f['eP'+i],3),o.eP,v(f['U'+i]*f['I'+i],3),o.eP?1:0],[h.ex,I.L+rw,v(f['eL'+i],0),o.eL,v(f['eP'+i]*TS,0),o.eL?1:0],
-    [h.ex,I.Lk+rw,v(f['eK'+i],4),o.eK,v(f['eL'+i]/KWH,4),o.eK?1:0],[h.ex,I.p+rw,v(f['ep'+i],3),o.ep,v(f['eK'+i]*P0,3),o.ep?1:0])});return rows}
-function sample(x,good){const f={};[.1,.5,.9].forEach((X,j)=>{const i=j+1,q=at(x,X),U=Math.round(q.U*20)/20,I=Math.round(q.I*200)/200+(good||j!==1?0:.04),P=Math.round(U*I*1000)/1000,L=Math.round(P*TS),p=Math.round(L/KWH*P0*1000)/1000;
-  Object.assign(f,{['U'+i]:U,['I'+i]:I,['P'+i]:P,['t'+i]:TS,['L'+i]:L,['p'+i]:p,['eP'+i]:P,['eL'+i]:L,['eK'+i]:Math.round(L/KWH*1e4)/1e4,['ep'+i]:good?p:p*10})});return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',W=ru?'Вт':'W',J=ru?'Дж':'J',kWh=ru?'кВт·ч':'kWh',lei=ru?'лей':'lei',Ls=ru||FL.lang==='en'?(ru?'A':'W'):'L';
-  const row=i=>`<tr><td>${i}</td>${COLS.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
-  const ans=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(id==='cc0'?3:1);
-  const exl=i=>`<p><i>P</i><sub>${i}</sub> = ${SH.v(g('eP'+i),64)} ${W}; &nbsp; <i>${Ls}</i><sub>${i}</sub> = ${SH.v(g('eL'+i),70)} ${J} = ${SH.v(g('eK'+i),70)} ${kWh}; &nbsp; <i>p</i><sub>${i}</sub> = ${SH.v(g('ep'+i),60)} ${lei}</p>`;
-  return[{t:T('tabH'),pts:B[0][1],h:`<table><tr><th>${T('tN')}</th>${['tU','tI','tP','tt','tL','tp'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${row(1)}${row(2)}${row(3)}</table>`},
-   {t:T('calcEx'),pts:B[1][1],h:exl(1)+exl(2)+exl(3)},{t:T('concl'),pts:B[2][1],h:ans('cc0')},
-   {t:`${T('qs')}: 1. ${T('q.0')}`,pts:B[3][1],h:ans('cc1')},{t:`2. ${T('q.1')}`,pts:B[4][1],h:ans('cc2')},{t:`3. ${T('q.2')}`,pts:B[5][1],h:ans('cc3')}]}
-let S,D=null,F1=null,ui;
-const OPT={kind:'B',aMax:.5,aDiv:.01,vMax:6,vDiv:.1};
-K=KIT({LAB:'A85',salt:'fl-a85-',seed:8877,repP:'RA85',skey:'fizlab-lc85',file:'LL5_puterea_becului_cl8',clsPh:'8 B',
-  TX:TX88o,variant,total:40,NOTA_LO:[[0,1],[3,2],[5,3],[9,4],[13,5],[19,6],[25,7],[31,8],[35,9],[39,10]],
-  fields:IDS.map(id=>({id,d:DEC[id.replace(/\d/,'')]})),texts:['cc0','cc1','cc2','cc3'],
-  cats:[['tab','hd.tab',18],['ex','hd.ex',12]],
-  phet:['circuit-construction-kit-dc','Circuit Construction Kit: DC'],uconv:h=>h.replace(/(?<=[\d>]\s?)V\b/g,'В').replace(/(?<=[\d>]\s?)A\b/g,'А').replace(/(?<=[\d>]\s?)W\b/g,'Вт'),
-  score,detRows,sample,sheet,need:()=>ui.need(),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.bulb,h.E,`${h.ex} (Rr = 0)`,`${h.ex} (Rr = 10 Ω)`,`${h.ex} (Rr = 20 Ω)`]},
-  keyRow:x=>[x.v,x.code,`${fmt(x.Un)} V; ${fmt(x.In)} A`,fmt(x.E,2),...[0,.5,1].map(X=>{const q=at(x,X);return`${fmt(q.U,2)} → ${fmt(q.I,3)}`})],
-  setVar(V,keep){S.set(Object.assign({},V,{In:V.In*V.k}));S.p.Inom=V.In;if(!keep)ui.reset()},stGet:()=>ui.stGet(),stSet:o=>ui.stSet(o),
-  applyTx(){ui.fillSel();ui.out();if($('#dA'))['dA','dV'].forEach(id=>{const e=$('#'+id),v=e.value||(id==='dA'?'1':'2');e.innerHTML=T('placeO').map((x,i)=>`<option value="${i}">${x}</option>`).join('');e.value=v})},
-  initDemo(){if(D)return;D=new Circ($('#cvD'),Object.assign({T,show:true},OPT));D.set({Un:3.5,In:.28,E:4.5,r:.8,Rmax:20,gA:0,gV:0});D.slotA=1;D.slotV=2;D.sw=true;
-    $('#dX').addEventListener('input',demoSet);['dA','dV'].forEach(id=>$('#'+id).addEventListener('change',demoSet));$('#dSw').onclick=()=>{D.sw=!D.sw};demoSet()}});
-Object.keys(TX88o).forEach(l=>Object.assign(TX88o[l],CXT[l]));
-function demoSet(){if(!D)return;D.x=+$('#dX').value/1000;D.slotA=+$('#dA').value;D.slotV=+$('#dV').value}
-S=new Circ($('#cvC'),Object.assign({T},OPT));
-ui=CircUI(S,T,()=>K.save());
-F1=new Circ($('#cvF1'),Object.assign({T,noUI:true},OPT));F1.set({Un:3.5,In:.28,E:4.5,r:.8,Rmax:20,gA:0,gV:0});F1.slotA=1;F1.slotV=2;F1.sw=true;F1.x=.15;
-window.FLA85={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant,at};
-K.start();
-}
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl8-ll4':{pdfReal:'CN_VIII_LL4'},'cv8-ll5':{pdfReal:'CA_VIII_LL5'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
 
 </script>
 </body>
