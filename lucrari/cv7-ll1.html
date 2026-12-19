@@ -108,22 +108,38 @@
 .q3 label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.q3 input{width:110px}
 .warnb{margin-top:10px;border-radius:12px;padding:9px 12px;background:#fff1f2;border:1px solid #fecdd3;color:#9f1239;font-size:14px}
 :root[data-theme=dark] .warnb{background:#3b0f1a;border-color:#7f1d1d;color:#fecdd3}
+.ex6{margin:12px 0 4px;padding:10px 14px;border-left:3px solid var(--teal);background:var(--card);border-radius:10px;line-height:1.75}.ex6 sub,.ex6 sup{font-size:.72em}
 </style>
 <style>
-.sim{height:clamp(520px,76vh,660px)}
-.tC input{width:100%;min-width:60px;text-align:center}
-.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut)}
-.exr{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
-.exr label{display:grid;gap:4px;font-size:13.5px;font-weight:700;color:var(--mut)}.exr input,.exr select{width:100%}
+.sim{position:relative;height:clamp(500px,72vh,640px);border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh);background:#0d1620}
+.sim canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .bsel{display:flex;gap:6px;flex-wrap:wrap}
 .bsel button{flex:1;min-width:56px;border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 10px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
 .bsel button[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
-.figx svg{max-height:250px}
-.qsel{min-height:40px;max-width:100%}
-
+.m6sw{margin:0 0 14px}.m6sw button{font-size:15px;padding:10px 14px}
+.f6{text-align:center;font:500 18px KaTeX_Main,'Times New Roman',serif;margin:8px 0 4px;white-space:pre-wrap}
+.s6 .sech{display:flex;align-items:center;gap:10px}.s6 .sech h3{margin:0;flex:1}
+.pts6{font-weight:800;color:var(--mut);font-size:14px;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.ib{padding:10px 12px;border-radius:14px;background:var(--glass2);border:1px solid var(--line);font-size:15px}
+.eq6{font:500 18px 'Times New Roman',serif;display:block;line-height:2.4;margin-top:4px}.eq6 input,.eq6 select{vertical-align:middle;margin:0 4px}.eq6 sub,.eq6 sup{font-size:.7em}
+.ln6{padding:8px 0;border-bottom:1px dashed var(--line)}
+.in6{width:96px;min-height:38px;padding:6px 8px;text-align:center;font:600 16px Inter,sans-serif}.in6.w{width:120px}
+.sel6{min-height:38px;max-width:220px}
+.tC input,.tC select{width:100%;min-width:64px;text-align:center}.tC select{min-width:130px}.tC td.fix{font:700 15px 'JetBrains Mono',monospace;color:var(--mut);text-align:center}
+.ctl6:not(:has(> :not(.hide))){display:none!important}
+.q6{display:grid;gap:12px;padding-left:22px;margin:0}.q6 li{font-size:15px}.q6 textarea{margin-top:6px;width:100%;min-height:56px}
+.s6 textarea#cc{width:100%;min-height:130px}
+.stabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.stabs button{border:1.5px solid var(--line);background:var(--card);border-radius:11px;padding:8px 14px;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer}
+.stabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}:root[data-theme=dark] .stabs button.on{background:var(--blue);border-color:var(--blue)}
+.balsw{display:flex;gap:4px;padding:3px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);margin-left:auto}
+.balsw button{border:0;background:none;border-radius:8px;padding:6px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.balsw button[aria-pressed=true]{background:var(--teal);color:#fff}
+.edges{display:flex;gap:6px;margin-left:auto}.edges button{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:5px 10px;font-weight:800;font-size:13px;color:var(--mut);cursor:pointer}.edges button[aria-pressed=true]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.sbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 </style>
 <main class="view">
-  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VITEZA</em></div><div class="wrap">
+  <div class="lhead band"><div class="ltile"><small data-tx="tileT">LUCRAREA</small><strong>1</strong><em data-tx="tileS">VITEZA MEDIE</em></div><div class="wrap">
     <div class="crumb" data-tx="crumb"></div>
     <h1 data-tx="h1"></h1>
     <div class="chips" id="chips"></div>
@@ -132,70 +148,34 @@
 
   <div class="band tab" id="t-fisa"><div class="wrap two">
     <div class="glass card th">
+      
       <h3 data-tx="scopH"></h3><p data-tx="scop"></p>
       <h3 style="margin-top:16px" data-tx="matH"></h3><p data-tx="mat"></p>
-      <h3 style="margin-top:16px" data-tx="teorH"></h3>
-      <p data-tx="teor.0"></p>
-      <div class="formula"><div data-tex="v = \dfrac{d}{t}\qquad (1)" data-tex-ru="v = \dfrac{d}{t}\qquad (1)"></div></div>
-      <p data-tx="teor.1"></p>
+      <h3 style="margin-top:16px" data-tx="teorH"></h3><p id="teor6"></p><div class="f6" id="f6"></div><div class="ex6" id="ex6"></div>
       <h3 style="margin-top:16px" data-tx="mersH"></h3>
       <ol id="mersL"></ol>
     </div>
     <div style="display:grid;gap:18px" id="kitSide"></div>
-  </div>
-  <div class="wrap"><div class="ws3">
-    <div class="glass card"><div class="sech"><span class="num">v</span><div><h3 data-tx="fc.0.0"></h3><small data-tx="fc.0.1"></small></div></div><div class="figx"><svg viewBox="0 0 320 200" font-family="Inter,Arial"><rect x="10" y="70" width="300" height="60" fill="#c2410c" opacity=".8"/><line x1="30" y1="70" x2="30" y2="130" stroke="#fff" stroke-width="3"/><line x1="290" y1="70" x2="290" y2="130" stroke="#fff" stroke-width="3"/><circle cx="120" cy="100" r="9" fill="#1d4ed8"/><text x="130" y="160" font-size="14">d = 50 m</text><text x="120" y="50" font-size="15">v = d/t</text></svg></div></div>
-    <div class="glass card"><div class="sech"><span class="num" style="background:var(--teal)">t</span><div><h3 data-tx="fc.1.0"></h3><small data-tx="fc.1.1"></small></div></div><div class="figx" style="position:relative;height:280px"><canvas id="cvF1" style="position:absolute;inset:0;width:100%;height:100%;border-radius:10px"></canvas></div></div>
-    <div class="glass card sunc"><div class="sech"><span class="num" style="background:var(--orange)">!</span><h3 data-tx="ret"></h3></div><ul id="retL"></ul></div>
   </div></div>
-  </div>
 
   <div class="band tab hide" id="t-virt"><div class="wrap">
     <div class="lab">
       <div>
-        <div class="sim"><canvas id="cvR" aria-label="Pista de alergare"></canvas></div>
-        <p class="th" style="color:var(--mut);margin:10px 0 0" data-tx="simHint"></p>
+        <div class="sim"><canvas id="cvS" aria-label="Uluc înclinat cu ruletă, bilă, cilindru și cronometru"></canvas></div>
+        <p class="th" style="color:var(--mut);margin:10px 0 0" id="simHint" data-tx="simHint"></p>
       </div>
       <div style="display:grid;gap:16px;align-content:start">
         <div class="glass card" style="display:grid;gap:10px">
-          <h3 style="margin:0" data-tx="ctlH"></h3>
-          <button class="btn warm" id="runB" data-tx="runB"></button>
-          <h3 style="margin:6px 0 0" data-tx="swH"></h3>
-          <div class="clkd" id="sw">0,00</div>
-          <div class="figbar" style="margin:0"><button class="btn primary" id="swS" data-tx="swS"></button><button class="btn alt" id="swR" data-tx="swR"></button></div>
-          <div class="th" style="font-size:13px;color:var(--mut)"><b data-tx="runsL"></b> <span id="runs">–</span></div>
+          <h3 style="margin:0" data-tx7="ctlH"></h3>
+          <div class="bsel"><button id="btnGo" aria-pressed="false" data-tx7="go"></button><button id="btnBack" aria-pressed="false" data-tx7="back"></button></div>
+          <p class="th" style="margin:0;color:var(--mut)" data-tx7="ctlP"></p>
+          <p class="th" style="margin:0;color:var(--amber,#b45309);font-weight:700" id="runMsg" aria-live="polite"></p>
         </div>
         <div class="glass card" id="kitId"></div>
       </div>
     </div>
-    <div class="ws">
-      <div class="glass card full">
-        <div class="sech"><span class="num">1</span><h3 data-tx="measH"></h3></div><p class="hint" data-tx="measP"></p>
-        <div class="scroll"><table class="t tC"><tr><th data-tx="tN"></th><th data-tx="td"></th><th data-tx="tt"></th><th data-tx="tv"></th><th data-tx="tdv"></th><th data-tx="te"></th></tr><tr><td>1</td><td><input id="d1" inputmode="decimal"></td><td><input id="t1" inputmode="decimal"></td><td><input id="v1" inputmode="decimal"></td><td><input id="dv1" inputmode="decimal"></td><td><input id="e1" inputmode="decimal"></td></tr><tr><td>2</td><td><input id="d2" inputmode="decimal"></td><td><input id="t2" inputmode="decimal"></td><td><input id="v2" inputmode="decimal"></td><td><input id="dv2" inputmode="decimal"></td><td><input id="e2" inputmode="decimal"></td></tr><tr><td>3</td><td><input id="d3" inputmode="decimal"></td><td><input id="t3" inputmode="decimal"></td><td><input id="v3" inputmode="decimal"></td><td><input id="dv3" inputmode="decimal"></td><td><input id="e3" inputmode="decimal"></td></tr><tr><td colspan="3" style="text-align:right;font-weight:800" data-tx="tMed"></td><td><input id="vm" inputmode="decimal"></td><td><input id="dvm" inputmode="decimal"></td><td><input id="em" inputmode="decimal"></td></tr></table></div>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hMeas"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">2</span><h3 data-tx="resH"></h3></div><p class="hint" data-tx="resP"></p>
-        <div class="exr"><label><span data-tx="fv"></span><input id="vf" inputmode="decimal"></label><label><span data-tx="fdv"></span><input id="dvf" inputmode="decimal"></label><label><span data-tx="fe"></span><input id="ef" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num">3</span><h3 data-tx="q1H"></h3></div><p class="hint" data-tx="q1P"></p>
-        <div class="exr"><label><span data-tx="fkm"></span><input id="vkm" inputmode="decimal"></label></div>
-
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--teal)">4</span><h3 data-tx="conclH"></h3></div><p class="hint" data-tx="conclP"></p>
-        <label class="cq"><textarea id="cc0" rows="2"></textarea></label>
-        <div class="hintb"><b data-tx="hintL"></b> <span data-tx="hConcl"></span></div>
-      </div>
-      <div class="glass card full">
-        <div class="sech"><span class="num" style="background:var(--orange)">5</span><h3 data-tx="qH"></h3></div>
-        <label class="cq"><span><span data-tx="q.0"></span></span><textarea id="cc1" rows="2"></textarea></label>
-
-      </div>
-      <div class="glass card full dark2" id="kitFin"></div>
-    </div>
+    <div class="ws" id="ws6"></div>
+    <div class="ws"><div class="glass card full dark2" id="kitFin"></div></div>
   </div></div>
 
   <div class="band tab hide" id="t-prof"><div class="wrap" id="kitProf"></div></div>
@@ -203,10 +183,10 @@
     <div class="sim"><canvas id="cvD"></canvas></div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="glass card ctl">
-        <label class="pr"><span><span data-tx="dV"></span> <output id="oV"></output></span><input type="range" id="dVs" min="1" max="10" step="0.5" value="6"></label>
-        <button class="btn warm" id="dRun" data-tx="runB"></button>
+        <label class="pr"><span><span data-tx7="dD"></span> <output id="oD"></output></span><input type="range" id="dD" min="50" max="130" value="100"></label>
+        <label class="pr"><span><span data-tx7="dH"></span> <output id="oH"></output></span><input type="range" id="dH" min="5" max="30" value="15"></label>
       </div>
-      <p class="th" style="margin:0;color:var(--mut)" data-tx="dIdeas"></p>
+      <p class="th" style="margin:0;color:var(--mut)" data-tx7="dIdeas"></p>
     </div>
   </template>
 </main>
@@ -306,9 +286,39 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 
 </script>
 <script>
-/* ===== Curriculumul actual · Clasa a VII-a · LL nr. 1: viteza medie ===== */
-const TX71o={"ro": {"doc": "Viteza medie a unui mobil · Clasa a VII-a", "tileS": "VITEZA MEDIE", "crumb": "<a href=\"../index.html\">Acasă</a> › Curriculumul actual › Clasa a VII-a", "h1": "Lucrarea de laborator nr. 1. <span class=\"gtext\">Determinarea vitezei medii</span> a unui mobil", "chips": ["Clasa a VII-a", "Curriculumul actual", "50 de variante", "Barem: 22 de puncte"], "scop": "Să se determine viteza medie a unui mobil.", "mat": "Ruletă, cronometru.", "teor": ["Viteza medie caracterizează rapiditatea mișcării unui corp și reprezintă raportul dintre deplasarea efectuată și durata deplasării:", "Erorile: Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>med</sub>|, <i>v</i><sub>med</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3, <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %."], "teorS": "<i>v</i> = <i>d</i>/<i>t</i> (1); Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>med</sub>|; <i>v</i><sub>med</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3; <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %.", "mers": ["Măsurați cu ruleta distanța de 50 m.", "Formând perechi, alergați distanța dată (colegul cronometrează); înscrieți datele în tabel.", "Repetați pasul 2 încă de două ori.", "Scrieți rezultatele în tabel, calculați erorile și formulați concluziile."], "barem": [["Tabelul (t, v, Δv)", 9], ["ε și Δv<sub>med</sub>", 4], ["Rezultatul final", 3], ["Concluzii", 2], ["Întrebarea 1 (km/h)", 2], ["Întrebarea 2", 2]], "tparts": [["Concluzii", 2], ["Întrebarea 2", 2]], "hd": {"tab": "Tabelul", "err": "Erori", "fin": "Rezultat final", "q1": "Întrebarea 1"}, "tN": "Nr.", "td": "<i>d</i>, m", "tt": "<i>t</i>, s", "tv": "<i>v</i>, m/s", "tdv": "Δ<i>v</i>, m/s", "te": "<i>ε</i>, %", "tMed": "Valori medii", "fv": "<i>v</i><sub>med</sub>, m/s", "fdv": "Δ<i>v</i><sub>med</sub>, m/s", "fe": "<i>ε</i><sub>med</sub>, %", "fkm": "<i>v</i><sub>med</sub>, km/h", "fc": [["Pista de 50 m", "Start – finiș, cronometrul în mână"], ["Viteza medie", "v = d/t"]], "retL": ["Porniți cronometrul la semnalul de start, opriți-l când alergătorul trece linia de finiș.", "1 m/s = 3,6 km/h.", "Reacția omului întârzie cu ≈ 0,2 s.", "v și Δv – cu două zecimale."], "ctlH": "Experimentul", "runB": "🏃 Pe locuri… Start!", "swH": "Cronometrul", "swS": "▶ Start / ⏸ Stop", "swR": "↺ 0", "runsL": "Curse cronometrate:", "startL": "START", "finL": "FINIȘ", "simHint": "Apăsați „Pe locuri… Start!”: după numărătoarea inversă alergătorul pornește. Porniți cronometrul la start și opriți-l când alergătorul trece linia de finiș (tasta Spațiu). Repetați de trei ori.", "needL": "Cronometrați trei curse.", "measH": "1. Tabelul măsurărilor și determinărilor", "measP": "d = 50 m; t – durata cursei; v = d/t; Δv = |v − v<sub>med</sub>|; ε = Δv/v · 100 %.", "resH": "2. Rezultatul final", "resP": "v = (v<sub>med</sub> ± Δv<sub>med</sub>) m/s, ε<sub>med</sub> = Δv<sub>med</sub>/v<sub>med</sub> · 100 %.", "q1H": "3. Întrebarea 1", "q1P": "Transformați rezultatul în km/h. Care dintre unități este mai comodă în cazul dat?", "conclH": "4. Concluzii", "conclP": "Ce viteză medie a avut alergătorul? De ce cele trei rezultate diferă?", "qH": "5. Întrebarea 2", "q": ["Cum se va modifica viteza mobilului dacă alergarea va fi la vale? La deal?"], "hMeas": "t – cu două zecimale; v, Δv – cu două zecimale; ε – cu o zecimală.", "hConcl": "Folosiți termenii: viteză medie, distanță, durată, eroare.", "it": {"t": "Durata t", "v": "Viteza v", "dv": "Δv", "e": "ε", "vm": "v<sub>med</sub>", "dvm": "Δv<sub>med</sub>", "fv": "v = v<sub>med</sub> ± Δv<sub>med</sub>", "fe": "ε<sub>med</sub>", "km": "v<sub>med</sub> în km/h", "row": "rândul"}, "keyNote": "Durata se acceptă în intervalul timpilor reali ai celor trei curse ± 0,4 s.", "kh": {"T": "Timpii reali ai curselor, s", "v": "v<sub>med</sub>, m/s"}, "dV": "Viteza alergătorului", "dIdeas": "Idei: comparați un pieton (1,5 m/s), un alergător (6 m/s) și un biciclist (8 m/s) pe aceeași distanță.", "pdfTitle": "Lucrarea de laborator nr. 1", "pdfSub": "Determinarea vitezei medii a unui mobil", "xs": [["A. Calculați", "<table><tr><td>d = 100 m; t = 12,5 s; v = ______ m/s</td><td>v = 5 m/s; t = 8 s; d = ______ m</td><td>v = 36 km/h = ______ m/s</td></tr></table>"], ["B. Probleme", "<p class=\"q\">1. Un elev a parcurs 60 m în 10 s, apoi 40 m în 10 s. Aflați viteza medie pe tot drumul.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Un autobuz a parcurs 30 km în 40 min. Aflați viteza medie în km/h și m/s.</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["C. Transformați", "<table><tr><td>72 km/h = ______ m/s</td><td>15 m/s = ______ km/h</td><td>2 min 15 s = ______ s</td></tr></table>"], ["D. Adevărat sau fals?", "<p class=\"q\">1. 1 m/s = 3,6 km/h. ____ &nbsp; 2. Viteza medie este media aritmetică a vitezelor. ____ &nbsp; 3. Cu cât t e mai mic, cu atât v e mai mare (d = const). ____</p>"], ["E. Gândește", "<p class=\"q\">De ce e mai bine ca timpul să fie măsurat de același coleg în toate cele trei curse?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Grafic", "<p class=\"q\">Construiți graficul d(t) pentru un alergător cu v = 5 m/s în primele 10 s.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"]]}, "ru": {"doc": "Средняя скорость движущегося тела · 7 класс", "tileS": "СРЕДНЯЯ СКОРОСТЬ", "crumb": "<a href=\"../index.html\">Главная</a> › Действующий куррикулум › 7 класс", "h1": "Лабораторная работа № 1. <span class=\"gtext\">Определение средней скорости</span> движущегося тела", "chips": ["7 класс", "Действующий куррикулум", "50 вариантов", "Баллы: 22"], "scop": "Определить среднюю скорость движущегося тела.", "mat": "Рулетка, секундомер.", "teor": ["Средняя скорость характеризует быстроту движения тела и равна отношению пройденного перемещения ко времени движения:", "Погрешности: Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>ср</sub>|, <i>v</i><sub>ср</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3, <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %."], "teorS": "<i>v</i> = <i>d</i>/<i>t</i> (1); Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>ср</sub>|; <i>v</i><sub>ср</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3; <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %.", "mers": ["Отмерьте рулеткой расстояние 50 м.", "Разбившись на пары, пробегите это расстояние (товарищ засекает время); запишите данные в таблицу.", "Повторите шаг 2 ещё два раза.", "Запишите результаты в таблицу, вычислите погрешности и сформулируйте выводы."], "barem": [["Таблица (t, v, Δv)", 9], ["ε и Δv<sub>ср</sub>", 4], ["Окончательный результат", 3], ["Выводы", 2], ["Вопрос 1 (км/ч)", 2], ["Вопрос 2", 2]], "tparts": [["Выводы", 2], ["Вопрос 2", 2]], "hd": {"tab": "Таблица", "err": "Погрешности", "fin": "Результат", "q1": "Вопрос 1"}, "tN": "№", "td": "<i>d</i>, м", "tt": "<i>t</i>, с", "tv": "<i>v</i>, м/с", "tdv": "Δ<i>v</i>, м/с", "te": "<i>ε</i>, %", "tMed": "Средние значения", "fv": "<i>v</i><sub>ср</sub>, м/с", "fdv": "Δ<i>v</i><sub>ср</sub>, м/с", "fe": "<i>ε</i><sub>ср</sub>, %", "fkm": "<i>v</i><sub>ср</sub>, км/ч", "fc": [["Дорожка 50 м", "Старт — финиш, секундомер в руке"], ["Средняя скорость", "v = d/t"]], "retL": ["Запускайте секундомер по сигналу старта и останавливайте, когда бегун пересекает финиш.", "1 м/с = 3,6 км/ч.", "Реакция человека запаздывает на ≈ 0,2 с.", "v и Δv — с двумя знаками."], "ctlH": "Опыт", "runB": "🏃 На старт… Марш!", "swH": "Секундомер", "swS": "▶ Старт / ⏸ Стоп", "swR": "↺ 0", "runsL": "Измеренные забеги:", "startL": "СТАРТ", "finL": "ФИНИШ", "simHint": "Нажмите «На старт… Марш!»: после обратного отсчёта бегун стартует. Запустите секундомер на старте и остановите, когда бегун пересечёт финиш (клавиша «Пробел»). Повторите три раза.", "needL": "Засеките время трёх забегов.", "measH": "1. Таблица измерений и вычислений", "measP": "d = 50 м; t — время забега; v = d/t; Δv = |v − v<sub>ср</sub>|; ε = Δv/v · 100 %.", "resH": "2. Окончательный результат", "resP": "v = (v<sub>ср</sub> ± Δv<sub>ср</sub>) м/с, ε<sub>ср</sub> = Δv<sub>ср</sub>/v<sub>ср</sub> · 100 %.", "q1H": "3. Вопрос 1", "q1P": "Переведите результат в км/ч. Какая единица удобнее в данном случае?", "conclH": "4. Выводы", "conclP": "Какова средняя скорость бегуна? Почему три результата различаются?", "qH": "5. Вопрос 2", "q": ["Как изменится скорость, если бежать под гору? В гору?"], "hMeas": "t — с двумя знаками; v, Δv — с двумя знаками; ε — с одним.", "hConcl": "Используйте термины: средняя скорость, расстояние, время, погрешность.", "it": {"t": "Время t", "v": "Скорость v", "dv": "Δv", "e": "ε", "vm": "v<sub>ср</sub>", "dvm": "Δv<sub>ср</sub>", "fv": "v = v<sub>ср</sub> ± Δv<sub>ср</sub>", "fe": "ε<sub>ср</sub>", "km": "v<sub>ср</sub> в км/ч", "row": "строка"}, "keyNote": "Время принимается в интервале реальных времён трёх забегов ± 0,4 с.", "kh": {"T": "Реальные времена забегов, с", "v": "v<sub>ср</sub>, м/с"}, "dV": "Скорость бегуна", "dIdeas": "Идеи: сравните пешехода (1,5 м/с), бегуна (6 м/с) и велосипедиста (8 м/с) на одном расстоянии.", "pdfTitle": "Лабораторная работа № 1", "pdfSub": "Определение средней скорости движущегося тела", "xs": [["А. Вычислите", "<table><tr><td>d = 100 м; t = 12,5 с; v = ______ м/с</td><td>v = 5 м/с; t = 8 с; d = ______ м</td><td>v = 36 км/ч = ______ м/с</td></tr></table>"], ["Б. Задачи", "<p class=\"q\">1. Ученик пробежал 60 м за 10 с, затем 40 м за 10 с. Найдите среднюю скорость на всём пути.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. Автобус проехал 30 км за 40 мин. Найдите среднюю скорость в км/ч и м/с.</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["В. Переведите", "<table><tr><td>72 км/ч = ______ м/с</td><td>15 м/с = ______ км/ч</td><td>2 мин 15 с = ______ с</td></tr></table>"], ["Г. Верно или неверно?", "<p class=\"q\">1. 1 м/с = 3,6 км/ч. ____ &nbsp; 2. Средняя скорость — среднее арифметическое скоростей. ____ &nbsp; 3. Чем меньше t, тем больше v (d = const). ____</p>"], ["Д. Подумайте", "<p class=\"q\">Почему лучше, чтобы время во всех трёх забегах измерял один и тот же товарищ?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["Е. График", "<p class=\"q\">Постройте график d(t) для бегуна с v = 5 м/с за первые 10 с.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"]]}, "en": {"doc": "Average speed of a moving body · Grade 7", "tileS": "AVERAGE SPEED", "crumb": "<a href=\"../index.html\">Home</a> › Current curriculum › Grade 7", "h1": "Laboratory work no. 1. <span class=\"gtext\">Finding the average speed</span> of a moving body", "chips": ["Grade 7", "Current curriculum", "50 variants", "Score: 22 points"], "scop": "To find the average speed of a moving body.", "mat": "Tape measure, stopwatch.", "teor": ["The average speed describes how fast a body moves; it is the ratio of the displacement to the time taken:", "Errors: Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>mean</sub>|, <i>v</i><sub>mean</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3, <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %."], "teorS": "<i>v</i> = <i>d</i>/<i>t</i> (1); Δ<i>v</i> = |<i>v</i> − <i>v</i><sub>mean</sub>|; <i>v</i><sub>mean</sub> = (<i>v</i><sub>1</sub> + <i>v</i><sub>2</sub> + <i>v</i><sub>3</sub>)/3; <i>ε</i> = Δ<i>v</i>/<i>v</i> · 100 %.", "mers": ["Measure a distance of 50 m with the tape.", "Working in pairs, run the distance (your partner times you); write the data in the table.", "Repeat step 2 twice more.", "Write the results in the table, work out the errors and write your conclusions."], "barem": [["Table (t, v, Δv)", 9], ["ε and Δv<sub>mean</sub>", 4], ["Final result", 3], ["Conclusions", 2], ["Question 1 (km/h)", 2], ["Question 2", 2]], "tparts": [["Conclusions", 2], ["Question 2", 2]], "hd": {"tab": "Table", "err": "Errors", "fin": "Final result", "q1": "Question 1"}, "tN": "No.", "td": "<i>d</i>, m", "tt": "<i>t</i>, s", "tv": "<i>v</i>, m/s", "tdv": "Δ<i>v</i>, m/s", "te": "<i>ε</i>, %", "tMed": "Mean values", "fv": "<i>v</i><sub>mean</sub>, m/s", "fdv": "Δ<i>v</i><sub>mean</sub>, m/s", "fe": "<i>ε</i><sub>mean</sub>, %", "fkm": "<i>v</i><sub>mean</sub>, km/h", "fc": [["A 50 m track", "Start – finish, stopwatch in hand"], ["Average speed", "v = d/t"]], "retL": ["Start the stopwatch at the start signal and stop it when the runner crosses the finish line.", "1 m/s = 3.6 km/h.", "Human reaction lags by about 0.2 s.", "v and Δv to two decimals."], "ctlH": "Experiment", "runB": "🏃 On your marks… Go!", "swH": "Stopwatch", "swS": "▶ Start / ⏸ Stop", "swR": "↺ 0", "runsL": "Timed runs:", "startL": "START", "finL": "FINISH", "simHint": "Press “On your marks… Go!”: after the countdown the runner sets off. Start the stopwatch at the start and stop it when the runner crosses the finish line (Space key). Repeat three times.", "needL": "Time three runs.", "measH": "1. Table of measurements and results", "measP": "d = 50 m; t – time of the run; v = d/t; Δv = |v − v<sub>mean</sub>|; ε = Δv/v · 100 %.", "resH": "2. Final result", "resP": "v = (v<sub>mean</sub> ± Δv<sub>mean</sub>) m/s, ε<sub>mean</sub> = Δv<sub>mean</sub>/v<sub>mean</sub> · 100 %.", "q1H": "3. Question 1", "q1P": "Convert the result into km/h. Which unit is more convenient here?", "conclH": "4. Conclusions", "conclP": "What was the runner's average speed? Why do the three results differ?", "qH": "5. Question 2", "q": ["How would the speed change when running downhill? Uphill?"], "hMeas": "t to two decimals; v, Δv to two decimals; ε to one decimal.", "hConcl": "Use the terms: average speed, distance, time, error.", "it": {"t": "Time t", "v": "Speed v", "dv": "Δv", "e": "ε", "vm": "v<sub>mean</sub>", "dvm": "Δv<sub>mean</sub>", "fv": "v = v<sub>mean</sub> ± Δv<sub>mean</sub>", "fe": "ε<sub>mean</sub>", "km": "v<sub>mean</sub> in km/h", "row": "row"}, "keyNote": "Times within the range of the three real run times ± 0.4 s are accepted.", "kh": {"T": "Real times of the runs, s", "v": "v<sub>mean</sub>, m/s"}, "dV": "Runner's speed", "dIdeas": "Ideas: compare a walker (1.5 m/s), a runner (6 m/s) and a cyclist (8 m/s) over the same distance.", "pdfTitle": "Laboratory work no. 1", "pdfSub": "Finding the average speed of a moving body", "xs": [["A. Calculate", "<table><tr><td>d = 100 m; t = 12.5 s; v = ______ m/s</td><td>v = 5 m/s; t = 8 s; d = ______ m</td><td>v = 36 km/h = ______ m/s</td></tr></table>"], ["B. Problems", "<p class=\"q\">1. A pupil ran 60 m in 10 s, then 40 m in 10 s. Find the average speed over the whole distance.</p><div class=\"ln\"></div><div class=\"ln\"></div><p class=\"q\">2. A bus travelled 30 km in 40 min. Find its average speed in km/h and m/s.</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["C. Convert", "<table><tr><td>72 km/h = ______ m/s</td><td>15 m/s = ______ km/h</td><td>2 min 15 s = ______ s</td></tr></table>"], ["D. True or false?", "<p class=\"q\">1. 1 m/s = 3.6 km/h. ____ &nbsp; 2. The average speed is the arithmetic mean of the speeds. ____ &nbsp; 3. The smaller t, the larger v (d = const). ____</p>"], ["E. Think", "<p class=\"q\">Why is it better for the same partner to time all three runs?</p><div class=\"ln\"></div><div class=\"ln\"></div>"], ["F. Graph", "<p class=\"q\">Plot the graph d(t) for a runner with v = 5 m/s during the first 10 s.</p><div style=\"height:120px;border:1px dashed #999;margin-top:6px\"></div>"]]}};
-
+/* ===== Textele paginii (laboratorul virtual și antetul), RO / RU / EN ===== */
+const TX7={
+ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
+ simHint:'Citiți în lupe ruleta la semnul de pornire și la cilindru: distanța d este diferența dintre ele. Așezați bila la semn (trageți-o cu mouse-ul sau apăsați „Bila la semn”), apoi faceți clic pe cronometru sau apăsați „Pornește”. Cronometrul se oprește la sunetul ciocnirii; citiți timpul pe cadran.',
+ ctlH:'Măsurarea timpului',go:'Pornește',back:'Bila la semn',ctlP:'Faceți trei măsurări pentru aceeași poziție inițială a bilei. După fiecare măsurare readuceți bila la semnul de pornire.',
+ lensA:'Lupă: semnul de pornire',lensB:'Lupă: cilindrul',runN:'Măsurarea nr.',notMark:'Așezați bila la semnul de pornire',clack:'clac!',
+ needB:'Faceți toate cele trei măsurări ale timpului (măsurările nr. 1, 2 și 3).',
+ retL:['Distanța d se măsoară de la marginea din față a bilei, la semn, până la cilindru.','Cadranul cronometrului: o rotație = 10 s, o diviziune = 0,1 s.','1 cm = 0,01 m; 1 mm = 0,001 m.','v_med = d / t; [v] = m/s.'],
+ dD:'Distanța d:',dH:'Înălțimea capătului ulucului la 1 m:',dIdeas:'Idei pentru demonstrație: la aceeași distanță, un uluc mai înclinat dă un timp mai mic și o viteză medie mai mare; pe o distanță de două ori mai mare timpul nu crește de două ori, deci viteza medie depinde de porțiunea de drum.'},
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
+ simHint:'По лупам считайте показания рулетки у отметки старта и у цилиндра: путь d равен их разности. Поставьте шарик у отметки (перетащите его мышью или нажмите «Шарик к отметке»), затем щёлкните по секундомеру или нажмите «Пуск». Секундомер останавливается по звуку удара; считайте время по циферблату.',
+ ctlH:'Измерение времени',go:'Пуск',back:'Шарик к отметке',ctlP:'Проведите три измерения при одном и том же начальном положении шарика. После каждого измерения верните шарик к отметке старта.',
+ lensA:'Лупа: отметка старта',lensB:'Лупа: цилиндр',runN:'Измерение №',notMark:'Поставьте шарик у отметки старта',clack:'щёлк!',
+ needB:'Проведите все три измерения времени (измерения № 1, 2 и 3).',
+ retL:['Путь d измеряют от передней точки шарика у отметки до цилиндра.','Циферблат секундомера: один оборот = 10 с, одно деление = 0,1 с.','1 см = 0,01 м; 1 мм = 0,001 м.','v_ср = d / t; [v] = м/с.'],
+ dD:'Путь d:',dH:'Высота конца жёлоба на 1 м:',dIdeas:'Идеи для демонстрации: при том же пути более наклонный жёлоб даёт меньшее время и большую среднюю скорость; на вдвое большем пути время растёт не вдвое, значит средняя скорость зависит от участка пути.'},
+en:{tabs:['Worksheet','Virtual lab','Teacher mode'],
+ simHint:'Read the tape in the magnifiers at the start mark and at the cylinder: the distance d is their difference. Put the ball at the mark (drag it with the mouse or press “Ball to mark”), then click the stopwatch or press “Start”. The stopwatch stops at the sound of the impact; read the time on the dial.',
+ ctlH:'Measuring the time',go:'Start',back:'Ball to mark',ctlP:'Make three measurements for the same starting position of the ball. After each measurement bring the ball back to the start mark.',
+ lensA:'Magnifier: start mark',lensB:'Magnifier: cylinder',runN:'Measurement no.',notMark:'Put the ball at the start mark',clack:'clack!',
+ needB:'Make all three time measurements (measurements no. 1, 2 and 3).',
+ retL:['The distance d is measured from the front of the ball at the mark to the cylinder.','Stopwatch dial: one turn = 10 s, one division = 0.1 s.','1 cm = 0.01 m; 1 mm = 0.001 m.','v_av = d / t; [v] = m/s.'],
+ dD:'Distance d:',dH:'Height of the channel end per 1 m:',dIdeas:'Ideas for a demonstration: for the same distance, a steeper channel gives a shorter time and a larger average speed; over twice the distance the time does not double, so the average speed depends on the part of the path.'},
+CA_VII_1:{
+ ro:{doc:'Viteza medie a unui mobil · Clasa a VII-a',tileT:'LUCRAREA',tileS:'VITEZA MEDIE',crumb:'<a href="../index.html">Acasă</a> › Curriculumul actual › Clasa a VII-a',h1:'Lucrarea de laborator nr. 1. <span class="gtext">Determinarea vitezei medii</span> a unui mobil',chips:['Clasa a VII-a','Curriculumul actual','50 de variante','Barem: {T} de puncte']},
+ ru:{doc:'Средняя скорость движущегося тела · 7 класс',tileT:'РАБОТА',tileS:'СРЕДНЯЯ СКОРОСТЬ',crumb:'<a href="../index.html">Главная</a> › Действующий куррикулум › 7 класс',h1:'Лабораторная работа № 1. <span class="gtext">Определение средней скорости</span> движущегося тела',chips:['7 класс','Действующий куррикулум','50 вариантов','Баллы: {T}']},
+ en:{doc:'Average speed of a moving body · Grade 7',tileT:'LAB',tileS:'AVERAGE SPEED',crumb:'<a href="../index.html">Home</a> › Current curriculum › Grade 7',h1:'Laboratory work No. 1. <span class="gtext">Determining the average speed</span> of a moving body',chips:['Grade 7','Current curriculum','50 variants','Score: {T} points']}}
+};
+window.TX7=TX7;window.CFG7={"key": "CA_VII_1", "CA": false, "LAB": "A71", "salt": "fl-a71-", "seed": 7150, "repP": "SA71", "skey": "fizlab7-a71", "win": "FLA71", "file": "CA_VII_LL1_viteza_medie"};
+</script>
+<script>
+/* ===== SPEC7: conținutul fișelor Word (aceeași sursă), clasa a VII-a ===== */
+const SPEC7={"S": {"CN_VII_1": {"key": "CN_VII_1", "cur": "CN", "nr": 1, "cls": "VII", "instr": ["rigla", "dinamometru"], "tabPts": 8, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea constantei elastice a unui resort", "scop": "Să se determine experimental constanta elastică a resortului unui dinamometru.", "mat": "dinamometru școlar, trei corpuri de mase diferite, riglă cu diviziuni milimetrice, stativ.", "teor": "Forța de elasticitate este direct proporțională cu alungirea resortului. Când corpul suspendat este în repaus, ea este egală cu forța indicată de dinamometru.", "f": "*k* = *F*~el~ / Δ*l*   (1);      Δ*l* = *l* − *l*~0~   (2);      *k*~med~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);      [*k*]~SI~ = N/m", "ex": "**Exemplu rezolvat:** *l*~0~ = 0,060 m, *l*~1~ = 0,085 m, *F*~el1~ = 1,00 N:  Δ*l*~1~ = 0,085 m − 0,060 m = 0,025 m;  *k*~1~ = 1,00 N / 0,025 m = 40 N/m.  Cu *k*~2~ = 41 N/m și *k*~3~ = 42 N/m: *k*~med~ = (40 + 41 + 42) / 3 = 41 N/m.", "mers": ["Determinați valoarea diviziunii riglei și a dinamometrului.", "Măsurați cu rigla lungimea *l*~0~ a resortului nedeformat.", "Suspendați pe rând fiecare corp: citiți forța *F*~el~ la dinamometru și măsurați lungimea *l* a resortului deformat.", "Calculați Δ*l* (2) și *k* (1) pentru fiecare corp și valoarea medie *k*~med~ (3)."], "cols": ["Nr.", "*l*~0~, m", "*l*, m", "Δ*l*, m", "*F*~el~, N", "*k*, N/m"], "med": "Valoarea medie", "medCols": [5], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ m;      *k*~1~ = *F*~el1~ / Δ*l*~1~ = ______ N/m", "*k*~med~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 ="], "res": "*k*~med~ = ______________ N/m", "q": [["Transformați 25 mm în m:  ________________________", 1], ["Cum trebuie să fie constanta elastică a resortului unui dinamometru, ca domeniul de măsurare să fie mai mare? Argumentați.", 2], ["De ce măsurarea se face cu trei corpuri, iar rezultatul este valoarea medie a constantei elastice?", 2]]}, "ru": {"title": "Определение жёсткости пружины", "scop": "Экспериментально определить жёсткость пружины динамометра.", "mat": "школьный динамометр, три тела разной массы, линейка с миллиметровыми делениями, штатив.", "teor": "Сила упругости прямо пропорциональна удлинению пружины. Когда подвешенное тело находится в покое, она равна силе, которую показывает динамометр.", "f": "*k* = *F*~упр~ / Δ*l*   (1);      Δ*l* = *l* − *l*~0~   (2);      *k*~ср~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);      [*k*]~СИ~ = Н/м", "ex": "**Пример решения:** *l*~0~ = 0,060 м, *l*~1~ = 0,085 м, *F*~упр1~ = 1,00 Н:  Δ*l*~1~ = 0,085 м − 0,060 м = 0,025 м;  *k*~1~ = 1,00 Н / 0,025 м = 40 Н/м.  При *k*~2~ = 41 Н/м и *k*~3~ = 42 Н/м: *k*~ср~ = (40 + 41 + 42) / 3 = 41 Н/м.", "mers": ["Определите цену деления линейки и динамометра.", "Измерьте линейкой длину *l*~0~ недеформированной пружины.", "Подвешивайте по очереди каждое тело: считайте силу *F*~упр~ по динамометру и измерьте длину *l* пружины.", "Вычислите Δ*l* (2) и *k* (1) для каждого тела и среднее значение *k*~ср~ (3)."], "cols": ["№", "*l*~0~, м", "*l*, м", "Δ*l*, м", "*F*~упр~, Н", "*k*, Н/м"], "med": "Среднее значение", "medCols": [5], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ м;      *k*~1~ = *F*~упр1~ / Δ*l*~1~ = ______ Н/м", "*k*~ср~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 ="], "res": "*k*~ср~ = ______________ Н/м", "q": [["Переведите 25 мм в м:  ________________________", 1], ["Какой должна быть жёсткость пружины динамометра, чтобы предел измерения был больше? Обоснуйте.", 2], ["Почему измерения проводят с тремя телами, а результатом считают среднее значение жёсткости?", 2]]}, "en": {"title": "Determining the spring constant of a spring", "scop": "To determine experimentally the spring constant of the spring of a spring balance.", "mat": "school spring balance (dynamometer), three bodies of different masses, millimetre ruler, stand.", "teor": "The elastic force is directly proportional to the extension of the spring. When the hanging body is at rest, it equals the force shown by the spring balance.", "f": "*k* = *F*~el~ / Δ*l*   (1);      Δ*l* = *l* − *l*~0~   (2);      *k*~mean~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);      [*k*]~SI~ = N/m", "ex": "**Worked example:** *l*~0~ = 0.060 m, *l*~1~ = 0.085 m, *F*~el1~ = 1.00 N:  Δ*l*~1~ = 0.085 m − 0.060 m = 0.025 m;  *k*~1~ = 1.00 N / 0.025 m = 40 N/m.  With *k*~2~ = 41 N/m and *k*~3~ = 42 N/m: *k*~mean~ = (40 + 41 + 42) / 3 = 41 N/m.", "mers": ["Find the division value of the ruler and of the spring balance.", "Measure the length *l*~0~ of the unstretched spring with the ruler.", "Hang each body in turn: read the force *F*~el~ on the spring balance and measure the length *l* of the stretched spring.", "Calculate Δ*l* (2) and *k* (1) for each body and the mean value *k*~mean~ (3)."], "cols": ["No.", "*l*~0~, m", "*l*, m", "Δ*l*, m", "*F*~el~, N", "*k*, N/m"], "med": "Mean value", "medCols": [5], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ m;      *k*~1~ = *F*~el1~ / Δ*l*~1~ = ______ N/m", "*k*~mean~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 ="], "res": "*k*~mean~ = ______________ N/m", "q": [["Convert 25 mm to m:  ________________________", 1], ["What should the spring constant of a spring balance be like for its measuring range to be larger? Explain.", 2], ["Why is the measurement done with three bodies and the result taken as the mean value of the spring constant?", 2]]}}, "CA_VII_3": {"key": "CA_VII_3", "cur": "CA", "nr": 3, "cls": "VII", "instr": ["rigla", "dinamometru"], "tabPts": 14, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea constantei elastice a resortului", "scop": "Să se determine constanta elastică a resortului dinamometrului școlar.", "mat": "dinamometru școlar, trei corpuri de mase diferite, riglă cu diviziuni milimetrice, stativ.", "teor": "Forța de elasticitate este direct proporțională cu alungirea resortului. Când corpul suspendat este în repaus, ea este egală cu ponderea *P* a corpului, indicată de dinamometru.", "f": "*k* = *P* / Δ*l*   (1);    Δ*l* = *l* − *l*~0~   (2);    *k*~med~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);    Δ*k* = |*k*~med~ − *k*|   (4);    [*k*]~SI~ = N/m", "ex": "**Exemplu rezolvat:** *l*~0~ = 0,060 m, *l*~1~ = 0,085 m, *P*~1~ = 1,00 N:  Δ*l*~1~ = 0,085 m − 0,060 m = 0,025 m;  *k*~1~ = 1,00 N / 0,025 m = 40 N/m.  Cu *k*~2~ = 41 N/m și *k*~3~ = 42 N/m: *k*~med~ = (40 + 41 + 42) / 3 = 41 N/m;  Δ*k*~1~ = |41 − 40| = 1, Δ*k*~2~ = 0, Δ*k*~3~ = 1 (N/m); Δ*k*~med~ = (1 + 0 + 1) / 3 ≈ 0,7 N/m.", "mers": ["Determinați valoarea diviziunii riglei și a dinamometrului.", "Măsurați cu rigla lungimea *l*~0~ a resortului nedeformat.", "Suspendați pe rând fiecare corp: citiți ponderea *P* la dinamometru și măsurați lungimea *l* a resortului deformat.", "Calculați Δ*l* (2), *k* (1), *k*~med~ (3), erorile absolute Δ*k* (4) și eroarea absolută medie Δ*k*~med~."], "cols": ["Nr.", "*l*~0~, m", "*l*, m", "Δ*l*, m", "*P*, N", "*k*, N/m", "Δ*k*, N/m"], "med": "Valori medii", "medCols": [5, 6], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ m;      *k*~1~ = *P*~1~ / Δ*l*~1~ = ______ N/m", "*k*~med~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 =", "Δ*k*~1~ = |*k*~med~ − *k*~1~| = ______ N/m;      Δ*k*~med~ = (Δ*k*~1~ + Δ*k*~2~ + Δ*k*~3~) / 3 = ______ N/m"], "res": "*k* = ( *k*~med~ ± Δ*k*~med~ ) = ( ________ ± ________ ) N/m", "q": [["Transformați 25 mm în m:  ________________________", 1], ["Cum trebuie să fie constanta elastică a resortului unui dinamometru, ca domeniul de măsurare să fie mai mare? Argumentați.", 2], ["De ce lungimea resortului se măsoară numai după ce corpul suspendat s-a oprit?", 2]]}, "ru": {"title": "Определение жёсткости пружины", "scop": "Определить жёсткость пружины школьного динамометра.", "mat": "школьный динамометр, три тела разной массы, линейка с миллиметровыми делениями, штатив.", "teor": "Сила упругости прямо пропорциональна удлинению пружины. Когда подвешенное тело в покое, она равна весу *P* тела, который показывает динамометр.", "f": "*k* = *P* / Δ*l*   (1);    Δ*l* = *l* − *l*~0~   (2);    *k*~ср~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);    Δ*k* = |*k*~ср~ − *k*|   (4);    [*k*]~СИ~ = Н/м", "ex": "**Пример решения:** *l*~0~ = 0,060 м, *l*~1~ = 0,085 м, *P*~1~ = 1,00 Н:  Δ*l*~1~ = 0,085 м − 0,060 м = 0,025 м;  *k*~1~ = 1,00 Н / 0,025 м = 40 Н/м.  При *k*~2~ = 41 Н/м и *k*~3~ = 42 Н/м: *k*~ср~ = (40 + 41 + 42) / 3 = 41 Н/м;  Δ*k*~1~ = |41 − 40| = 1, Δ*k*~2~ = 0, Δ*k*~3~ = 1 (Н/м); Δ*k*~ср~ = (1 + 0 + 1) / 3 ≈ 0,7 Н/м.", "mers": ["Определите цену деления линейки и динамометра.", "Измерьте линейкой длину *l*~0~ недеформированной пружины.", "Подвешивайте по очереди каждое тело: считайте вес *P* и измерьте длину *l* пружины.", "Вычислите Δ*l* (2), *k* (1), *k*~ср~ (3), погрешности Δ*k* (4) и среднюю погрешность Δ*k*~ср~."], "cols": ["№", "*l*~0~, м", "*l*, м", "Δ*l*, м", "*P*, Н", "*k*, Н/м", "Δ*k*, Н/м"], "med": "Средние значения", "medCols": [5, 6], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ м;      *k*~1~ = *P*~1~ / Δ*l*~1~ = ______ Н/м", "*k*~ср~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 =", "Δ*k*~1~ = |*k*~ср~ − *k*~1~| = ______ Н/м;      Δ*k*~ср~ = (Δ*k*~1~ + Δ*k*~2~ + Δ*k*~3~) / 3 = ______ Н/м"], "res": "*k* = ( *k*~ср~ ± Δ*k*~ср~ ) = ( ________ ± ________ ) Н/м", "q": [["Переведите 25 мм в м:  ________________________", 1], ["Какой должна быть жёсткость пружины динамометра, чтобы предел измерения был больше? Обоснуйте.", 2], ["Почему длину пружины измеряют только после остановки подвешенного тела?", 2]]}, "en": {"title": "Determining the spring constant", "scop": "To determine the spring constant of the spring of a school spring balance.", "mat": "school spring balance (dynamometer), three bodies of different masses, millimetre ruler, stand.", "teor": "The elastic force is directly proportional to the extension of the spring. When the hanging body is at rest, it equals the weight *P* of the body shown by the spring balance.", "f": "*k* = *P* / Δ*l*   (1);    Δ*l* = *l* − *l*~0~   (2);    *k*~mean~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3   (3);    Δ*k* = |*k*~mean~ − *k*|   (4);    [*k*]~SI~ = N/m", "ex": "**Worked example:** *l*~0~ = 0.060 m, *l*~1~ = 0.085 m, *P*~1~ = 1.00 N:  Δ*l*~1~ = 0.085 m − 0.060 m = 0.025 m;  *k*~1~ = 1.00 N / 0.025 m = 40 N/m.  With *k*~2~ = 41 N/m and *k*~3~ = 42 N/m: *k*~mean~ = (40 + 41 + 42) / 3 = 41 N/m;  Δ*k*~1~ = |41 − 40| = 1, Δ*k*~2~ = 0, Δ*k*~3~ = 1 (N/m); Δ*k*~mean~ = (1 + 0 + 1) / 3 ≈ 0.7 N/m.", "mers": ["Find the division value of the ruler and of the spring balance.", "Measure the length *l*~0~ of the unstretched spring with the ruler.", "Hang each body in turn: read the weight *P* on the spring balance and measure the length *l* of the stretched spring.", "Calculate Δ*l* (2), *k* (1), *k*~mean~ (3), the absolute errors Δ*k* (4) and the mean absolute error Δ*k*~mean~."], "cols": ["No.", "*l*~0~, m", "*l*, m", "Δ*l*, m", "*P*, N", "*k*, N/m", "Δ*k*, N/m"], "med": "Mean values", "medCols": [5, 6], "calc": ["Δ*l*~1~ = *l*~1~ − *l*~0~ = ______ m;      *k*~1~ = *P*~1~ / Δ*l*~1~ = ______ N/m", "*k*~mean~ = (*k*~1~ + *k*~2~ + *k*~3~) / 3 =", "Δ*k*~1~ = |*k*~mean~ − *k*~1~| = ______ N/m;      Δ*k*~mean~ = (Δ*k*~1~ + Δ*k*~2~ + Δ*k*~3~) / 3 = ______ N/m"], "res": "*k* = ( *k*~mean~ ± Δ*k*~mean~ ) = ( ________ ± ________ ) N/m", "q": [["Convert 25 mm to m:  ________________________", 1], ["What should the spring constant of a spring balance be like for its measuring range to be larger? Explain.", 2], ["Why is the length of the spring measured only after the hanging body has stopped?", 2]]}}, "CA_VII_4": {"key": "CA_VII_4", "cur": "CA", "nr": 4, "cls": "VII", "instr": ["dinamometru"], "tabPts": 18, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea densității unei substanțe prin legea lui Arhimede", "scop": "Să se determine densitatea substanței corpurilor cu ajutorul legii lui Arhimede și să se identifice substanța.", "mat": "dinamometru școlar, trei corpuri din aceeași substanță, de volume diferite, vas cu apă, fir, stativ.", "teor": "Forța arhimedică *F*~A~ = ρ~l~·*g*·*V* este egală cu diferența dintre ponderea corpului în aer *P* și indicația dinamometrului *P*′ când corpul e scufundat complet. Cum *P* = ρ·*g*·*V*, avem *P* / *F*~A~ = ρ / ρ~l~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~l~ · *P* / *F*~A~   (2);    ρ~med~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    Δρ = |ρ~med~ − ρ|   (4);    ρ~apă~ = 1000 kg/m^3^", "ex": "**Exemplu rezolvat:** *P*~1~ = 1,30 N, *P*′~1~ = 0,80 N:  *F*~A1~ = 1,30 N − 0,80 N = 0,50 N;  ρ~1~ = 1000 kg/m^3^ · 1,30 N / 0,50 N = 2600 kg/m^3^.  Cu ρ~2~ = 2625 și ρ~3~ = 2636 (kg/m^3^):  ρ~med~ = (2600 + 2625 + 2636) / 3 ≈ 2620 kg/m^3^;  Δρ~1~ = |2620 − 2600| = 20, Δρ~2~ = 5, Δρ~3~ = 16 (kg/m^3^);  Δρ~med~ = (20 + 5 + 16) / 3 ≈ 14 kg/m^3^.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a dinamometrului.", "Suspendați pe rând fiecare corp de dinamometru și citiți ponderea lui în aer *P*.", "Scufundați complet corpul în apă, fără să atingă fundul sau pereții vasului, și citiți indicația *P*′.", "Calculați *F*~A~ (1), ρ (2), ρ~med~ (3), erorile absolute Δρ (4) și Δρ~med~; identificați substanța în tabelul densităților."], "cols": ["Nr.", "*P*, N", "*P*′, N", "*F*~A~, N", "ρ~l~, kg/m^3^", "ρ, kg/m^3^", "Δρ, kg/m^3^"], "med": "Valori medii", "medCols": [5, 6], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ N;      ρ~1~ = ρ~l~ · *P*~1~ / *F*~A1~ = ______ kg/m^3^", "ρ~med~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ kg/m^3^", "Δρ~1~ = |ρ~med~ − ρ~1~| = ______ kg/m^3^;      Δρ~med~ = (Δρ~1~ + Δρ~2~ + Δρ~3~) / 3 = ______ kg/m^3^"], "res": "ρ = ( ρ~med~ ± Δρ~med~ ) = ( ________ ± ________ ) kg/m^3^;      substanța: ________________", "q": [["Transformați 2,7 g/cm^3^ în kg/m^3^:  ________________________", 1], ["De ce corpul nu trebuie să atingă fundul vasului în timpul măsurării?", 2], ["Cum se schimbă indicația dinamometrului dacă scufundăm corpul în apă sărată? De ce?", 2]]}, "ru": {"title": "Определение плотности вещества по закону Архимеда", "scop": "Определить плотность вещества тел с помощью закона Архимеда и установить, что это за вещество.", "mat": "динамометр, три тела из одного вещества разного объёма, сосуд с водой, нить, штатив.", "teor": "Архимедова сила *F*~A~ = ρ~ж~·*g*·*V* равна разности веса тела в воздухе *P* и показания динамометра *P*′ при полном погружении тела. Так как *P* = ρ·*g*·*V*, то *P* / *F*~A~ = ρ / ρ~ж~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~ж~ · *P* / *F*~A~   (2);    ρ~ср~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    Δρ = |ρ~ср~ − ρ|   (4);    ρ~в~ = 1000 кг/м^3^", "ex": "**Пример решения:** *P*~1~ = 1,30 Н, *P*′~1~ = 0,80 Н:  *F*~A1~ = 1,30 Н − 0,80 Н = 0,50 Н;  ρ~1~ = 1000 кг/м^3^ · 1,30 Н / 0,50 Н = 2600 кг/м^3^.  При ρ~2~ = 2625 и ρ~3~ = 2636 (кг/м^3^):  ρ~ср~ = (2600 + 2625 + 2636) / 3 ≈ 2620 кг/м^3^;  Δρ~1~ = |2620 − 2600| = 20, Δρ~2~ = 5, Δρ~3~ = 16 (кг/м^3^);  Δρ~ср~ = (20 + 5 + 16) / 3 ≈ 14 кг/м^3^.", "mers": ["Определите цену деления и инструментальную погрешность динамометра.", "Подвешивайте по очереди каждое тело и считайте его вес в воздухе *P*.", "Погрузите тело полностью в воду, не касаясь дна и стенок, и считайте показание *P*′.", "Вычислите *F*~A~ (1), ρ (2), ρ~ср~ (3), Δρ (4) и Δρ~ср~; определите вещество по таблице плотностей."], "cols": ["№", "*P*, Н", "*P*′, Н", "*F*~A~, Н", "ρ~ж~, кг/м^3^", "ρ, кг/м^3^", "Δρ, кг/м^3^"], "med": "Средние значения", "medCols": [5, 6], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ Н;      ρ~1~ = ρ~ж~ · *P*~1~ / *F*~A1~ = ______ кг/м^3^", "ρ~ср~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ кг/м^3^", "Δρ~1~ = |ρ~ср~ − ρ~1~| = ______ кг/м^3^;      Δρ~ср~ = (Δρ~1~ + Δρ~2~ + Δρ~3~) / 3 = ______ кг/м^3^"], "res": "ρ = ( ρ~ср~ ± Δρ~ср~ ) = ( ________ ± ________ ) кг/м^3^;      вещество: ________________", "q": [["Переведите 2,7 г/см^3^ в кг/м^3^:  ________________________", 1], ["Почему во время измерения тело не должно касаться дна сосуда?", 2], ["Как изменится показание динамометра, если погрузить тело в солёную воду? Почему?", 2]]}, "en": {"title": "Density of a substance by Archimedes’ principle", "scop": "To determine the density of the substance of the bodies using Archimedes’ principle and to identify the substance.", "mat": "spring balance, three bodies of the same substance with different volumes, vessel with water, thread, stand.", "teor": "The buoyant force *F*~A~ = ρ~l~·*g*·*V* equals the difference between the weight of the body in air *P* and the reading *P*′ of the spring balance when the body is fully immersed. Since *P* = ρ·*g*·*V*, we get *P* / *F*~A~ = ρ / ρ~l~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~l~ · *P* / *F*~A~   (2);    ρ~mean~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    Δρ = |ρ~mean~ − ρ|   (4);    ρ~w~ = 1000 kg/m^3^", "ex": "**Worked example:** *P*~1~ = 1.30 N, *P*′~1~ = 0.80 N:  *F*~A1~ = 1.30 N − 0.80 N = 0.50 N;  ρ~1~ = 1000 kg/m^3^ · 1.30 N / 0.50 N = 2600 kg/m^3^.  With ρ~2~ = 2625 and ρ~3~ = 2636 (kg/m^3^):  ρ~mean~ = (2600 + 2625 + 2636) / 3 ≈ 2620 kg/m^3^;  Δρ~1~ = |2620 − 2600| = 20, Δρ~2~ = 5, Δρ~3~ = 16 (kg/m^3^);  Δρ~mean~ = (20 + 5 + 16) / 3 ≈ 14 kg/m^3^.", "mers": ["Find the division value and the instrumental error of the spring balance.", "Hang each body in turn and read its weight in air *P*.", "Immerse the body fully in water, without touching the bottom or the walls, and read *P*′.", "Calculate *F*~A~ (1), ρ (2), ρ~mean~ (3), Δρ (4) and Δρ~mean~; identify the substance in the density table."], "cols": ["No.", "*P*, N", "*P*′, N", "*F*~A~, N", "ρ~l~, kg/m^3^", "ρ, kg/m^3^", "Δρ, kg/m^3^"], "med": "Mean values", "medCols": [5, 6], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ N;      ρ~1~ = ρ~l~ · *P*~1~ / *F*~A1~ = ______ kg/m^3^", "ρ~mean~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ kg/m^3^", "Δρ~1~ = |ρ~mean~ − ρ~1~| = ______ kg/m^3^;      Δρ~mean~ = (Δρ~1~ + Δρ~2~ + Δρ~3~) / 3 = ______ kg/m^3^"], "res": "ρ = ( ρ~mean~ ± Δρ~mean~ ) = ( ________ ± ________ ) kg/m^3^;      substance: ________________", "q": [["Convert 2.7 g/cm^3^ to kg/m^3^:  ________________________", 1], ["Why must the body not touch the bottom of the vessel during the measurement?", 2], ["How does the reading of the spring balance change if the body is immersed in salt water? Why?", 2]]}}, "CN_VII_2": {"key": "CN_VII_2", "cur": "CN", "nr": 2, "cls": "VII", "instr": ["dinamometru"], "tabPts": 12, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea densității unei substanțe prin legea lui Arhimede", "scop": "Să se determine densitatea substanței corpurilor cu ajutorul legii lui Arhimede și să se identifice substanța.", "mat": "dinamometru școlar, trei corpuri din aceeași substanță, de volume diferite, vas cu apă, fir, stativ.", "teor": "Forța arhimedică *F*~A~ = ρ~l~·*g*·*V* este egală cu diferența dintre ponderea corpului în aer *P* și indicația dinamometrului *P*′ când corpul e scufundat complet. Cum *P* = ρ·*g*·*V*, avem *P* / *F*~A~ = ρ / ρ~l~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~l~ · *P* / *F*~A~   (2);    ρ~med~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    ρ~apă~ = 1000 kg/m^3^", "ex": "**Exemplu rezolvat:** *P*~1~ = 1,30 N, *P*′~1~ = 0,80 N:  *F*~A1~ = 1,30 N − 0,80 N = 0,50 N;  ρ~1~ = 1000 kg/m^3^ · 1,30 N / 0,50 N = 2600 kg/m^3^.  Cu ρ~2~ = 2625 și ρ~3~ = 2636 (kg/m^3^):  ρ~med~ = (2600 + 2625 + 2636) / 3 ≈ 2620 kg/m^3^.", "mers": ["Determinați valoarea diviziunii și eroarea instrumentală a dinamometrului.", "Suspendați pe rând fiecare corp de dinamometru și citiți ponderea lui în aer *P*.", "Scufundați complet corpul în apă, fără să atingă fundul sau pereții vasului, și citiți indicația *P*′.", "Calculați *F*~A~ (1), ρ (2) pentru fiecare corp și valoarea medie ρ~med~ (3); identificați substanța în tabelul densităților."], "cols": ["Nr.", "*P*, N", "*P*′, N", "*F*~A~, N", "ρ~l~, kg/m^3^", "ρ, kg/m^3^"], "med": "Valoarea medie", "medCols": [5], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ N;      ρ~1~ = ρ~l~ · *P*~1~ / *F*~A1~ = ______ kg/m^3^", "ρ~med~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ kg/m^3^"], "res": "ρ~med~ = ______________ kg/m^3^;      substanța: ________________", "q": [["Transformați 2,7 g/cm^3^ în kg/m^3^:  ________________________", 1], ["De ce corpul nu trebuie să atingă fundul vasului în timpul măsurării?", 2], ["De ce rezultatul este valoarea medie a densităților obținute pentru trei corpuri?", 2]]}, "ru": {"title": "Определение плотности вещества по закону Архимеда", "scop": "Определить плотность вещества тел с помощью закона Архимеда и установить, что это за вещество.", "mat": "динамометр, три тела из одного вещества разного объёма, сосуд с водой, нить, штатив.", "teor": "Архимедова сила *F*~A~ = ρ~ж~·*g*·*V* равна разности веса тела в воздухе *P* и показания динамометра *P*′ при полном погружении тела. Так как *P* = ρ·*g*·*V*, то *P* / *F*~A~ = ρ / ρ~ж~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~ж~ · *P* / *F*~A~   (2);    ρ~ср~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    ρ~в~ = 1000 кг/м^3^", "ex": "**Пример решения:** *P*~1~ = 1,30 Н, *P*′~1~ = 0,80 Н:  *F*~A1~ = 1,30 Н − 0,80 Н = 0,50 Н;  ρ~1~ = 1000 кг/м^3^ · 1,30 Н / 0,50 Н = 2600 кг/м^3^.  При ρ~2~ = 2625 и ρ~3~ = 2636 (кг/м^3^):  ρ~ср~ = (2600 + 2625 + 2636) / 3 ≈ 2620 кг/м^3^.", "mers": ["Определите цену деления и инструментальную погрешность динамометра.", "Подвешивайте по очереди каждое тело и считайте его вес в воздухе *P*.", "Погрузите тело полностью в воду, не касаясь дна и стенок, и считайте показание *P*′.", "Вычислите *F*~A~ (1), ρ (2) для каждого тела и среднее значение ρ~ср~ (3); определите вещество по таблице плотностей."], "cols": ["№", "*P*, Н", "*P*′, Н", "*F*~A~, Н", "ρ~ж~, кг/м^3^", "ρ, кг/м^3^"], "med": "Среднее значение", "medCols": [5], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ Н;      ρ~1~ = ρ~ж~ · *P*~1~ / *F*~A1~ = ______ кг/м^3^", "ρ~ср~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ кг/м^3^"], "res": "ρ~ср~ = ______________ кг/м^3^;      вещество: ________________", "q": [["Переведите 2,7 г/см^3^ в кг/м^3^:  ________________________", 1], ["Почему во время измерения тело не должно касаться дна сосуда?", 2], ["Почему результатом считают среднее значение плотностей, полученных для трёх тел?", 2]]}, "en": {"title": "Density of a substance by Archimedes’ principle", "scop": "To determine the density of the substance of the bodies using Archimedes’ principle and to identify the substance.", "mat": "spring balance, three bodies of the same substance with different volumes, vessel with water, thread, stand.", "teor": "The buoyant force *F*~A~ = ρ~l~·*g*·*V* equals the difference between the weight of the body in air *P* and the reading *P*′ of the spring balance when the body is fully immersed. Since *P* = ρ·*g*·*V*, we get *P* / *F*~A~ = ρ / ρ~l~.", "f": "*F*~A~ = *P* − *P*′   (1);    ρ = ρ~l~ · *P* / *F*~A~   (2);    ρ~mean~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3   (3);    ρ~w~ = 1000 kg/m^3^", "ex": "**Worked example:** *P*~1~ = 1.30 N, *P*′~1~ = 0.80 N:  *F*~A1~ = 1.30 N − 0.80 N = 0.50 N;  ρ~1~ = 1000 kg/m^3^ · 1.30 N / 0.50 N = 2600 kg/m^3^.  With ρ~2~ = 2625 and ρ~3~ = 2636 (kg/m^3^):  ρ~mean~ = (2600 + 2625 + 2636) / 3 ≈ 2620 kg/m^3^.", "mers": ["Find the division value and the instrumental error of the spring balance.", "Hang each body in turn and read its weight in air *P*.", "Immerse the body fully in water, without touching the bottom or the walls, and read *P*′.", "Calculate *F*~A~ (1), ρ (2) for each body and the mean value ρ~mean~ (3); identify the substance in the density table."], "cols": ["No.", "*P*, N", "*P*′, N", "*F*~A~, N", "ρ~l~, kg/m^3^", "ρ, kg/m^3^"], "med": "Mean value", "medCols": [5], "calc": ["*F*~A1~ = *P*~1~ − *P*′~1~ = ______ N;      ρ~1~ = ρ~l~ · *P*~1~ / *F*~A1~ = ______ kg/m^3^", "ρ~mean~ = (ρ~1~ + ρ~2~ + ρ~3~) / 3 = ______ kg/m^3^"], "res": "ρ~mean~ = ______________ kg/m^3^;      substance: ________________", "q": [["Convert 2.7 g/cm^3^ to kg/m^3^:  ________________________", 1], ["Why must the body not touch the bottom of the vessel during the measurement?", 2], ["Why is the result the mean of the densities obtained for the three bodies?", 2]]}}, "CA_VII_1": {"key": "CA_VII_1", "cur": "CA", "nr": 1, "cls": "VII", "instr": ["ruleta", "cronometru"], "tabPts": 8, "rows": ["1", "2", "3", "med"], "ro": {"title": "Determinarea vitezei medii a unui mobil", "scop": "Să se determine viteza medie a unei bile care se rostogolește pe un uluc înclinat.", "mat": "uluc (1–1,5 m), stativ cu clește, bilă, corp cilindric, ruletă, cronometru.", "teor": "Mărimea fizică egală cu raportul dintre distanța totală parcursă de corp și intervalul de timp corespunzător se numește viteză medie. Pentru a micșora influența erorilor întâmplătoare, măsurarea se repetă de trei ori și se calculează valoarea medie.", "f": "*v*~med~ = *d*~tot~ / *t*~tot~   (1);      *v*~med~ = (*v*~med1~ + *v*~med2~ + *v*~med3~) / 3   (2);      [*v*]~SI~ = m/s", "ex": "**Exemplu rezolvat:** *d* = 0,950 m, *t*~1~ = 3,2 s:  *v*~med1~ = 0,950 m / 3,2 s ≈ 0,30 m/s.  Cu *v*~med2~ = 0,31 m/s și *v*~med3~ = 0,29 m/s:  *v*~med~ = (0,30 + 0,31 + 0,29) / 3 = 0,30 m/s.", "mers": ["Determinați valoarea diviziunii ruletei și a cronometrului.", "Așezați bila la semnul de pornire și măsurați cu ruleta distanța *d* până la cilindru, ținând cont de diametrul bilei.", "Eliberați bila simultan cu pornirea cronometrului; opriți cronometrul la sunetul ciocnirii și citiți timpul *t*. Repetați de trei ori.", "Calculați viteza medie pentru fiecare măsurare (1) și valoarea medie (2)."], "cols": ["Nr.", "*d*, m", "*t*, s", "*v*~med~, m/s"], "med": "Valoarea medie", "medCols": [3], "calc": ["*v*~med1~ = *d* / *t*~1~ = ______ m/s", "*v*~med~ = (*v*~med1~ + *v*~med2~ + *v*~med3~) / 3 = ______ m/s"], "res": "*v*~med~ = ______________ m/s", "q": [["Transformați 36 km/h în m/s:  ________________________", 1], ["De ce unghiul de înclinare a ulucului trebuie să fie mic?", 2], ["De ce măsurarea timpului se repetă de trei ori pentru aceeași poziție inițială a bilei?", 2]]}, "ru": {"title": "Определение средней скорости движущегося тела", "scop": "Определить среднюю скорость шарика, скатывающегося по наклонному жёлобу.", "mat": "жёлоб (1–1,5 м), штатив с лапкой, шарик, цилиндр, рулетка, секундомер.", "teor": "Физическая величина, равная отношению всего пройденного телом пути ко всему времени движения, называется средней скоростью. Чтобы уменьшить влияние случайных погрешностей, измерение повторяют три раза и вычисляют среднее значение.", "f": "*v*~ср~ = *d*~общ~ / *t*~общ~   (1);      *v*~ср~ = (*v*~ср1~ + *v*~ср2~ + *v*~ср3~) / 3   (2);      [*v*]~СИ~ = м/с", "ex": "**Пример решения:** *d* = 0,950 м, *t*~1~ = 3,2 с:  *v*~ср1~ = 0,950 м / 3,2 с ≈ 0,30 м/с.  При *v*~ср2~ = 0,31 м/с и *v*~ср3~ = 0,29 м/с:  *v*~ср~ = (0,30 + 0,31 + 0,29) / 3 = 0,30 м/с.", "mers": ["Определите цену деления рулетки и секундомера.", "Поставьте шарик у отметки старта и измерьте рулеткой путь *d* до цилиндра с учётом диаметра шарика.", "Отпустите шарик одновременно с запуском секундомера; остановите секундомер по звуку удара и считайте время *t*. Повторите три раза.", "Вычислите среднюю скорость для каждого измерения (1) и среднее значение (2)."], "cols": ["№", "*d*, м", "*t*, с", "*v*~ср~, м/с"], "med": "Среднее значение", "medCols": [3], "calc": ["*v*~ср1~ = *d* / *t*~1~ = ______ м/с", "*v*~ср~ = (*v*~ср1~ + *v*~ср2~ + *v*~ср3~) / 3 = ______ м/с"], "res": "*v*~ср~ = ______________ м/с", "q": [["Переведите 36 км/ч в м/с:  ________________________", 1], ["Почему угол наклона жёлоба должен быть малым?", 2], ["Почему время измеряют три раза при одном и том же начальном положении шарика?", 2]]}, "en": {"title": "Determining the average speed of a moving body", "scop": "To determine the average speed of a ball rolling down an inclined channel.", "mat": "channel (1–1.5 m), stand with clamp, ball, cylinder, tape measure, stopwatch.", "teor": "The physical quantity equal to the ratio of the total distance travelled by a body to the corresponding time interval is called average speed. To reduce the effect of random errors, the measurement is repeated three times and the mean value is calculated.", "f": "*v*~av~ = *d*~tot~ / *t*~tot~   (1);      *v*~av~ = (*v*~av1~ + *v*~av2~ + *v*~av3~) / 3   (2);      [*v*]~SI~ = m/s", "ex": "**Worked example:** *d* = 0.950 m, *t*~1~ = 3.2 s:  *v*~av1~ = 0.950 m / 3.2 s ≈ 0.30 m/s.  With *v*~av2~ = 0.31 m/s and *v*~av3~ = 0.29 m/s:  *v*~av~ = (0.30 + 0.31 + 0.29) / 3 = 0.30 m/s.", "mers": ["Find the division value of the tape measure and of the stopwatch.", "Place the ball at the start mark and measure the distance *d* to the cylinder with the tape, taking the diameter of the ball into account.", "Release the ball as you start the stopwatch; stop it at the sound of the impact and read the time *t*. Repeat three times.", "Calculate the average speed for each measurement (1) and the mean value (2)."], "cols": ["No.", "*d*, m", "*t*, s", "*v*~av~, m/s"], "med": "Mean value", "medCols": [3], "calc": ["*v*~av1~ = *d* / *t*~1~ = ______ m/s", "*v*~av~ = (*v*~av1~ + *v*~av2~ + *v*~av3~) / 3 = ______ m/s"], "res": "*v*~av~ = ______________ m/s", "q": [["Convert 36 km/h to m/s:  ________________________", 1], ["Why must the angle of the channel be small?", 2], ["Why is the time measured three times for the same starting position of the ball?", 2]]}}}, "I": {"rigla": {"ro": "Rigla", "ru": "Линейка", "en": "Ruler", "d": "*a*~0~", "e": "Δ*a*"}, "dinamometru": {"ro": "Dinamometrul", "ru": "Динамометр", "en": "Spring balance", "d": "*F*~0~", "e": "Δ*F*"}, "ruleta": {"ro": "Ruleta", "ru": "Рулетка", "en": "Tape measure", "d": "*a*~0~", "e": "Δ*a*"}, "cronometru": {"ro": "Cronometrul", "ru": "Секундомер", "en": "Stopwatch", "d": "*t*~0~", "e": "Δ*t*"}}, "LAST": {"ro": ["Înscrieți toate datele măsurate și calculate în tabel.", "Formulați concluzia lucrării."], "ru": ["Запишите все измеренные и вычисленные данные в таблицу.", "Сформулируйте вывод по работе."], "en": ["Record all measured and calculated data in the table.", "Write the conclusion of the work."]}, "C": {"ro": {"lab": "Lucrarea de laborator nr.", "cur": {"CN": "CN", "CA": "CA"}, "cls": "Clasa a VII-a", "el": "Elevul", "dt": "Data", "cl": "Clasa", "scop": "Scopul lucrării:", "mat": "Materiale:", "teor": "Noțiuni teoretice:", "mers": "Modul de lucru", "s1": "Valoarea diviziunii și eroarea instrumentală", "div": "valoarea diviziunii:", "err": "eroarea instrumentală:", "s2": "Tabelul măsurărilor și determinărilor", "s3": "Exemplu de calcul", "s4": "Rezultatul final", "s5": "Concluzii", "s6": "Întrebări de verificare", "concl": "Răspundeți în text coerent la întrebările: 1) Ce am determinat? 2) Ce rezultat am obținut? 3) Ce erori am obținut și sunt ele mari sau mici? 4) Ce a influențat rezultatul și cum putem îmbunătăți experimentul? 5) Experimentul a reușit? De ce?", "P": "P", "p": "p", "sch": "Schema de convertire a punctelor în notă", "tot": "Punctaj total", "nota": "Nota", "puncte": "Puncte", "proc": "Procent"}, "ru": {"lab": "Лабораторная работа №", "cur": {"CN": "НК", "CA": "ДК"}, "cls": "7 класс", "el": "Ученик", "dt": "Дата", "cl": "Класс", "scop": "Цель работы:", "mat": "Оборудование:", "teor": "Теоретические сведения:", "mers": "Ход работы", "s1": "Цена деления и инструментальная погрешность", "div": "цена деления:", "err": "инструментальная погрешность:", "s2": "Таблица измерений и вычислений", "s3": "Пример вычисления", "s4": "Окончательный результат", "s5": "Выводы", "s6": "Контрольные вопросы", "concl": "Ответьте связным текстом на вопросы: 1) Что мы определили? 2) Какой результат получили? 3) Какие погрешности получили, большие они или малые? 4) Что повлияло на результат и как можно улучшить эксперимент? 5) Удался ли эксперимент? Почему?", "P": "Б", "p": "б", "sch": "Схема перевода баллов в отметку", "tot": "Всего баллов", "nota": "Отметка", "puncte": "Баллы", "proc": "Процент"}, "en": {"lab": "Laboratory work No.", "cur": {"CN": "NC", "CA": "CC"}, "cls": "Grade 7", "el": "Student", "dt": "Date", "cl": "Class", "scop": "Aim:", "mat": "Equipment:", "teor": "Theory:", "mers": "Procedure", "s1": "Division value and instrument error", "div": "division value:", "err": "instrument error:", "s2": "Table of measurements and results", "s3": "Sample calculation", "s4": "Final result", "s5": "Conclusions", "s6": "Check questions", "concl": "Answer the questions in connected text: 1) What did we determine? 2) What result did we obtain? 3) What errors did we obtain, and are they large or small? 4) What affected the result and how can we improve the experiment? 5) Was the experiment successful? Why?", "P": "P", "p": "p", "sch": "Points-to-grade conversion scheme", "tot": "Total points", "nota": "Grade", "puncte": "Points", "proc": "Percent"}}};
 </script>
 <script>
 /* ===== fișa elevului (stil simplu, ca fișele autorului), cel mult 2 pagini A4 ===== */
@@ -543,83 +553,298 @@ window.LABK=K;return K};
 
 </script>
 <script>
+/* ===== KIT7: lucrările de clasa a VII-a după șablonul unic (KIT6 + tabel cu 3 măsurări și rândul valorilor medii).
+   Textele, întrebările, structura și punctajul vin din spec6.js (aceeași sursă ca fișele Word).
+   Pagina dă doar experimentul (simularea), variantele și valorile corecte. ===== */
+const KIT7=G=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SP=SPEC7,MODES=typeof G.modes==='string'?{'':G.modes}:G.modes,MK=Object.keys(MODES),MULTI=MK.length>1;
+let mode=MK[0];const LG=()=>FL.lang in {ro:1,ru:1,en:1}?FL.lang:'ro';
+const spec=m=>SP.S[MODES[m]],tx=(m,l)=>spec(m)[l||LG()],CS=l=>SP.C[l||LG()];
+/* marcajul fișelor Word -> HTML */
+const mk=s=>String(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>').replace(/\^([^^]+)\^/g,'<sup>$1</sup>').replace(/~([^~]+)~/g,'<sub>$1</sub>');
+const plain=s=>mk(s).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const BL=/_{5,}/g,SUBW=/(substanț|вещество|substance)/i;
+const unitD=u=>/[kк][gг]\/[mм]\^3\^/.test(u)?1:(/(^|[^cс])[mм]\^3\^/.test(u)&&!/[cс][mм]\^3\^/.test(u.slice(0,8))?9:/(^|\s)(L|л)\b/.test(u)?4:3);
+const PRC=[0,5,10,20,35,50,65,75,85,95];
+const UU=(o,m,i)=>{const a=o&&o[m];if(!a)return'';const L=Array.isArray(a)?a:(a[LG()]||a.ro||[]);return L[i]||''};
+
+/* ---------- structura fiecărui mod (aceeași ca în fișa Word) ---------- */
+const ST={};
+MK.forEach(m=>{const p=m.toLowerCase(),S=spec(m),F=[],SEL=[],secs=[];let n=0;
+  const ins=S.instr.map(k=>SP.I[k]);
+  /* 1 */const s1=[];ins.forEach((I,i)=>{s1.push({id:`${p}d${i}`,d:4,i,kind:'d'},{id:`${p}e${i}`,d:4,i,kind:'e'})});
+  s1.forEach(f=>{f.sec='s1';f.pts=2;F.push(f)});secs.push({k:'s1',n:++n,pts:4*ins.length});
+  /* 2 */const s2=[];
+  if(S.temp){for(let j=0;j<11;j++)s2.push({id:`${p}t${j}`,d:2,col:j,sec:'s2',pts:1})}
+  else if(S.rows){const dU=c=>/,\s*[mм]$/.test(c)?4:unitD(c);[1,2,3].forEach(r=>S.ro.cols.forEach((c,j)=>{if(j)s2.push({id:`${p}t${r}_${j}`,d:dU(c),col:j,row:r,sec:'s2',pts:1})}));S.ro.medCols.forEach(j=>s2.push({id:`${p}tm_${j}`,d:dU(S.ro.cols[j]),col:j,row:'m',sec:'s2',pts:1}))}
+  else S.ro.cols.forEach((c,j)=>{if(SUBW.test(c))s2.push({id:`${p}ts`,sel:1,col:j,sec:'s2',pts:1});else s2.push({id:`${p}t${j}`,d:unitD(c),col:j,sec:'s2',pts:1})});
+  s2.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s2',n:++n,pts:S.tabPts});
+  if(S.temp)secs.push({k:'g',n:++n,pts:S.graphPts||0});
+  /* 3 */const s3=[];S.ro.calc.forEach((ln,i)=>{const parts=ln.split(BL),nb=parts.length-1||1;
+    for(let b=0;b<nb;b++){const after=parts.length>1?parts[b+1]:(G.kU&&G.kU[m]?(Array.isArray(G.kU[m])?G.kU[m]:G.kU[m].ro)[i]||'':'');s3.push({id:`${p}k${i}_${b}`,d:unitD(after),line:i,b,nb,sec:'s3'})}});
+  s3.forEach(f=>F.push(f));secs.push({k:'s3',n:++n,pts:2*S.ro.calc.length});
+  /* 4 */const s4=[];{const parts=S.ro.res.split(BL);for(let b=0;b<parts.length-1;b++){const isSub=SUBW.test(parts[b]);s4.push(isSub?{id:`${p}rs`,sel:1,b,sec:'s4'}:{id:`${p}r${b}`,d:unitD(parts[b+1]),b,sec:'s4'})}}
+  s4.forEach(f=>(f.sel?SEL:F).push(f));secs.push({k:'s4',n:++n,pts:2});
+  /* 5, 6 */secs.push({k:'s5',n:++n,pts:5});const qp=S.ro.q[0][0].split(BL),q1=[];for(let b=0;b<qp.length-1;b++)q1.push({id:`${p}q${b}`,d:9,b,nb:qp.length-1,sec:'q1',pts:S.ro.q[0][1]});q1.forEach(f=>F.push(f));
+  secs.push({k:'s6',n:++n,pts:S.ro.q.reduce((a,q)=>a+q[1],0)});
+  const tot=secs.reduce((a,s)=>a+s.pts,0);
+  ST[m]={p,S,ins,F,SEL,secs,s1,s2,s3,s4,q1,tot};});
+const TOT=ST[mode].tot;MK.forEach(m=>{if(ST[m].tot!==TOT)console.warn('KIT7: totaluri diferite',m,ST[m].tot,TOT)});
+const NOTA_LO=PRC.map((x,i)=>[Math.ceil(x*TOT/100),i+1]);
+const FIELDS=[].concat(...MK.map(m=>ST[m].F.map(f=>({id:f.id,d:f.d}))));
+const SELS=[].concat(...MK.map(m=>ST[m].SEL.map(f=>f.id))).concat(MULTI?['md']:[]);
+const owner=id=>{for(const m of MK){const s=ST[m];if([...s.F,...s.SEL].some(f=>f.id===id))return m}return null};
+const S1P=()=>ST[mode].secs.find(s=>s.k==='s1').pts;
+
+/* ---------- textele (aceleași ca în Word) ---------- */
+const subOpts=()=>{const D=window.DENS;if(!D)return[];return D.SUB.map((s,i)=>i).sort((a,b)=>D.SUB[a].r-D.SUB[b].r).map(i=>[i,(D.SUBN[LG()]||D.SUBN.ro)[i]])};
+const TX={};['ro','ru','en'].forEach(l=>{const o=Object.assign({},G.base[l]||{});TX[l]=o;
+  const d=(k,f)=>Object.defineProperty(o,k,{get:f,enumerable:true});
+  if(Array.isArray(o.chips)){const ch=o.chips;d('chips',()=>ch.map(c=>c.replace('{T}',TOT)))}
+  d('scop',()=>mk(tx(mode,l).scop));d('mat',()=>{const s=mk(tx(mode,l).mat);return s.charAt(0).toUpperCase()+s.slice(1)});
+  d('teor',()=>[mk(tx(mode,l).teor)]);d('teor6',()=>mk(tx(mode,l).teor));d('f6',()=>mk(tx(mode,l).f));d('ex6',()=>mk(tx(mode,l).ex||''));
+  d('teorS',()=>mk(tx(mode,l).teor)+'<br><span style="display:block;text-align:center">'+mk(tx(mode,l).f)+'</span>'+(tx(mode,l).ex?'<span style="display:block;margin-top:4px">'+mk(tx(mode,l).ex)+'</span>':''));
+  d('mers',()=>[...tx(mode,l).mers,...SP.LAST[l]].map(mk));
+  d('pdfTitle',()=>`${SP.C[l].lab} ${spec(mode).nr}`);d('pdfSub',()=>plain(tx(mode,l).title));
+  d('barem',()=>ST[mode].secs.map(s=>[secTitle(s,l),s.pts]));
+  d('tparts',()=>[[CS(l).s5,5],[`${CS(l).s6} – 2`,2],[`${CS(l).s6} – 3`,2]]);
+  d('c6',()=>({s1:CS(l).s1,s2:CS(l).s2,g:plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''),s3:CS(l).s3,s4:CS(l).s4,q1:`${CS(l).s6} – 1`}));
+  d('modeN',()=>MULTI?MK.map(m=>{const t=plain(tx(m,l).title).replace(/^.*\(|\)$/g,'');return t.charAt(0).toUpperCase()+t.slice(1)}):[]);
+  ['scop','mat','teor'].forEach(k=>d(k+'H',()=>SP.C[l][k].replace(/:$/,'')));d('mersH',()=>SP.C[l].mers);});
+function secTitle(s,l){const c=CS(l);return s.k==='g'?plain(tx(mode,l).gT||'').replace(/^\d+\.\s*/,''):c[s.k]}
+
+/* ---------- foaia de lucru din laboratorul virtual ---------- */
+const inp=(f,w)=>f.sel?`<select id="${f.id}" class="sel6"></select>`:`<input id="${f.id}" inputmode="decimal" class="in6${w?' w':''}" autocomplete="off">`;
+function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=inp(fs[b-1])+mk(parts[b]);return h}
+function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
+  const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
+  const sec=k=>st.secs.find(s=>s.k===k);let h='';
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
+  if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr>`+[1,2,3,'m'].map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const f=st.s2.find(q=>q.row===r&&q.col===i+1);return f?`<td>${inp(f)}</td>`:`<td class="fix" style="background:var(--glass2)"></td>`}).join('')+'</tr>').join('');
+  else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
+  h+=`</table></div></div>`;
+  if(st.S.temp)h+=`<div class="glass card full s6">${head(sec('g'))}<div id="g6slot"></div></div>`;
+  /* 3 */h+=`<div class="glass card full s6">${head(sec('s3'))}`+t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<div class="eq6 ln6">${ln.match(BL)?fillWithInputs(ln,fs):mk(ln)+' '+inp(fs[0],1)+' '+UU(G.kU,m,i)}</div>`}).join('')+`</div>`;
+  /* 4 */h+=`<div class="glass card full s6">${head(sec('s4'))}<div class="eq6">${fillWithInputs(t.res,st.s4)}</div></div>`;
+  /* 5 */h+=`<div class="glass card full s6">${head(sec('s5'))}<p class="hint"><i>${c.concl}</i></p><textarea id="cc" rows="6"></textarea></div>`;
+  /* 6 */h+=`<div class="glass card full s6">${head(sec('s6'))}<ol class="q6"><li>${fillWithInputs(t.q[0][0],st.q1)} <small>(${t.q[0][1]} ${c.p})</small></li>`+
+    t.q.slice(1).map((q,i)=>`<li>${mk(q[0])} <small>(${q[1]} ${c.p})</small><textarea id="x${i+2}" rows="2"></textarea></li>`).join('')+`</ol></div>`;
+  h+=`<div class="glass card full s6"><h3 style="margin:0 0 8px">${c.sch}</h3><div class="scroll"><table class="t" style="font-size:13px"><tr><th>${c.nota}</th>${NOTA_LO.map((_,i)=>`<th>${i+1}</th>`).join('')}</tr><tr><td>${c.puncte}</td>${NOTA_LO.map((x,i)=>{const hi=i<9?NOTA_LO[i+1][0]-1:TOT;return`<td>${x[0]>=hi?x[0]:x[0]+'–'+hi}</td>`}).join('')}</tr><tr><td>${c.proc}</td>${PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'} %</td>`).join('')}</tr></table></div></div>`;
+  const keep={};$$('#ws6 input,#ws6 select,#ws6 textarea').forEach(e=>keep[e.id]=e.value);
+  if(G.graphEl&&G.graphEl.parentNode)G.graphEl.remove();$('#ws6').innerHTML=h;if(G.graphEl&&$('#g6slot')){$('#g6slot').appendChild(G.graphEl);G.graphEl.style.display=''}
+  $$('#ws6 select.sel6').forEach(s=>{s.innerHTML=`<option value="">${FL.tr(KT,'choose')||'—'}</option>`+subOpts().map(([i,n])=>`<option value="${i}">${n}</option>`).join('')});
+  Object.keys(keep).forEach(id=>{const e=document.getElementById(id);if(e)e.value=keep[id]});
+  if($('#md'))$('#md').value=String(MK.indexOf(mode));
+  $$('[data-m6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m6===mode)));}
+/* câmpurile din modul celălalt rămân în memorie (pentru cod), dar nu apar */
+const stash={};
+function setMode(m,silent){if(m===mode&&!silent)return;$$('#ws6 input,#ws6 select').forEach(e=>stash[e.id]=e.value);mode=m;render();
+  Object.keys(stash).forEach(id=>{const e=document.getElementById(id);if(e&&!e.value)e.value=stash[id]});G.onMode&&G.onMode(m);
+  dispatchEvent(new Event('lab-lang'));if(K)K.save()}
+
+/* ---------- verificarea ---------- */
+const num=FL.num;const okv=(a,t)=>{if(!t)return false;const[v,tol]=t;if(!Number.isFinite(a)||!Number.isFinite(v))return false;return Math.abs(a-v)<=(tol!=null?tol:Math.max(Math.abs(v)*.02,1e-9))};
+function evalM(r,x){const m=MULTI?(MK[r.s.md]!=null?MK[r.s.md]:MK[0]):MK[0],st=ST[m];
+  const f={};st.F.forEach(fd=>f[fd.id.slice(st.p.length)]=r.f[fd.id]);st.SEL.forEach(fd=>f[fd.id.slice(st.p.length)]=r.s[fd.id]);
+  const tr=G.truth(x,f,m,r.rec)||{},ok={},cor={};const chk=fd=>{const k=fd.id.slice(st.p.length),t=tr[k];cor[k]=t;ok[k]=fd.sel?(t!=null&&f[k]!=null&&(+f[k]===t[0]||(t[2]||[]).includes(+f[k]))):okv(f[k],t);return ok[k]};
+  const P={s1:0,s2:0,s3:0,s4:0,q1:0,g:0};st.s1.forEach(fd=>P.s1+=chk(fd)?2:0);if(st.S.rows){const L=st.s2.map(chk);P.s2=Math.round(st.S.tabPts*L.filter(Boolean).length/L.length)}else st.s2.forEach(fd=>P.s2+=chk(fd)?1:0);
+  const lines={};st.s3.forEach(fd=>{(lines[fd.line]=lines[fd.line]||[]).push(chk(fd))});P.s3=Object.values(lines).reduce((a,L)=>a+Math.round(2*L.filter(Boolean).length/L.length),0);
+  {const L=st.s4.map(chk);P.s4=Math.round(2*L.filter(Boolean).length/L.length)}P.q1=st.q1.map(chk).every(Boolean)?st.q1[0].pts:0;
+  if(st.S.temp&&G.graphScore)P.g=G.graphScore(r.rec,x,st.S.graphPts);
+  return{m,st,f,ok,cor,P}}
+const cats=()=>{const st=ST[mode];const c=[['s1','c6.s1',S1P()],['s2','c6.s2',st.S.tabPts]];if(st.S.temp)c.push(['g','c6.g',st.S.graphPts]);c.push(['s3','c6.s3',2*st.S.ro.calc.length],['s4','c6.s4',2],['q1','c6.q1',st.q1[0].pts]);return c};
+const fmtv=v=>{if(!Number.isFinite(v))return'–';const a=Math.abs(v);if(a!==0&&a<.001){const e=Math.floor(Math.log10(a)),m=v/10**e;return FL.fmt(Math.round(m*1000)/1000,3).replace(/,?0+$/,'')+'·10^'+e}const s=FL.fmt(Math.round(v*1e4)/1e4,4);return s.replace(/([,.]\d*?)0+$/,'$1').replace(/[,.]$/,'')};
+function labelOf(m,fd,l){const st=ST[m],t=tx(m,l);
+  if(fd.sec==='s1'){const I=st.ins[fd.i];return`${I[l]} – ${fd.kind==='d'?CS(l).div:CS(l).err}`.replace(/:$/,'')}
+  if(fd.sec==='s2'&&st.S.rows)return plain(t.cols[fd.col])+' · '+(fd.row==='m'?plain(t.med):(t.cols[0]+' '+fd.row));
+  if(fd.sec==='s2')return st.S.temp?`${plain(t.tL)} (τ = ${2*fd.col} min)`:plain(t.cols[fd.col]);
+  if(fd.sec==='s3')return plain(t.calc[fd.line].replace(BL,'…'))+(fd.nb>1?` (${fd.b+1})`:'');
+  if(fd.sec==='s4')return plain(t.res.replace(BL,'…'))+` (${fd.b+1})`;return`${CS(l).s6} 1`+(fd.nb>1?` (${fd.b+1})`:'')}
+function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows=[];
+  const sn=n=>Object.fromEntries(subOpts());
+  const show=(fd,v)=>fd.sel?(v==null||v===''?'–':(sn()[v]||v)):fmtv(v);
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=E.cor[k];
+    const grp=fd.sec==='s3'?st.s3.filter(g=>g.line===fd.line):fd.sec==='s4'?st.s4:null,last=grp&&grp[grp.length-1]===fd,gp=()=>{const L=grp.map(g=>!!E.ok[g.id.slice(st.p.length)]);return Math.round(2*L.filter(Boolean).length/L.length)};
+    const pts=fd.sec==='s1'?(E.ok[k]?2:0):fd.sec==='s2'?(st.S.rows?(fd===st.s2[st.s2.length-1]?E.P.s2:''):(E.ok[k]?1:0)):fd.sec==='q1'?(fd.b===fd.nb-1?E.P.q1:''):last?gp():'';
+    rows.push([c[fd.sec==='q1'?'s6':fd.sec],labelOf(E.m,fd,l),show(fd,E.f[k]),!!E.ok[k],t?(fd.sel?show(fd,t[0]):fmtv(t[0])+(t[1]!=null&&t[1]>0?' ± '+fmtv(t[1]):'')):'–',pts])});
+  if(st.S.temp)rows.push([plain(tx(mode,l).gT||''),'',`${E.P.g}`,E.P.g>0,`${st.S.graphPts}`,E.P.g]);
+  return rows}
+
+/* ---------- fișa completată (PDF), aceeași structură ca în Word ---------- */
+function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
+  const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
+  const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
+  else if(st.S.rows)tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr>`+[1,2,3,'m'].map(r=>`<tr><th>${r==='m'?mk(t.med):r}</th>`+t.cols.slice(1).map((_,i)=>{const fd=st.s2.find(q=>q.row===r&&q.col===i+1);return fd?`<td>${FL.esc(String(g(fd.id)))}</td>`:'<td style="background:#d9d9d9"></td>'}).join('')+'</tr>').join('');
+  else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
+  secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
+  if(st.S.temp)secs.push({t:ttl(sec('g')),pts:sec('g').pts,h:G.graphSheet?G.graphSheet(F):SH.lines(4)});
+  secs.push({t:ttl(sec('s3')),pts:sec('s3').pts,h:t.calc.map((ln,i)=>{const fs=st.s3.filter(f=>f.line===i);return`<p>${ln.match(BL)?line(ln,fs):mk(ln)+' '+val(fs[0],110)+' '+UU(G.kU,m,i)}</p>`}).join('')});
+  secs.push({t:ttl(sec('s4')),pts:2,h:`<p>${line(t.res,st.s4)}</p>`});
+  const txa=id=>F&&F.x&&F.x[id]?`<p style="border-bottom:1px solid #888;white-space:pre-wrap">${FL.esc(F.x[id])}</p>`:SH.lines(id==='cc'?5:1);
+  secs.push({t:ttl(sec('s5')),pts:5,h:`<p style="font-style:italic;font-size:11px">${c.concl}</p>${txa('cc')}`});
+  secs.push({t:ttl(sec('s6')),pts:sec('s6').pts,h:`<p>1. ${line(t.q[0][0],st.q1)} (${t.q[0][1]} ${c.p})</p>`+t.q.slice(1).map((q,i)=>`<p>${i+2}. ${mk(q[0])} (${q[1]} ${c.p})</p>${txa('x'+(i+2))}`).join('')});
+  return secs}
+
+/* ---------- exemplu de raport (pentru profesor) ---------- */
+function sample(x,good){const m=mode,st=ST[m],fx={},f={},sv={};
+  [...st.s1,...st.s2,...st.s3,...st.s4,...st.q1].forEach(fd=>{const k=fd.id.slice(st.p.length),t=(G.truth(x,fx,m,G.sampleRec?G.sampleRec(x,true).slice(0,11):null)||{})[k];if(!t)return;
+    let v=t[0];if(!good&&fd.sec==='s3')v=v*1.37;if(!fd.sel&&fd.d<9)v=Math.round(v*10**fd.d)/10**fd.d;fx[k]=v;if(fd.sel)sv[fd.id]=v;else f[fd.id]=v});
+  if(MULTI)sv.md=MK.indexOf(m);return{f,s:sv,rec:G.sampleRec?G.sampleRec(x,good):[]}}
+
+/* ---------- KIT ---------- */
+let K=null;
+if(MULTI){const sel=document.createElement('select');sel.id='md';sel.style.display='none';sel.innerHTML=MK.map((m,i)=>`<option value="${i}">${m}</option>`).join('');document.body.appendChild(sel)}
+render();
+K=KIT({LAB:G.LAB,salt:G.salt,seed:G.seed,repP:G.repP,skey:G.skey,file:G.file,clsPh:'7 A',TX,variant:G.variant,total:TOT,NOTA_LO,
+  fields:FIELDS,sels:SELS,texts:['cc','x2','x3'],rec:G.rec,recN:G.recN,recD:G.recD,
+  get cats(){return cats()},phet:G.phet,uconv:G.uconv,skip:id=>{if(id==='md')return true;const o=owner(id);return o!=null&&o!==mode},
+  score:(r,x)=>{const E=evalM(r,x);return{ok:E.ok,P:E.P,E}},detRows,sample,sheet,need:G.need,
+  keyHead:G.keyHead,keyRow:G.keyRow,
+  setVar(V,keep){G.setVar(V,keep)},stGet:()=>({m:mode,g:G.stGet?G.stGet():null}),stSet:o=>{if(o.m!=null&&MK.includes(o.m)&&o.m!==mode)setMode(o.m,true);if(G.stSet&&o.g)G.stSet(o.g)},
+  applyTx(){render();const tt=$('#teor6');if(tt)tt.innerHTML=mk(tx(mode).teor);const ff=$('#f6');if(ff)ff.innerHTML=mk(tx(mode).f);const ee=$('#ex6');if(ee){const x=tx(mode).ex;ee.innerHTML=x?mk(x):'';ee.hidden=!x}
+    $$('[data-m6]').forEach((b,i)=>b.textContent=FL.tr(TX,'modeN')[MK.indexOf(b.dataset.m6)]||b.dataset.m6);
+    const nt=$('#notaT');if(nt&&!nt.querySelector('.pr6')){const tr=document.createElement('tr');tr.className='pr6';tr.innerHTML=`<td>${CS().proc}</td>`+PRC.map((x,i)=>`<td>${i<9?x+'–'+(PRC[i+1]-1):'95–100'}%</td>`).join('');nt.appendChild(tr)}
+    const sh=nt&&nt.closest('.glass')&&nt.closest('.glass').querySelector('.sch6');if(nt&&!sh){const h=document.createElement('h4');h.className='sch6';h.style.margin='12px 0 6px';nt.parentElement.before(h)}const h4=$('.sch6');if(h4)h4.textContent=CS().sch;
+    G.applyTx&&G.applyTx()},
+  initDemo:G.initDemo,onTab:G.onTab,onInput:G.onInput});
+$$('[data-m6]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m6)));
+return{K,get mode(){return mode},setMode,ST,TOT,mk}};
+
+</script>
+
+<script>
+/* ===== Viteza medie a unui mobil (clasa a VII-a, CA nr. 1): uluc puțin înclinat, ruletă lipită de uluc,
+   bilă, cilindru la capătul de jos și cronometru mecanic (o rotație = 10 s, diviziunea 0,1 s).
+   Elevul așază bila la semnul de pornire (tragere cu mouse-ul sau buton), pornește cronometrul (clic pe cronometru
+   sau buton) și citește timpul; cronometrul se oprește la sunetul ciocnirii, cu mica întârziere a reacției. ===== */
 {
-/* ===== Curriculumul actual · Clasa a VII-a · LL nr. 1: viteza medie a unui mobil (alergare pe 50 m) ===== */
-const $=s=>document.querySelector(s);
-let K;const T=k=>K.T(k);
-const fmt=(x,d)=>FL.fmt(x,d),D50=50,ACC=4;
-/* timpul cursei: accelerare cu ACC până la vmax, apoi viteză constantă */
-const tRun=v=>{const d1=v*v/(2*ACC);return d1>=D50?Math.sqrt(2*D50/ACC):v/ACC+(D50-d1)/v};
-const xAt=(v,t)=>{const t1=v/ACC;return t<t1?ACC*t*t/2:Math.min(D50+8,v*v/(2*ACC)+v*(t-t1))};
-class Run{
-  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.st=-1;this.tr=0;this.k=0;this.sw=0;this.swOn=false;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const TB=k=>FL.tr(TX7,k),fmt=(x,d)=>FL.fmt(x,d);
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const LEN=1.5,TH=2.5*Math.PI/180;/* lungimea ulucului (m) și înclinarea desenată */
+class Chute{
+  constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.pos=0;this.st='ready';this.T=0;this.tw=0;this.k=1;this.flash=0;this.drag=null;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
-    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!this.p)return;this.step(dt);if(cv.offsetParent)this.draw()};requestAnimationFrame(loop)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
+    const up=()=>{if(this.drag){this.drag=null;if(Math.abs(this.pos-this.p.xm)<.03)this.pos=this.p.xm;this.o.onBall&&this.o.onBall()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
-  set(p){this.p=p;this.st=-1;this.tr=0;this.k=0;this.sw=0;this.swOn=false}
-  v(){return this.p.vs[this.k%3]}
-  go(){if(this.st>=0&&this.st<2)return;this.st=0;this.cd=3;this.tr=0}
-  step(dt){if(this.swOn)this.sw+=dt;if(this.st===0){this.cd-=dt;if(this.cd<=0){this.st=1;this.tr=-this.cd}}else if(this.st===1){this.tr+=dt;if(xAt(this.v(),this.tr)>=D50+6){this.st=2}}}
-  swToggle(){this.swOn=!this.swOn;if(!this.swOn&&this.st===2&&this.sw>1){this.o.onRun&&this.o.onRun(this.k,this.sw);this.k++;this.st=-1}}
-  swZero(){if(!this.swOn)this.sw=0}
-  draw(){const c=this.c,W=this.W,H=this.H,dk=FL.isDark();if(W<80)return;c.clearRect(0,0,W,H);c.fillStyle=dk?'#14532d':'#86efac';c.fillRect(0,0,W,H);
-    const x0=60,x1=W-60,y=H*.5,X=m=>x0+(x1-x0)*m/D50;c.fillStyle='#c2410c';c.fillRect(20,y-70,W-40,140);c.strokeStyle='rgba(255,255,255,.7)';c.lineWidth=2;[-35,0,35].forEach(o=>{c.beginPath();c.moveTo(20,y+o);c.lineTo(W-20,y+o);c.stroke()});
-    c.strokeStyle='#fff';c.lineWidth=5;[x0,x1].forEach(x=>{c.beginPath();c.moveTo(x,y-70);c.lineTo(x,y+70);c.stroke()});
-    c.fillStyle=dk?'#fff':'#14532d';c.font='800 13px Inter';c.textAlign='center';if(this.o.T){c.fillText(this.o.T('startL'),x0,y-80);c.fillText(this.o.T('finL'),x1,y-80)}
-    for(let m=10;m<D50;m+=10){c.fillStyle='rgba(255,255,255,.8)';c.fillRect(X(m)-1,y+60,2,10);c.font='700 11px Inter';c.fillText(m+' m',X(m),y+86)}
-    const xr=X(this.st===1||this.st===2?xAt(this.v(),this.tr):0),ph=this.st===1?Math.sin(this.tr*16):0;c.fillStyle='#1d4ed8';c.beginPath();c.arc(xr,y-26,9,0,7);c.fill();c.strokeStyle='#1d4ed8';c.lineWidth=5;c.lineCap='round';
-    c.beginPath();c.moveTo(xr,y-17);c.lineTo(xr,y+6);c.moveTo(xr,y+6);c.lineTo(xr+10*ph,y+26);c.moveTo(xr,y+6);c.lineTo(xr-10*ph,y+26);c.moveTo(xr,y-10);c.lineTo(xr+9*ph,y);c.moveTo(xr,y-10);c.lineTo(xr-9*ph,y);c.stroke();c.lineCap='butt';
-    if(this.st===0){c.fillStyle='rgba(0,0,0,.55)';c.beginPath();c.roundRect(W/2-60,24,120,56,12);c.fill();c.fillStyle='#fde047';c.font='900 34px Inter';c.fillText(String(Math.ceil(this.cd)),W/2,66)}
-    c.textAlign='left';if(this.o.show&&this.st>0){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,H-34,260,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';c.fillText(`t = ${FL.fmt(this.tr,2)} s  v = ${FL.fmt(this.v(),1)} m/s`,20,H-16)}}
+  set(p){this.p=p;this.pos=p.xm;this.st='ready';this.T=0;this.tw=0;this.k=1;this.flash=0}
+  /* timpul de mers până la cilindru și indicația cronometrului la măsurarea k */
+  tRun(){const p=this.p;return Math.sqrt(2*(p.xc-p.xm)/p.a)}
+  tRead(k){return this.tRun()+this.p.dl[(k-1)%3]}
+  atMark(){return Math.abs(this.pos-this.p.xm)<1e-4}
+  start(){if(this.st==='run')return'run';if(!this.atMark())return'mark';this.st='run';this.T=0;this.tw=0;this.flash=0;this.o.onRun&&this.o.onRun();return'ok'}
+  reset(){if(this.st==='run')return;this.pos=this.p.xm;this.st='ready';this.o.onBall&&this.o.onBall()}
+  step(dt){if(this.flash>0)this.flash=Math.max(0,this.flash-dt);if(this.st!=='run')return;const p=this.p,tr=this.tRun(),tk=this.tRead(this.k);this.T+=dt;
+    this.tw=Math.min(this.T,tk);this.pos=Math.min(p.xc,p.xm+p.a*Math.min(this.T,tr)**2/2);if(this.T>=tr&&this.flash===0&&this.T-dt<tr)this.flash=.5;
+    if(this.T>=Math.max(tr,tk)){this.tw=tk;this.pos=p.xc;this.st='done';const k=this.k;this.k=k%3+1;this.o.onDone&&this.o.onDone(k)}}
+  geo(){const W=this.W,H=this.H,R=Math.min(62,W*.1,(H-40)/7),X0=W*.05,kx=(W*.9)/LEN/Math.cos(TH),Y0=Math.max(2*R+70,H*.50);
+    return{W,H,R,X0,Y0,k:kx,yB:H-26,sw:{x:Math.min(W*.16,110),y:Math.max(2*R+70,H*.50)+Math.min(150,H*.28),r:Math.min(58,W*.09)}}}
+  P(g,s){return[g.X0+s*g.k*Math.cos(TH),g.Y0+s*g.k*Math.sin(TH)]}
+  pt(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+  hitBall(g,x,y){const [bx,by]=this.P(g,this.pos-.0125);return Math.hypot(x-bx,y-(by-9))<16}
+  hitSW(g,x,y){return Math.hypot(x-g.sw.x,y-g.sw.y)<g.sw.r+16}
+  pd(e){if(!this.p)return;const g=this.geo(),[x,y]=this.pt(e);
+    if(this.hitSW(g,x,y)){const r=this.start();this.o.onStart&&this.o.onStart(r);return}
+    if(!this.o.noDrag&&this.st!=='run'&&this.hitBall(g,x,y)){this.drag=1;this.st='ready';this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId)}}
+  pm(e){const g=this.geo(),[x,y]=this.pt(e);
+    if(this.drag){const s=(x-g.X0)/(g.k*Math.cos(TH))+.0125;this.pos=Math.max(.03,Math.min(this.p.xc,s));return}
+    this.cv.style.cursor=this.p&&(this.hitSW(g,x,y)||(!this.o.noDrag&&this.st!=='run'&&this.hitBall(g,x,y)))?'pointer':''}
+  scene(c,g,zoom){const p=this.p,dk=!zoom&&FL.isDark(),lw=zoom?.25:1;
+    const bg=c.createLinearGradient(0,0,0,g.yB);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.yB+g.H);
+    const tb=c.createLinearGradient(0,g.yB,0,g.H);tb.addColorStop(0,dk?'#7b5634':'#b98552');tb.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=tb;c.fillRect(-g.W,g.yB,g.W*3,g.H);
+    const [x0,y0]=this.P(g,0),[x1,y1]=this.P(g,LEN);
+    /* stativul cu clește la capătul de sus și suportul de jos */c.fillStyle='#94a3b8';c.fillRect(x0+6,y0+8,7,g.yB-y0-8);c.fillStyle='#334155';c.fillRect(x0-14,g.yB-8,50,8);c.fillStyle='#64748b';c.fillRect(x0,y0+4,22,7);
+    c.fillStyle='#94a3b8';c.fillRect(x1-14,y1+8,7,g.yB-y1-8);c.fillStyle='#334155';c.fillRect(x1-30,g.yB-8,40,8);
+    /* ulucul și ruleta lipită sub el (0 la capătul de sus) */c.save();c.translate(x0,y0);c.rotate(TH);const L=LEN*g.k;
+    c.fillStyle='#a16207';c.fillRect(0,0,L,8);c.fillStyle='#ca8a04';c.fillRect(0,-3,L,3);
+    c.fillStyle='#fde047';c.fillRect(0,8,L,16);c.strokeStyle='#854d0e';c.lineWidth=lw;c.strokeRect(0,8,L,16);
+    c.strokeStyle='#111';c.fillStyle='#111';c.font=`700 ${zoom?1.5:9}px Inter`;c.textAlign='center';
+    for(let mm=0;mm<=LEN*1000;mm+=zoom?1:10){const x=mm/1000*g.k,cm=mm%10===0,big=mm%100===0,half=mm%50===0;const h=zoom?(cm?4:half?3:2):(big?10:half?8:6);c.lineWidth=zoom?(cm?.09:.05):(big?1:.5);c.beginPath();c.moveTo(x,8);c.lineTo(x,8+h);c.stroke();
+      if(zoom&&cm)c.fillText(String(mm/10),x,13.8);else if(!zoom&&big)c.fillText(String(mm/10),x,23)}
+    if(!zoom){c.font='800 9px Inter';c.fillText(FL.lang==='ru'?'см':'cm',L-30,19)}
+    c.textAlign='left';
+    /* semnul de pornire (creion) */const xm=p.xm*g.k;c.strokeStyle='#1d4ed8';c.lineWidth=zoom?.12:1.4;c.beginPath();c.moveTo(xm,-12);c.lineTo(xm,9);c.stroke();
+    /* cilindrul de la capătul de jos */const xc=p.xc*g.k;c.fillStyle='#64748b';c.beginPath();c.roundRect(xc,-26,22,26,3);c.fill();c.fillStyle='#94a3b8';c.fillRect(xc,-26,4,26);
+    /* bila: marginea din față la poziția pos */const R=.0125*g.k;const bx=this.pos*g.k-R;const gr=c.createRadialGradient(bx-R/3,-R-R/3,1,bx,-R,R);gr.addColorStop(0,'#f8fafc');gr.addColorStop(1,'#475569');c.fillStyle=gr;c.beginPath();c.arc(bx,-R-.5,R,0,7);c.fill();
+    if(this.flash>0&&!zoom){c.fillStyle=`rgba(220,38,38,${this.flash*1.8})`;c.font='800 13px Inter';c.fillText(TB('clack'),xc-6,-36)}
+    c.restore();
+    if(!zoom)this.watch(c,g)}
+  watch(c,g){const {x,y,r}=g.sw;c.save();c.fillStyle='#cbd5e1';c.fillRect(x-6,y-r-16,12,10);c.beginPath();c.arc(x,y-r-20,7,0,7);c.fillStyle=this.st==='run'?'#16a34a':'#94a3b8';c.fill();
+    c.beginPath();c.arc(x,y,r+6,0,7);c.fillStyle='#475569';c.fill();c.beginPath();c.arc(x,y,r,0,7);c.fillStyle='#f8fafc';c.fill();
+    c.strokeStyle='#111';c.fillStyle='#111';c.textAlign='center';c.font=`700 ${Math.max(9,r*.2)}px Inter`;
+    for(let i=0;i<100;i++){const a=i/100*2*Math.PI-Math.PI/2,L=i%10===0?r*.16:i%5===0?r*.11:r*.06;c.lineWidth=i%10===0?1.4:.7;c.beginPath();c.moveTo(x+Math.cos(a)*r*.96,y+Math.sin(a)*r*.96);c.lineTo(x+Math.cos(a)*(r*.96-L),y+Math.sin(a)*(r*.96-L));c.stroke();
+      if(i%10===0)c.fillText(String(i/10),x+Math.cos(a)*r*.66,y+Math.sin(a)*r*.66+4)}
+    c.font=`800 ${Math.max(8,r*.15)}px Inter`;c.fillText(FL.lang==='ru'?'с':'s',x,y+r*.42);
+    const a=this.tw/10*2*Math.PI-Math.PI/2;c.strokeStyle='#dc2626';c.lineWidth=1.6;c.beginPath();c.moveTo(x-Math.cos(a)*r*.15,y-Math.sin(a)*r*.15);c.lineTo(x+Math.cos(a)*r*.93,y+Math.sin(a)*r*.93);c.stroke();
+    c.fillStyle='#111';c.beginPath();c.arc(x,y,3,0,7);c.fill();c.textAlign='left';c.restore()}
+  lens(c,g,lx,ly,fx,fy,lbl,Z){const R=g.R;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#f1f5f9';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
+    c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
+    c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const tw=c.measureText(lbl).width,bx=Math.max(6,Math.min(lx-tw/2-10,g.W-tw-26));c.beginPath();c.roundRect(bx,ly+R+10,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,bx+10,ly+R+25)}
+  pill(c,x,y,txt,col){c.font='700 12px Inter, sans-serif';const tw=c.measureText(txt).width;c.fillStyle=col;c.beginPath();c.roundRect(x,y,tw+20,24,12);c.fill();c.fillStyle='#fff';c.fillText(txt,x+10,y+16)}
+  draw(){const c=this.c,g=this.geo();if(g.W<80)return;c.clearRect(0,0,g.W,g.H);this.scene(c,g,false);
+    this.pill(c,12,12,TB('runN')+' '+this.k,'rgba(6,42,42,.82)');if(this.st!=='run'&&!this.atMark())this.pill(c,12,42,TB('notMark'),'rgba(180,83,9,.92)');
+    if(!this.o.noLens){const ly=g.R+14,a=this.P(g,this.p.xm),b=this.P(g,this.p.xc);
+      this.lens(c,g,g.W*.42,ly,a[0],a[1]+6,TB('lensA'),7);this.lens(c,g,g.W*.74,ly,b[0]+1,b[1]+6,TB('lensB'),7)}
+    if(this.o.show){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(g.W-312,g.H-34,300,26,9);c.fill();c.fillStyle='#e6fffa';c.font='700 12px "JetBrains Mono", monospace';
+      const d=this.p.xc-this.p.xm,t=this.tRun();c.fillText(`d=${fmt(d,3)} m  t=${fmt(t,2)} s  v=${fmt(d/t,3)} m/s`,g.W-302,g.H-16)}}
 }
-function variant(v,r){const b=5+r()*2,m=[1,.96,1.04].sort(()=>r()-.5);return{vs:m.map(q=>Math.round(b*q*100)/100)}}
-const eq=(a,b,t)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=t;
-const R3=[1,2,3],RC=['d','t','v','dv','e'],DEC={d:0,t:2,v:2,dv:2,e:1,vm:2,dvm:2,em:1,vf:2,dvf:2,ef:1,vkm:1};
-const IDS=[...R3.flatMap(i=>RC.map(k=>k+i)),'vm','dvm','em','vf','dvf','ef','vkm'];
-const mean=a=>(a[0]+a[1]+a[2])/3;
-function score(r,x){const f=r.f,ok={},Ts=x.vs.map(tRun),lo=Math.min(...Ts)-.4,hi=Math.max(...Ts)+.4;
-  R3.forEach(i=>{const o={},t=f['t'+i];o.t=eq(f['d'+i],50,.01)&&t>=lo&&t<=hi;o.v=eq(f['v'+i],f['d'+i]/t,.011+.003*f['d'+i]/t);o.dv=eq(f['dv'+i],Math.abs(f['v'+i]-f.vm),.011);o.e=eq(f['e'+i],f['dv'+i]/f['v'+i]*100,.15);ok[i]=o});
-  ok.vm=eq(f.vm,mean(R3.map(i=>f['v'+i])),.011);ok.dvm=eq(f.dvm,mean(R3.map(i=>f['dv'+i])),.011);ok.fv=ok.vm&&eq(f.vf,f.vm,.011)&&eq(f.dvf,f.dvm,.011);ok.fe=eq(f.ef,f.dvf/f.vf*100,.15);ok.km=eq(f.vkm,f.vf*3.6,.06);
-  const s=k=>R3.filter(i=>ok[i][k]).length;
-  return{ok,P:{tab:s('t')+s('v')+s('dv'),err:s('e')+(ok.dvm?1:0),fin:2*(ok.fv?1:0)+(ok.fe?1:0),q1:ok.km?2:0}}}
-function detRows(r,sc,T){const I=T('it'),h=T('hd'),f=r.f,x=sc.x,ok=sc.ok,rows=[],v=(y,d)=>Number.isFinite(y)?FL.fmt(y,d):'–',st=s=>s.replace(/<sub>(.*?)<\/sub>/g,'$1'),Ts=x.vs.map(tRun);
-  R3.forEach(i=>{const o=ok[i],rw=`, ${I.row} ${i}`;rows.push([h.tab,I.t+rw,v(f['t'+i],2),o.t,`${v(Math.min(...Ts)-.4,2)} … ${v(Math.max(...Ts)+.4,2)}`,o.t?1:0],[h.tab,I.v+rw,v(f['v'+i],2),o.v,v(f['d'+i]/f['t'+i],2),o.v?1:0],[h.tab,I.dv+rw,v(f['dv'+i],2),o.dv,v(Math.abs(f['v'+i]-f.vm),2),o.dv?1:0])});
-  R3.forEach(i=>rows.push([h.err,I.e+`, ${I.row} ${i}`,v(f['e'+i],1),ok[i].e,v(f['dv'+i]/f['v'+i]*100,1),ok[i].e?1:0]));rows.push([h.err,st(I.dvm),v(f.dvm,2),ok.dvm,v(mean(R3.map(i=>f['dv'+i])),2),ok.dvm?1:0]);
-  rows.push([h.fin,st(I.fv),`${v(f.vf,2)} ± ${v(f.dvf,2)}`,ok.fv,`${v(mean(R3.map(i=>f['v'+i])),2)} ± ${v(f.dvm,2)}`,ok.fv?2:0],[h.fin,st(I.fe),v(f.ef,1),ok.fe,v(f.dvf/f.vf*100,1),ok.fe?1:0],[h.q1,st(I.km),v(f.vkm,1),ok.km,v(f.vf*3.6,1),ok.km?2:0]);return rows}
-const rd=(x,d)=>Math.round(x*10**d)/10**d;
-function sample(x,good){const f={};x.vs.forEach((s,j)=>{const i=j+1,t=rd(tRun(s)+[.15,.2,.1][j]+(good||i!==2?0:2),2);Object.assign(f,{['d'+i]:50,['t'+i]:t,['v'+i]:rd(50/t,2)})});
-  f.vm=rd(mean(R3.map(i=>f['v'+i])),2);R3.forEach(i=>{f['dv'+i]=rd(Math.abs(f['v'+i]-f.vm),2);f['e'+i]=rd(f['dv'+i]/f['v'+i]*100,1)});f.dvm=rd(mean(R3.map(i=>f['dv'+i])),2);f.em=rd(f.dvm/f.vm*100,1);
-  Object.assign(f,{vf:f.vm,dvf:f.dvm,ef:f.em,vkm:rd(f.vm*3.6,1)*(good?1:2)});return{f}}
-function sheet(F,x,T){const g=id=>F?F[id]:'',B=T('barem'),ru=FL.lang==='ru',ms=ru?'м/с':'m/s',med=ru?'ср':FL.lang==='en'?'mean':'med';
-  const row=i=>`<tr><td>${i}</td>${RC.map(k=>`<td>${g(k+i)}</td>`).join('')}</tr>`;
-  const tx=id=>F&&F.x[id]?`<p style="border-bottom:1px solid #888">${K.esc(F.x[id])}</p>`:SH.lines(2);
-  return[{t:T('measH').replace(/^\d+\.\s*/,''),pts:B[0][1],h:`<table><tr>${['tN','td','tt','tv','tdv','te'].map(k=>`<th>${T(k)}</th>`).join('')}</tr>${R3.map(row).join('')}<tr><td colspan="3" style="text-align:right"><b>${T('tMed')}</b></td><td>${g('vm')}</td><td>${g('dvm')}</td><td>${g('em')}</td></tr></table>`},
-   {t:T('calcEx'),pts:B[1][1],h:`<p><i>v</i><sub>1</sub> = ${SH.v(g('v1'),60)} ${ms}; &nbsp; <i>v</i><sub>${med}</sub> = ${SH.v(g('vm'),60)} ${ms}; &nbsp; Δ<i>v</i><sub>1</sub> = ${SH.v(g('dv1'),60)} ${ms}; &nbsp; <i>ε</i><sub>1</sub> = ${SH.v(g('e1'),50)} %</p>`},
-   {t:T('final'),pts:B[2][1],h:`<p><i>v</i> = ( ${SH.v(g('vf'),64)} ± ${SH.v(g('dvf'),60)} ) ${ms}, &nbsp; <i>ε</i><sub>${med}</sub> = ${SH.v(g('ef'),50)} %</p>`},
-   {t:T('concl'),pts:B[3][1],h:tx('cc0')},{t:`${T('qs')}: 1. ${T('q1P')}`,pts:B[4][1],h:`<p><i>v</i> = ${SH.v(g('vkm'),70)} ${ru?'км/ч':'km/h'}</p>`},{t:`2. ${T('q.0')}`,pts:B[5][1],h:tx('cc1')}]}
-let S,D=null,F1,runs=[];
-K=KIT({LAB:'A71',salt:'fl-a71-',seed:7150,repP:'RA71',skey:'fizlab-lc71',file:'LL1_viteza_medie_cl7',clsPh:'7 B',
-  TX:TX71o,variant,total:22,NOTA_LO:[[0,1],[2,2],[3,3],[5,4],[8,5],[11,6],[14,7],[18,8],[20,9],[22,10]],
-  fields:IDS.map(id=>({id,d:DEC[id]??DEC[id.replace(/\d$/,'')]})),texts:['cc0','cc1'],
-  cats:[['tab','hd.tab',9],['err','hd.err',4],['fin','hd.fin',3],['q1','hd.q1',2]],
-  phet:['the-moving-man','The Moving Man'],uconv:h=>h.replace(/(?<=[\d>]\s?)m\/s/g,'м/с').replace(/(?<=[\d>]\s?)km\/h/g,'км/ч').replace(/(?<=[\d>]\s?)s\b/g,'с').replace(/(?<=[\d>]\s?)m\b/g,'м'),
-  score,detRows,sample,sheet,need:()=>runs.length>=3?null:T('needL'),
-  keyHead:T=>{const h=T('kh');return[T('nr'),T('hd.code'),h.T,h.v]},
-  keyRow:x=>{const Ts=x.vs.map(tRun);return[x.v,x.code,Ts.map(t=>fmt(t,2)).join(' / '),fmt(mean(Ts.map(t=>50/t)),2)]},
-  setVar(V,keep){S.set(V);if(!keep)runs=[];out()},stGet:()=>({runs,k:S.k}),stSet:o=>{runs=o.runs||[];S.k=o.k||runs.length;out()},
-  applyTx(){demoOut()},
-  initDemo(){if(D)return;D=new Run($('#cvD'),{T,show:true});D.set({vs:[6,6,6]});$('#dVs').addEventListener('input',demoSet);$('#dRun').onclick=()=>{demoSet();D.st=-1;D.go()};demoSet()}});
-function demoSet(){if(!D)return;const s=+$('#dVs').value;D.p.vs=[s,s,s];demoOut()}
-function demoOut(){if($('#oV'))$('#oV').textContent=FL.fmt(+$('#dVs').value,1)+(FL.lang==='ru'?' м/с':' m/s')}
-function out(){const e=$('#runs');if(e)e.textContent=runs.length?runs.map(q=>FL.fmt(q,2)+(FL.lang==='ru'?' с':' s')).join('; '):'–'}
-S=new Run($('#cvR'),{T,onRun:(k,t)=>{runs.push(+t.toFixed(2));out();K.save()}});
-setInterval(()=>{$('#sw').textContent=FL.fmt(S.sw,2)},50);
-$('#runB').onclick=()=>S.go();$('#swS').onclick=()=>S.swToggle();$('#swR').onclick=()=>S.swZero();
-addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|TEXTAREA|SELECT|BUTTON/.test((document.activeElement||{}).tagName||'')&&!document.querySelector('#t-virt').classList.contains('hide')){e.preventDefault();S.swToggle()}});
-F1=new Run($('#cvF1'),{T});F1.set({vs:[6,6,6]});F1.st=1;F1.tr=4;
-window.FLA71={S,get V(){return K.V},score:K.score,decodeRep:K.decodeRep,repCode:K.repCode,sampleCode:K.sampleCode,variant:K.variant};
-K.start();
+/* variantele: semnul de pornire, cilindrul, înclinarea (h la 1 m) și abaterile de reacție ale cronometrului */
+function variant(v){const r=rng(7100+v*149),xc=Math.round((1.38+r()*.07)*1000)/1000,d=Math.round((.8+r()*.4)*1000)/1000,h=Math.round((.011+r()*.011)*1000)/1000;
+  const dl=[0,1,2].map(()=>Math.round((r()-.5)*30)/100);return{xc,xm:Math.round((xc-d)*1000)/1000,h,a:7*h,dl,seed:v*577}}
+const fin=Number.isFinite,dOf=x=>Math.round((x.xc-x.xm)*1000)/1000,tOf=(x,k)=>Math.sqrt(2*dOf(x)/x.a)+x.dl[k-1];
+function truth(x,f){const o={};o.d0=[1,.001];o.e0=[.5,.001];o.d1=[.1,1e-4];o.e1=[.05,1e-4];const vv=[];
+  for(let r=1;r<=3;r++){const d=dOf(x),t=tOf(x,r);o[`t${r}_1`]=[d,.002];o[`t${r}_2`]=[t,.06];
+    const ds=fin(f[`t${r}_1`])?f[`t${r}_1`]:d,ts=fin(f[`t${r}_2`])&&f[`t${r}_2`]>0?f[`t${r}_2`]:t,v=ds/ts;o[`t${r}_3`]=[v,.005+.01*v];vv.push(fin(f[`t${r}_3`])?f[`t${r}_3`]:v)}
+  const vm=(vv[0]+vv[1]+vv[2])/3;o.tm_3=[vm,.003+.005*vm];const vms=fin(f.tm_3)?f.tm_3:vm;
+  o.k0_0=o.t1_3;o.k1_0=o.tm_3;o.r0=[vms,.003+.005*vms];o.q0=[10,1e-6];return o}
+const CFG=window.CFG7;
+let K7,S,D=null,seen={};
+const PG=['doc','tileT','tileS','crumb','h1','chips','retL'];
+const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX7[l]||{},pg=(TX7[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
+  o.tabs=src.tabs;o.simHint=src.simHint;o.ret=FL.tr(KT,'ret');base[l]=o});
+const msg=t=>{const e=$('#runMsg');if(e)e.textContent=t||''};
+S=new Chute($('#cvS'),{onDone:k=>{seen[k]=1;msg('');K7&&K7.K.save()},onStart:r=>msg(r==='mark'?TB('notMark'):''),onBall:()=>{msg('');K7&&K7.K.save()}});
+$('#btnGo').onclick=()=>{const r=S.start();msg(r==='mark'?TB('notMark'):'')};$('#btnBack').onclick=()=>S.reset();
+K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth,
+  iu:{'':{ro:['mm','s'],ru:['мм','с'],en:['mm','s']}},kU:{'':{ro:['',''],ru:['',''],en:['','']}},
+  phet:['the-moving-man','The Moving Man'],uconv:h=>h.replace(/(?<=[\d>]\s?)m\/s\b/g,'м/с').replace(/(?<=[\d>]\s?)s\b/g,'с').replace(/(?<=[\d>]\s?)m\b/g,'м'),
+  setVar(V,keep){S.set(V);if(!keep)seen={}},
+  stGet:()=>({k:S.k,pos:S.pos,tw:S.tw,seen}),stSet:o=>{S.st='ready';if(fin(o.k))S.k=o.k;if(fin(o.pos))S.pos=o.pos;if(fin(o.tw))S.tw=o.tw;seen=o.seen||{}},
+  need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
+  keyHead:T=>[T('nr'),T('hd.code'),'d, m','h, cm / 1 m','t₁ / t₂ / t₃, s','v₁ / v₂ / v₃, m/s'],
+  keyRow:x=>[x.v,x.code,fmt(dOf(x),3),fmt(x.h*100,1),[1,2,3].map(k=>fmt(tOf(x,k),2)).join(' / '),[1,2,3].map(k=>fmt(dOf(x)/tOf(x,k),3)).join(' / ')],
+  initDemo(){if(D)return;D=new Chute($('#cvD'),{show:true});const go=()=>{const d=+$('#dD').value/100,h=+$('#dH').value/1000,xc=1.42;D.set({xc,xm:xc-d,h,a:7*h,dl:[0,0,0]});
+      $('#oD').textContent=fmt(d,2)+(FL.lang==='ru'?' м':' m');$('#oH').textContent=fmt(h*100,1)+(FL.lang==='ru'?' см':' cm')};
+    ['dD','dH'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
+  applyTx(){$$('[data-tx7]').forEach(e=>e.textContent=TB(e.dataset.tx7))}});
+window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,dOf,tOf};
+K7.K.start();
 }
+
+</script>
+<script>
+/* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
+(function(){
+const MAP={'cl7-ll1':{pdfReal:'CN_VII_LL1'},'cv7-ll3':{pdfReal:'CA_VII_LL3'},'cv7-ll1':{pdfReal:'CA_VII_LL1'},'cl7-ll2':{pdfReal:'CN_VII_LL2'},'cv7-ll4':{pdfReal:'CA_VII_LL4'}};
+const pg=(location.pathname.match(/(c[lv]\d-ll\d)\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
+const P={ro:'Fișa elevului în Word (A4, o pagină), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
+ ru:'Лист ученика в формате Word (A4, одна страница) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, результат, выводы, вопросы и схема перевода баллов в отметку.',
+ en:'Student sheet in Word (A4, one page) following the common template: division value and instrument error, table, sample calculation, result, conclusions, questions and the points-to-grade scheme.'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||!M[b.id])return;
+ e.preventDefault();e.stopImmediatePropagation();const a=document.createElement('a');const nm=typeof M[b.id]==='function'?M[b.id]():M[b.id];a.href=`../fise/${nm}_${L()}.docx`;a.download='';document.body.appendChild(a);a.click();a.remove()},true);
+const fix=()=>{Object.keys(M).forEach(id=>{const b=document.getElementById(id);if(b&&/\(PDF\)/.test(b.textContent))b.textContent=b.textContent.replace('(PDF)','(Word)')});
+ document.querySelectorAll('[data-tx="realP"]').forEach(p=>{const t=P[(window.FL&&FL.lang)||'ro'];if(t&&p.textContent!==t)p.textContent=t})};
+new MutationObserver(fix).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
+})();
 
 </script>
 </body>
