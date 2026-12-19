@@ -288,21 +288,21 @@ en:{logout:'⎋ Leave teacher mode',tabs:['Lab sheet','Virtual lab','Teacher mod
 const TX7={
 ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],
  simHint:'Trageți rigla în sus sau în jos, ca gradația 0 să fie în dreptul capătului de sus al resortului (lupa de sus). Alegeți un corp, așteptați să se oprească și citiți în lupe forța pe scala dinamometrului și lungimea resortului pe riglă.',
- ctlH:'Corpul suspendat',none:'fără corp',bodiesP:'Pentru l₀ lăsați resortul fără corp, apoi suspendați pe rând corpurile 1, 2 și 3.',
+ ctlH:'Corpul suspendat',none:'fără corp',bodiesP:'Pentru l₀ lăsați resortul fără corp, apoi suspendați pe rând corpurile 1, 2 și 3: trageți corpul cu mouse-ul pe cârlig sau apăsați butonul lui.',
  lensTop:'Lupă: capătul de sus al resortului',lensF:'Lupă: scala dinamometrului',lensL:'Lupă: rigla la indicator',
  needB:'Suspendați pe rând toate cele trei corpuri și așteptați de fiecare dată să se oprească.',
  retL:['Lungimea resortului se măsoară de la capătul lui de sus până la indicator.','Citim după ce corpul s-a oprit și privim perpendicular pe scală.','1 mm = 0,001 m; 1 cm = 0,01 m.','k = F / Δl, cu Δl exprimat în metri; [k] = N/m.'],
  dK:'Constanta elastică k:',dB:'Corpul suspendat:',dIdeas:'Idei pentru demonstrație: pentru același corp, un resort cu k mai mare se alungește mai puțin; un corp de două ori mai greu produce o alungire de două ori mai mare.'},
 ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],
  simHint:'Перетащите линейку вверх или вниз, чтобы нулевое деление оказалось напротив верхнего конца пружины (верхняя лупа). Выберите тело, дождитесь, пока оно остановится, и по лупам считайте силу по шкале динамометра и длину пружины по линейке.',
- ctlH:'Подвешенное тело',none:'без тела',bodiesP:'Для l₀ оставьте пружину без тела, затем подвешивайте по очереди тела 1, 2 и 3.',
+ ctlH:'Подвешенное тело',none:'без тела',bodiesP:'Для l₀ оставьте пружину без тела, затем подвешивайте по очереди тела 1, 2 и 3: перетащите тело мышью на крючок или нажмите его кнопку.',
  lensTop:'Лупа: верхний конец пружины',lensF:'Лупа: шкала динамометра',lensL:'Лупа: линейка у указателя',
  needB:'Подвесьте по очереди все три тела и каждый раз дождитесь, пока тело остановится.',
  retL:['Длину пружины измеряют от её верхнего конца до указателя.','Отсчёт берём после остановки тела, глядя перпендикулярно шкале.','1 мм = 0,001 м; 1 см = 0,01 м.','k = F / Δl, где Δl выражено в метрах; [k] = Н/м.'],
  dK:'Жёсткость k:',dB:'Подвешенное тело:',dIdeas:'Идеи для демонстрации: при одном и том же теле пружина с большей жёсткостью растягивается меньше; тело вдвое большего веса вызывает вдвое большее удлинение.'},
 en:{tabs:['Worksheet','Virtual lab','Teacher mode'],
  simHint:'Drag the ruler up or down so that its 0 mark is level with the top end of the spring (upper magnifier). Choose a body, wait until it stops, and use the magnifiers to read the force on the spring balance scale and the length of the spring on the ruler.',
- ctlH:'Hanging body',none:'no body',bodiesP:'For l₀ leave the spring without a body, then hang bodies 1, 2 and 3 in turn.',
+ ctlH:'Hanging body',none:'no body',bodiesP:'For l₀ leave the spring without a body, then hang bodies 1, 2 and 3 in turn: drag a body onto the hook with the mouse or press its button.',
  lensTop:'Magnifier: top end of the spring',lensF:'Magnifier: spring balance scale',lensL:'Magnifier: ruler at the pointer',
  needB:'Hang all three bodies in turn and wait each time until the body stops.',
  retL:['The length of the spring is measured from its top end to the pointer.','Read after the body has stopped, looking straight at the scale.','1 mm = 0.001 m; 1 cm = 0.01 m.','k = F / Δl, with Δl in metres; [k] = N/m.'],
@@ -732,7 +732,7 @@ class Dyn{
   constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o||{};this.p=null;this.b=0;this.y=0;this.v=0;this.off=.008;this.drag=null;
     this.ro=new ResizeObserver(()=>this.size());this.ro.observe(cv);this.size();
     cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));
-    const up=()=>{if(this.drag){this.drag=null;this.o.onRuler&&this.o.onRuler()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+    const up=()=>{if(this.drag){this.drag=null;this.o.onRuler&&this.o.onRuler()}if(this.bd){const g=this.geo(),yp=g.top+(this.p.l0+this.y)*g.k,b=this.bd;this.bd=null;if(Math.abs(b.x-g.sx)<45&&b.y>yp-30&&b.y<yp+90){this.setB(b.i+1)}this.o.onBody&&this.o.onBody(this.b)}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
     let last=performance.now();const loop=now=>{requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;if(!cv.offsetParent||!this.p)return;this.step(dt);this.draw()};requestAnimationFrame(loop)}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
   set(p){this.p=p;this.b=0;this.y=0;this.v=0}
@@ -743,11 +743,17 @@ class Dyn{
   step(dt){const tg=this.ext(this.b),w=2*Math.PI*1.4,z=.14,a=-w*w*(this.y-tg)-2*z*w*this.v;this.v+=a*dt;this.y+=this.v*dt;if(this.o.onStable&&this.stable())this.o.onStable(this.b)}
   geo(){const W=this.W,H=this.H,top=48,k=Math.min((H-top-70)/.27,W*2.6);/* px pe metru */return{W,H,top,yB:H-26,k,sx:W*.40,rx:W*.40+24,R:Math.min(64,W*.12,(H-40)/7)}}
   rY(g){return g.top+this.off*g.k}/* y-ul gradației 0 a riglei */
-  pd(e){if(this.o.noRuler)return;const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  tableB(g){const o=[];for(let i=0,n=0;i<3;i++){if(i===this.b-1)continue;const h=20+i*7,w=24+i*3,x=g.W*.74+n*42;o.push({i,x,y:g.yB-h-6,w,h});n++}return o}
+  hitB(g,x,y){const yp=g.top+(this.p.l0+this.y)*g.k;if(this.b){const i=this.b-1,h=20+i*7,w=24+i*3;if(Math.abs(x-g.sx)<w/2+4&&y>yp+16&&y<yp+22+h)return{i,hook:true}}
+    for(const t of this.tableB(g))if(Math.abs(x-t.x)<t.w/2+4&&y>t.y&&y<t.y+t.h+8)return{i:t.i};return null}
+  pd(e){if(!this.p)return;const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    if(!this.o.noDrag){const h=this.hitB(g,x,y);if(h){if(h.hook)this.setB(0);this.bd={i:h.i,x,y};this.cv.setPointerCapture&&this.cv.setPointerCapture(e.pointerId);this.o.onBody&&this.o.onBody(this.b);return}}
+    if(this.o.noRuler)return;
     if(x>g.rx-6&&x<g.rx+40&&y>this.rY(g)-14&&y<this.rY(g)+.25*g.k){this.drag={y,o:this.off};this.cv.setPointerCapture(e.pointerId)}}
   pm(e){const g=this.geo(),r=this.cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
     if(this.drag){this.off=Math.max(-.02,Math.min(.03,this.drag.o+(y-this.drag.y)/g.k));return}
-    this.cv.style.cursor=!this.o.noRuler&&x>g.rx-6&&x<g.rx+40&&y>this.rY(g)-14&&y<this.rY(g)+.25*g.k?'grab':''}
+    if(this.bd){this.bd.x=x;this.bd.y=y;return}
+    this.cv.style.cursor=(!this.o.noDrag&&this.p&&this.hitB(g,x,y))||(!this.o.noRuler&&x>g.rx-6&&x<g.rx+40&&y>this.rY(g)-14&&y<this.rY(g)+.25*g.k)?'grab':''}
   scene(c,g,zoom){const p=this.p,dk=!zoom&&FL.isDark(),k=g.k,lw=zoom?.35:1;
     const bg=c.createLinearGradient(0,0,0,g.yB);bg.addColorStop(0,dk?'#173540':'#dcebea');bg.addColorStop(1,dk?'#0d222b':'#c3d9d8');c.fillStyle=bg;c.fillRect(-g.W,-g.H,g.W*3,g.yB+g.H);
     const tb=c.createLinearGradient(0,g.yB,0,g.H);tb.addColorStop(0,dk?'#7b5634':'#b98552');tb.addColorStop(1,dk?'#4d3119':'#8a5a31');c.fillStyle=tb;c.fillRect(-g.W,g.yB,g.W*3,g.H);
@@ -772,7 +778,8 @@ class Dyn{
       const gr=c.createLinearGradient(x-w/2,0,x+w/2,0);gr.addColorStop(0,cl[1]);gr.addColorStop(.5,cl[0]);gr.addColorStop(1,cl[1]);c.fillStyle=gr;c.beginPath();c.roundRect(x-w/2,yTop+6,w,h,4);c.fill();
       c.fillStyle='#111';c.font='800 11px Inter';c.textAlign='center';c.fillText(String(i+1),x,yTop+6+h/2+4);c.textAlign='left';return h+6};
     if(this.b)body(this.b-1,sx,yp+16);
-    for(let i=0,n=0;i<3;i++){if(i===this.b-1)continue;const x=g.W*.74+n*42;const h=20+i*7;body(i,x,g.yB-h-6);n++}}
+    for(const t of this.tableB(g)){if(this.bd&&this.bd.i===t.i)continue;body(t.i,t.x,t.y)}
+    if(this.bd&&!zoom){body(this.bd.i,this.bd.x,this.bd.y-10)}}
   lens(c,g,lx,ly,fx,fy,lbl,Z){const R=g.R;c.save();c.beginPath();c.arc(lx,ly,R,0,7);c.clip();c.fillStyle='#f1f5f9';c.fillRect(lx-R,ly-R,2*R,2*R);c.translate(lx,ly);c.scale(Z,Z);c.translate(-fx,-fy);this.scene(c,g,true);c.restore();
     c.save();c.strokeStyle='#0b3b4f';c.lineWidth=6;c.beginPath();c.arc(lx,ly,R+3,0,7);c.stroke();c.strokeStyle='#5eead4';c.lineWidth=2;c.beginPath();c.arc(lx,ly,R+7,0,7);c.stroke();c.restore();
     c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const tw=c.measureText(lbl).width,bx=Math.max(6,Math.min(lx-tw/2-10,g.W-tw-26));c.beginPath();c.roundRect(bx,ly+R+10,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lbl,bx+10,ly+R+25)}
@@ -805,7 +812,7 @@ const PG=['doc','tileT','tileS','crumb','h1','chips','retL'];
 const base={};['ro','ru','en'].forEach(l=>{const o={},src=TX7[l]||{},pg=(TX7[CFG.key]||{})[l]||{};PG.forEach(k=>{const v=pg[k]!==undefined?pg[k]:src[k];if(v!==undefined)o[k]=v});
   o.tabs=src.tabs;o.simHint=src.simHint;o.ret=FL.tr(KT,'ret');base[l]=o});
 function bodyBtns(){$$('#bodies button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b===S.b)))}
-S=new Dyn($('#cvS'),{onStable:b=>{if(b&&!seen[b]){seen[b]=1;K7&&K7.K.save()}},onRuler:()=>K7&&K7.K.save()});
+S=new Dyn($('#cvS'),{onStable:b=>{if(b&&!seen[b]){seen[b]=1;K7&&K7.K.save()}},onRuler:()=>K7&&K7.K.save(),onBody:()=>{bodyBtns();K7&&K7.K.save()}});
 $$('#bodies button').forEach(b=>b.onclick=()=>{S.setB(+b.dataset.b);bodyBtns();K7.K.save()});
 K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,file:CFG.file,modes:CFG.key,base,variant,truth:truthFn(CFG.CA),
   iu:{'':{ro:['mm','N'],ru:['мм','Н'],en:['mm','N']}},kU:{'':{ro:['','N/m'],ru:['','Н/м'],en:['','N/m']}},
@@ -815,7 +822,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>[1,2,3].every(b=>seen[b])?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'k, N/m','l₀, mm','P₁ / P₂ / P₃, N','l₁ / l₂ / l₃, mm'],
   keyRow:x=>[x.v,x.code,x.k,fmt(x.l0*1000,0),[0,1,2].map(i=>fmt(rd(x,i),2)).join(' / '),[0,1,2].map(i=>fmt((x.l0+ext(x,i))*1000,0)).join(' / ')],
-  initDemo(){if(D)return;D=new Dyn($('#cvD'),{show:true,noRuler:true});D.set({k:40,l0:.07,m:[.1,.18,.25],fr:[0,0,0]});
+  initDemo(){if(D)return;D=new Dyn($('#cvD'),{show:true,noRuler:true,noDrag:true});D.set({k:40,l0:.07,m:[.1,.18,.25],fr:[0,0,0]});
     const go=()=>{D.p.k=+$('#dK').value;D.setB(+$('#dB').value);$('#oK').textContent=$('#dK').value+(FL.lang==='ru'?' Н/м':' N/m');$('#oB').textContent=$('#dB').value};['dK','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx7]').forEach(e=>e.textContent=TB(e.dataset.tx7))}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth:truthFn(CFG.CA),ext,rd};
