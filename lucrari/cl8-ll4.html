@@ -788,7 +788,7 @@ class Circ{
     const {rh,bulb,bat,sw,mV,mA,sA,sV,xL,xR,yT}=g,yb=g.ybw,wire=dk?'#e2e8f0':'#334155';c.strokeStyle=wire;c.lineWidth=2;
     /* schema: bateria (stânga), ampermetrul pe firul de sus, becul (dreapta) cu voltmetrul în paralel, reostatul și întrerupătorul pe firul de jos */
     c.beginPath();c.moveTo(xL,bat.y-20);c.lineTo(xL,yT);c.lineTo(sA.x-16,yT);c.moveTo(sA.x+16,yT);c.lineTo(xR,yT);c.lineTo(xR,bulb.y-28);
-    c.moveTo(xR,bulb.y+26);c.lineTo(xR,yb);c.lineTo(rh.x1,yb);c.moveTo(rh.x0,yb);c.lineTo(sw.x+24,yb);c.moveTo(sw.x-24,yb);c.lineTo(xL,yb);c.lineTo(xL,bat.y+20);
+    c.moveTo(xR,bulb.y+26);c.lineTo(xR,yb);c.lineTo(rh.x1+16,yb);c.moveTo(rh.x0,yb);c.lineTo(sw.x+24,yb);c.moveTo(sw.x-24,yb);c.lineTo(xL,yb);c.lineTo(xL,bat.y+20);
     const yv1=bulb.y-44,yv2=bulb.y+40;c.moveTo(xR,yv1);c.lineTo(sV.x,yv1);c.lineTo(sV.x,sV.y-16);c.moveTo(sV.x,sV.y+16);c.lineTo(sV.x,yv2);c.lineTo(xR,yv2);c.stroke();
     c.fillStyle=wire;for(const [x,y] of [[xR,yv1],[xR,yv2]]){c.beginPath();c.arc(x,y,3.5,0,7);c.fill()}
     /* locurile libere din circuit: două borne; la tragere, locul apropiat se luminează în verde */
@@ -802,10 +802,12 @@ class Circ{
     /* bateria (verticală) */c.fillStyle='#1e293b';c.beginPath();c.roundRect(xL-16,bat.y-22,32,44,5);c.fill();c.fillStyle='#fbbf24';c.fillRect(xL-16,bat.y-22,32,12);c.fillStyle='#fff';c.font='800 11px Inter';c.textAlign='center';c.fillText('+',xL,bat.y-13);c.fillText('−',xL,bat.y+17);c.textAlign='left';
     /* întrerupătorul */c.fillStyle='#475569';c.beginPath();c.arc(sw.x-24,yb,4,0,7);c.arc(sw.x+24,yb,4,0,7);c.fill();c.strokeStyle=this.on?'#16a34a':'#b91c1c';c.lineWidth=4;c.beginPath();c.moveTo(sw.x-24,yb);
     if(this.on)c.lineTo(sw.x+24,yb);else c.lineTo(sw.x+18,yb-20);c.stroke();
-    /* reostatul: bobina, cursorul și cele trei poziții marcate */c.fillStyle='#78350f';c.beginPath();c.roundRect(rh.x0,yb-10,rh.x1-rh.x0,20,6);c.fill();c.strokeStyle='#b45309';c.lineWidth=1;
-    for(let x=rh.x0+8;x<rh.x1-6;x+=4){c.beginPath();c.moveTo(x,yb-9);c.lineTo(x+2,yb+9);c.stroke()}
-    c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 11px Inter';c.textAlign='center';for(let k=0;k<3;k++){const x=rh.x0+18+(rh.x1-rh.x0-36)*k/2;c.fillRect(x-1,yb+12,2,6);c.fillText(String(k+1),x,yb+30)}
-    const [kx,ky]=this.knob(g);c.fillStyle='#64748b';c.fillRect(rh.x0,ky-14,rh.x1-rh.x0,4);c.fillStyle='#0f766e';c.beginPath();c.roundRect(kx-12,ky-16,24,22,5);c.fill();c.fillRect(kx-2,ky+6,4,yb-ky-14);c.textAlign='left';
+    /* reostatul, notat schematic: dreptunghi (rezistor) și săgeata cursorului care îl atinge; cursorul e legat la borna din dreapta */
+    c.strokeStyle=wire;c.lineWidth=2;c.fillStyle=dk?'#0d222b':'#e6f0ef';c.beginPath();c.rect(rh.x0,yb-8,rh.x1-rh.x0,16);c.fill();c.stroke();
+    c.fillStyle=dk?'#e2e8f0':'#111';c.font='800 11px Inter';c.textAlign='center';for(let k=0;k<3;k++){const x=rh.x0+18+(rh.x1-rh.x0-36)*k/2;c.fillRect(x-1,yb+10,2,6);c.fillText(String(k+1),x,yb+28)}
+    const [kx,ky]=this.knob(g),yS=yb-34,tR=rh.x1+16;c.strokeStyle=wire;c.lineWidth=2;c.beginPath();c.moveTo(kx,yb-10);c.lineTo(kx,yS);c.lineTo(tR,yS);c.lineTo(tR,yb);c.stroke();
+    c.fillStyle=wire;c.beginPath();c.moveTo(kx,yb-9);c.lineTo(kx-6,yb-21);c.lineTo(kx+6,yb-21);c.closePath();c.fill();c.beginPath();c.arc(tR,yb,3.5,0,7);c.fill();
+    /* mânerul cursorului, pentru tragere cu mouse-ul */c.fillStyle='#0f766e';c.beginPath();c.arc(kx,yS,7,0,7);c.fill();c.textAlign='left';
     /* becul cu strălucirea proporțională cu puterea */const gl=this.gl;
     if(gl>.02){const gr=c.createRadialGradient(bulb.x,bulb.y-6,2,bulb.x,bulb.y-6,60);gr.addColorStop(0,`rgba(253,224,71,${.85*gl})`);gr.addColorStop(1,'rgba(253,224,71,0)');c.fillStyle=gr;c.beginPath();c.arc(bulb.x,bulb.y-6,60,0,7);c.fill()}
     c.fillStyle=`rgba(255,250,220,${.55+.4*gl})`;c.strokeStyle='#94a3b8';c.lineWidth=1.5;c.beginPath();c.arc(bulb.x,bulb.y-8,18,0,7);c.fill();c.stroke();
