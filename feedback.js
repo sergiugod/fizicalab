@@ -1,9 +1,8 @@
 /* ===== „Părerea ta contează”: comentarii publice (după aprobare) și sugestii private, ca pe pagina de examen la matematică.
-   Se salvează într-un tabel Google, prin Google Apps Script (ca pe pagina de examen pentru clasa a IX-a). Apare pe pagina principală
-   și pe fiecare lucrare de laborator; comentariile se afișează separat pentru fiecare pagină. Cât timp FEEDBACK_URL e gol, secțiunea nu apare. ===== */
+   Se salvează într-un tabel Google, prin Google Apps Script (ca pe pagina de examen pentru clasa a IX-a). Apare doar pe pagina de start. Cât timp FEEDBACK_URL e gol, secțiunea nu apare. ===== */
 (function(){
 const P=location.pathname,inLab=/\/lucrari\/[^/]+\.html$/.test(P),isHome=/\/(index\.html)?$/.test(P)&&!inLab;
-if(!inLab&&!isHome)return;
+if(!isHome)return;   /* doar pe pagina de start */
 const PAGE=inLab?P.split('/').pop().replace(/\.html$/,''):'home';
 /* ▼ AICI se pune adresa aplicației web (Apps Script) a tabelului Google „FizicaLab – păreri” ▼ */
 const FEEDBACK_URL='';
