@@ -41,23 +41,6 @@ service cloud.firestore {
       allow delete: if approved();
     }
 
-    // „Părerea ta contează”: oricine trimite (fără cont); comentariile se văd după aprobare, sugestiile private le văd doar administratorii
-    match /feedback/{id} {
-      allow get, list: if resource.data.approved == true || isAdmin();
-      allow create: if request.resource.data.keys().hasOnly(['page','type','stars','name','role','message','lang','approved','t'])
-        && request.resource.data.approved == false
-        && request.resource.data.type in ['comentariu','sugestie']
-        && request.resource.data.page is string && request.resource.data.page.size() <= 40
-        && request.resource.data.message is string && request.resource.data.message.size() >= 3 && request.resource.data.message.size() <= 600
-        && request.resource.data.name is string && request.resource.data.name.size() <= 40
-        && request.resource.data.role in ['', 'elev', 'profesor', 'părinte', 'altcineva']
-        && request.resource.data.stars is int && request.resource.data.stars >= 0 && request.resource.data.stars <= 5
-        && request.resource.data.lang in ['ro', 'ru', 'en']
-        && request.resource.data.t == request.time;
-      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['approved']);
-      allow delete: if isAdmin();
-    }
-
     match /classes/{cid} {
       allow get: if signed();
       allow list: if approved();

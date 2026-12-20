@@ -1,12 +1,13 @@
 /* ===== „Părerea ta contează”: comentarii publice (după aprobare) și sugestii private, ca pe pagina de examen la matematică.
-   Se salvează în Firestore (colecția „feedback”, proiectul FizicaLab). Apare pe pagina principală și pe fiecare lucrare de laborator;
-   comentariile se afișează separat pentru fiecare pagină. Firebase se încarcă doar când secțiunea ajunge aproape de ecran. ===== */
+   Se salvează într-un tabel Google, prin Google Apps Script (ca pe pagina de examen pentru clasa a IX-a). Apare pe pagina principală
+   și pe fiecare lucrare de laborator; comentariile se afișează separat pentru fiecare pagină. Cât timp FEEDBACK_URL e gol, secțiunea nu apare. ===== */
 (function(){
 const P=location.pathname,inLab=/\/lucrari\/[^/]+\.html$/.test(P),isHome=/\/(index\.html)?$/.test(P)&&!inLab;
 if(!inLab&&!isHome)return;
 const PAGE=inLab?P.split('/').pop().replace(/\.html$/,''):'home';
-const CFG={apiKey:"AIzaSyCuP-0pDXR0i_3S-ODGmxoYrBP5hlscehI",authDomain:"fizicalab-fa7b1.firebaseapp.com",projectId:"fizicalab-fa7b1",storageBucket:"fizicalab-fa7b1.firebasestorage.app"};
-const V='https://www.gstatic.com/firebasejs/10.12.2/';
+/* ▼ AICI se pune adresa aplicației web (Apps Script) a tabelului Google „FizicaLab – păreri” ▼ */
+const FEEDBACK_URL='';
+if(!FEEDBACK_URL)return;
 const T={
  ro:{h:'Părerea ta contează',intro:'Spune-ne ce ți-a folosit, ce nu a fost clar sau ce ar trebui adăugat. Comentariile apar mai jos după o scurtă verificare; sugestiile private ajung direct la autori.',
   introL:'Spune-ne cum a mers această lucrare: ce ți-a folosit, ce nu a fost clar sau ce ar trebui adăugat. Comentariile apar mai jos după o scurtă verificare; sugestiile private ajung direct la autori.',
@@ -44,11 +45,7 @@ const css=`#feedback .fbgrid{display:grid;grid-template-columns:minmax(0,1fr) mi
 #feedback .fbcm{border-top:1px solid var(--line);padding:12px 0}#feedback .fbcm:first-child{border-top:0;padding-top:2px}
 #feedback .fbcm .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-bottom:3px}#feedback .fbcm .st{color:#f59e0b;letter-spacing:1px}#feedback .fbcm small{color:var(--mut)}
 #feedback .fbcm p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}#feedback .fbempty{color:var(--mut);margin:4px 0}`;
-const st={type:'comentariu',stars:0,list:null,msg:'',cls:''};let db=null,FV=null,sec=null,started=false;
-const load=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=ko;document.head.appendChild(s)});
-async function getDb(){if(db)return db;
-  if(!(window.firebase&&firebase.firestore)){if(!window.firebase)await load(V+'firebase-app-compat.js');await load(V+'firebase-firestore-compat.js')}
-  const app=(firebase.apps||[]).find(a=>a.name==='feedback')||firebase.initializeApp(CFG,'feedback');db=app.firestore();FV=firebase.firestore.FieldValue;return db}
+const st={type:'comentariu',stars:0,list:null,msg:'',cls:''};let sec=null,started=false;
 function build(){const foot=document.querySelector('footer.foot');if(!foot)return;
   const sty=document.createElement('style');sty.textContent=css;document.head.appendChild(sty);
   sec=document.createElement('section');sec.className='band';sec.id='feedback';
@@ -67,15 +64,14 @@ function build(){const foot=document.querySelector('footer.foot');if(!foot)retur
     const say=(k,c)=>{st.msg=k;st.cls=c;draw()};
     if($('fbHp').value)return;if(msg.length<3){say('short','err');return}if(Date.now()-last<60000){say('wait','err');return}
     const btn=$('fbSend');btn.disabled=true;
-    try{const d=await getDb();await d.collection('feedback').add({page:PAGE,type:st.type,stars:st.stars,name:$('fbName').value.trim().slice(0,40),role:$('fbRole').value,message:msg.slice(0,600),lang:(window.FL&&FL.lang)||'ro',approved:false,t:FV.serverTimestamp()});
+    try{await fetch(FEEDBACK_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({pagina:PAGE,type:st.type,stars:st.stars,name:$('fbName').value.trim().slice(0,40),role:$('fbRole').value,message:msg.slice(0,600),lang:(window.FL&&FL.lang)||'ro',website:$('fbHp').value})});
       try{localStorage.setItem('fl-fb',String(Date.now()))}catch(x){}$('fbMsg').value='';$('fbCnt').textContent='0/600';st.stars=0;say(st.type==='comentariu'?'ok1':'ok2','ok')}
     catch(x){say('err','err')}finally{btn.disabled=false}});
   draw();
   const go=()=>{if(started)return;started=true;fetchList()};
   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();go()}},{rootMargin:'400px'});io.observe(sec)}else go();
   addEventListener('lab-lang',draw)}
-async function fetchList(){const to=setTimeout(()=>{if(st.list===null){st.list=[];draw()}},12000);try{const d=await getDb();const q=await d.collection('feedback').where('page','==',PAGE).where('approved','==',true).limit(60).get();
-    st.list=q.docs.map(x=>x.data()).filter(c=>c.type==='comentariu').sort((a,b)=>((b.t&&b.t.seconds)||0)-((a.t&&a.t.seconds)||0))}catch(x){st.list=[]}clearTimeout(to);draw()}
+async function fetchList(){try{const r=await fetch(FEEDBACK_URL+'?pagina='+encodeURIComponent(PAGE));const j=await r.json();st.list=(j&&j.comments)||[]}catch(x){st.list=[]}draw()}
 function draw(){if(!sec)return;const t=L(),$=id=>sec.querySelector('#'+id);
   $('fbH').textContent=t.h;$('fbIntro').textContent=inLab?t.introL:t.intro;
   const ty=$('fbType');ty.innerHTML='';[['comentariu',t.tc],['sugestie',t.ts]].forEach(([k,v])=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.className=st.type===k?'on':'';b.setAttribute('aria-pressed',String(st.type===k));b.onclick=()=>{st.type=k;draw()};ty.appendChild(b)});
@@ -85,10 +81,9 @@ function draw(){if(!sec)return;const t=L(),$=id=>sec.querySelector('#'+id);
   const s=$('fbStatus');s.textContent=st.msg?t[st.msg]:'';s.className='fbmsg '+st.cls;
   const Lb=$('fbList');Lb.innerHTML='';
   if(st.list===null||!st.list.length){const p=document.createElement('p');p.className='fbempty';p.textContent=st.list===null?t.load:t.none;Lb.appendChild(p);return}
-  st.list.forEach(c=>{const d=document.createElement('div');d.className='fbcm';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=c.name||t.anon;h.appendChild(b);
-    if(c.stars){const x=document.createElement('span');x.className='st';x.textContent='★'.repeat(Math.max(0,Math.min(5,+c.stars||0)));x.setAttribute('aria-label',c.stars+'/5');h.appendChild(x)}
-    const ri=ROLES.indexOf(c.role),dt=c.t&&c.t.seconds?new Date(c.t.seconds*1000).toLocaleDateString(((window.FL&&FL.lang)==='en')?'en-GB':((window.FL&&FL.lang)||'ro')):'';
-    const m=document.createElement('small');m.textContent=[ri>0?t.roles[ri]:'',dt].filter(Boolean).join(' · ');h.appendChild(m);d.appendChild(h);
-    const p=document.createElement('p');p.textContent=c.message||'';d.appendChild(p);Lb.appendChild(d)})}
+  st.list.forEach(c=>{const d=document.createElement('div');d.className='fbcm';const h=document.createElement('div');h.className='h';const b=document.createElement('b');b.textContent=c.n||t.anon;h.appendChild(b);
+    if(c.s){const x=document.createElement('span');x.className='st';x.textContent='★'.repeat(Math.max(0,Math.min(5,+c.s||0)));x.setAttribute('aria-label',c.s+'/5');h.appendChild(x)}
+    const ri=ROLES.indexOf(c.r);const m=document.createElement('small');m.textContent=[ri>0?t.roles[ri]:(c.r||''),c.d].filter(Boolean).join(' · ');h.appendChild(m);d.appendChild(h);
+    const p=document.createElement('p');p.textContent=c.m||'';d.appendChild(p);Lb.appendChild(d)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();

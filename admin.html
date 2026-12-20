@@ -52,7 +52,6 @@
       <div class="sum4" id="aSum"></div>
       <div class="glass card" style="margin-bottom:18px"><h3 data-ct="adm.pending"></h3><div id="aPend"></div></div>
       <div class="glass card" style="margin-bottom:18px"><h3><span data-ct="adm.all"></span> <small class="muted" id="aLim"></small></h3><div class="scroll"><table class="t ct" id="aAll"></table></div></div>
-      <div class="glass card" style="margin-bottom:18px" id="fbAdm"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0" id="fbAH"></h3><button class="btn alt" id="fbAR" type="button"></button></div><div class="scroll"><table class="t ct" id="fbAT"></table></div></div>
       <div class="glass card"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0" data-ct="adm.bySchool"></h3><button class="btn alt" id="aLoadSt" data-ct="adm.loadSt"></button></div><div class="scroll"><table class="t ct" id="aSch"></table></div></div>
     </div>
   </div></div>
@@ -105,30 +104,6 @@ addEventListener('lab-lang',()=>{texts();if(TS.length)draw()});
 texts();go();
 })();
 
-</script>
-<script>
-/* ===== Administrare: comentariile și sugestiile de pe pagini („Părerea ta contează”) ===== */
-(()=>{
-const $=s=>document.querySelector(s),esc=FL.esc;
-const TT={ro:{h:'Păreri și sugestii de pe pagini',r:'Reîncarcă',hd:['Data','Pagina','Tip','Nota','Nume','Rol','Mesaj','Stare',''],c:'comentariu',s:'sugestie privată',pub:'public',wait:'așteaptă',priv:'privat',ap:'Aprobă',hide:'Ascunde',del:'Șterge',q:'Ștergi mesajul?',none:'Nu sunt mesaje.',loc:'Mesajele se văd doar în regimul cu Firebase.'},
- ru:{h:'Отзывы и предложения со страниц',r:'Обновить',hd:['Дата','Страница','Тип','Оценка','Имя','Роль','Сообщение','Статус',''],c:'комментарий',s:'личное предложение',pub:'опубликован',wait:'ожидает',priv:'личное',ap:'Одобрить',hide:'Скрыть',del:'Удалить',q:'Удалить сообщение?',none:'Сообщений нет.',loc:'Сообщения видны только в режиме Firebase.'},
- en:{h:'Comments and suggestions from the pages',r:'Reload',hd:['Date','Page','Type','Rating','Name','Role','Message','Status',''],c:'comment',s:'private suggestion',pub:'public',wait:'waiting',priv:'private',ap:'Approve',hide:'Hide',del:'Delete',q:'Delete this message?',none:'No messages.',loc:'Messages are visible only in the Firebase mode.'}};
-const t=()=>TT[FL.lang]||TT.ro;let F=[];
-async function load(){if(!window.FLC||FLC.mode==='local'||!window.firebase||!firebase.apps.length){F=null;draw();return}
-  try{const q=await firebase.firestore().collection('feedback').get();F=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>((b.t&&b.t.seconds)||0)-((a.t&&a.t.seconds)||0))}catch(e){F=[]}draw()}
-async function act(id,a){const ref=firebase.firestore().collection('feedback').doc(id);if(a==='del'){if(!confirm(t().q))return;await ref.delete()}else await ref.update({approved:a==='ap'});load()}
-function draw(){const T=t();$('#fbAH').textContent=T.h;$('#fbAR').textContent=T.r;const tb=$('#fbAT');
-  if(F===null){tb.innerHTML=`<tr><td class="l">${T.loc}</td></tr>`;return}if(!F.length){tb.innerHTML=`<tr><td class="l">${T.none}</td></tr>`;return}
-  const pg=p=>p==='home'?'index':p;
-  tb.innerHTML=`<tr>${T.hd.map(x=>`<th>${x}</th>`).join('')}</tr>`+F.map(f=>{const com=f.type==='comentariu',dt=f.t&&f.t.seconds?new Date(f.t.seconds*1000).toLocaleString(FL.lang==='en'?'en-GB':FL.lang):'';
-    const stt=com?(f.approved?`<span class="st2 approved">${T.pub}</span>`:`<span class="st2 pending">${T.wait}</span>`):`<span class="st2">${T.priv}</span>`;
-    const bt=(com?(f.approved?`<button class="btn alt" data-f="hide" data-i="${f.id}">${T.hide}</button> `:`<button class="btn primary" data-f="ap" data-i="${f.id}">${T.ap}</button> `):'')+`<button class="btn alt" data-f="del" data-i="${f.id}">${T.del}</button>`;
-    const href=f.page==='home'?'index.html':'lucrari/'+encodeURIComponent(f.page)+'.html';
-    return `<tr><td class="num">${esc(dt)}</td><td><a href="${href}" target="_blank" rel="noopener">${esc(pg(f.page||''))}</a></td><td>${com?T.c:T.s}</td><td class="num">${f.stars?'★'.repeat(Math.min(5,+f.stars||0)):''}</td><td class="l">${esc(f.name||'')}</td><td>${esc(f.role||'')}</td><td class="l" style="white-space:pre-wrap;min-width:260px;max-width:520px">${esc(f.message||'')}</td><td>${stt}</td><td>${bt}</td></tr>`}).join('');
-  tb.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>act(b.dataset.i,b.dataset.f))}
-$('#fbAR').onclick=load;addEventListener('lab-lang',draw);
-const wait=setInterval(()=>{if(!$('#aPan').classList.contains('hide')){clearInterval(wait);load()}},700);draw();
-})();
 </script>
 </body>
 </html>
