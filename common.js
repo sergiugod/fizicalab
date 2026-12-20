@@ -41,3 +41,6 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
+
+/* „Părerea ta contează” (comentarii și sugestii): pe pagina principală și pe lucrări */
+(function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/common\.js(\?.*)?$/,'feedback.js'):'feedback.js';var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s)})();
