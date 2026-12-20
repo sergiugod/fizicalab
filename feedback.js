@@ -5,7 +5,7 @@ const P=location.pathname,inLab=/\/lucrari\/[^/]+\.html$/.test(P),isHome=/\/(ind
 if(!isHome)return;   /* doar pe pagina de start */
 const PAGE=inLab?P.split('/').pop().replace(/\.html$/,''):'home';
 /* ▼ AICI se pune adresa aplicației web (Apps Script) a tabelului Google „FizicaLab – păreri” ▼ */
-const FEEDBACK_URL='';
+const FEEDBACK_URL='https://script.google.com/macros/s/AKfycbyYyS6qGzsPvIZdmOwo_QDpTzcl9DQWaamzsu-rXSnLbe-grk8dE9CjI0cq7D2uT-hB/exec';
 if(!FEEDBACK_URL)return;
 const T={
  ro:{h:'Părerea ta contează',intro:'Spune-ne ce ți-a folosit, ce nu a fost clar sau ce ar trebui adăugat. Comentariile apar mai jos după o scurtă verificare; sugestiile private ajung direct la autori.',
