@@ -30,7 +30,7 @@ const LABS=[
  L('R',13,'XII · Curent alternativ','Capacitatea unui condensator în curent alternativ','Determină capacitatea condensatorului din măsurări în curent alternativ.','cap',true,'lucrari/cl12-ll2.html'),
  L('R',14,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet',true,'lucrari/cl12-ll3.html'),
  L('R',15,'XII · Unde electromagnetice','Diametrul unui fir prin difracția luminii','Determină diametrul firului din tabloul de difracție.','wave',true,'lucrari/cl12-ll4.html'),
- L('R',16,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave'),
+ L('R',16,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/cl12-ll5.html'),
  L('R',17,'XII · Fizica nucleului','Studiul urmelor particulelor încărcate','Analizează urmele particulelor încărcate după fotografii.','tracks'),
  L('U',1,'X · Cinematica','Studiul mișcării rectilinii uniform variate','Studiază mișcarea rectilinie uniform variată a unui corp.','speed',true,'lucrari/clu10-ll1.html'),
  L('U',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline',true,'lucrari/clu10-ll2.html'),
@@ -42,7 +42,7 @@ const LABS=[
  L('U',8,'XI · Electrostatica','Studiul experimental al unui condensator plan','Studiază cum depinde capacitatea de distanța dintre armături.','cap',true,'lucrari/clu11-ll8.html'),
  L('U',9,'XI · Electrocinetica','Rezistența internă a unei surse de curent','Determină rezistența internă a unei surse de curent.','circuit',true,'lucrari/clu11-ll9.html'),
  L('U',10,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet',true,'lucrari/clu12-ll10.html'),
- L('U',11,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave')
+ L('U',11,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/clu12-ll11.html')
 ];
 
 /* ---- fișele rapide: scop, materiale, formulă, pași, dificultate (1 ușor, 2 mediu, 3 avansat) ---- */
@@ -76,7 +76,7 @@ const FISA={
  R13:{d:3,s:'Determinarea capacității unui condensator din măsurări în curent alternativ.',m:['Generator de curent alternativ (50 Hz)','Întrerupător și condensator','Ampermetru și voltmetru de c.a.'],f:'C = 1 / (2π · ν · X_C)',n:'X_C = U / I – reactanța capacitivă',p:['Închide circuitul și fixează tensiunea generatorului la reper.','Citește U și I; calculează X_C și C.','Repetă pentru 3 tensiuni; calculează C mediu și erorile.']},
  R14:{d:2,s:'Studiul funcționării transformatorului și determinarea raportului de transformare.',m:['Transformator demontabil (N₁ = 200)','Trei bobine secundare','Generator de c.a. și întrerupător','Două voltmetre de c.a.'],f:'η = k_N / k_U',n:'k_N = N₁ / N₂; k_U = U₁ / U₂',p:['Pune o bobină secundară pe miez și închide circuitul.','Citește U₁ și U₂; calculează k_N, k_U și η.','Repetă pentru 3 bobine; calculează η mediu și erorile.']},
  R15:{d:3,s:'Determinarea diametrului unui fir subțire din tabloul de difracție a luminii laser.',m:['Laser (λ = 650 nm)','Fir subțire în suport','Ecran cu riglă','Banc optic cu riglă'],f:'d = λ · L / Δx',n:'Δx = X / 10 – distanța dintre minimele vecine',p:['Pune ecranul la distanța L de fir.','Măsoară X între minimele −5 și +5; calculează Δx și d.','Repetă pentru 3 distanțe; calculează d mediu și erorile.']},
- R16:{d:3,s:'Determinarea lungimii de undă a luminii cu rețeaua de difracție.',m:['Rețea de difracție cu perioadă cunoscută','Sursă de lumină sau laser','Ecran cu riglă'],f:'d · sin φ = k · λ',n:'d – perioada rețelei, k – ordinul maximului',p:['Așază rețeaua perpendicular pe fascicul și obține maximele pe ecran.','Măsoară distanța până la maximul de ordinul k și distanța până la ecran.','Calculează sin φ și lungimea de undă.']},
+ R16:{d:3,s:'Determinarea lungimii de undă a luminii cu rețeaua de difracție.',m:['Laser','Rețea de difracție (100 trăsături/mm)','Ecran cu riglă','Banc optic cu riglă'],f:'λ = d · sin φ / k',n:'sin φ = x / √(x² + L²); d = 10 000 nm',p:['Pune ecranul la distanța L de rețea.','Măsoară x pentru maximele de ordinul 1, 2 și 3.','Calculează sin φ, λ, λ mediu și erorile.']},
  R17:{d:3,s:'Studiul urmelor particulelor încărcate în câmp magnetic, după fotografii din camera cu ceață.',m:['Fotografii ale urmelor','Hârtie de calc','Riglă și raportor'],f:'r = m · v / (q · B)',n:'r – raza de curbură a urmei',p:['Copiază urma pe hârtie de calc.','Determină raza de curbură prin construcția a două coarde.','Compară sarcinile și impulsurile particulelor după raze.']},
 };
 ['1:R1','2:R2','3:R4','5:R5','6:R7','10:R14','11:R16'].forEach(x=>{const[a,b]=x.split(':');FISA['U'+a]={...FISA[b],d:Math.max(1,FISA[b].d-1)}});
