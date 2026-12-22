@@ -172,7 +172,7 @@ const OLD=[
  O('R','XI',6,'Determinarea capacității electrice a unui condensator',null,'cap',null,'lucrari/cv11-ll6.html'),
  O('R','XI',7,'Determinarea rezistenței interioare și a TEM a unei surse de curent',null,'circuit',null,'lucrari/cv11-ll7.html'),
  O('R','XI',8,'Determinarea rezistivității unui conductor',null,'circuit',null,'lucrari/cv11-ll8.html'),
- O('R','XII',1,'Studiul acțiunii câmpului magnetic asupra conductoarelor parcurse de curent electric',null,'magnet'),
+ O('R','XII',1,'Studiul acțiunii câmpului magnetic asupra conductoarelor parcurse de curent electric',null,'magnet',null,'lucrari/cv12-ll1.html'),
  O('R','XII',2,'Studiul transformatorului','R14','magnet'),
  O('R','XII',3,'Determinarea lungimii de undă a luminii cu ajutorul rețelei de difracție','R16','wave'),
  O('R','XII',4,'Studiul urmelor particulelor elementare încărcate','R17','tracks'),
