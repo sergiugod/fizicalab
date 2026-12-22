@@ -117,9 +117,9 @@ body.board .bd{filter:blur(7px);user-select:none}
 </div></footer>
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="common.js?v=20261222b"></script>
-<script src="cloud.js?v=20261222b"></script>
-<script src="cont_i18n.js?v=20261222b"></script>
+<script src="common.js?v=20261222c"></script>
+<script src="cloud.js?v=20261222c"></script>
+<script src="cont_i18n.js?v=20261222c"></script>
 <script>
 /* ===== Conturi: elev (nume + PIN) și profesor (e-mail / Google) ===== */
 (()=>{
@@ -145,6 +145,9 @@ const labOpts=lvl=>{const q=LV(lvl);if(!q.g)return`<option value="">${T('chooseL
     return g.length?`<optgroup label="${T(l)}${q.g>=10?' · '+T(p==='R'?'profR':'profU'):''}">${g.map(k=>`<option value="${k}">${LN(k)}</option>`).join('')}</optgroup>`:''}).join('')).join('')};
 const lvlOpts=v=>{const cur=String(v||''),known=LVLS.map(String).includes(cur);return`<option value="">${T('lvlL')}</option>`+(cur&&!known&&LV(cur).g?`<option value="${esc(cur)}" selected>${lvlName(cur)}</option>`:'')+
   LVLS.map(x=>`<option value="${x}"${cur===String(x)?' selected':''}>${lvlName(x)}</option>`).join('')};
+/* decodorul codurilor de răspuns: pagina lucrării, încărcată ascuns, care știe să-și citească propriile coduri */
+const DEC={};const decoder=lab=>DEC[lab]||(DEC[lab]=new Promise((res,rej)=>{const f=document.createElement('iframe');f.style.cssText='position:absolute;left:-9999px;top:0;width:1200px;height:900px;border:0';f.setAttribute('aria-hidden','true');f.tabIndex=-1;
+  f.src=FLC.LABS[lab].url+'?lang='+FL.lang;let n=0;const tick=()=>{try{const K=f.contentWindow&&f.contentWindow.LABK;if(K&&K.decodeRep&&K.score){res(K);return}}catch(e){}if(++n>150){delete DEC[lab];rej(new Error('load'));return}setTimeout(tick,100)};f.onload=tick;document.body.appendChild(f)}));
 const tmax=lab=>labTot(lab)-(FLC.LABS[lab]?FLC.LABS[lab].max:29);
 let view='login',curCls=null,board=false;
 
@@ -217,8 +220,9 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
       if(sb&&sb.first&&sb.first.D)acts.push(B2(`data-dt="${a.lab}|${s.key}"`,T('det')));
       return`<tr><td>${i+1}</td><td class="l">${esc(s.name)}</td><td class="num mono">${(a.codes&&a.codes[s.key])||'–'}</td><td class="${st[0]}">${st[1]}</td><td class="num">${sb&&sb.handed?fmtD(sb.handed.t):''}</td><td class="num bd">${au??'–'}</td><td class="bd">${sb?`<input class="tpi" data-lab="${a.lab}" data-k="${s.key}" inputmode="numeric" value="${tp}" placeholder="0–${mt}">`:'–'}</td><td class="num bd"><b>${tot??'–'}</b></td><td class="num bd"><b>${tot==null?'–':labNota(a.lab,tot)}</b></td>
         <td class="bd">${sb&&sb.handed?(sent?`<span class="okt">✓ ${T('sentG')}</span>`:B2(`data-gr="${a.lab}|${s.key}"`,T('sendG'),'warm')):''}</td><td class="num">${sb?(sb.n||1):''}</td><td style="white-space:nowrap">${acts.join(' ')}</td></tr>`}).join('');
-    return`<div class="glass card"><div class="rh"><h3>${LN(a.lab)}${a.due?` <small class="muted">· ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}</small>`:''}</h3><div class="row2" style="margin:0"><button class="btn warm" data-grall="${a.lab}">${T('sendAll')}</button><button class="btn alt" data-csv="${a.lab}">${T('csv')}</button><button class="btn alt" data-un="${a.lab}">${T('unassign')}</button></div></div>
+    return`<div class="glass card"><div class="rh"><h3>${LN(a.lab)}${a.due?` <small class="muted">· ${T('dueL')}: ${fmtD(new Date(a.due).getTime())}</small>`:''}</h3><div class="row2" style="margin:0"><button class="btn warm" data-grall="${a.lab}">${T('sendAll')}</button><button class="btn alt" data-bc="${a.lab}">${T('byCode')}</button><button class="btn alt" data-csv="${a.lab}">${T('csv')}</button><button class="btn alt" data-un="${a.lab}">${T('unassign')}</button></div></div>
       <div class="scroll"><table class="t ct"><tr><th>${T('h.n')}</th><th>${T('h.st')}</th><th>${T('h.code')}</th><th>${T('h.status')}</th><th>${T('h.when')}</th><th>${T('h.auto')} /${FLC.LABS[a.lab].max}</th><th>${T('h.tp')} /${mt}</th><th>${T('h.total')} /${labTot(a.lab)}</th><th>${T('h.grade')}</th><th>${T('h.send')}</th><th>${T('h.tries')}</th><th></th></tr>${rows}</table></div>
+      <div class="hide" id="bc-${a.lab}" style="margin-top:12px;display:grid;gap:8px"><p class="muted" style="margin:0">${T('byCodeP')}</p><div class="row2" style="margin:0"><select data-bcs="${a.lab}" style="flex:1;min-width:180px"><option value="">${T('bcNoSt')}</option>${S.map(s=>`<option value="${s.key}">${esc(s.name)}</option>`).join('')}</select><input data-bci="${a.lab}" class="mono" style="flex:2;min-width:240px" placeholder="${T('bcCode')}"><button class="btn primary" data-bcg="${a.lab}">${T('bcGo')}</button></div><div data-bco="${a.lab}"></div></div>
       <p class="th" style="color:var(--mut);font-size:13px;margin:8px 0 0">${T('firstN')}</p><div class="hide bd" id="det-${a.lab}" style="margin-top:12px"></div></div>`}).join(''):`<div class="glass card"><p class="muted" style="margin:0">${T('noAs')}</p></div>`;
   h+=`<div class="glass card"><h3>${T('students')} (${S.length})</h3>${S.length?`<div class="scroll"><table class="t ct"><tr><th>${T('h.n')}</th><th>${T('h.st')}</th><th>${T('h.joined')}</th><th></th></tr>${S.map((s,i)=>`<tr><td>${i+1}</td><td class="l">${esc(s.name)}</td><td class="num">${fmtD(s.joined)}</td><td><button class="btn alt" style="min-height:32px;padding:0 10px" data-rm="${s.key}">${T('rmSt')}</button></td></tr>`).join('')}</table></div>`:`<p class="muted" style="margin:0">${T('noSt')}</p>`}</div>`;
   box.innerHTML=h;
@@ -237,6 +241,22 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
   $$('[data-vz]').forEach(b=>b.onclick=()=>{const[lab,k,w]=b.dataset.vz.split('|'),sb=subOf(k,lab),a=A.find(x=>x.lab===lab),o=w==='l'?sb.last:w==='h'?sb.handed:sb.first,L=FLC.LABS[lab],ek='vz'+w+'_'+k;
     try{localStorage.setItem(L.sk+'-'+ek,o.snap)}catch(e){}
     const code=sb.vcode||(a&&a.codes&&a.codes[k])||'';window.open(`${L.url}?cod=${encodeURIComponent(code)}&elev=${encodeURIComponent(ek)}&nume=${encodeURIComponent(sb.name||'')}&t=${o.t}`,'_blank')});
+  /* verificarea după codul răspunsului: elevul a lucrat fără cont și a trimis codul */
+  $$('[data-bc]').forEach(b=>b.onclick=()=>{const p=$('#bc-'+b.dataset.bc);p.classList.toggle('hide');if(!p.classList.contains('hide'))p.querySelector('input').focus()});
+  $$('[data-bcg]').forEach(b=>b.onclick=async()=>{const lab=b.dataset.bcg,out=$(`[data-bco="${lab}"]`),code=$(`[data-bci="${lab}"]`).value.trim(),k=$(`[data-bcs="${lab}"]`).value,a=A.find(x=>x.lab===lab),L=FLC.LABS[lab];if(!code)return;
+    busy(b,true);out.innerHTML=`<p class="muted" style="margin:0">${T('bcLoad')}</p>`;
+    try{const K=await decoder(lab),r=K.decodeRep(code);if(!r){out.innerHTML=`<p style="margin:0;color:var(--bad)">${T('bcBad')}</p>`;return}
+      const sc=K.score(r),au=r.first!=null?r.first:sc.P.auto,w=k&&a&&a.codes&&a.codes[k]?FLC.codesOf(lab).indexOf(a.codes[k])+1:0;
+      let h=`<p style="margin:0">${T('bcRes').replace('{v}',r.v).replace('{a}',au).replace('{m}',L.max).replace('{n}',labNota(lab,au))}</p>`;
+      if(r.first!=null&&r.first!==sc.P.auto)h+=`<p class="muted" style="margin:0">${T('bcLast').replace('{a}',sc.P.auto).replace('{t}',r.tries||1)}</p>`;
+      if(w&&w!==r.v)h+=`<p style="margin:0;color:var(--warm,#c2410c)">${T('bcVarW').replace('{w}',w)}</p>`;
+      const sb=k?subOf(k,lab):null;
+      if(k&&sb&&sb.handed)h+=`<p class="muted" style="margin:0">${T('bcHanded')}</p>`;else if(k)h+=`<div><button class="btn warm" data-bcsave="1">${T('bcSave')}</button></div>`;
+      out.innerHTML=h;const sv=out.querySelector('[data-bcsave]');
+      if(sv)sv.onclick=async()=>{busy(sv,true);const s=S.find(x=>x.key===k),now=Date.now(),rep=code.replace(/\s/g,'').toUpperCase(),hd={rep,P:sc.P,D:'',t:now,snap:null};
+        const o=sb?{handed:hd,src:'cod'}:{key:k,name:s?s.name:'',lab,vcode:(a&&a.codes&&a.codes[k])||'',first:{rep,P:{...sc.P,auto:au},D:'',t:now,snap:null},n:Math.max(1,r.tries||1),last:{rep,P:sc.P,t:now,snap:null},handed:hd,src:'cod'};
+        try{await FLC.B.putSub(c.id,k+'_'+lab,o);teacherView()}catch(e){busy(sv,false);out.insertAdjacentHTML('beforeend',`<p style="margin:0;color:var(--bad)">${esc(errT(e))}</p>`)}};
+    }catch(e){out.innerHTML=`<p style="margin:0;color:var(--bad)">${T('bcLoadErr')}</p>`}finally{busy(b,false)}});
   $$('[data-csv]').forEach(b=>b.onclick=()=>{const lab=b.dataset.csv,a=A.find(x=>x.lab===lab),H=T('h');
     const rows=[[H.n,H.st,H.code,H.status,H.auto,H.tp,H.total,H.grade,H.when,H.tries]];
     S.forEach((s,i)=>{const sb=subOf(s.key,lab),au=sb&&sb.first&&sb.first.P?sb.first.P.auto:'',tp=sb&&sb.tp!=null?sb.tp:'',tot=au===''?'':au+(+tp||0);rows.push([i+1,s.name,(a.codes&&a.codes[s.key])||'',!sb?T('notyet'):sb.handed?T('done'):T('inwork'),au,tp,tot,tot===''?'':labNota(lab,tot),sb&&sb.handed?fmtD(sb.handed.t):'',sb?sb.n||1:''])});
