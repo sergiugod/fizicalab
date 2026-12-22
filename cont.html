@@ -129,12 +129,22 @@ const errT=e=>{const c=String(e&&e.code||''),M={'auth/admin-restricted-operation
   const m=T('err.'+(M[c]||c));try{console.error('FizicaLab',e)}catch(x){}return m||T('err.net')+' ['+(c||String(e&&e.message||e).slice(0,120))+']'};
 const fmtD=t=>t?new Date(t).toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang):'';
 const ROM={6:'VI',7:'VII',8:'VIII',9:'IX',10:'X',11:'XI',12:'XII'};
-/* metadatele lucrării din adresa ei: cl = curriculumul nou, cv = curriculumul actual */
-const LM=k=>{const L=FLC.LABS[k],m=L&&/c([lv])(\d+)-ll(\d+)/.exec(L.url);return m?{cn:m[1]==='l',g:+m[2],n:+m[3]}:{cn:true,g:0,n:0}};
-const LN=k=>{const m=LM(k);return`${T(m.cn?'cnAb':'caAb')} · ${ROM[m.g]||''}-${m.n} · ${T('labs.'+k)}`};
-const labOpts=lvl=>{if(!lvl)return`<option value="">${T('chooseLvl')}</option>`;const K=Object.keys(FLC.LABS).filter(k=>LM(k).g===+lvl),grp=cn=>K.filter(k=>LM(k).cn===cn).sort((a,b)=>LM(a).n-LM(b).n);
-  return[[true,'cnG'],[false,'caG']].map(([cn,l])=>{const g=grp(cn);return g.length?`<optgroup label="${T(l)}">${g.map(k=>`<option value="${k}">${LN(k)}</option>`).join('')}</optgroup>`:''}).join('')};
-const lvlOpts=v=>`<option value="">${T('lvlL')}</option>`+[6,7,8,9].map(g=>`<option value="${g}"${+v===g?' selected':''}>${T('lvlFmt').replace('{r}',ROM[g]).replace('{n}',g)}</option>`).join('');
+/* metadatele lucrării din adresa ei: cl = curriculumul nou, cv = curriculumul actual; u = profilul umanist (liceu) */
+const NUM={A76:5},HIDE={A77:1};
+const LM=k=>{const L=FLC.LABS[k],m=L&&/c([lv])(u?)(\d+)-ll(\d+)/.exec(L.url);return m?{cn:m[1]==='l',p:m[2]?'U':'R',g:+m[3],n:NUM[k]||+m[4]}:{cn:true,p:'R',g:0,n:0}};
+/* nivelul clasei: '6'…'9' la gimnaziu; '10R', '10U', '11R'… la liceu (R = profil real, U = profil umanist) */
+const LV=v=>{const m=/^(\d{1,2})([RU]?)$/.exec(String(v||'').trim());return m?{g:+m[1],p:m[2]||''}:{g:0,p:''}};
+const LVLS=[6,7,8,9,'10R','10U','11R','11U','12R','12U'];
+const lvlName=v=>{const q=LV(v);return T('lvlFmt').replace('{r}',ROM[q.g]||'').replace('{n}',q.g)+(q.p?', '+T(q.p==='R'?'profR':'profU'):'')};
+const LN=k=>{const m=LM(k);return`${T(m.cn?'cnAb':'caAb')} · ${ROM[m.g]||''}-${m.n} · ${T('labs.'+k)||''}`};
+const labOpts=lvl=>{const q=LV(lvl);if(!q.g)return`<option value="">${T('chooseLvl')}</option>`;
+  const K=Object.keys(FLC.LABS).filter(k=>!HIDE[k]&&LM(k).g===q.g&&(q.g<10||!q.p||LM(k).p===q.p));
+  if(!K.length)return`<option value="">${T('noLabs')}</option>`;
+  const ps=q.g>=10&&!q.p?['R','U']:[q.p||'R'];
+  return ps.map(p=>[[true,'cnG'],[false,'caG']].map(([cn,l])=>{const g=K.filter(k=>LM(k).cn===cn&&(q.g<10||LM(k).p===p)).sort((a,b)=>LM(a).n-LM(b).n);
+    return g.length?`<optgroup label="${T(l)}${q.g>=10?' · '+T(p==='R'?'profR':'profU'):''}">${g.map(k=>`<option value="${k}">${LN(k)}</option>`).join('')}</optgroup>`:''}).join('')).join('')};
+const lvlOpts=v=>{const cur=String(v||''),known=LVLS.map(String).includes(cur);return`<option value="">${T('lvlL')}</option>`+(cur&&!known&&LV(cur).g?`<option value="${esc(cur)}" selected>${lvlName(cur)}</option>`:'')+
+  LVLS.map(x=>`<option value="${x}"${cur===String(x)?' selected':''}>${lvlName(x)}</option>`).join('')};
 const tmax=lab=>labTot(lab)-(FLC.LABS[lab]?FLC.LABS[lab].max:29);
 let view='login',curCls=null,board=false;
 
@@ -233,7 +243,7 @@ async function teacherView(){$('#vTeacher').classList.remove('hide');const u=FLC
     const csv='﻿'+rows.map(r=>r.map(x=>{x=String(x);return/[",;\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(';')).join('\r\n');
     const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));el.download=`${c.name.replace(/[^\p{L}\p{N} _-]/gu,'')}_${lab}.csv`;document.body.appendChild(el);el.click();el.remove()});
 }
-$('#addCls').onclick=async()=>{const n=$('#newCls').value.trim();if(!n)return;const lv=$('#newLvl').value||(/^\s*(\d{1,2})/.exec(n)||[])[1]||'';const c=await FLC.createClass(n,lv);curCls=c.id;$('#newCls').value='';$('#newLvl').value='';teacherView()};
+$('#addCls').onclick=async()=>{const n=$('#newCls').value.trim();if(!n)return;const lv=$('#newLvl').value||(m=>m?(+m[1]>=10&&m[2]?m[1]+m[2].toUpperCase():m[1]):'')(/^\s*(\d{1,2})\s*([RrUu](?![a-zа-я]))?/.exec(n));const c=await FLC.createClass(n,lv);curCls=c.id;$('#newCls').value='';$('#newLvl').value='';teacherView()};
 $('#newCls').addEventListener('keydown',e=>{if(e.key==='Enter')$('#addCls').click()});
 
 /* ---------- texte ---------- */
