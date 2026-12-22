@@ -38,8 +38,8 @@ const LABS=[
  L('U',4,'X · Lucrul și energia','Lucrul forței de greutate și variația energiei cinetice','Compară lucrul forței de greutate cu variația energiei cinetice.','incline'),
  L('U',5,'X · Oscilații','Pendulul elastic și constanta elastică a resortului','Studiază pendulul elastic și află constanta resortului.','spring'),
  L('U',6,'XI · Gazul ideal','Transformările simple ale gazului ideal','Studiază o transformare izotermă, izobară sau izocoră.','gas',true,'lucrari/clu11-ll6.html'),
- L('U',7,'XI · Termodinamica','Determinarea căldurii specifice a unei substanțe','Determină căldura specifică a unei substanțe prin metoda calorimetrică.','heat'),
- L('U',8,'XI · Electrostatica','Studiul experimental al unui condensator plan','Studiază cum depinde capacitatea de distanța dintre armături.','cap'),
+ L('U',7,'XI · Termodinamica','Determinarea căldurii specifice a unei substanțe','Determină căldura specifică a unei substanțe prin metoda calorimetrică.','heat',true,'lucrari/clu11-ll7.html'),
+ L('U',8,'XI · Electrostatica','Studiul experimental al unui condensator plan','Studiază cum depinde capacitatea de distanța dintre armături.','cap',true,'lucrari/clu11-ll8.html'),
  L('U',9,'XI · Electrocinetica','Rezistența internă a unei surse de curent','Determină rezistența internă a unei surse de curent.','circuit',true,'lucrari/clu11-ll9.html'),
  L('U',10,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet'),
  L('U',11,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave')
