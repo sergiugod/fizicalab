@@ -5,7 +5,7 @@ const FB_CONFIG={apiKey:"AIzaSyCuP-0pDXR0i_3S-ODGmxoYrBP5hlscehI",authDomain:"fi
 /* Supabase: baza de date folosită acum (FB_CONFIG rămâne doar pentru mutarea datelor vechi) */
 const SB_CONFIG={url:"https://wvpswjhiabziomnxfkah.supabase.co",key:"sb_publishable_aOTliMZn8IYrEqe2J_iLaw_D0TKGOiU"};
 const ADMINS=['godser@gmail.com','godovaniucana@gmail.com'];
-const MAX_TEACHERS=20;
+const MAX_TEACHERS=200;
 /* lucrările care pot fi atribuite: codurile variantelor se calculează la fel ca în pagina lucrării */
 const N34=[[0,1],[2,2],[4,3],[7,4],[11,5],[16,6],[21,7],[27,8],[30,9],[33,10]];
 const LABS_ACC={A111:{url:'lucrari/cv11-ll1.html',sk:'fizlab11-a111',pre:'A111',salt:'fl-a111-',max:31,tot:40,lo:[[0,1],[2,2],[4,3],[8,4],[14,5],[20,6],[26,7],[30,8],[34,9],[38,10]]},
