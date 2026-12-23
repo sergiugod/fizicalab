@@ -44,3 +44,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 /* „Părerea ta contează” (comentarii și sugestii): pe pagina principală și pe lucrări */
 (function(){var cs=document.currentScript,src=cs&&cs.src?cs.src.replace(/common\.js(\?.*)?$/,'feedback.js'):'feedback.js';var s=document.createElement('script');s.src=src;s.async=true;document.head.appendChild(s)})();
+
+/* ===== statistici de vizite (GoatCounter, fără cookie): pagina de start și paginile lucrărilor; fiecare lucrare se numără separat ===== */
+(function(){const p=location.pathname,start=/\/(index\.html)?$/.test(p),lab=p.includes('/lucrari/');if(!start&&!lab)return;if(/^(localhost|127\.|file:)/.test(location.hostname)||location.protocol==='file:')return;
+  if(document.querySelector('script[data-goatcounter]'))return;const s=document.createElement('script');s.async=true;s.src='//gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://sergiugod.goatcounter.com/count');document.head.appendChild(s)})();
