@@ -51,6 +51,7 @@
       <div class="bar"><div id="aWho"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn alt" href="cont.html" data-ct="classes"></a><button class="btn alt" id="aCsv" data-ct="adm.csv"></button><button class="btn alt" id="aOut" data-ct="logout"></button></div></div>
       <div class="sum4" id="aSum"></div>
       <div class="glass card" style="margin-bottom:18px"><h3 data-ct="adm.pending"></h3><div id="aPend"></div></div>
+      <div class="glass card" style="margin-bottom:18px"><h3 data-ct="adm.unf"></h3><p class="muted" data-ct="adm.unfP" style="margin:0 0 10px"></p><div id="aUnf"></div></div>
       <div class="glass card" style="margin-bottom:18px"><h3><span data-ct="adm.all"></span> <small class="muted" id="aLim"></small></h3><div class="scroll"><table class="t ct" id="aAll"></table></div></div>
       <div class="glass card"><div class="bar" style="margin:0 0 10px"><h3 style="margin:0" data-ct="adm.bySchool"></h3><button class="btn alt" id="aLoadSt" data-ct="adm.loadSt"></button></div><div class="scroll"><table class="t ct" id="aSch"></table></div></div>
     </div>
@@ -63,15 +64,15 @@
 </div></footer>
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script src="common.js"></script>
-<script src="cloud.js"></script>
-<script src="cont_i18n.js"></script>
+<script src="common.js?v=20261223c"></script>
+<script src="cloud.js?v=20261223c"></script>
+<script src="cont_i18n.js?v=20261223c"></script>
 <script>
 /* ===== Administrare: aprobarea profesorilor și situația generală ===== */
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=FL.esc;
 const fmtD=t=>t?new Date(t).toLocaleDateString(FL.lang==='en'?'en-GB':FL.lang):'';
-let TS=[],CS=[],stCount=null;
+let TS=[],CS=[],AC=[],stCount=null;
 $('#aG').onclick=async()=>{if(FLC.mode==='local'){$('#aDemo').classList.remove('hide');return}try{await FLC.google();go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')+' ['+(e.code||e.message)+']'}};
 $('#aGo').onclick=async()=>{try{await FLC.google($('#aEmail').value,'');go()}catch(e){$('#aMsg').textContent=T('err.'+e.code)||T('err.net')+' ['+(e.code||e.message)+']'}};
 $('#aOut').onclick=async()=>{await FLC.logout();try{localStorage.removeItem('fl-acc-t')}catch(e){}go()};
@@ -84,7 +85,7 @@ async function go(){let r={role:'none'};try{r=await FLC.ready()}catch(e){}
   if(u&&r.role!=='admin')$('#aMsg').textContent=T('adm.no');
   if(r.role!=='admin')return;try{localStorage.setItem('fl-acc-t','1')}catch(e){}
   $('#aWho').innerHTML=`${T('hello')}, <b>${esc(u.name||u.email)}</b>`;
-  [TS,CS]=await Promise.all([FLC.B.listTeachers(),FLC.B.classes()]);TS.sort((a,b)=>(b.created||0)-(a.created||0));draw()}
+  [TS,CS,AC]=await Promise.all([FLC.B.listTeachers(),FLC.B.classes(),FLC.B.accounts?FLC.B.accounts().catch(()=>[]):[]]);TS.sort((a,b)=>(b.created||0)-(a.created||0));draw()}
 function act(uid,a){return async()=>{if(a==='remove'&&!confirm(T('adm.rmQ')))return;if(a==='approve'&&TS.filter(t=>t.status==='approved').length>=FLC.MAX){alert(T('adm.limit')+': '+FLC.MAX);return}
   if(a==='remove')await FLC.B.removeTeacher(uid);else await FLC.B.setStatus(uid,a==='approve'?'approved':'rejected');go()}}
 function draw(){const H=T('adm.h'),ap=TS.filter(t=>t.status==='approved').length,pe=TS.filter(t=>t.status==='pending');
@@ -98,6 +99,9 @@ function draw(){const H=T('adm.h'),ap=TS.filter(t=>t.status==='approved').length
   $('#aAll').innerHTML=head+TS.map(row).join('');
   const sch={};TS.forEach(t=>{const k=(t.school||'—').trim();sch[k]=sch[k]||{t:0,c:0,s:0};sch[k].t++;CS.filter(c=>c.teacher===t.uid).forEach(c=>{sch[k].c++;if(stCount)sch[k].s+=stCount[c.id]||0})});
   $('#aSch').innerHTML=`<tr><th>${H[2]}</th><th>${T('teacher')}</th><th>${T('adm.sum')[2]}</th><th>${T('adm.sum')[3]}</th></tr>`+Object.entries(sch).sort((a,b)=>b[1].t-a[1].t).map(([k,v])=>`<tr><td class="l">${esc(k)}</td><td class="num">${v.t}</td><td class="num">${v.c}</td><td class="num">${stCount?v.s:'–'}</td></tr>`).join('');
+  const H2=T('adm.h2'),acc=(AC||[]).slice().sort((x,y)=>(y.adm?1:0)-(x.adm?1:0)||y.created-x.created);
+  $('#aUnf').innerHTML=acc.length?`<div class="scroll"><table class="t ct"><tr>${H2.map(x=>`<th>${x}</th>`).join('')}</tr>${acc.map(a=>`<tr><td class="l">${esc(a.name||'')}</td><td>${esc(a.email||'')}</td><td>${a.adm?`<span class="st2 approved">${T('adm.admR')}</span>`:`<span class="st2 pending">${T('adm.noReq')}</span>`}</td><td class="num">${fmtD(a.created)}</td><td class="num">${fmtD(a.last_sign)}</td><td>${a.adm?'':`<button class="btn primary" data-add="${a.uid}">${T('adm.addT')}</button>`}</td></tr>`).join('')}</table></div>`:`<p class="muted" style="margin:0">${T('adm.unfNone')}</p>`;
+  $$('[data-add]').forEach(b=>b.onclick=async()=>{if(TS.filter(t=>t.status==='approved').length>=FLC.MAX){alert(T('adm.limit')+': '+FLC.MAX);return}const sc=prompt(T('adm.schoolQ'),'');if(sc===null)return;try{await FLC.B.addTeacher(b.dataset.add,sc.trim())}catch(e){alert(e&&e.message||e);return}go()});
   $$('[data-a]').forEach(b=>b.onclick=act(b.dataset.u,b.dataset.a))}
 function texts(){$$('[data-ct]').forEach(e=>{const v=T(e.dataset.ct);if(v!=null)e.innerHTML=v});$('#demoNote').classList.toggle('hide',FLC.mode!=='local');document.title=(FL.lang==='ru'?'Администрирование':FL.lang==='en'?'Administration':'Administrare')+' · FizicaLab'}
 addEventListener('lab-lang',()=>{texts();if(TS.length)draw()});

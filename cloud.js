@@ -139,6 +139,8 @@ const FLC=(()=>{
       async listTeachers(){return q(sb.from('teachers').select('*'))},
       async setStatus(uid,st){await q(sb.from('teachers').update({status:st}).eq('uid',uid))},
       async removeTeacher(uid){await q(sb.from('teachers').delete().eq('uid',uid))},
+      async accounts(){return(await rpc('fl_accounts',{}))||[]},
+      async addTeacher(uid,school){await rpc('fl_admin_add_teacher',{p_uid:uid,p_school:school||''})},
       async setLvl(id,lvl){await q(sb.from('classes').update({lvl}).eq('id',id))},
       async createClass(c){return rpc('fl_create_class',{p_name:c.name,p_lvl:c.lvl||'',p_tname:c.tname||'',p_school:c.school||''})},
       async classes(teacher){let r=sb.from('classes').select('*');if(teacher)r=r.eq('teacher',teacher);return(await q(r)).sort((a,b)=>a.created-b.created)},
