@@ -90,7 +90,8 @@ body.board .bd{filter:blur(7px);user-select:none}
 
     <div id="vProfile" class="hide glass card" style="max-width:520px">
       <h3 data-ct="profH"></h3>
-      <label class="fl"><span data-ct="name"></span><input id="pName"></label><label class="fl"><span data-ct="school"></span><input id="pSchool"></label>
+      <label class="fl"><span><span data-ct="name"></span> <b style="color:var(--bad)">*</b></span><input id="pName" required></label><label class="fl"><span><span data-ct="school"></span> <b style="color:var(--bad)">*</b></span><input id="pSchool" required></label>
+      <p class="th" id="pMsg" style="color:var(--bad);margin:0 0 10px"></p>
       <button class="btn primary" id="pGo" data-ct="save"></button>
     </div>
     <div id="vWait" class="hide glass card"><h3 data-ct="waitH"></h3><p class="th" data-ct="waitP"></p></div>
@@ -118,8 +119,8 @@ body.board .bd{filter:blur(7px);user-select:none}
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="common.js?v=20261223b"></script>
-<script src="cloud.js?v=20261223c"></script>
-<script src="cont_i18n.js?v=20261223c"></script>
+<script src="cloud.js?v=20261223d"></script>
+<script src="cont_i18n.js?v=20261223d"></script>
 <script>
 /* ===== Conturi: elev (nume + PIN) și profesor (e-mail / Google) ===== */
 (()=>{
@@ -161,7 +162,7 @@ $('#sGo').onclick=async()=>{const b=$('#sGo');busy(b,1);$('#lMsg').textContent='
 ['sName','sPin','sCode'].forEach(id=>$('#'+id).addEventListener('keydown',e=>{if(e.key==='Enter')$('#sGo').click()}));
 $('#tG').onclick=async()=>{$('#lMsg').textContent='';if(FLC.mode==='local'){$('#tDemo').classList.remove('hide');$('#tEmail').focus();return}try{await FLC.google();await route()}catch(e){$('#lMsg').textContent=errT(e)}};
 $('#tDemoGo').onclick=async()=>{try{await FLC.google($('#tEmail').value,$('#tName').value.trim());await route()}catch(e){$('#lMsg').textContent=errT(e)}};
-$('#pGo').onclick=async()=>{const n=$('#pName').value.trim(),s=$('#pSchool').value.trim();if(!n||!s)return;await FLC.completeProfile(n,s);await route()};
+$('#pGo').onclick=async()=>{const n=$('#pName').value.trim(),s=$('#pSchool').value.trim();$('#pMsg').textContent='';if(!n){$('#pMsg').textContent=T('nameReqP');$('#pName').focus();return}if(s.length<2){$('#pMsg').textContent=T('schReqP');$('#pSchool').focus();return}await FLC.completeProfile(n,s);await route()};
 $('#logout').onclick=async()=>{await FLC.logout();try{localStorage.removeItem('fl-acc-t')}catch(e){}curCls=null;setBoard(false);await route()};
 function setBoard(on){board=on;document.body.classList.toggle('board',on);$('#boardB').innerHTML=T(on?'boardOn':'board')}
 $('#boardB').onclick=()=>setBoard(!board);
