@@ -1226,9 +1226,13 @@ class LabFoto extends Lab0{
   off(b,a){const s=b.h/(P.bot-P.top),x=(P.sx-P.cx)*s,y=(P.sy-P.bot)*s;return[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)]}
   pourPose(G){if(need)return super.pourPose(G);const b=this.bkGeo(G),a=1.15,o=this.off(b,a);return{x:G.cx-G.ri*.45-o[0],y:G.yTop-16-o[1],a}}
   restPose(G){if(need)return super.restPose(G);const b=this.bkGeo(G);return{x:Math.max(b.w*.6+10,G.cx-G.ri*2.4-b.w*.95),y:G.yB+4,a:0}}
-  /* paharul se înclină tot mai mult pe măsură ce se golește, cu ciocul pe loc */
-  pose(G){const p=this.bkPose(G,this.pourT),b=this.bkGeo(G),e=.36*(1-this.Vbk/Math.max(.001,this.Vbk0))*Math.max(0,Math.min(1,(p.a-.7)/.45));
-    if(e<=0)return p;const o=this.off(b,p.a),n=this.off(b,p.a+e);return{x:p.x+o[0]-n[0],y:p.y+o[1]-n[1],a:p.a+e}}
+  /* unghiul la care apa rămasă ajunge exact până la cioc (aria de sub nivelul ciocului = volumul rămas) */
+  tilt(fr){const K=Math.round(fr*200)+'|'+this.bkCap;if(this._tk===K)return this._ta;const s=1/(P.bot-P.top),w=P.w*s*.95,lx=(P.sx-P.cx)*s,ly=(P.sy-P.bot)*s,Ar=w*.95;
+    const area=a=>{const ca=Math.cos(a),sa=Math.sin(a),y0=lx*sa+ly*ca,q=[[-w/2,-.95],[-w/2,-.03],[w/2,-.03],[w/2,-.95]].map(([x,y])=>[x*ca-y*sa,x*sa+y*ca]),o=[];
+      q.forEach((A,n)=>{const Bq=q[(n+1)%4],ia=A[1]>=y0,ib=Bq[1]>=y0;if(ia)o.push(A);if(ia!==ib){const u=(y0-A[1])/(Bq[1]-A[1]);o.push([A[0]+(Bq[0]-A[0])*u,y0])}});
+      let S=0;o.forEach((A,n)=>{const Bq=o[(n+1)%o.length];S+=A[0]*Bq[1]-Bq[0]*A[1]});return Math.abs(S)/2/Ar};
+    let lo=.2,hi=1.95;for(let n=0;n<26;n++){const m=(lo+hi)/2;if(area(m)>fr)lo=m;else hi=m}this._tk=K;return this._ta=(lo+hi)/2}
+  pose(G){const p=this.bkPose(G,this.pourT),b=this.bkGeo(G);if(p.a<=.001||need)return p;const t=this.tilt(this.Vbk/this.bkCap*.98),a=p.a/1.15*t,o=this.off(b,p.a),n=this.off(b,a),u=Math.min(1,p.a/1.15);return{x:p.x+(o[0]-n[0])*u,y:p.y+(o[1]-n[1])*u,a}}
   spout(G){if(need)return super.spout(G);const p=this.pose(G),o=this.off(this.bkGeo(G),p.a);return[p.x+o[0],p.y+o[1]]}
   step(dt){super.step(dt);if(!this.C||!this.W)return;if(this.poured)this.lift=Math.min(1,this.lift+dt/1.1);
     if(this.flow){const L=this.level().L;for(let i=0;i<2;i++)this.drops.push({x:(Math.random()-.5)*.5,z:L,vx:(Math.random()-.5)*2.6,vz:3+Math.random()*5,r:.03+Math.random()*.05,t:0})}
@@ -1309,10 +1313,10 @@ class LabFoto extends Lab0{
     c.save();const g=c.createLinearGradient(x1-5,0,x1+5,0);g.addColorStop(0,'rgba(20,95,120,.65)');g.addColorStop(.35,'rgba(240,252,255,.85)');g.addColorStop(.6,'rgba(150,215,228,.5)');g.addColorStop(1,'rgba(14,84,110,.7)');c.fillStyle=g;c.beginPath();L.concat(Rr).forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.closePath();c.fill();c.restore()}
   glassBk(c,G,p,b,zoom,dk){const s=b.h/(P.bot-P.top),w=b.w*.95,h=b.h,fr=this.Vbk/this.bkCap,bot=-h*.032,rr=h*.075,el=h*.045;
     if(fr>.002){c.save();c.translate(p.x,p.y);c.rotate(p.a);c.beginPath();c.moveTo(-w/2,-h*.96);c.lineTo(-w/2,bot-rr);c.quadraticCurveTo(-w/2,bot,-w/2+rr,bot);c.quadraticCurveTo(0,bot+el*.55,w/2-rr,bot);c.quadraticCurveTo(w/2,bot,w/2,bot-rr);c.lineTo(w/2,-h*.86);c.lineTo((P.sx-P.cx)*s,(P.sy-P.bot)*s+2);c.closePath();c.clip();c.rotate(-p.a);c.translate(-p.x,-p.y);
-      let y=p.y-fr*h*.98;if(p.a>=.05){const o=this.off(b,p.a);const lip=p.y+o[1]+2,low=p.y+Math.sin(p.a)*w/2;y=Math.max(y,lip+(1-this.Vbk/Math.max(.001,this.Vbk0))*Math.max(6,low-lip))}
+      let y=p.y-fr*h*.98;if(p.a>=.05){const o=this.off(b,p.a);y=Math.max(y,p.y+o[1]+1)}
       const hw=b.w*.5+Math.abs(Math.sin(p.a))*h*.5;c.save();c.beginPath();c.rect(p.x-hw*3,y,hw*6,h*4);if(p.a<.05)c.ellipse(p.x,y,w/2,el,0,0,7);c.clip();this.water(c,G,p.x,hw,y,y+h);c.restore();
       if(p.a<.05){c.beginPath();c.ellipse(p.x,y,w/2,el,0,0,7);const g=c.createLinearGradient(p.x-w/2,0,p.x+w/2,0);g.addColorStop(0,'rgba(255,255,255,.55)');g.addColorStop(.5,'rgba(190,232,240,.30)');g.addColorStop(1,'rgba(90,165,185,.42)');c.fillStyle=g;c.fill();c.strokeStyle='rgba(8,60,82,.55)';c.lineWidth=1;c.stroke()}
-      else{c.fillStyle='rgba(255,255,255,.6)';c.fillRect(p.x-hw*3,y,hw*6,1.6)}
+      else{c.fillStyle='rgba(28,118,146,.42)';c.fillRect(p.x-hw*3,y,hw*6,h*4);c.fillStyle='rgba(255,255,255,.85)';c.fillRect(p.x-hw*3,y,hw*6,1.6)}
       c.restore()}
     c.save();c.translate(p.x,p.y);c.rotate(p.a);if(dk)c.globalAlpha=.85;c.drawImage(IM.bk,-P.cx*s,-P.bot*s,IM.bk.width*s,IM.bk.height*s);
     c.globalAlpha=.75;c.fillStyle=c.strokeStyle='#fff';c.shadowColor='rgba(10,50,65,.7)';c.shadowBlur=2;c.lineWidth=1.2;c.font='700 10px Inter, sans-serif';for(let i=1;i<=4;i++){const y=-i*h*.175-h*.03;c.beginPath();c.moveTo(w*.18,y);c.lineTo(w*.3,y);c.stroke()}c.fillText('~'+this.bkCap,-w*.16,-h*.72);c.restore()}
