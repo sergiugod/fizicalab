@@ -108,6 +108,12 @@ p,li{font-size:24px;line-height:1.45;color:#cfdbf2}
 .sheet .ln{height:12px;border-bottom:1px dotted #9fb0cc;margin:5px 0}
 .sheet table{border-collapse:collapse;width:100%;font-size:12px;margin-top:4px}
 .sheet td{border:1px solid #9fb0cc;padding:3px;text-align:center}
+.qr{cursor:zoom-in;transition:transform .15s}.qr:hover{transform:scale(1.03)}
+#ovQr{align-items:center;justify-content:center;gap:2.5vh;background:rgba(3,8,18,.94);cursor:zoom-out}
+#ovQr .big{background:#fff;border-radius:3vh;padding:2.5vh;width:min(82vh,92vw);height:min(82vh,92vw)}
+#ovQr .big svg{width:100%;height:100%;display:block}
+#ovQr b{font-size:4vh}#ovQr span{font:700 3vh 'JetBrains Mono',monospace;color:#cfe9ff}
+.qrhint{font-size:14px!important;color:#6f84a8!important;font-family:Inter!important}
 /* bara de jos */
 #bar{position:fixed;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 16px;background:#060d1b;border-top:1px solid #16233d;font-size:15px;z-index:20}
 #bar .sp{flex:1}
@@ -377,6 +383,7 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
 <div id="help"><kbd>→</kbd> <kbd>Spațiu</kbd> înainte · <kbd>←</kbd> înapoi<br><kbd>F</kbd> ecran complet · <kbd>O</kbd> lista diapozitivelor<br><kbd>T</kbd> cronometru · <kbd>Esc</kbd> închide fereastra</div>
 
 <div class="ov" id="ovLive"><div class="top"><b id="liveT"></b><a class="btn ghost sm" id="liveNew" target="_blank" rel="noopener">Filă nouă ↗</a><button class="btn sm" id="liveX">Închide ✕</button></div><iframe id="liveF" title="Demonstrație live" allow="fullscreen"></iframe></div>
+<div class="ov" id="ovQr" title="Apăsați sau Esc pentru a închide"><div class="big" id="qrBig"></div><b id="qrT"></b><span id="qrU"></span></div>
 <div class="ov" id="ovList"><div class="top"><b>Diapozitivele și timpul planificat (total 20 min)</b><button class="btn sm" id="listX">Închide ✕</button></div><div class="grid" id="listG"></div></div>
 
 <script src="../data.js"></script>
@@ -482,6 +489,11 @@ $('#cylChk').onclick=()=>{const v=parseFloat(String($('#cylIn').value).replace('
  $('#cylRes').innerHTML=`Nivelul apei: <b>${vTrue} mL</b> · citirea dumneavoastră: <b>${v} mL</b> · abaterea: <b>${d} mL</b><br>`+(ok?`<b style="color:var(--green)">Corect, în limita erorii instrumentale ±1 mL.</b> Rezultatul se scrie <i>V</i> = (${v} ± 1) mL.`:`<b style="color:var(--red)">Abaterea depășește eroarea instrumentală (±1 mL).</b> Priviți partea de jos a meniscului, în lupă.`)};
 $('#cylIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('#cylChk').click()});
 drawCyl();
+
+/* QR pe tot ecranul */
+$$('.qr').forEach(q=>{const box=q.closest('.qrbox');const h=document.createElement('span');h.className='qrhint';h.textContent='apăsați pentru a mări';box.appendChild(h);
+ q.onclick=e=>{e.stopPropagation();$('#qrBig').innerHTML=q.innerHTML;$('#qrT').textContent=box.querySelector('b').textContent;$('#qrU').textContent=box.querySelector('span').textContent;$('#ovQr').classList.add('on')}});
+$('#ovQr').onclick=()=>$('#ovQr').classList.remove('on');
 
 /* start */
 const h=parseInt(location.hash.slice(1));show(isNaN(h)?0:h-1,1);
