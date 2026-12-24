@@ -1206,6 +1206,69 @@ class Therm{
     c.fillStyle='rgba(6,42,42,.78)';c.font='700 12px Inter, sans-serif';const lb=T('lupa'),tw=c.measureText(lb).width;c.beginPath();c.roundRect(lx-tw/2-10,ly+R+14,tw+20,22,11);c.fill();c.fillStyle='#e6fffa';c.fillText(lb,lx-tw/2,ly+R+29);
     if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.82)';c.beginPath();c.roundRect(12,12,190,52,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${T('room')}: ${fmt(this.p.Ta)} °C`,22,34);c.fillText(`${T('water')}: ${this.Tw==null?'–':fmt(this.Tw)} °C`,22,54)}}
 }
+/* ===== FOTO: scena fotorealistă (sursa: site2/therm.js) ===== */
+{
+const B='../img/real/',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* bucăți comune scenelor fotorealiste: imagini, fundal, umbre, lupă */
+const FT={IM:{},need:0,load(S){this.need=Object.keys(S).length;for(const n in S){const i=new Image();i.onload=()=>{this.IM[n]=i;this.need--};i.src=B+S[n]+'.webp?v=4'}},
+  im(c,n,b,ax,ay,x,y,k,ky){ky=ky||k;c.drawImage(this.IM[n],x+(b[0]-ax)*k,y+(b[1]-ay)*ky,b[2]*k,b[3]*ky)},
+  /* porțiune din fotografie: zona [px,py,pw,ph] în coordonatele imaginii originale */
+  part(c,n,b,p,x,y,w,h){const i=this.IM[n],f=i.width/b[2];c.drawImage(i,(p[0]-b[0])*f,(p[1]-b[1])*f,p[2]*f,p[3]*f,x,y,w,h)},
+  bg(o,g){const K=[g.W,g.H,g.yL,g.yF,o.cv.width].join();if(o._k===K)return o._b;const d=o.cv.width/g.W,q=document.createElement('canvas');q.width=o.cv.width;q.height=o.cv.height;const c=q.getContext('2d');c.scale(d,d);c.imageSmoothingQuality='high';
+    const I=this.IM.bg,n=I.width,S=Math.max(g.W,g.yL/.745),x=(g.W-S)/2,t=.7465*n,f=.8735*n;c.drawImage(I,0,0,n,t,x,g.yL-.7465*S,S,.7465*S);
+    const v=c.createLinearGradient(0,0,0,g.yL);v.addColorStop(0,'rgba(240,250,250,.28)');v.addColorStop(1,'rgba(240,250,250,.08)');c.fillStyle=v;c.fillRect(0,0,g.W,g.yL);
+    c.drawImage(I,0,t,n,f-t,x,g.yL,S,g.yF-g.yL);c.drawImage(I,0,f,n,n*.04,x,g.yF,S,Math.max(20,S*.04));const w=c.createLinearGradient(0,g.yL,0,g.yF);w.addColorStop(0,'rgba(50,25,5,.20)');w.addColorStop(.35,'rgba(50,25,5,0)');c.fillStyle=w;c.fillRect(0,g.yL,g.W,g.yF-g.yL);o._k=K;return o._b=q},
+  shadow(c,x,y,w,h,a,off){for(const[dx,m,f]of[[off==null?.12:off,1.1,.6],[0,.95,1]]){c.save();c.translate(x+w*dx,y);c.scale(w*m,h*m);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(38,18,4,${a*f})`);g.addColorStop(.6,`rgba(38,18,4,${a*f*.55})`);g.addColorStop(1,'rgba(38,18,4,0)');c.fillStyle=g;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()}},
+  lab(c,t,x,y,s){c.save();c.font=`700 ${s||11}px Inter, sans-serif`;c.textAlign='center';c.lineJoin='round';c.strokeStyle='rgba(255,248,236,.88)';c.lineWidth=3;c.strokeText(t,x,y);c.fillStyle='#1d1306';c.fillText(t,x,y);c.restore()},
+  frame(c,g,cx,cy,R,label,sm){c.save();c.shadowColor='rgba(0,0,0,.4)';c.shadowBlur=10;c.shadowOffsetX=3;c.shadowOffsetY=5;const m=c.createLinearGradient(cx-R,cy-R,cx+R,cy+R);['#fdfefe','#9aa6ad','#f4f7f8','#6d7a82','#dfe6e9','#4c575e'].forEach((v,i)=>m.addColorStop(i/5,v));c.strokeStyle=m;c.lineWidth=8;c.beginPath();c.arc(cx,cy,R+3,0,7);c.stroke();c.shadowColor='transparent';c.strokeStyle='rgba(20,30,36,.55)';c.lineWidth=1;for(const q of[-1,7]){c.beginPath();c.arc(cx,cy,R+q,0,7);c.stroke()}
+    c.font=`700 ${sm?10.5:12}px Inter, sans-serif`;const tw=c.measureText(label).width,bx=clamp(cx-tw/2-9,5,g.W-tw-23);c.fillStyle='rgba(6,42,42,.88)';c.beginPath();c.roundRect(bx,cy+R+11,tw+18,20,9);c.fill();c.fillStyle='#e6fffa';c.fillText(label,bx+9,cy+R+25);c.restore()},
+  lens(o,c,g,cx,cy,R,fx,fy,label,z,sm){c.save();c.beginPath();c.arc(cx,cy,R,0,7);c.clip();c.translate(cx,cy);c.scale(z,z);c.translate(-fx,-fy);o.scene(c,g,true);c.restore();this.frame(c,g,cx,cy,R,label,sm)},
+  night(c,g){c.save();c.globalCompositeOperation='multiply';c.fillStyle='rgb(124,141,158)';c.fillRect(0,0,g.W,g.H);c.restore()}};
+
+FT.load({bg:'laborator',st:'stativ',th:'termometru',bk:'pahar'});
+const Therm0=Therm,P={s:.6,cx:463*.6,w:838*.6,top:44*.6,bot:1289*.6,sx:977*.6,sy:122*.6},kt=.458;
+class ThermFoto extends Therm0{
+  geo(){const G=super.geo();if(FT.need||this.W<80)return G;const{W,H}=G,u=Math.min(H/638,W/470),yB=H-52*u,bx=W<520?W*.36:W*.42,L=Math.min(478*u,yB-24*u),sT=L*812/1189/126,yb=yB-16*u;
+    return{...G,u,s:u,yB,bx,tx:bx,L,yb,y0:yb-L*203/1189-13*sT,sT,yL:yB-34*u,yF:Math.min(H-22,yB+28*u),bh:208*u,yAt(t){return this.y0-t*sT}}}
+  bg(){return this._b}
+  water(c,G,x,w,y0,y1,el){/* fundalul inversat prin apă, apoi nuanța și suprafața eliptică */
+    c.save();c.beginPath();c.moveTo(x-w/2,y0);const r=G.bh*.07;c.lineTo(x-w/2,y1-r);c.quadraticCurveTo(x-w/2,y1,x-w/2+r,y1);c.quadraticCurveTo(x,y1+el*.5,x+w/2-r,y1);c.quadraticCurveTo(x+w/2,y1,x+w/2,y1-r);c.lineTo(x+w/2,y0);c.ellipse(x,y0,w/2,el,0,0,Math.PI,true);c.closePath();c.clip();
+    c.save();c.translate(x,0);c.scale(-.55,1);c.translate(-x,0);c.globalAlpha=.55;c.drawImage(FT.bg(this,G),G.W*.05,-6,G.W,G.H);c.restore();
+    const g=c.createLinearGradient(x-w/2,0,x+w/2,0);g.addColorStop(0,'rgba(8,62,84,.50)');g.addColorStop(.12,'rgba(40,130,155,.22)');g.addColorStop(.35,'rgba(190,236,244,.26)');g.addColorStop(.65,'rgba(130,205,220,.16)');g.addColorStop(.9,'rgba(30,115,142,.26)');g.addColorStop(1,'rgba(6,54,76,.54)');c.fillStyle=g;c.fillRect(x-w,y0-el,2*w,y1-y0+3*el);c.restore();
+    c.save();c.beginPath();c.ellipse(x,y0,w/2,el,0,0,7);const s=c.createLinearGradient(x-w/2,0,x+w/2,0);s.addColorStop(0,'rgba(255,255,255,.6)');s.addColorStop(.5,'rgba(190,232,240,.30)');s.addColorStop(1,'rgba(90,165,185,.45)');c.fillStyle=s;c.fill();c.strokeStyle='rgba(8,60,82,.55)';c.lineWidth=1;c.stroke();c.restore()}
+  thermo(c,G,zoom){const{tx:x,yb,L,y0,sT}=G,k=L/1189,kx=k*1.55,Y=v=>yb+(v-1265)*k,T=clamp(this.Tth==null?this.p.Ta:this.Tth,-10,112),b=[338,76,80,1194];
+    c.fillStyle='#c81e1e';c.beginPath();c.roundRect(x-12.5*kx,Y(1186),25*kx,72*k,9*k);c.fill();c.fillRect(x-3.2*kx,Y(1050),6.4*kx,140*k);
+    FT.im(c,'th',b,378,1265,x,yb,kx,k);const cw=6*kx,yt=y0-T*sT;c.fillStyle='rgba(120,130,138,.35)';c.fillRect(x-cw/2,Y(262),cw,yt-Y(262));const g=c.createLinearGradient(x-cw/2,0,x+cw/2,0);g.addColorStop(0,'#a80f0f');g.addColorStop(.4,'#f04a40');g.addColorStop(1,'#a80f0f');c.fillStyle=g;c.fillRect(x-cw/2,yt,cw,Y(1062)-yt);
+    const u=L/280;c.fillStyle='#131b20';for(let t=-10;t<=110;t++){const y=y0-t*sT,m=t%10===0,h=t%5===0,w=(m?6.4:h?5:3.4)*u,lw=(m?.34:h?.28:.2)*u*(zoom?1:1.25);c.fillRect(x+1.6*u,y-lw/2,w,lw)}
+    c.font=`700 ${3.7*u}px Inter, sans-serif`;c.textAlign='right';for(let t=-10;t<=110;t+=10)c.fillText(String(t),x-1.5*u,y0-t*sT+1.3*u);c.font=`700 ${3.4*u}px Inter, sans-serif`;c.textAlign='center';c.fillText('°C',x+5*u,y0-112.5*sT);c.textAlign='left'}
+  /* paharul cu apă fierbinte, înclinat deasupra */
+  jug(c,G,wt){const q=this.pourA,k=G.bh/(P.bot-P.top)*.86,a=-1.32,fd=clamp(Math.min(q/.12,(1-q)/.12),0,1),ox=-(P.sx-P.cx)*k,oy=(P.sy-P.bot)*k,ca=Math.cos(a),sa=Math.sin(a),lx=ox*ca-oy*sa,ly=ox*sa+oy*ca,X=G.bx+44*G.u,Y=G.yB-G.bh-34*G.u,px=X-lx,py=Y-ly;
+    c.save();c.globalAlpha=fd;if(q>.06&&q<.94){const g=c.createLinearGradient(X-6,0,X+4,0);g.addColorStop(0,'rgba(60,150,180,.7)');g.addColorStop(.4,'rgba(245,253,255,.9)');g.addColorStop(1,'rgba(40,120,150,.7)');c.fillStyle=g;c.beginPath();c.moveTo(X-1,Y);c.quadraticCurveTo(X-9*G.u,Y+6*G.u,X-11*G.u,wt);c.lineTo(X-6*G.u,wt);c.quadraticCurveTo(X-4*G.u,Y+9*G.u,X+4*G.u,Y+2);c.closePath();c.fill()}
+    c.save();c.translate(px,py);c.rotate(a);const w=P.w*k*.94,h=G.bh*.86;c.beginPath();c.rect(-w/2,-h*.97,w,h*.94);c.clip();c.rotate(-a);c.translate(-px,-py);const lv=Y+1+(q*12)*G.u;c.fillStyle='rgba(70,165,195,.45)';c.fillRect(px-h*2,lv,h*4,h*3);c.fillStyle='rgba(255,255,255,.8)';c.fillRect(px-h*2,lv,h*4,1.5);c.restore();
+    c.translate(px,py);c.rotate(a);c.scale(-1,1);c.drawImage(FT.IM.bk,-P.cx*k,-P.bot*k,FT.IM.bk.width*k,FT.IM.bk.height*k);c.restore()}
+  scene(c,G,t,zoom){if(FT.need)return super.scene(c,G,t,zoom);const{u,yB,bx,W,H}=G,dk=!zoom&&FL.isDark();c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(FT.bg(this,G),0,0,W,H);
+    const q=kt*u,sx=bx+200*q,sy=yB+8*u,b=[142,76,472,1192];FT.shadow(c,sx-160*q,sy-8*u,250*q,11*u,.55);FT.im(c,'st',b,537,1268,sx,sy,q);
+    const k=G.bh/(P.bot-P.top),w=P.w*k*.95,yv=yB-8*u,el=G.bh*.045,yw=yv-G.bh*.03;FT.shadow(c,bx,yv-2,w*.55,6*u,.6,.04);
+    const lv=this.poured?G.bh*.60*Math.min(1,this.pourA):0,wt=yw-lv;
+    if(lv>1){this.water(c,G,bx,w,wt,yw,el);
+      /* partea de sus a termometrului e în fața suprafeței apei, partea scufundată se vede prin apă */
+      this.thermo(c,G,zoom);c.save();c.beginPath();c.rect(bx-w/2,wt,w,yw-wt);c.clip();c.fillStyle='rgba(70,165,190,.20)';c.fillRect(bx-w/2,wt,w,lv);c.restore();c.strokeStyle='rgba(8,60,82,.6)';c.lineWidth=zoom?.4:1;c.beginPath();c.ellipse(bx,wt+el*.15,7*u,2*u,0,0,Math.PI);c.stroke()}
+    else this.thermo(c,G,zoom);
+    c.drawImage(FT.IM.bk,bx-P.cx*k,yv-P.bot*k,FT.IM.bk.width*k,FT.IM.bk.height*k);
+    /* inelul stativului trece prin fața termometrului */
+    {const f=FT.IM.st.width/b[2];c.drawImage(FT.IM.st,(300-b[0])*f,(299-b[1])*f,74*f,62*f,sx+(300-537)*q,sy+(299-1268)*q,74*q,62*q)}
+    if(!zoom&&this.poured){if(this.pourA<1)this.jug(c,G,wt);this.vap(c,G,wt,w)}
+    if(dk)FT.night(c,G)}
+  /* aburul: mai des și mai dens când apa e mai fierbinte */
+  vap(c,G,wt,w){const hot=clamp(((this.Tw||0)-32)/50,0,1);if(Math.random()<hot*.32)this.steam.push({x:(Math.random()-.5)*w*.7,t:0,l:150+Math.random()*110,r:9+Math.random()*10,v:(Math.random()-.5)*36});this.steam.forEach(q=>q.t+=1/q.l);this.steam=this.steam.filter(q=>q.t<1);
+    this.steam.forEach(q=>{const a=Math.sin(Math.PI*q.t)*.30*hot,r=(q.r+q.t*26)*G.u,x=G.bx+q.x+(q.v*q.t+Math.sin(q.t*6+q.x)*6)*G.u,y=wt-(4+q.t*190)*G.u,g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()})}
+  draw(t){if(FT.need)return super.draw(t);const c=this.c,G=this.geo();if(G.W<80)return;c.clearRect(0,0,G.W,G.H);this.scene(c,G,t,false);const R=G.W<520?Math.min(66,G.W*.18):Math.min(104,G.W*.17),Tv=clamp(this.Tth==null?this.p.Ta:this.Tth,-10,110);
+    FT.lens(this,c,G,G.W-R-16,R+14,R,G.tx,G.yAt(Tv),T('lupa'),R/(7.5*G.sT),G.W<520);
+    if(this.o.show&&this.o.show()){c.fillStyle='rgba(6,42,42,.88)';c.beginPath();c.roundRect(12,12,190,52,12);c.fill();c.fillStyle='#e6fffa';c.font='700 13px "JetBrains Mono", monospace';c.fillText(`${T('room')}: ${fmt(this.p.Ta)} °C`,22,34);c.fillText(`${T('water')}: ${this.Tw==null?'–':fmt(this.Tw)} °C`,22,54)}}
+}
+Therm=ThermFoto;
+}
+/* ===== sfârșit FOTO ===== */
 
 /* ================= graficul construit de elev ================= */
 class Graph{
