@@ -103,6 +103,10 @@
 .lc .art{position:relative;aspect-ratio:320/185;overflow:hidden;background:#c6dcdb;border-bottom:3px solid var(--k)}
 .lc .art canvas{width:100%;height:100%;display:block;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .lc:hover .art canvas{transform:scale(1.06)}
+.lc .art img,.lc .art video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lc .art video{opacity:0;transition:opacity .35s}.lc.pl .art video{opacity:1}
+:root[data-theme=dark] .lc .art img,:root[data-theme=dark] .lc .art video{filter:brightness(.72)}
+.lc.foto .no,.lc.foto .st{z-index:1}
 .lc .no{position:absolute;left:12px;top:12px;border-radius:12px;padding:5px 10px;color:#fff;text-align:center;line-height:1;background:var(--k);box-shadow:0 8px 16px -8px rgba(0,0,0,.5)}
 .lc .no small{display:block;font:800 8.5px Inter;letter-spacing:1.4px}.lc .no b{font-size:22px;font-weight:900}
 .lc .st{position:absolute;right:10px;top:10px;font:800 11px Inter;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.95);color:#4d5d7a;box-shadow:0 6px 14px -8px rgba(0,0,0,.5)}
@@ -117,6 +121,7 @@
 .lc .hov{position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,29,74,.55);opacity:0;transition:opacity .25s}
 .lc .hov span{background:#fff;color:var(--navy);font-weight:900;font-size:15px;padding:9px 16px;border-radius:999px;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transform:translateY(8px);transition:transform .25s}
 .lc:hover .hov,.lc:focus-visible .hov{opacity:1}.lc:hover .hov span{transform:none}
+.lc.foto .hov{background:linear-gradient(transparent 55%,rgba(11,29,74,.5));place-items:end center;padding-bottom:9px}.lc.foto .hov span{font-size:12.5px;padding:6px 13px}
 .lc:not(.go) .hov span{background:rgba(255,255,255,.9);color:#4d5d7a}
 .lc .acts{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:10px;border-top:1px dashed var(--line)}
 .lc .acts button{border:0;background:none;color:var(--link);font-weight:800;font-size:14px;cursor:pointer;padding:6px 0}
@@ -211,6 +216,6 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
 <script src="data.js"></script>
 <script src="home_i18n.js"></script>
 <script src="cardart.js"></script>
-<script src="home.js"></script>
+<script src="home.js?v=clip1"></script>
 </body>
 </html>

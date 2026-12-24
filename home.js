@@ -40,7 +40,16 @@ const olT=l=>L()==='ro'?l.t:OLDT[L()][OLD.indexOf(l)];
 function oldCard(l){const t=l.rep?LABK[l.rep]:null,tt=t?tl(t):null;return{...l,t:olT(l),f:H('oldM'),d:t?H('rep')(gname(t.g)+(t.g==='R'||t.g==='U'?' · '+clsOf(t):''),dnum(t)):H('oldP'),ready:t?!!t.ready:!!l.href,href:t?t.href&&(t.href+(l.note?'?corp='+l.note:'')):l.href,tgt:t}}
 function stats(){const A=ALLL();$('#sn0').textContent=A.filter(l=>['VI','VII','VIII','IX'].includes(l.g)).length;$('#sn1').textContent=A.filter(l=>l.g==='R').length;$('#sn2').textContent=A.filter(l=>l.g==='U').length;$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))}
 $$('#curs button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('lab-cur',cur)}catch(e){}grade='all';prof='all';stats();gsel();cards()});
-function cards(){if(cur==='old')return cardsOld();
+/* lucrările cu laborator fotorealist: imagine și clip scurt, filmate din scena reală a lucrării (img/card/<pagina>.webp, .mp4) */
+const CLIPS=['cl6-ll1','cl6-ll2','cl6-ll3','cv6-ll1','cv6-ll2','cv6-ll3','cv6-ll4','cv11-ll4','cv11-ll5','cv11-ll6','cl11-ll4','cl11-ll5'],CLV='?v=1';
+const clipOf=l=>{const m=l.ready&&/lucrari\/([\w-]+)\.html/.exec(l.href||'');return m&&CLIPS.includes(m[1])?'img/card/'+m[1]:''};
+const artOf=l=>{const f=clipOf(l);return f?`<img src="${f}.webp${CLV}" width="640" height="370" alt="" loading="lazy"><video data-src="${f}.mp4${CLV}" muted loop playsinline preload="none" aria-hidden="true"></video>`:'<canvas width="640" height="370" aria-hidden="true"></canvas>'};
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),mouse=matchMedia('(hover: hover)');
+/* pe calculator clipul pornește la trecerea cu mouse-ul; pe telefon, când cartonașul e în mijlocul ecranului */
+function play(a,on){const v=a.querySelector('video');if(!v)return;if(on&&!calm.matches){if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().then(()=>a.classList.add('pl')).catch(()=>{})}else{a.classList.remove('pl');v.pause()}}
+const eye='IntersectionObserver'in window?new IntersectionObserver(E=>E.forEach(e=>play(e.target,e.isIntersecting)),{rootMargin:'-30% 0px -30% 0px',threshold:.5}):null;
+function clip(a){a.classList.add('foto');if(mouse.matches){a.addEventListener('mouseenter',()=>play(a,true));a.addEventListener('mouseleave',()=>play(a,false));a.addEventListener('focus',()=>play(a,true));a.addEventListener('blur',()=>play(a,false))}else if(eye)eye.observe(a)}
+function cards(){if(eye)eye.disconnect();if(cur==='old')return cardsOld();
   const q=norm($('#hq').value.trim());
   const vis=LABS.filter(l=>{const F=fiOf(l),X=tl(l),Y=tf(l);return(grade==='all'||clsOf(l)===grade)&&(prof==='all'||l.g===prof)&&norm([l.t,l.f,l.d,GNAME[l.g],clsOf(l),F.s,...F.m,X.t,X.f,X.d,gname(l.g),Y.s,...Y.m].join(' ')).includes(q)});
   $('#count').textContent=H('count')(vis.length,LABS.length);
@@ -49,11 +58,11 @@ function cards(){if(cur==='old')return cardsOld();
   const dk=FL.isDark();
   vis.forEach(l0=>{const l=tl(l0),K=CC[clsOf(l)],lic=l.g==='R'||l.g==='U';
     const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
-    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${dnum(l0)}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
+    a.innerHTML=`<div class="art">${artOf(l)}<div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${dnum(l0)}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):(lic?H('soon'):H('prep'))}</span></div>
       <div class="cb"><div class="meta"></div><h3></h3><p></p><div class="fx"></div></div>`;
     a.querySelector('.meta').textContent=`${gname(l.g)} · ${l.f}`;a.querySelector('h3').textContent=l.t;a.querySelector('p').textContent=l.d;
     tex(a.querySelector('.fx'),texOf(l0.g+l0.n,L()));
-    CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
+    if(clipOf(l))clip(a);else CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
     if(l.ready){a.classList.add('go');a.tabIndex=0;a.setAttribute('role','link');a.title=H('go').replace('▶ ','');a.onclick=()=>location.href=l.href;a.onkeydown=e=>{if(e.key==='Enter')location.href=l.href}}
     box.append(a)});
 }
@@ -66,11 +75,11 @@ function cardsOld(){
   const dk=FL.isDark();
   vis.forEach(l0=>{const l=oldCard(l0),K=CC[l.c];
     const a=document.createElement('article');a.className='lc';a.style.setProperty('--k',K[0]);a.style.setProperty('--k2',K[2]);
-    a.innerHTML=`<div class="art"><canvas width="640" height="370" aria-hidden="true"></canvas><div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):H('prep')}</span></div>
+    a.innerHTML=`<div class="art">${artOf(l)}<div class="no"><small>${L()==='ru'?'РАБОТА':L()==='en'?'LAB':'LUCRAREA'}</small><b>${l.n}</b></div><div class="hov"><span>${l.ready?H('go'):H('goP')}</span></div><span class="st${l.ready?' ok':''}">${l.ready?H('ready'):H('prep')}</span></div>
       <div class="cb"><div class="meta"></div><h3></h3>${l.tgt||l.ready?'':'<p></p>'}<div class="fx"></div></div>`;
     a.querySelector('.meta').textContent=`${gname(l.g)}${l.g==='R'||l.g==='U'?' · '+l.c:''} · ${l.f}`;a.querySelector('h3').textContent=l.t;if(a.querySelector('p'))a.querySelector('p').textContent=l.d;
     if(l.tgt)tex(a.querySelector('.fx'),texOf(l.rep,L()));else if(l.href){const ok=(l.g==='U'?'U':'')+l.c+l.n;tex(a.querySelector('.fx'),(OTEXL[L()]&&OTEXL[L()][ok])||OTEX[ok]||(OTEXL[L()]&&OTEXL[L()][l.c+l.n])||OTEX[l.c+l.n]||'')}else a.querySelector('.fx').remove();
-    CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
+    if(clipOf(l))clip(a);else CardArt.draw(a.querySelector('canvas'),l.art,dk,L());
     if(l.ready){a.classList.add('go');a.tabIndex=0;a.setAttribute('role','link');a.title=H('go').replace('▶ ','');a.onclick=()=>location.href=l.href;a.onkeydown=e=>{if(e.key==='Enter')location.href=l.href}}
     box.append(a)});
 }
