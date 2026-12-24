@@ -118,7 +118,7 @@ const TEX={
 TEX.U1=String.raw`𝓋 = 𝓋_0 + a${D_}t`;TEX.U6=`p${D_}V = \\text{const}`;
 const TEXL={ru:{IX1:String.raw`F\ \text{растёт с ростом}\ I\ \text{и}\ N`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{IX1:String.raw`F\ \text{increases with}\ I\ \text{and}\ N`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
 /* formulele cardurilor din curriculumul actual care au pagină proprie (cheie: clasa + numărul) */
-const OTEX={XII1:String.raw`B = \dfrac{F}{I\,l}`,XI1:String.raw`\dfrac{V}{T} = \text{const}`,XI2:String.raw`p\,V = \text{const}`,UXI1:String.raw`p\,V = \text{const}`,UXI2:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI3:String.raw`\dfrac{p}{T} = \text{const}`,XI4:String.raw`\lambda = c\,\dfrac{m}{m_1}\left[\dfrac{\tau_1 (t_3 - t_2)}{\tau_2} - (t_2 - t_1)\right]`,XI5:String.raw`d = \dfrac{4\sigma}{\rho\, g\, h}`,XI6:String.raw`C = \dfrac{n}{n_0}\,C_0`,XI7:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI8:String.raw`\rho = \dfrac{R\,S}{l}`,
+const OTEX={X6:String.raw`\mu = \dfrac{F\,x}{2\,m\,g\,s}`,XII1:String.raw`B = \dfrac{F}{I\,l}`,XI1:String.raw`\dfrac{V}{T} = \text{const}`,XI2:String.raw`p\,V = \text{const}`,UXI1:String.raw`p\,V = \text{const}`,UXI2:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI3:String.raw`\dfrac{p}{T} = \text{const}`,XI4:String.raw`\lambda = c\,\dfrac{m}{m_1}\left[\dfrac{\tau_1 (t_3 - t_2)}{\tau_2} - (t_2 - t_1)\right]`,XI5:String.raw`d = \dfrac{4\sigma}{\rho\, g\, h}`,XI6:String.raw`C = \dfrac{n}{n_0}\,C_0`,XI7:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI8:String.raw`\rho = \dfrac{R\,S}{l}`,
  VI1:String.raw`V = a\cdot b\cdot c`,VI2:String.raw`V = V_2 - V_1`,VI3:String.raw`\rho = \dfrac{m}{V}`,VI4:String.raw`T = t + 273`,
  VII1:String.raw`v = \dfrac{d}{t}`,VII2:String.raw`F_{\text{el}} = k\,\Delta l`,VII3:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII4:String.raw`\rho = \rho_{\text{apă}}\dfrac{P}{P - P_1}`,VII5:String.raw`L = F\cdot d`,VII7:String.raw`\eta = \dfrac{L_{\text{u}}}{L_{\text{c}}}\cdot 100\,\%`,
  VIII1:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,VIII2:String.raw`L = \dfrac{g\,T^2}{4\pi^2}`,VIII3:String.raw`c_1 = \dfrac{c_2 m_2 (t_2 - t)}{m_1 (t - t_1)}`,VIII4:String.raw`R = \dfrac{U}{I}`,VIII5:String.raw`P = U\cdot I`,
@@ -161,7 +161,7 @@ const OLD=[
  O('R','X',3,'Determinarea masei unui corp necunoscut cu ajutorul resortului și al unui corp cu masa cunoscută',null,'spring'),
  O('R','X',4,'Determinarea coeficientului de frecare la alunecare','R2','incline'),
  O('R','X',5,'Compararea lucrului forței de elasticitate cu variația energiei cinetice a corpului','R3','spring'),
- O('R','X',6,'Determinarea coeficientului de frecare la alunecare aplicând teorema variației energiei cinetice',null,'incline'),
+ O('R','X',6,'Determinarea coeficientului de frecare la alunecare aplicând teorema variației energiei cinetice',null,'incline',null,'lucrari/cv10-ll6.html'),
  O('R','X',7,'Studiul pendulului elastic și determinarea constantei elastice a unui resort','R5','spring'),
  O('R','X',8,'Studiul pendulului gravitațional și determinarea intensității câmpului gravitațional','VIII2','pend'),
  O('R','XI',1,'Studiul transformării izobare',null,'gas',null,'lucrari/cv11-ll1.html'),
