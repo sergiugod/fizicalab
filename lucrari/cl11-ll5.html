@@ -776,7 +776,7 @@ class Ball{
   /* acțiuni */
   put(k){if(!KS.includes(k))return false;this.slot=k;this.q=null;return this.ch()}
   take(){this.slot=null;this.q=null;return this.ch()}
-  sw(){if(this.K===2){this.K=1;this.mx=0;if(this.slot!=null)this.q=this.slot}else{this.K=2;if(this.q!=null&&this.slot===this.q){const n=this.nTrue(this.q);this.pulse={n,t0:this.t};this.o.onPulse&&this.o.onPulse(this.q,this.r,this)}this.q=null}return this.ch()}
+  sw(){if(this.K===2){this.K=1;this.pulse=null;this.mx=0;if(this.slot!=null)this.q=this.slot}else{this.K=2;if(this.q!=null&&this.slot===this.q){const n=this.nTrue(this.q);this.pulse={n,t0:this.t};this.o.onPulse&&this.o.onPulse(this.q,this.r,this)}this.q=null}return this.ch()}
   act(s){const [a,b]=s.split(':');if(a==='put')return this.put(b);if(a==='take')return this.take();if(a==='sw')return this.sw()}
   step(dt){this.t+=dt;const P=this.pulse;if(P){const u=this.t-P.t0,th=u<.35?P.n*Math.sin(u/.35*Math.PI/2):P.n*Math.exp(-(u-.35)/.9);this.th=th;this.mx=Math.max(this.mx,th);if(u>6){this.pulse=null;this.th=0}}else this.th=0}
   /* mouse */
