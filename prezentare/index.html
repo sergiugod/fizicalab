@@ -72,6 +72,7 @@ p,li{font-size:24px;line-height:1.45;color:#cfdbf2}
 .li{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:border-color .15s,background .15s}
 .li:hover{border-color:var(--cyan);background:rgba(34,195,230,.08)}
 .li .n{flex:none;min-width:58px;padding:5px 8px;border-radius:9px;font:800 14px 'JetBrains Mono',monospace;text-align:center;color:#fff}
+.li img{flex:none;width:104px;height:66px;object-fit:cover;border-radius:9px;margin:-4px 0 -4px -6px;background:#12305a}
 .li .t{font-size:16px;line-height:1.3;color:#dbe6fb}
 .li.dis{opacity:.45;cursor:default}
 /* tabs */
@@ -173,7 +174,7 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
    <div class="step"><div class="ico" style="background:#3b1d1d;color:var(--red)">4</div><p><b>Verificarea fișelor</b> durează ore, mai ales calculele.</p></div>
   </div>
   <div class="col" style="flex:1">
-   <div class="step frag"><div class="ico">✓</div><p><b>Laborator virtual realist,</b> cu aparate care se mânuiesc și citesc ca cele reale, inclusiv cu erori de măsurare.</p></div>
+   <div class="step frag"><div class="ico">✓</div><p><b>Laborator virtual fotorealist,</b> cu aparate care se mânuiesc și se citesc ca cele reale, inclusiv cu erori de măsurare.</p></div>
    <div class="step frag"><div class="ico">✓</div><p><b>50 de variante la fiecare lucrare,</b> fiecare elev are alte date și alt cod.</p></div>
    <div class="step frag"><div class="ico">✓</div><p><b>Oricând și oriunde:</b> pe calculator, tablă interactivă sau telefon, fără instalare.</p></div>
    <div class="step frag"><div class="ico">✓</div><p><b>Verificarea automată</b> a calculelor după codul raportului; profesorul punctează doar concluziile și întrebările deschise.</p></div>
@@ -187,7 +188,7 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
  <h2>Toate lucrările din curriculum, <span class="grad">într-un singur loc</span></h2>
  <div class="row" style="margin-bottom:20px">
   <div class="card stat"><div class="big grad" id="nCN">42</div><div class="lbl">lucrări din <b>curriculumul nou</b>, clasele VI–XII</div></div>
-  <div class="card stat"><div class="big" style="color:var(--orange)" id="nCA">45</div><div class="lbl">lucrări din <b>curriculumul actual</b>; cele care se repetă trimit la lucrarea din CN</div></div>
+  <div class="card stat"><div class="big" style="color:var(--orange)" id="nCA">45</div><div class="lbl">lucrări din <b>curriculumul actual</b>; cele care se repetă trimit la lucrarea din CN<span id="nWip"></span></div></div>
   <div class="card stat"><div class="big" style="color:var(--sun)">50</div><div class="lbl">de variante la fiecare lucrare, cu cod unic</div></div>
   <div class="card stat"><div class="big" style="color:var(--green)">3</div><div class="lbl">limbi: română, rusă, engleză; temă de zi și de noapte</div></div>
  </div>
@@ -222,16 +223,19 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
    <button class="btn" style="position:absolute;left:24px;bottom:24px" data-live="../lucrari/cl6-ll1.html">▶ Deschide lucrarea live</button>
   </div>
   <div class="col" style="flex:1;gap:14px">
-   <div class="step"><div class="ico">↔</div><p><b>Cu mouse-ul sau cu degetul:</b> se toarnă apa, se scufundă corpul, se așază rigla, se pornește cronometrul.</p></div>
+   <div class="step"><div class="ico">↔</div><p><b>Aparate fotorealiste, mânuite cu mouse-ul sau cu degetul:</b> se toarnă apa, se scufundă corpul, se închide circuitul.</p></div>
    <div class="step"><div class="ico">⌕</div><p><b>Lupa</b> mărește scala: elevul citește singur valoarea și valoarea diviziunii.</p></div>
    <div class="step"><div class="ico">±</div><p><b>Erori mici, realiste:</b> rigla nu se așază exact, timpul de reacție contează.</p></div>
    <div class="step"><div class="ico">#</div><p><b>Codul variantei</b> (ex. <span class="mono">VI1-4S5</span>) se alege la întâmplare sau îl dă profesorul.</p></div>
+   <div class="step"><div class="ico">⏚</div><p><b>Schema circuitului</b> se deschide cu un buton la lucrările de electricitate.</p></div>
    <p class="mut" style="font-size:18px;margin-top:4px">Alte lucrări pentru demonstrație:</p>
    <div class="chips">
     <button class="btn ghost sm" data-live="../lucrari/cl7-ll2.html">VII · Arhimede</button>
     <button class="btn ghost sm" data-live="../lucrari/cl8-ll4.html">VIII · Puterea becului</button>
     <button class="btn ghost sm" data-live="../lucrari/cl9-ll3.html">IX · Lentila</button>
+    <button class="btn ghost sm" data-live="../lucrari/cv10-ll6.html">X · Frecarea</button>
     <button class="btn ghost sm" data-live="../lucrari/cv11-ll4.html">XI · Topirea gheții</button>
+    <button class="btn ghost sm" data-live="../lucrari/cl12-ll5.html">XII · Difracția</button>
    </div>
   </div>
  </div>
@@ -274,12 +278,12 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
  <h2>Regimul de profesor: <span style="color:var(--sun)">pregătire și verificare în minute</span></h2>
  <div class="row" style="gap:30px">
   <div class="col" style="width:470px;flex:none;gap:12px" id="profList">
-   <button class="step" data-img="prof_dist" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">1</div><p><b>Distribuirea variantelor.</b> Lipiți lista clasei: fiecare elev primește alt cod; bilete cu coduri în PDF.</p></button>
-   <button class="step" data-img="prof_key" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">2</div><p><b>Cheia răspunsurilor.</b> Valorile corecte pentru toate cele 50 de variante; PDF sau tabel de copiat.</p></button>
-   <button class="step" data-img="prof_ver" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">3</div><p><b>Verificarea rapoartelor.</b> Lipiți codurile „Nume: cod” și primiți punctajul pe fiecare etapă pentru toată clasa.</p></button>
-   <div class="step"><div class="ico" style="background:var(--sun);color:#3a2a00">4</div><p><b>Demonstrație la tablă</b>, cu butonul <b>„Ascunde datele”</b> ca elevii să nu vadă valorile.</p></div>
+   <button class="step" data-img="prof_demo" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">1</div><p><b>Demonstrație la tablă.</b> Pornește singură și se repetă; o opriți pentru discuții sau o luați de la început. <b>„Ascunde datele”</b> maschează valorile.</p></button>
+   <button class="step" data-img="prof_dist" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">2</div><p><b>Distribuirea variantelor.</b> Lipiți lista clasei: fiecare elev primește alt cod; bilete cu coduri în PDF.</p></button>
+   <button class="step" data-img="prof_key" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">3</div><p><b>Cheia răspunsurilor.</b> Valorile corecte pentru toate cele 50 de variante; PDF sau tabel de copiat.</p></button>
+   <button class="step" data-img="prof_ver" style="text-align:left"><div class="ico" style="background:var(--sun);color:#3a2a00">4</div><p><b>Verificarea rapoartelor.</b> Lipiți codurile „Nume: cod” și primiți punctajul pe fiecare etapă pentru toată clasa.</p></button>
   </div>
-  <div style="flex:1;height:600px"><img class="shot" id="profImg" src="img/prof_dist.webp" alt="Regimul de profesor"></div>
+  <div style="flex:1;height:600px"><img class="shot" id="profImg" src="img/prof_demo.webp" alt="Regimul de profesor"></div>
  </div>
 </section>
 
@@ -334,6 +338,7 @@ kbd{font:700 13px 'JetBrains Mono',monospace;padding:2px 7px;border-radius:6px;b
   <div class="sc"><div class="in"><div class="fa"><div class="ico" style="background:var(--g10);color:#fff">5</div><h3>Evaluare cu variante individuale</h3><span class="hint">apăsați</span></div><div class="ba"><p>Fiecare elev are alt cod, deci alte date: copierea nu ajută. Verificarea întregii clase durează câteva minute.</p></div></div></div>
   <div class="sc"><div class="in"><div class="fa"><div class="ico" style="background:var(--g12);color:#fff">6</div><h3>Clase cu limbi diferite</h3><span class="hint">apăsați</span></div><div class="ba"><p>Aceeași lucrare în română, rusă și engleză: pagina și fișa Word, cu același punctaj.</p></div></div></div>
  </div>
+ <p style="margin-top:26px;font-size:23px;line-height:1.4"><b class="org">Laboratorul virtual nu înlocuiește experimentul real.</b> Îl pregătește, îl completează și îl suplinește când lipsesc aparatele sau materialele.</p>
 </section>
 
 <!-- 12. MANUALE -->
@@ -447,15 +452,15 @@ $('#viewport').addEventListener('touchend',e=>{if(sx===null)return;const d=e.cha
 const GN={VI:'VI',VII:'VII',VIII:'VIII',IX:'IX',R:'Liceu real',U:'Liceu umanist'},GC={VI:'#2f80ed',VII:'#10b981',VIII:'#f2994a',IX:'#8b5cf6',R:'#0ea5e9',U:'#e11d48'};
 let cc='CN',cg='VI';
 const hasData=typeof LABS!=='undefined'&&typeof OLD!=='undefined';
-if(hasData){$('#nCN').textContent=LABS.length;$('#nCA').textContent=OLD.length}
+if(hasData){$('#nCN').textContent=LABS.length;$('#nCA').textContent=OLD.length;const w=OLD.filter(o=>!o.href&&!o.rep).length;$('#nWip').textContent=w?`; ${w} sunt în pregătire`:''}
 function rCat(){if(!hasData){$('#cat').innerHTML='<p class="mut">Catalogul se încarcă de pe site.</p>';return}
  $('#grChips').innerHTML=Object.keys(GN).map(g=>`<button class="chip${g===cg?' on':''}" data-g="${g}">${GN[g]}</button>`).join('');
  $$('#grChips .chip').forEach(b=>b.onclick=()=>{cg=b.dataset.g;rCat()});
  let items;
  if(cc==='CN')items=LABS.filter(l=>l.g===cg).map(l=>({n:(l.g==='R'||l.g==='U'?l.f.split(' · ')[0]+' · ':'')+'nr. '+l.n,t:l.t,h:l.href}));
  else items=OLD.filter(o=>o.g===cg).map(o=>{let h=o.href;if(!h&&o.rep){const m=o.rep.match(/^([A-Z]+?)(\d+)$/);const L=m&&LABS.find(l=>l.g===m[1]&&l.n===+m[2]);h=L&&L.href}
-  return {n:(cg==='R'||cg==='U'?o.c+' · ':'')+'nr. '+o.n,t:o.t+(o.rep&&!o.href?' (→ CN)':''),h}});
- $('#cat').innerHTML=items.map(x=>`<button class="li${x.h?'':' dis'}" ${x.h?`data-live="../${x.h}"`:''}><span class="n" style="background:${GC[cg]}">${x.n}</span><span class="t">${x.t}</span></button>`).join('')}
+  return {n:(cg==='R'||cg==='U'?o.c+' · ':'')+'nr. '+o.n,t:o.t+(o.rep&&!o.href?' (→ CN)':!h?' (în pregătire)':''),h}});
+ $('#cat').innerHTML=items.map(x=>`<button class="li${x.h?'':' dis'}" ${x.h?`data-live="../${x.h}"`:''}>${x.h?`<img src="../img/card/${x.h.replace(/^.*\/|\.html.*$/g,'')}.webp" alt="" onerror="this.remove()">`:''}<span class="n" style="background:${GC[cg]}">${x.n}</span><span class="t">${x.t}</span></button>`).join('')}
 $$('#curChips .chip').forEach(b=>b.onclick=()=>{cc=b.dataset.c;$$('#curChips .chip').forEach(x=>x.classList.toggle('on',x===b));rCat()});
 rCat();
 
@@ -469,18 +474,18 @@ $$('.sc').forEach(c=>c.onclick=()=>c.classList.toggle('fl'));
 /* cilindrul */
 const svg=$('#cyl'),X=150,W=120,Y0=500,Y1=40,ML=100,py=v=>Y0-(Y0-Y1)*v/ML;let vTrue=0;
 function drawCyl(){vTrue=2*Math.round((20+Math.random()*70)/2)+(Math.random()<.5?1:0);
- let s=`<defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#cfe9ff" stop-opacity=".25"/></linearGradient><linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#0ea5e9" stop-opacity=".75"/></linearGradient></defs>`;
+ let s=`<defs><filter id="bl"><feGaussianBlur stdDeviation="2.5"/></filter><clipPath id="bgc"><rect x="0" y="0" width="420" height="560" rx="22"/></clipPath><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#cfe9ff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#cfe9ff" stop-opacity=".25"/></linearGradient><linearGradient id="wa" x1="0" x2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity=".55"/><stop offset="1" stop-color="#0ea5e9" stop-opacity=".75"/></linearGradient></defs><g clip-path="url(#bgc)"><image href="../img/real/laborator.webp" x="-110" y="-85" width="640" height="640" preserveAspectRatio="xMidYMid slice" filter="url(#bl)"/><rect width="420" height="560" fill="#f4fbff" opacity=".22"/></g>`;
  const wy=py(vTrue);
  s+=`<path d="M${X} ${wy+6} Q${X+W/2} ${wy-2} ${X+W} ${wy+6} L${X+W} ${Y0} L${X} ${Y0} Z" fill="url(#wa)"/>`;
- s+=`<path d="M${X} ${wy-4} Q${X+6} ${wy+5} ${X+W/2} ${wy+5} Q${X+W-6} ${wy+5} ${X+W} ${wy-4}" fill="none" stroke="#7dd3fc" stroke-width="2"/>`;
- s+=`<rect x="${X}" y="${Y1-20}" width="${W}" height="${Y0-Y1+20}" fill="url(#gl)" stroke="#9fb0cc" stroke-width="2.5" rx="4"/><rect x="${X-25}" y="${Y0}" width="${W+50}" height="16" rx="4" fill="#5b6b88"/>`;
- for(let v=0;v<=ML;v+=2){const y=py(v),L=v%10===0?34:(v%2===0?18:0);s+=`<line x1="${X+W}" x2="${X+W-L}" y1="${y}" y2="${y}" stroke="#e8f0ff" stroke-width="${v%10?1.3:2.2}"/>`;if(v%10===0)s+=`<text x="${X+W+12}" y="${y+6}" fill="#e8f0ff" font-size="17" font-family="JetBrains Mono" font-weight="700">${v}</text>`}
- s+=`<text x="${X-14}" y="${Y1-30}" fill="#9fb0cc" font-size="16" font-family="JetBrains Mono">mL</text>`;
+ s+=`<path d="M${X} ${wy-4} Q${X+6} ${wy+5} ${X+W/2} ${wy+5} Q${X+W-6} ${wy+5} ${X+W} ${wy-4}" fill="none" stroke="#0369a1" stroke-width="2"/>`;
+ s+=`<rect x="${X}" y="${Y1-20}" width="${W}" height="${Y0-Y1+20}" fill="url(#gl)" stroke="#37536b" stroke-width="2.5" rx="4"/><rect x="${X-25}" y="${Y0}" width="${W+50}" height="16" rx="4" fill="#8aa3b3"/>`;
+ for(let v=0;v<=ML;v+=2){const y=py(v),L=v%10===0?34:(v%2===0?18:0);s+=`<line x1="${X+W}" x2="${X+W-L}" y1="${y}" y2="${y}" stroke="#0f2a3d" stroke-width="${v%10?1.3:2.2}"/>`;if(v%10===0)s+=`<text x="${X+W+12}" y="${y+6}" fill="#0f2a3d" font-size="17" font-family="JetBrains Mono" font-weight="700">${v}</text>`}
+ s+=`<text x="${X-14}" y="${Y1-30}" fill="#37536b" font-size="16" font-family="JetBrains Mono">mL</text>`;
  // lupa
- const cx=330,cy=wy,r=70;s+=`<clipPath id="cp"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#cp)"><rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="#0b1730"/><g transform="translate(${cx} ${cy}) scale(2.4) translate(${-(X+W-14)} ${-wy})">`;
- s+=`<path d="M${X} ${wy+6} Q${X+W/2} ${wy-2} ${X+W} ${wy+6} L${X+W} ${Y0} L${X} ${Y0} Z" fill="url(#wa)"/><path d="M${X} ${wy-4} Q${X+6} ${wy+5} ${X+W/2} ${wy+5} Q${X+W-6} ${wy+5} ${X+W} ${wy-4}" fill="none" stroke="#7dd3fc" stroke-width="1.2"/>`;
- for(let v=0;v<=ML;v+=2){const y=py(v),L=v%10===0?34:18;s+=`<line x1="${X+W}" x2="${X+W-L}" y1="${y}" y2="${y}" stroke="#e8f0ff" stroke-width="${v%10?.7:1.2}"/>`;if(v%10===0)s+=`<text x="${X+W-52}" y="${y+3}" fill="#e8f0ff" font-size="8" font-family="JetBrains Mono" font-weight="700">${v}</text>`}
- s+=`</g></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#22c3e6" stroke-width="5"/><line x1="${cx+r*.7}" y1="${cy+r*.7}" x2="${cx+r*1.05}" y2="${cy+r*1.05}" stroke="#22c3e6" stroke-width="10" stroke-linecap="round"/>`;
+ const cx=330,cy=wy,r=70;s+=`<clipPath id="cp"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath><g clip-path="url(#cp)"><rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" fill="#e3eef0"/><g transform="translate(${cx} ${cy}) scale(2.4) translate(${-(X+W-14)} ${-wy})">`;
+ s+=`<path d="M${X} ${wy+6} Q${X+W/2} ${wy-2} ${X+W} ${wy+6} L${X+W} ${Y0} L${X} ${Y0} Z" fill="url(#wa)"/><path d="M${X} ${wy-4} Q${X+6} ${wy+5} ${X+W/2} ${wy+5} Q${X+W-6} ${wy+5} ${X+W} ${wy-4}" fill="none" stroke="#0369a1" stroke-width="1.2"/>`;
+ for(let v=0;v<=ML;v+=2){const y=py(v),L=v%10===0?34:18;s+=`<line x1="${X+W}" x2="${X+W-L}" y1="${y}" y2="${y}" stroke="#0f2a3d" stroke-width="${v%10?.7:1.2}"/>`;if(v%10===0)s+=`<text x="${X+W-52}" y="${y+3}" fill="#0f2a3d" font-size="8" font-family="JetBrains Mono" font-weight="700">${v}</text>`}
+ s+=`</g></g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#dfe7ea" stroke-width="7"/><line x1="${cx+r*.7}" y1="${cy+r*.7}" x2="${cx+r*1.05}" y2="${cy+r*1.05}" stroke="#2b3440" stroke-width="12" stroke-linecap="round"/>`;
  svg.innerHTML=s;$('#cylIn').value='';
  $('#cylRes').innerHTML='Valoarea diviziunii: <i>V</i><sub>0</sub> = 2 mL, deci eroarea instrumentală este Δ<i>V</i> = <i>V</i><sub>0</sub> / 2 = 1 mL.<br><span class="mut">Scrieți citirea și apăsați „Verifică”.</span>'}
 $('#cylNew').onclick=drawCyl;
