@@ -1211,14 +1211,17 @@ class Therm{
 class Graph{
   constructor(cv,o){this.cv=cv;this.c=cv.getContext('2d');this.o=o;this.drag=-1;
     this.ro=new ResizeObserver(()=>{this.size();this.draw()});this.ro.observe(cv);this.size();
-    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag>=0){this.drag=-1;this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}
+    cv.addEventListener('pointerdown',e=>this.pd(e));cv.addEventListener('pointermove',e=>this.pm(e));const up=()=>{if(this.drag>=0){this.drag=-1;this.draw();this.o.onChange&&this.o.onChange()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{if(this.hov){this.hov=null;this.draw()}})}
   size(){const r=this.cv.getBoundingClientRect(),d=devicePixelRatio||1;this.W=r.width;this.H=r.height;this.cv.width=Math.max(1,r.width*d);this.cv.height=Math.max(1,r.height*d);this.c.setTransform(d,0,0,d,0,0)}
   geo(){const [y0,y1]=this.o.range(),L=52,Rm=18,Tm=18,B=44;return{y0,y1,L,Rm,Tm,B,w:this.W-L-Rm,h:this.H-Tm-B,X:x=>L+x/20*(this.W-L-Rm),Y:y=>Tm+(1-(y-y0)/(y1-y0))*(this.H-Tm-B)}}
   xy(e){const r=this.cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
   hit(x){const g=this.geo();const i=Math.round((x-g.L)/(g.w/10));return i>=0&&i<N&&Math.abs(g.X(2*i)-x)<g.w/22?i:-1}
   valAt(y){const g=this.geo();let v=g.y0+(1-(y-g.Tm)/g.h)*(g.y1-g.y0);v=Math.round(v*2)/2;return Math.max(g.y0,Math.min(g.y1,v))}
-  pd(e){const [x,y]=this.xy(e),i=this.hit(x);if(i<0)return;const P=this.o.get();P[i]=this.valAt(y);this.drag=i;this.cv.setPointerCapture(e.pointerId);this.draw();e.preventDefault()}
-  pm(e){if(this.drag<0)return;const [,y]=this.xy(e);const P=this.o.get();P[this.drag]=this.valAt(y);this.draw()}
+  pd(e){const [x,y]=this.xy(e),i=this.hit(x);if(i<0)return;const P=this.o.get();P[i]=this.valAt(y);this.drag=i;this.hov=null;this.cv.setPointerCapture(e.pointerId);this.draw();e.preventDefault()}
+  pm(e){const [x,y]=this.xy(e);
+    /* înainte de clic: se arată unde ar cădea punctul și ce temperatură îi corespunde */
+    if(this.drag<0){if(e.pointerType==='touch')return;const g=this.geo(),i=this.hit(x),h=i>=0&&y>g.Tm-8&&y<g.Tm+g.h+8?{i,v:this.valAt(y)}:null,q=this.hov;if((h&&h.i+'|'+h.v)!==(q&&q.i+'|'+q.v)){this.hov=h;this.draw()}return}
+    const P=this.o.get();P[this.drag]=this.valAt(y);this.draw()}
   draw(c=this.c,print=false){const g=this.geo(),P=this.o.get(),dk=!print&&FL.isDark();c.clearRect(0,0,this.W,this.H);c.fillStyle=dk?'#0f1b26':'#fff';c.fillRect(0,0,this.W,this.H);
     const ink=dk?'#cbd5e1':'#111',grid=dk?'rgba(148,163,184,.18)':'#d4dbe5',gridM=dk?'rgba(148,163,184,.4)':'#94a3b8';
     for(let x=0;x<=20;x++){c.strokeStyle=x%2?grid:gridM;c.lineWidth=x%2?.6:1;c.beginPath();c.moveTo(g.X(x),g.Tm);c.lineTo(g.X(x),g.Tm+g.h);c.stroke()}
@@ -1229,7 +1232,17 @@ class Graph{
     c.font='700 12.5px Inter, Arial, sans-serif';c.textAlign='right';c.fillText(T('grX'),g.L+g.w,g.Tm+g.h+34);c.textAlign='left';c.fillText(T('grY'),g.L+6,g.Tm+12);
     const pts=P.map((y,i)=>y==null||!Number.isFinite(y)?null:[g.X(2*i),g.Y(y)]).filter(Boolean);
     if(pts.length>1){c.strokeStyle=print?'#111':'#1d5fd0';c.lineWidth=2;c.beginPath();pts.forEach((q,i)=>{if(!i)c.moveTo(q[0],q[1]);else{const pr=pts[i-1],mx=(pr[0]+q[0])/2;c.quadraticCurveTo(pr[0],pr[1],mx,(pr[1]+q[1])/2);if(i===pts.length-1)c.lineTo(q[0],q[1])}});c.stroke()}
-    pts.forEach(q=>{c.fillStyle=print?'#111':'#f06d1a';c.beginPath();c.arc(q[0],q[1],print?3.5:5.5,0,7);c.fill();if(!print){c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}});c.textAlign='left'}
+    pts.forEach(q=>{c.fillStyle=print?'#111':'#f06d1a';c.beginPath();c.arc(q[0],q[1],print?3.5:5.5,0,7);c.fill();if(!print){c.strokeStyle='#fff';c.lineWidth=1.5;c.stroke()}});
+    /* temperatura fiecărui punct, scrisă deasupra lui */
+    const a=print?null:this.drag>=0?{i:this.drag,v:P[this.drag],on:1}:this.hov,fs=print?11:this.W<520?10.5:13,halo=dk?'#0f1b26':'#fff';
+    c.lineJoin='round';c.textAlign='center';c.font=`700 ${fs}px Inter, Arial, sans-serif`;
+    P.forEach((v,i)=>{if(v==null||!Number.isFinite(v)||(a&&a.i===i))return;const y=Math.max(g.Y(v)-10,fs+1);c.strokeStyle=halo;c.lineWidth=4;const x=g.X(2*i)+(i?0:7);c.textAlign=i?i===N-1?'right':'center':'left';c.strokeText(fmt(v),x+(i===N-1?8:0),y);c.fillStyle=print?'#111':dk?'#fdba74':'#9a3412';c.fillText(fmt(v),x+(i===N-1?8:0),y)});c.textAlign='center';
+    /* punctul tras sau poziția cursorului: linii spre axe și eticheta cu timpul și temperatura */
+    if(a&&Number.isFinite(a.v)){const x=g.X(2*a.i),y=g.Y(a.v),col=dk?'#fdba74':'#c2410c';c.save();c.strokeStyle=col;c.lineWidth=1.3;c.setLineDash([5,4]);c.beginPath();c.moveTo(g.L,y);c.lineTo(x,y);c.lineTo(x,g.Tm+g.h);c.stroke();c.setLineDash([]);
+      if(!a.on){c.globalAlpha=.45;c.fillStyle='#f06d1a';c.beginPath();c.arc(x,y,5.5,0,7);c.fill();c.globalAlpha=1}
+      c.font='700 13px Inter, Arial, sans-serif';const s=`${2*a.i} min · ${fmt(a.v)} °C`.replace('min',FL.lang==='ru'?'мин':'min'),w=c.measureText(s).width+18,bx=Math.max(g.L+4,Math.min(this.W-w-4,x-w/2)),by=y-38<2?y+14:y-38;c.fillStyle='rgba(6,42,42,.94)';c.beginPath();c.roundRect(bx,by,w,25,8);c.fill();c.fillStyle='#fff';c.fillText(s,bx+w/2,by+17);
+      c.font='700 12px Inter, Arial, sans-serif';const m=fmt(a.v),mw=c.measureText(m).width+8;c.fillStyle=col;c.beginPath();c.roundRect(g.L-mw-3,y-9,mw,18,5);c.fill();c.fillStyle=dk?'#111':'#fff';c.fillText(m,g.L-mw/2-3,y+4);c.restore()}
+    c.textAlign='left'}
   image(P,range,w=700,h=300){const cv=document.createElement('canvas');cv.width=w*2;cv.height=h*2;const c=cv.getContext('2d');c.scale(2,2);const save={W:this.W,H:this.H,o:this.o};this.W=w;this.H=h;this.o={get:()=>P,range:()=>range};this.draw(c,true);Object.assign(this,save);return cv.toDataURL('image/png')}
 }
 let K6,XV=null;const st={G:Array(N).fill(null),rec:Array(N).fill(null)};
