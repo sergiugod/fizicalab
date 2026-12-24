@@ -1033,7 +1033,7 @@ K8=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'E, V','R₁ / R₂ / R₃, Ω','I₁ / I₂ / I₃, A (U = 2,0 V)'],
   keyRow:x=>[x.v,x.code,fmt(x.E,1),x.R.map(r=>fmt(r,0)).join(' / '),x.R.map((r,i)=>fmt(U0/r+x.dI[i],3)).join(' / ')],
-  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true,noRes:false});const go=()=>{const E=+$('#dE').value/10,keep=D.pos||1;D.set({E,R:[4,8,16],dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.pos=keep;D.sx=+$('#dP').value/10;$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=fmt(D.sx*RH,0)+(FL.lang==='ru'?' Ом':' Ω')};
+  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true,noRes:false});$('#cvD').scena=D;const go=()=>{const E=+$('#dE').value/10,keep=D.pos||1;D.set({E,R:[4,8,16],dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.pos=keep;D.sx=+$('#dP').value/10;$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=fmt(D.sx*RH,0)+(FL.lang==='ru'?' Ом':' Ω')};
     ['dE','dP'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx8]').forEach(e=>e.textContent=TB(e.dataset.tx8));['ampS','voltS'].forEach(id=>{const e=$('#'+id);if(e){const o=TB('placeO');e.innerHTML=['','S','P'].map((v,i)=>'<option value="'+v+'">'+o[i]+'</option>').join('')}});posBtns();Gr.draw()}});
 window[CFG.win]={K8,get K(){return K8.K},S,variant,truth,rd,solve,sx0,st,Gr,U0};
@@ -1059,5 +1059,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="schema.js?v=1" data-k="rez3"></script>
 </body>
 </html>

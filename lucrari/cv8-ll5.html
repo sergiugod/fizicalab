@@ -995,7 +995,7 @@ K8=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'E, V','R₁ / R₂ / R₃, Ω','U₁ / U₂ / U₃, V','I₁ / I₂ / I₃, A','P₁, W'],
   keyRow:x=>{const m=[1,2,3].map(k=>rd(x,k));return[x.v,x.code,fmt(x.E,1),x.R.map(r=>fmt(r,1)).join(' / '),m.map(q=>fmt(q.U,2)).join(' / '),m.map(q=>fmt(q.I,3)).join(' / '),fmt(m[0].U*m[0].I,2)]},
-  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true});const go=()=>{const E=+$('#dE').value/10;D.set({E,R:[1.5,6,12],dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.setPos(+$('#dP').value);$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=$('#dP').value};
+  initDemo(){if(D)return;D=new Circ($('#cvD'),{show:true,noAsm:true});$('#cvD').scena=D;const go=()=>{const E=+$('#dE').value/10;D.set({E,R:[1.5,6,12],dU:[0,0,0],dI:[0,0,0]});D.at={A:'S',V:'P'};D.on=true;D.setPos(+$('#dP').value);$('#oE').textContent=fmt(E,1)+(FL.lang==='ru'?' В':' V');$('#oP').textContent=$('#dP').value};
     ['dE','dP'].forEach(id=>$('#'+id).addEventListener('input',go));D.o.onPos=k=>{$('#dP').value=k;$('#oP').textContent=k};go()},
   applyTx(){$$('[data-tx8]').forEach(e=>e.textContent=TB(e.dataset.tx8));['ampS','voltS'].forEach(id=>{const e=$('#'+id);if(e){const o=TB('placeO');e.innerHTML=['','S','P'].map((v,i)=>'<option value="'+v+'">'+o[i]+'</option>').join('')}});posBtns()}});
 window[CFG.win]={K8,get K(){return K8.K},S,variant,truth,rd,solve};
@@ -1021,5 +1021,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="schema.js?v=1" data-k="bec"></script>
 </body>
 </html>
