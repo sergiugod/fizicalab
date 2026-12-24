@@ -955,8 +955,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   keyRow:x=>[x.v,x.code,[x.C0,x.C1,x.C2].map(c=>fmt(c,2)).join(' / '),String(x.U),KS.map(k=>fmt(x.n[k][0],1)).join(' · ')],
   initDemo(){if(D)return;D=new Ball($('#cvD'),{show:true,noDrag:true,noLens:true});$('#cvD').scena=D;
     const go=()=>{const a=+$('#dA').value,b=+$('#dB').value;$('#oA').textContent=fmt(a,1)+' μF';$('#oB').textContent=fmt(b,1)+' μF';const C={'0':1,'1':a,'2':b,'p':a+b,'s':a*b/(a+b)},n={};KS.forEach(k=>n[k]=[0,1,2].map(()=>Math.min(100,10*C[k])));
-      D.set({C0:1,C1:a,C2:b,C,U:9,n});D.put('p')};['dA','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go();
-    setInterval(()=>{if(!D||!D.cv.offsetParent)return;if(D.man!=null&&D.t-D.man<15)return;/* după un clic al profesorului, demonstrația automată așteaptă 15 s */if(D.K===2)D.sw();setTimeout(()=>{if(D&&D.K===1&&!(D.man!=null&&D.t-D.man<15))D.sw()},900)},5000)},
+      D.set({C0:1,C1:a,C2:b,C,U:9,n});D.put('p')};['dA','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go();},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,needOk,get seen(){return seen}};
 K7.K.start();
@@ -982,5 +981,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 
 </script>
 <script src="schema.js?v=3" data-k="cond"></script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

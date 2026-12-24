@@ -956,7 +956,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'m₁ / m₂ / m₃, g','t (20), s','k, N/m'],
   keyRow:x=>[x.v,x.code,x.m.join(' / '),x.t.map(q=>fmt(q,2)).join(' / '),fmt(x.k,1)],
-  initDemo(){if(D)return;D=new Spring($('#cvD'),{show:true});
+  initDemo(){if(D)return;D=new Spring($('#cvD'),{show:true});$('#cvD').scena=D;
     const go=()=>{const k=+$('#dK').value,m=+$('#dM').value;$('#oK').textContent=k+' N/m';$('#oM').textContent=m+(FL.lang==='ru'?' г':' g');const t=NOSC*2*Math.PI*Math.sqrt(m/1000/k);D.set({k,m:[m,m,m],t:[t,t,t]});D.wd=true;D.start()};['dK','dM'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,needOk,get seen(){return seen}};
@@ -982,5 +982,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

@@ -957,7 +957,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>[1,2,3].every(b=>seen[b]&&seen[b].a&&seen[b].w)?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),TB('kSub'),'ρ, kg/m³','V₁ / V₂ / V₃, cm³','P₁ / P₂ / P₃, N','P′₁ / P′₂ / P′₃, N'],
   keyRow:x=>[x.v,x.code,subName(x.sub),x.rho,x.V.join(' / '),[0,1,2].map(i=>fmt(rdA(x,i),2)).join(' / '),[0,1,2].map(i=>fmt(rdW(x,i),2)).join(' / ')],
-  initDemo(){if(D)return;D=new Arch($('#cvD'),{show:true,noLens:false});const pv=s=>({sub:VS[s],rho:SUB[VS[s]].r*1000,V:[.1,.5,.9].map(a=>Math.round(VR[VS[s]][0]+(VR[VS[s]][1]-VR[VS[s]][0])*a)),frA:[0,0,0],frW:[0,0,0]});
+  initDemo(){if(D)return;D=new Arch($('#cvD'),{show:true,noLens:false});$('#cvD').scena=D;const pv=s=>({sub:VS[s],rho:SUB[VS[s]].r*1000,V:[.1,.5,.9].map(a=>Math.round(VR[VS[s]][0]+(VR[VS[s]][1]-VR[VS[s]][0])*a)),frA:[0,0,0],frW:[0,0,0]});
     D.set(pv(1));const go=()=>{const s=+$('#dS').value;if(D.p.sub!==VS[s]){const b=D.b,l=D.lift;D.set(pv(s));D.setB(b);D.setLift(l)}D.setB(+$('#dB').value);D.setLift(+$('#dH').value/100);
       $('#oS').textContent=subName(VS[s]);$('#oB').textContent=$('#dB').value;$('#oH').textContent=Math.round(D.lift*100)+' %'};
     ['dS','dB','dH'].forEach(id=>$('#'+id).addEventListener('input',go));D.o.onLift=()=>{$('#dH').value=Math.round(D.lift*100);$('#oH').textContent=Math.round(D.lift*100)+' %'};
@@ -986,5 +986,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

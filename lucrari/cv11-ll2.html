@@ -1040,7 +1040,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'pₐₜₘ, kPa','t, °C','V, cm³','p, kPa'],
   keyRow:x=>{const s=[1,2,3].map(k=>stateOf(x,k));return[x.v,x.code,fmt(x.pa,1),s.map(q=>fmt(q.t,1)).join(' / '),s.map(q=>fmt(q.V,1)).join(' / '),s.map(q=>fmt(q.p,1)).join(' / ')]},
-  initDemo(){if(D)return;D=new Gas($('#cvD'),{show:true,free:true,M:'S',noLens:true});const go=()=>{const t=+$('#dT').value,V=+$('#dV').value;
+  initDemo(){if(D)return;D=new Gas($('#cvD'),{show:true,free:true,M:'S',noLens:true});$('#cvD').scena=D;const go=()=>{const t=+$('#dT').value,V=+$('#dV').value;
       if(!D.p)D.set({M:'S',pa:101,tr:20,tj:[t,t,t],V0:50,mk:[50,40,32],dp:[0,0,0],c:101*50/(20+K0)});D.tb=t;D.V=V;$('#oT').textContent=t+' °C';$('#oV').textContent=V+(FL.lang==='ru'?' см³':' cm³')};
     ['dT','dV'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
@@ -1067,5 +1067,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

@@ -1026,7 +1026,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'λ, nm','L, mm','x₁ / x₂ / x₃, mm'],
   keyRow:x=>[x.v,x.code,String(x.lam),String(x.L),x.x.join(' / ')],
-  initDemo(){if(D)return;D=new Grating($('#cvD'),{show:true});
+  initDemo(){if(D)return;D=new Grating($('#cvD'),{show:true});$('#cvD').scena=D;
     const go=()=>{const lam=+$('#dLam').value,L=+$('#dL').value;$('#oLam').textContent=lam+(FL.lang==='ru'?' нм':' nm');$('#oL').textContent=L+(FL.lang==='ru'?' мм':' mm');
       D.set({lam,L,x:[1,2,3].map(k=>L*Math.tan(Math.asin(k*lam/DG)))});D.on=true;D.L=L;D.nx=D.xk(1)};['dLam','dL'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
@@ -1053,5 +1053,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

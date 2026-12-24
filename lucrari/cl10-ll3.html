@@ -1035,7 +1035,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),U+', m','Δt, s','η'],
   keyRow:x=>[x.v,x.code,(MODE==='E'?x.x:x.h).map(q=>fmt(q,3)).join(' / '),x.dt.map(q=>fmt(q,4)).join(' / '),fmt(x.eta,3)],
-  initDemo(){if(D)return;D=new Track($('#cvD'),{show:true,noLens:true,noDrag:true});
+  initDemo(){if(D)return;D=new Track($('#cvD'),{show:true,noLens:true,noDrag:true});$('#cvD').scena=D;
     const go=()=>{const q=+$('#dQ').value/100,e=+$('#dE').value/100;$('#oQ').textContent=$('#dQ').value+(FL.lang==='ru'?' см':' cm');$('#oE').textContent=fmt(e,2);
       const W=MODE==='E'?KS*q*q/2:MC*G9*q,t=BF/Math.sqrt(2*e*W/MC);D.set(MODE==='E'?{x:[q,q,q],dt:[t,t,t],eta:e}:{h:[q,q,q],dt:[t,t,t],eta:e});D.launch()};
     ['dQ','dE'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
@@ -1063,5 +1063,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

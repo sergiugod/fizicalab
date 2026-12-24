@@ -984,7 +984,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'m₁ / m₂, g','t₁ / t₂ / θ, °C (1)','η₁ / η₂ / η₃'],
   keyRow:x=>{const M=[1,2,3].map(k=>mixOf(x,k)),e=M.map(q=>(q.m2*(q.th-q.t2))/(q.m1*(q.t1-q.th)));return[x.v,x.code,[0,1,2].map(i=>x.m1[i]+'/'+x.m2[i]).join(' · '),[M[0].t1,M[0].t2,M[0].th].map(q=>fmt(q,1)).join(' / '),e.map(q=>fmt(q,3)).join(' / ')]},
-  initDemo(){if(D)return;D=new Mix($('#cvD'),{show:true,noLens:true});const go=()=>{const a=+$('#dA').value,b=+$('#dB').value;D.set({tr:20,C:35,loss:.015,m1:[a,a,a],m2:[b,b,b],t1:[70,70,70],w2:[15,15,15]});
+  initDemo(){if(D)return;D=new Mix($('#cvD'),{show:true,noLens:true});$('#cvD').scena=D;const go=()=>{const a=+$('#dA').value,b=+$('#dB').value;D.set({tr:20,C:35,loss:.015,m1:[a,a,a],m2:[b,b,b],t1:[70,70,70],w2:[15,15,15]});
       $('#oA').textContent=a+(FL.lang==='ru'?' г':' g');$('#oB').textContent=b+(FL.lang==='ru'?' г':' g')};['dA','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,mixOf,needOk,get seen(){return seen}};
@@ -1010,5 +1010,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

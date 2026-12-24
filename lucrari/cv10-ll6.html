@@ -964,9 +964,8 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'m, g','F₁ / F₂ / F₃, N','x₁ / x₂ / x₃, cm','s₁ / s₂ / s₃, cm','μ'],
   keyRow:x=>[x.v,x.code,x.m,x.F.map(q=>fmt(q,1)).join(' / '),x.x.map(q=>fmt(q*100,1)).join(' / '),x.s.map(q=>fmt(q*100,1)).join(' / '),fmt(x.mu,3)],
-  initDemo(){if(D)return;D=new Slide($('#cvD'),{show:true,noLens:true,noDrag:true});let n=0;
-    const go=()=>{const mu=+$('#dM').value,F=+$('#dF').value,m=200,x=F/40,s=F*x/(2*m/1000*G*mu);$('#oM').textContent=fmt(mu,2);$('#oF').textContent=fmt(F,1)+(FL.lang==='ru'?' Н':' N');D.set({m,mu,F:[F,F,F],x:[x,x,x],s:[s,s,s]});D.hold();n=0};['dM','dF'].forEach(i=>$('#'+i).addEventListener('input',go));go();
-    setInterval(()=>{if(!D||!D.cv.offsetParent)return;n++;if(n%5===2)D.release();else if(n%5===0)D.hold()},900)},
+  initDemo(){if(D)return;D=new Slide($('#cvD'),{show:true,noLens:true,noDrag:true});$('#cvD').scena=D;let n=0;
+    const go=()=>{const mu=+$('#dM').value,F=+$('#dF').value,m=200,x=F/40,s=F*x/(2*m/1000*G*mu);$('#oM').textContent=fmt(mu,2);$('#oF').textContent=fmt(F,1)+(FL.lang==='ru'?' Н':' N');D.set({m,mu,F:[F,F,F],x:[x,x,x],s:[s,s,s]});D.hold();n=0};['dM','dF'].forEach(i=>$('#'+i).addEventListener('input',go));go();},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,needOk,get seen(){return seen}};
 K7.K.start();
@@ -991,5 +990,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

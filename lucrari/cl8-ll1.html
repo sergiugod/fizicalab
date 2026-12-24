@@ -1097,7 +1097,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   keyHead:T=>MODE==='mix'?[T('nr'),T('hd.code'),'m₁, g','m₂, g','t₁ / t₂, °C','θ, °C']:[T('nr'),T('hd.code'),'c, J/(kg·°C)','m, g · m₁, g','m₂, g','t₁ / t, °C'],
   keyRow:x=>MODE==='mix'?[x.v,x.code,x.m1.map(m=>Math.round(m*1000)).join(' / '),x.m2.map(m=>Math.round(m*1000)).join(' / '),[0,1,2].map(i=>fmt(x.t1[i],1)+' / '+fmt(x.t2[i],1)).join('; '),[1,2,3].map(r=>fmt(thOf(x,r),1)).join(' / ')]
     :[x.v,x.code,String(x.c),Math.round(x.m*1000)+' · '+Math.round(x.mc*1000),x.m2.map(m=>Math.round(m*1000)).join(' / '),[1,2,3].map(r=>fmt(x.t1[r-1],1)+' / '+fmt(tfOf(x,r),1)).join('; ')],
-  initDemo(){if(D)return;D=new Calo($('#cvD'),{show:true,noDrag:true});
+  initDemo(){if(D)return;D=new Calo($('#cvD'),{show:true,noDrag:true});$('#cvD').scena=D;
     const go=()=>{const a=+$('#dA').value,b=+$('#dB').value;$('#oA').textContent=a;$('#oB').textContent=b;
       if(MODE==='mix'){D.set({m1:[a/1000,a/1000,a/1000],m2:[.1,.1,.1],t1:[b,b,b],t2:[20,20,20],Cc:46,loss:[.3,.3,.3]});D.C.A=D.C.B=true;D.th.where='C'}
       else{D.set({sub:[0,1,2][Math.round(b)],c:SUB[Math.round(b)].c,m:a/1000,mc:.05,m2:[.12,.12,.12],t1:[20,20,20],loss:[.2,.2,.2]});D.C.w=true;D.M.where='C';D.M.T=TB0;D.C.M=true;D.th.where='C'}};
@@ -1126,5 +1126,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

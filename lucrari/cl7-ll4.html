@@ -889,7 +889,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>[1,2,3].every(k=>seen[k])?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'l, m','T, s','t₁ / t₂ / t₃, s','ν, Hz'],
   keyRow:x=>[x.v,x.code,fmt(x.l,3),fmt(TpOf(x),3),[1,2,3].map(k=>fmt(tOf(x,k),2)).join(' / '),fmt(1/TpOf(x),3)],
-  initDemo(){if(D)return;D=new Pend($('#cvD'),{show:true});const go=()=>{const l=+$('#dL').value/100;const a=D.st;D.set({l,dl:[0,0,0]});D.swing(+$('#dA').value/100);$('#oL').textContent=fmt(l,2)+(FL.lang==='ru'?' м':' m');$('#oA').textContent=Math.round(+$('#dA').value/100*180/Math.PI)+'°'};
+  initDemo(){if(D)return;D=new Pend($('#cvD'),{show:true});$('#cvD').scena=D;const go=()=>{const l=+$('#dL').value/100;const a=D.st;D.set({l,dl:[0,0,0]});D.swing(+$('#dA').value/100);$('#oL').textContent=fmt(l,2)+(FL.lang==='ru'?' м':' m');$('#oA').textContent=Math.round(+$('#dA').value/100*180/Math.PI)+'°'};
     ['dL','dA'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx7]').forEach(e=>e.textContent=TB(e.dataset.tx7))}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,tOf,TpOf};
@@ -915,5 +915,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

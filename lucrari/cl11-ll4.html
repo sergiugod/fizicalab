@@ -938,7 +938,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   need:()=>needOk()?null:TB('needB'),
   keyHead:T=>[T('nr'),T('hd.code'),'h₁ (1 / 2 / 3), mm','h₂ (1 / 2 / 3), mm','d₁ / d₂, mm'],
   keyRow:x=>[x.v,x.code,x.h1.map(h=>fmt(h*1000,1)).join(' / '),x.h2.map(h=>fmt(h*1000,1)).join(' / '),fmt(K4/av(x.h1)*1000,3)+' / '+fmt(K4/av(x.h2)*1000,3)],
-  initDemo(){if(D)return;D=new Cap($('#cvD'),{show:true,noDrag:true,noLens:true});
+  initDemo(){if(D)return;D=new Cap($('#cvD'),{show:true,noDrag:true,noLens:true});$('#cvD').scena=D;
     const go=()=>{const a=+$('#dA').value/1000,b=+$('#dB').value/1000;$('#oA').textContent=fmt(a*1000,2)+' mm';$('#oB').textContent=fmt(b*1000,2)+' mm';
       D.set({h1:[K4/a,K4/a,K4/a],h2:[K4/b,K4/b,K4/b]});D.speed=5;D.setZ(-.004)};['dA','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
@@ -965,5 +965,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

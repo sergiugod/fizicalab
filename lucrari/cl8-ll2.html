@@ -947,7 +947,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   keyHead:T=>MODE==='g'?[T('nr'),T('hd.code'),'l₁ / l₂ / l₃, m','t₁ / t₂ / t₃, s (n = 10)','g, N/kg']:[T('nr'),T('hd.code'),'l, m','T, s','t₁ / t₂ / t₃, s (n = 10 / 15 / 20)',MODE==='bench'?'(T / 2 s)² · 1 m':'ν, Hz'],
   keyRow:x=>MODE==='g'?[x.v,x.code,x.ls.map(l=>fmt(l,3)).join(' / '),[1,2,3].map(k=>fmt(tOf(x,k),2)).join(' / '),fmt(G,1)]
     :[x.v,x.code,fmt(x.l,3),fmt(TpOf(x,1),3),[1,2,3].map(k=>fmt(tOf(x,k),2)).join(' / '),MODE==='bench'?fmt(TpOf(x,1)**2/4,3):fmt(1/TpOf(x,1),3)],
-  initDemo(){if(D)return;D=new Pend($('#cvD'),{show:true,autoNext:true});D.autoSW=false;const go=()=>{const l=+$('#dL').value/100;D.set(MODE==='g'?{ls:[l,l,l],dl:[0,0,0]}:{l,dl:[0,0,0]});D.swing(+$('#dA').value/100);$('#oL').textContent=fmt(l,2)+(FL.lang==='ru'?' м':' m');$('#oA').textContent=Math.round(+$('#dA').value/100*180/Math.PI)+'°'};
+  initDemo(){if(D)return;D=new Pend($('#cvD'),{show:true,autoNext:true});$('#cvD').scena=D;D.autoSW=false;const go=()=>{const l=+$('#dL').value/100;D.set(MODE==='g'?{ls:[l,l,l],dl:[0,0,0]}:{l,dl:[0,0,0]});D.swing(+$('#dA').value/100);$('#oL').textContent=fmt(l,2)+(FL.lang==='ru'?' м':' m');$('#oA').textContent=Math.round(+$('#dA').value/100*180/Math.PI)+'°'};
     ['dL','dA'].forEach(id=>$('#'+id).addEventListener('input',go));go()},
   applyTx(){$$('[data-tx8]').forEach(e=>e.textContent=TP(e.dataset.tx8));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,tOf,TpOf,lOf,NOf,MODE};
@@ -973,5 +973,6 @@ document.addEventListener('DOMContentLoaded',fix);setTimeout(fix,500);
 })();
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>

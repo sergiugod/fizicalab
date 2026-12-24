@@ -850,7 +850,7 @@ K=KIT({LAB:'A77',salt:'fl-a77-',seed:7700,repP:'R77',skey:'fizlab-lc77',file:'LL
   keyRow:x=>{const G=Gn(x,2);return[x.v,x.code,fmt(x.d,3),fmt(x.mu,2),R3.map(n=>fmt(Gn(x,n)+x.z,2)).join(' / '),[.2,.3,.4].map(H=>{const h=x.d*H/.9,F=Fgh(x,G,h);return`${fmt(h,3)} → ${fmt(F+x.z,2)}; ${fmt(100*G*h/(F*x.d),0)} %`}).join(' | ')]},
   setVar(V,keep){S.set(V);if(!keep)ui.reset()},stGet:()=>ui.stGet(),stSet:o=>ui.stSet(o),
   applyTx(){demoOut()},
-  initDemo(){if(D)return;D=new Plane($('#cvD'),{T,show:true});D.set({G0:.8,mu:.3,H:.3,d:.6,z:0});['dH','dMu','dN'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dPull').onclick=()=>D.start();demoSet()}});
+  initDemo(){if(D)return;D=new Plane($('#cvD'),{T,show:true});$('#cvD').scena=D;D.set({G0:.8,mu:.3,H:.3,d:.6,z:0});['dH','dMu','dN'].forEach(id=>$('#'+id).addEventListener('input',demoSet));$('#dPull').onclick=()=>D.start();demoSet()}});
 Object.keys(TX77).forEach(l=>Object.assign(TX77[l],PXT[l]));
 function demoSet(){if(!D)return;D.p.H=+$('#dH').value/1000;D.p.mu=+$('#dMu').value/100;D.setN(+$('#dN').value);demoOut()}
 function demoOut(){if(!$('#oH'))return;$('#oH').textContent=FL.fmt(+$('#dH').value/1000,2)+(FL.lang==='ru'?' м':' m');$('#oMu').textContent=FL.fmt(+$('#dMu').value/100,2);$('#oN').textContent=$('#dN').value}
@@ -861,5 +861,6 @@ K.start();
 }
 
 </script>
+<script src="demo.js?v=1"></script>
 </body>
 </html>
