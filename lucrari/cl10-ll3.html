@@ -863,7 +863,7 @@ class Track{
 {
 const B='../img/real/',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* bucăți comune scenelor fotorealiste: imagini, fundal, umbre, lupă */
-const FT={IM:{},need:0,load(S){this.need=Object.keys(S).length;for(const n in S){const i=new Image();i.onload=()=>{this.IM[n]=i;this.need--};i.src=B+S[n]+'.webp?v=4'}},
+const FT={IM:{},need:0,load(S){this.need=Object.keys(S).length;for(const n in S){const i=new Image();i.onload=()=>{this.IM[n]=i;this.need--};i.src=B+S[n]+'.webp?v=5'}},
   im(c,n,b,ax,ay,x,y,k,ky){ky=ky||k;c.drawImage(this.IM[n],x+(b[0]-ax)*k,y+(b[1]-ay)*ky,b[2]*k,b[3]*ky)},
   /* porțiune din fotografie: zona [px,py,pw,ph] în coordonatele imaginii originale */
   part(c,n,b,p,x,y,w,h){const i=this.IM[n],f=i.width/b[2];c.drawImage(i,(p[0]-b[0])*f,(p[1]-b[1])*f,p[2]*f,p[3]*f,x,y,w,h)},
@@ -962,11 +962,24 @@ Object.assign(FT,{
 /*LOAD {bg:'laborator',st:'stativ_bara',rail:'jgheab',ca:'carucior',po:'poarta',ti:'cronometru_poarta',spr:'resort',sS:'suport_scurt',card:'hartie'}*/
 const Track0=Track;
 class TrackFoto extends Track0{
-  get R0(){return FT.need||MODE==='G'} /* modul cu plan înclinat păstrează desenul vechi */
-  lens(c,g,cx,cy,fx,fy,l,z){if(this.R0)return super.lens(c,g,cx,cy,fx,fy,l,z);FT.lensB(this,c,g,cx,cy,fx,fy+12*g.u,l,z)}
-  geo(){const g=super.geo();if(this.R0||g.W<80)return g;const u=FT.u10(g),nr=g.W<520,H=g.H,tw=(nr?190:215)*u;return{...g,u,nr,y:H*(nr?.52:.50),yB:H*(nr?.60:.60),tw,ty:H-(nr?36:34)*u,tx:g.W*(nr?.60:.66),gh:(nr?104:128)*u}}
-  hit(x,y,g){if(this.R0)return super.hit(x,y,g);if(this.o.noDrag)return false;const k=this.cartXY(g);return x>k.x-8&&x<k.x+k.w+8&&y>g.y-62*g.u&&y<g.y+8*g.u}
-  scene(c,g,zoom){if(this.R0)return super.scene(c,g,zoom);const u=g.u,pm=g.pxm,k=this.cartXY(g),on=this.run&&this.tShow>0&&!this.done,gb=14*u,ay=g.y-17*u;FT.lab7(this,c,g);
+  get R0(){return FT.need}
+  lens(c,g,cx,cy,fx,fy,l,z){if(this.R0)return super.lens(c,g,cx,cy,fx,fy,l,z);if(MODE==='G'){FT.lensB(this,c,g,cx,cy,g.xr+2*g.u,fy,l,2.6);return}FT.lensB(this,c,g,cx,cy,fx,fy+12*g.u,l,z)}
+  geo(){const g=super.geo();if(this.R0||g.W<80)return g;const u=FT.u10(g),nr=g.W<520,H=g.H;if(MODE==='G'){const yF=H*(nr?.62:.655),d=yF-g.yF;return{...g,u,nr,yF,yT:g.yT+d,yB:yF+34*u,tw:(nr?170:200)*u,ty:H-(nr?38:34)*u,tx:g.W*(nr?.62:.64),gh:(nr?96:120)*u,xr:g.xr-(nr?8:4)}}const tw=(nr?190:215)*u;return{...g,u,nr,y:H*(nr?.52:.50),yB:H*(nr?.60:.60),tw,ty:H-(nr?36:34)*u,tx:g.W*(nr?.60:.66),gh:(nr?104:128)*u}}
+  hit(x,y,g){if(this.R0)return super.hit(x,y,g);if(MODE==='G')return super.hit(x,y,g);if(this.o.noDrag)return false;const k=this.cartXY(g);return x>k.x-8&&x<k.x+k.w+8&&y>g.y-62*g.u&&y<g.y+8*g.u}
+  /* modul G: șina înclinată, rigla verticală cu înălțimea h, căruciorul cu stegulețul și poarta la baza pantei */
+  sceneG(c,g,zoom){const u=g.u,pm=g.pxm,k=this.cartXY(g),on=this.run&&this.tShow>0&&!this.done,gb=12*u,yb=g.yB+16*u;FT.lab7(this,c,g);const I=FT.IM.rail,f=I.width/1204,rh=26*u;
+    /* suporturile */FT.post(c,g.xT+20*u,g.yT+18*u,yb,88*u);for(const x of[g.xF+(g.xE-g.xF)*.16,g.xF+(g.xE-g.xF)*.84]){const S=FT.IM.sS,w=44*u,h=yb-g.yF-rh+8*u;FT.shadow(c,x+3*u,yb-1,w*.56,4*u,.5);c.drawImage(S,x-w/2,g.yF+rh-9*u,w,h)}
+    FT.gate(c,g.xg,g.yF+gb,g.gh,0);const rail=(a,b)=>{c.save();c.shadowColor='rgba(20,8,0,.42)';c.shadowBlur=8;c.shadowOffsetY=6;c.drawImage(I,30*f,0,1144*f,I.height,a,-5*u,b-a,rh);c.restore()};
+    c.save();c.translate(g.xF,g.yF);rail(-3*u,g.xE-g.xF+6*u);c.rotate(g.a);rail(-g.L*pm*1.03,3*u);c.restore();FT.clampB(c,g.xE-6*u,g.yF-24*u,9*u,24*u);
+    /* rigla verticală: 0 la nivelul bazei pantei, diviziuni de 1 cm */{const x=g.xr-13*u,w=26*u,T=.42*pm,y0=g.yF;FT.shadow(c,g.xr+4*u,yb,30*u,5*u,.5);c.fillStyle='#22282c';c.beginPath();c.roundRect(g.xr-24*u,yb-9*u,48*u,10*u,3*u);c.fill();c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=zoom?2:6;c.shadowOffsetX=2;c.shadowOffsetY=3;const G=c.createLinearGradient(x,0,x+w,0);G.addColorStop(0,'#ffe98a');G.addColorStop(1,'#f0c738');c.fillStyle=G;c.fillRect(x,y0-T-14*u,w,yb-8*u-(y0-T-14*u));c.restore();c.strokeStyle='rgba(90,60,0,.55)';c.lineWidth=zoom?.4:.8;c.strokeRect(x,y0-T-14*u,w,yb-8*u-(y0-T-14*u));c.fillStyle='#111';c.textAlign='right';for(let i=0;i<=42;i++){const y=y0-i/100*pm,B=i%10===0,l=(B?12:i%5===0?9:5.5)*u,h=zoom?(B?.7:.4):(B?1.3:.7);c.fillRect(x+w-l,y-h/2,l,h);if(i%5===0&&(B||pm>300)){c.font=`700 ${(B?9.5:8)*u}px Inter`;c.fillText(String(i),x+w-13*u,y+3.2*u)}}c.textAlign='center';c.font=`700 ${8.5*u}px Inter`;c.fillText(UC(),g.xr,y0-T-5*u);
+      c.save();c.setLineDash([4*u,3*u]);c.strokeStyle='rgba(20,40,55,.6)';c.lineWidth=zoom?.4:1;c.beginPath();c.moveTo(g.xr+13*u,y0);c.lineTo(g.xF,y0);c.stroke();if(!this.run&&this.q>0){const y=y0-this.q*pm;c.strokeStyle='#d01f1f';c.lineWidth=zoom?.6:1.4;c.beginPath();c.moveTo(g.xr-2*u,y);c.lineTo(k.x,y);c.stroke()}c.restore();
+      const yt=y0-this.tgt()*pm;c.fillStyle='#ea580c';c.beginPath();c.moveTo(g.xr+13*u,yt);c.lineTo(g.xr+(zoom?17:21)*u,yt-(zoom?2.4:4.5)*u);c.lineTo(g.xr+(zoom?17:21)*u,yt+(zoom?2.4:4.5)*u);c.closePath();c.fill()}
+    this.p.h.forEach((q,i)=>{const s=q/this.sinA(),x=g.xF-s*Math.cos(g.a)*pm,y=g.yF-s*Math.sin(g.a)*pm,on=i===this.r-1;c.save();c.translate(x,y);c.rotate(g.a);c.fillStyle=on?'#ea580c':'rgba(234,88,12,.5)';c.strokeStyle='rgba(255,250,240,.95)';c.lineWidth=1;c.beginPath();c.moveTo(0,4*u);c.lineTo(-5*u,14*u);c.lineTo(5*u,14*u);c.closePath();c.fill();c.stroke();c.restore()});
+    c.save();c.translate(k.x,k.y);c.rotate(k.a);const h=FT.cart(c,k.w,1.35),fx=-k.w*.85,fw=BF*pm,fh=24*u,D=FT.IM.card;c.fillStyle='#4a5359';c.fillRect(fx+fw*.2,-h-7*u,1.6*u,9*u);c.fillRect(fx+fw*.8,-h-7*u,1.6*u,9*u);c.save();c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=4;c.shadowOffsetY=2;c.drawImage(D,D.width*.1,D.height*.1,D.width*.8,D.height*.4,fx,-h-6*u-fh,fw,fh);c.restore();c.strokeStyle='rgba(40,50,55,.6)';c.lineWidth=.7;c.strokeRect(fx,-h-6*u-fh,fw,fh);if(fw>26){c.fillStyle='#15202a';c.textAlign='center';c.font=`800 ${Math.min(9*u,fw*.27)}px Inter`;c.fillText(FL.fmt(5,1)+' '+UC(),fx+fw/2,-h-6*u-fh*.36)}c.restore();
+    const by=g.yF-h-18*u;FT.beam(c,g.xg,g.yF+gb,g.gh,by,on);FT.gate(c,g.xg,g.yF+gb,g.gh,1);
+    {const T=FT.gateTop(g.xg,g.yF+gb,g.gh);FT.cord(c,[T.x,T.y,T.x+44*u,T.y-34*u,g.tx+g.tw*.95,g.ty-g.tw*1.1,g.tx+g.tw*.48,g.ty-g.tw*.42],3.2*u)}
+    FT.timer(c,g.tx,g.ty,g.tw);if(!zoom){FT.lab(c,TB('mLab'),clamp(k.x-k.w/2,30,g.W-30),k.y-h-(k.a?52:46)*u,10.5);if(FL.isDark())FT.night(c,g)}FT.timerL(c,g.tx,g.ty,g.tw,fmt(this.tShow,4),'Δt')}
+  scene(c,g,zoom){if(this.R0)return super.scene(c,g,zoom);if(MODE==='G')return this.sceneG(c,g,zoom);const u=g.u,pm=g.pxm,k=this.cartXY(g),on=this.run&&this.tShow>0&&!this.done,gb=14*u,ay=g.y-17*u;FT.lab7(this,c,g);
     /* suporturile și șina */for(const x of[g.x0+44*u,g.x1-52*u]){const I=FT.IM.sS,w=62*u,h=w*99/242;FT.shadow(c,x+3*u,g.yB+18*u,w*.56,5*u,.55);c.drawImage(I,x-w/2,g.yB+20*u-h,w,h)}
     FT.gate(c,g.xg,g.y+gb,g.gh,0);
     {const I=FT.IM.rail,f=I.width/1204,a=g.x0-16*u,b=g.x1+8*u;c.save();c.shadowColor='rgba(20,8,0,.45)';c.shadowBlur=9;c.shadowOffsetY=7;c.drawImage(I,30*f,0,1144*f,I.height,a,g.y-7*u,b-a,g.yB-g.y+6*u);c.restore()}
