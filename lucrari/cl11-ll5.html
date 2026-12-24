@@ -835,11 +835,11 @@ class Ball{
 {
 const B='../img/real/',clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* bucăți comune scenelor fotorealiste: imagini, fundal, umbre, lupă */
-const FT={IM:{},need:0,load(S){this.need=Object.keys(S).length;for(const n in S){const i=new Image();i.onload=()=>{this.IM[n]=i;this.need--};i.src=B+S[n]+'.webp?v=4'}},
+const FT={IM:{},need:0,load(S){this.need=Object.keys(S).length;for(const n in S){const i=new Image();i.onload=()=>{this.IM[n]=i;this.need--};i.src=B+S[n]+'.webp?v=5'}},
   im(c,n,b,ax,ay,x,y,k,ky){ky=ky||k;c.drawImage(this.IM[n],x+(b[0]-ax)*k,y+(b[1]-ay)*ky,b[2]*k,b[3]*ky)},
   /* porțiune din fotografie: zona [px,py,pw,ph] în coordonatele imaginii originale */
   part(c,n,b,p,x,y,w,h){const i=this.IM[n],f=i.width/b[2];c.drawImage(i,(p[0]-b[0])*f,(p[1]-b[1])*f,p[2]*f,p[3]*f,x,y,w,h)},
-  bg(o,g){const K=[g.W,g.H,o.cv.width].join();if(o._k===K)return o._b;const d=o.cv.width/g.W,q=document.createElement('canvas');q.width=o.cv.width;q.height=o.cv.height;const c=q.getContext('2d');c.scale(d,d);c.imageSmoothingQuality='high';
+  bg(o,g){const K=[g.W,g.H,g.yL,g.yF,o.cv.width].join();if(o._k===K)return o._b;const d=o.cv.width/g.W,q=document.createElement('canvas');q.width=o.cv.width;q.height=o.cv.height;const c=q.getContext('2d');c.scale(d,d);c.imageSmoothingQuality='high';
     const I=this.IM.bg,n=I.width,S=Math.max(g.W,g.yL/.745),x=(g.W-S)/2,t=.7465*n,f=.8735*n;c.drawImage(I,0,0,n,t,x,g.yL-.7465*S,S,.7465*S);
     const v=c.createLinearGradient(0,0,0,g.yL);v.addColorStop(0,'rgba(240,250,250,.28)');v.addColorStop(1,'rgba(240,250,250,.08)');c.fillStyle=v;c.fillRect(0,0,g.W,g.yL);
     c.drawImage(I,0,t,n,f-t,x,g.yL,S,g.yF-g.yL);c.drawImage(I,0,f,n,n*.04,x,g.yF,S,Math.max(20,S*.04));const w=c.createLinearGradient(0,g.yL,0,g.yF);w.addColorStop(0,'rgba(50,25,5,.20)');w.addColorStop(.35,'rgba(50,25,5,0)');c.fillStyle=w;c.fillRect(0,g.yL,g.W,g.yF-g.yL);o._k=K;return o._b=q},
@@ -859,12 +859,15 @@ const Ball0=Ball;class BallFoto extends Ball0{
     const r={...g,nr,u,yL:Y(nr?262:300),yF:Y(nr?592:621),su:{x:X(o.su[0]),y:Y(o.su[1]),k:o.kU*u},ma:{x:X(o.ma[0]),y:Y(o.ma[1]),k:o.kM*u},co:{x:X(o.co[0]),y:Y(o.co[1]),k:o.kC*u},slot:{x:X(o.sl[0]),y:Y(o.sl[1])},tray:{x:X(nr?4:14),y:Y(o.tr),dx:X(nr?78.5:130)},LN:{x:X(o.L[0]),y:nr?Math.max(Y(o.L[1]),o.L[2]*u+46):Y(o.L[1]),R:o.L[2]*u}};
     r.bw=(nr?40:50)*u;r.ps=(nr?62:80)*u;const m=r.ma;r.d={cx:m.x,cy:m.y-(902-555)*m.k,R:285*m.k};const c=r.co,T=(px,py)=>({x:c.x+(px-512)*c.k,y:c.y+(py-512)*c.k*SQ});r.t1=T(283,404);r.t2=T(741,404);r.tk=T(512,622);r.K={x:c.x,y:c.y};return r}
   ang(n){return Math.PI*(1.18+.64*n/100)}
-  hit(x,y,g){if(FT.need)return super.hit(x,y,g);if(this.o.noDrag)return null;const c=g.co;if(Math.abs(x-c.x)<370*c.k&&Math.abs(y-c.y)<255*c.k*SQ)return'K';
+  hit(x,y,g){if(FT.need)return super.hit(x,y,g);const c=g.co;if(Math.abs(x-c.x)<370*c.k&&Math.abs(y-c.y)<255*c.k*SQ)return'K';
     if(this.slot!=null&&Math.abs(x-g.slot.x)<g.ps&&Math.abs(y-g.slot.y+10*g.u)<30*g.u)return'c'+this.slot;for(let i=0;i<5;i++){const q=this.trayPos(g,i);if(KS[i]!==this.slot&&Math.abs(x-q.x)<g.tray.dx/2-2&&Math.abs(y-q.y+12*g.u)<34*g.u)return'c'+KS[i]}return null}
   drop(k,x,y){if(FT.need)return super.drop(k,x,y);const g=this.geo();if(Math.abs(x-g.slot.x)<g.ps*1.15&&Math.abs(y-g.slot.y)<52*g.u){this.put(k);return}if(this.slot===k)this.take();this.ch()}
   step(dt){super.step(dt);const t=this.K===1?1:0;this.tv=this.pulse?this.th:(this.tv||0)*Math.exp(-dt/.22);this.lv=this.lv==null?t:this.lv+clamp(t-this.lv,-dt*6,dt*6)}
   /* la o încărcare nouă, impulsul vechi se oprește: altfel acul roșu ar reține restul lui */
   sw(){if(this.K===2)this.pulse=null;return super.sw()}
+  /* cu K în poziția 1, condensatorul pus în circuit se încarcă imediat */
+  put(k){const r=super.put?super.put(k):false;if(r){this.pulse=null;this.mx=0;if(this.K===1){this.q=k;this.ch()}}return r}
+  pd(e){super.pd(e);this.man=this.t}
   metal(c,x1,y1,x2,y2,w){c.save();c.lineCap='round';c.strokeStyle='#4f5659';c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.strokeStyle='#d9dfe1';c.lineWidth=w*.45;c.beginPath();c.moveTo(x1,y1-w*.15);c.lineTo(x2,y2-w*.15);c.stroke();c.restore()}
   /* un condensator: y = baza corpului */
   cbody(c,x,y,w,t1,t2,u){const h=w*.785;FT.part(c,'cd',DB,[269,322,486,380],x-w/2,y-h,w,h);c.save();c.fillStyle='#fff';c.textAlign='center';c.font=`800 ${(t2?.25:.32)*w}px Inter, sans-serif`;c.fillText(t1,x,y-h*(t2?.50:.33));if(t2){c.font=`700 ${.2*w}px Inter, sans-serif`;c.fillText(t2,x,y-h*.18)}c.restore()}
@@ -953,7 +956,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   initDemo(){if(D)return;D=new Ball($('#cvD'),{show:true,noDrag:true,noLens:true});$('#cvD').scena=D;
     const go=()=>{const a=+$('#dA').value,b=+$('#dB').value;$('#oA').textContent=fmt(a,1)+' μF';$('#oB').textContent=fmt(b,1)+' μF';const C={'0':1,'1':a,'2':b,'p':a+b,'s':a*b/(a+b)},n={};KS.forEach(k=>n[k]=[0,1,2].map(()=>Math.min(100,10*C[k])));
       D.set({C0:1,C1:a,C2:b,C,U:9,n});D.put('p')};['dA','dB'].forEach(id=>$('#'+id).addEventListener('input',go));go();
-    setInterval(()=>{if(!D||!D.cv.offsetParent)return;D.sw();setTimeout(()=>D&&D.sw(),500)},4000)},
+    setInterval(()=>{if(!D||!D.cv.offsetParent)return;if(D.man!=null&&D.t-D.man<15)return;/* după un clic al profesorului, demonstrația automată așteaptă 15 s */if(D.K===2)D.sw();setTimeout(()=>{if(D&&D.K===1&&!(D.man!=null&&D.t-D.man<15))D.sw()},900)},5000)},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,needOk,get seen(){return seen}};
 K7.K.start();

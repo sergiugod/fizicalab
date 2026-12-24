@@ -297,7 +297,7 @@ ro:{tabs:['Fișa lucrării','Laborator virtual','Regim de profesor'],capN:'conde
  ctlP:'Trageți cu mouse-ul armătura mobilă (galbenă când o țineți) spre poziția dorită; dați clic pe comutatorul K și pe selectorul S. Butoanele fac același lucru.',
  needB:'Faceți toate măsurările: în fiecare dintre cele trei poziții încărcați și descărcați atât condensatorul plan, cât și condensatorul-etalon C₀.',
  dA:'Latura armăturii:',dD:'Distanța d:',dIdeas:'Idei pentru demonstrație: dacă distanța dintre armături crește de 2 ori, capacitatea și deviația acului scad de 2 ori.'},
-ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],capN:'плоский конденсатор',capS:'плоский конденсатор',posL:'Положение',charged:'Конденсатор заряжен',lensN:'Лупа: наибольшее отклонение n',lensD:'Лупа: линейка (расстояние d)',
+ru:{tabs:['Описание работы','Виртуальная лаборатория','Режим учителя'],capN:'плоский конденсатор',capS:'плоский конденсатор',posL:'Положение',charged:'Конденсатор заряжен',lensN:'Лупа: отклонение n',lensD:'Лупа: расстояние d',
  ctlH:'Управление',posB:'Положение подвижной пластины',selB:'Селектор S',swB:'Переключатель K',aSw:'Переключить K (1 ↔ 2)',
  ctlP:'Перетащите мышью подвижную пластину (она жёлтая, пока вы её держите) к нужному положению; щёлкайте по переключателю K и по селектору S. Кнопки делают то же самое.',
  needB:'Сделайте все измерения: в каждом из трёх положений зарядите и разрядите и плоский конденсатор, и эталонный конденсатор C₀.',
@@ -856,12 +856,15 @@ const Ball0=Ball;class BallFoto extends Ball0{
     const r={...g,nr,u,yL:Y(nr?262:300),yF:Y(nr?592:621),su:{x:X(o.su[0]),y:Y(o.su[1]),k:o.kU*u},ma:{x:X(o.ma[0]),y:Y(o.ma[1]),k:o.kM*u},co:{x:X(o.co[0]),y:Y(o.co[1]),k:o.kC*u},slot:{x:X(o.sl[0]),y:Y(o.sl[1])},tray:{x:X(nr?4:14),y:Y(o.tr),dx:X(nr?78.5:130)},LN:{x:X(o.L[0]),y:nr?Math.max(Y(o.L[1]),o.L[2]*u+46):Y(o.L[1]),R:o.L[2]*u}};
     r.bw=(nr?40:50)*u;r.ps=(nr?62:80)*u;const m=r.ma;r.d={cx:m.x,cy:m.y-(902-555)*m.k,R:285*m.k};const c=r.co,T=(px,py)=>({x:c.x+(px-512)*c.k,y:c.y+(py-512)*c.k*SQ});r.t1=T(283,404);r.t2=T(741,404);r.tk=T(512,622);r.K={x:c.x,y:c.y};return r}
   ang(n){return Math.PI*(1.18+.64*n/100)}
-  hit(x,y,g){if(FT.need)return super.hit(x,y,g);if(this.o.noDrag)return null;const c=g.co;if(Math.abs(x-c.x)<370*c.k&&Math.abs(y-c.y)<255*c.k*SQ)return'K';
+  hit(x,y,g){if(FT.need)return super.hit(x,y,g);const c=g.co;if(Math.abs(x-c.x)<370*c.k&&Math.abs(y-c.y)<255*c.k*SQ)return'K';
     if(this.slot!=null&&Math.abs(x-g.slot.x)<g.ps&&Math.abs(y-g.slot.y+10*g.u)<30*g.u)return'c'+this.slot;for(let i=0;i<5;i++){const q=this.trayPos(g,i);if(KS[i]!==this.slot&&Math.abs(x-q.x)<g.tray.dx/2-2&&Math.abs(y-q.y+12*g.u)<34*g.u)return'c'+KS[i]}return null}
   drop(k,x,y){if(FT.need)return super.drop(k,x,y);const g=this.geo();if(Math.abs(x-g.slot.x)<g.ps*1.15&&Math.abs(y-g.slot.y)<52*g.u){this.put(k);return}if(this.slot===k)this.take();this.ch()}
   step(dt){super.step(dt);const t=this.K===1?1:0;this.tv=this.pulse?this.th:(this.tv||0)*Math.exp(-dt/.22);this.lv=this.lv==null?t:this.lv+clamp(t-this.lv,-dt*6,dt*6)}
   /* la o încărcare nouă, impulsul vechi se oprește: altfel acul roșu ar reține restul lui */
   sw(){if(this.K===2)this.pulse=null;return super.sw()}
+  /* cu K în poziția 1, condensatorul pus în circuit se încarcă imediat */
+  put(k){const r=super.put?super.put(k):false;if(r){this.pulse=null;this.mx=0;if(this.K===1){this.q=k;this.ch()}}return r}
+  pd(e){super.pd(e);this.man=this.t}
   metal(c,x1,y1,x2,y2,w){c.save();c.lineCap='round';c.strokeStyle='#4f5659';c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.strokeStyle='#d9dfe1';c.lineWidth=w*.45;c.beginPath();c.moveTo(x1,y1-w*.15);c.lineTo(x2,y2-w*.15);c.stroke();c.restore()}
   /* un condensator: y = baza corpului */
   cbody(c,x,y,w,t1,t2,u){const h=w*.785;FT.part(c,'cd',DB,[269,322,486,380],x-w/2,y-h,w,h);c.save();c.fillStyle='#fff';c.textAlign='center';c.font=`800 ${(t2?.25:.32)*w}px Inter, sans-serif`;c.fillText(t1,x,y-h*(t2?.50:.33));if(t2){c.font=`700 ${.2*w}px Inter, sans-serif`;c.fillText(t2,x,y-h*.18)}c.restore()}
@@ -907,14 +910,22 @@ const Ball0=Ball;class BallFoto extends Ball0{
 }
 Ball=BallFoto;
 
-const Plate0=Ball;FT.tapeP=(c,x,y,w,h)=>{const t=c.createLinearGradient(0,y,0,y+h);t.addColorStop(0,'#ffe98a');t.addColorStop(1,'#f0c738');c.fillStyle=t;c.fillRect(x,y,w,h);c.strokeStyle='rgba(90,60,0,.55)';c.lineWidth=.8;c.strokeRect(x,y,w,h)};
+const Plate0=Ball,L3=(a,b,d)=>FL.lang==='ru'?b:FL.lang==='en'?d:a;FT.tapeP=(c,x,y,w,h)=>{const t=c.createLinearGradient(0,y,0,y+h);t.addColorStop(0,'#ffe98a');t.addColorStop(1,'#f0c738');c.fillStyle=t;c.fillRect(x,y,w,h);c.strokeStyle='rgba(90,60,0,.55)';c.lineWidth=.8;c.strokeRect(x,y,w,h)};
 class PlateFoto extends Plate0{
   geo(){const g=super.geo();if(FT.need||g.W<80)return g;const{W,H}=g,nr=W<520,DW=nr?400:678,u=Math.min(W/DW,H/(nr?600:630)),X=v=>W*v/DW,y0=H-(nr?600:630)*u,Y=v=>y0+v*u,p=(x,y,k)=>({x:X(x),y:Y(y),k:k*u}),o=nr?{su:p(52,292,.2),ma:p(218,296,.285),co:p(104,370,.23),se:p(300,370,.21)}:{su:p(82,370,.25),ma:p(532,362,.365),co:p(206,432,.3),se:p(112,558,.235)};
     const T=(b,px,py)=>({x:b.x+(px-512)*b.k,y:b.y+(py-512)*b.k*SQ}),m=o.ma,tr=b=>({t1:T(b,283,404),t2:T(b,741,404),tk:T(b,512,622)});return{...g,...o,nr,u,yL:Y(nr?250:300),yF:Y(nr?588:620),d:{cx:m.x,cy:m.y-347*m.k,R:285*m.k},...tr(o.co),K:o.co,sT:tr(o.se),c0:{x:X(nr?66:286),y:Y(nr?536:588)},pf:{x:X(nr?166:404),y:Y(nr?476:512)},mm:(nr?15:16.5)*u,ph:(nr?42:47)*u,J:{x:X(nr?322:628),y:Y(nr?572:560)},bw:(nr?52:60)*u,ps:(nr?42:46)*u,L1:nr?{x:X(46),y:Math.max(Y(118),35*u+74),R:35*u}:{x:X(206),y:Y(150),R:60*u},L2:nr?{x:X(360),y:Math.max(Y(118),35*u+74),R:35*u}:{x:X(340),y:Y(150),R:60*u}}}
   plates(g){return FT.need?super.plates(g):{xf:g.pf.x,xm:g.pf.x+this.dx*g.mm,y0:g.pf.y-g.ph,y1:g.pf.y+g.ph}}
-  hit(x,y,g){if(FT.need)return Plate00.prototype.hit.call(this,x,y,g);if(this.o.noDrag)return null;const In=b=>Math.abs(x-b.x)<370*b.k&&Math.abs(y-b.y)<255*b.k*SQ;if(In(g.co))return'K';const P=this.plates(g);if(x>P.xm-9*g.u&&x<P.xm+42*g.u&&y>P.y0-10&&y<P.y1+66*g.u)return'M';if(In(g.se))return'S';return null}
+  hit(x,y,g){if(FT.need)return Plate00.prototype.hit.call(this,x,y,g);const In=b=>Math.abs(x-b.x)<370*b.k&&Math.abs(y-b.y)<255*b.k*SQ;if(In(g.co))return'K';const P=this.plates(g);if(!this.o.noDrag&&x>P.xm-9*g.u&&x<P.xm+42*g.u&&y>P.y0-10&&y<P.y1+66*g.u)return'M';if(In(g.se))return'S';return null}
   pm(e){if(FT.need||!this.drag)return super.pm(e);const g=this.geo(),[x]=this.pt(e);this.dx=clamp(this.drag.d0+(x-this.drag.x0)/g.mm,.8,6.5)}
   step(dt){super.step(dt);const t=this.sel==='0'?1:0;this.sv=this.sv==null?t:this.sv+clamp(t-this.sv,-dt*6,dt*6)}
+  /* cu K în poziția 1 condensatorul ales e legat la sursă: la schimbarea lui S sau a distanței d se încarcă din nou */
+  load1(){if(this.K===1&&this.atMark())this.q=this.sel+this.r+'@'+this.dx;return this.ch()}
+  pick(k){const r=super.pick(k);if(r){this.pulse=null;this.mx=0;this.load1()}return r}
+  setR(r){super.setR(r);this.pulse=null;this.load1()}
+  snap(){super.snap();this.pulse=null;this.load1()}
+  pd(e){super.pd(e);this.man=this.t}
+  tip(){return this.K===1?[L3('Condensatorul este încărcat. Treceți K în poziția 2 și urmăriți acul.','Конденсатор заряжен. Переведите K в положение 2 и следите за стрелкой.','The capacitor is charged. Move K to position 2 and watch the pointer.'),'rgba(21,128,61,.92)']:this.mx>0?[L3('Citiți în lupă deviația maximă n: o arată acul roșu.','Прочитайте в лупе наибольшее отклонение n: его показывает красная стрелка.','Read the largest deflection n in the lens: the red pointer shows it.'),'rgba(15,118,110,.92)']:[L3('Dați clic pe K: în poziția 1 condensatorul se încarcă.','Щёлкните по K: в положении 1 конденсатор заряжается.','Click K: in position 1 the capacitor charges.'),'rgba(180,83,9,.94)']}
+  pill(c,x,y,t,col){if(FT.need)return super.pill(c,x,y,t,col);if(y===42)return;super.pill(c,x,y,t,col);if(y!==12)return;const[a,b]=this.tip(),W=this.W-24;let s=12;c.font='700 12px Inter, sans-serif';let w=c.measureText(a).width;if(w>W-20){s=Math.max(8.4,12*(W-20)/w);c.font=`700 ${s}px Inter, sans-serif`;w=c.measureText(a).width}c.fillStyle=b;c.beginPath();c.roundRect(12,42,w+20,24,12);c.fill();c.fillStyle='#fff';c.textAlign='left';c.fillText(a,22,54+s*.35)}
   /* pârghia unui comutator, de la borna 2 (v = 0) la borna 1 (v = 1) */
   arm(c,t1,t2,tk,k,v,u,col){const e=v*v*(3-2*v),lift=Math.sin(Math.PI*e)*22*u,q={x:t2.x+(t1.x-t2.x)*e,y:t2.y+(t1.y-t2.y)*e-lift},t=tk,dx=q.x-t.x,dy=q.y-t.y,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,w=6*u,E={x:q.x+dx/L*6*u,y:q.y+dy/L*6*u},bar=(ox,oy,f)=>{c.fillStyle=f;c.beginPath();c.moveTo(t.x+nx*w+ox,t.y+ny*w+oy);c.lineTo(E.x+nx*w*.8+ox,E.y+ny*w*.8+oy);c.lineTo(E.x-nx*w*.8+ox,E.y-ny*w*.8+oy);c.lineTo(t.x-nx*w+ox,t.y-ny*w+oy);c.closePath();c.fill()};bar(3*u,5*u+lift,'rgba(0,0,0,.45)');bar(0,2.2*u,'#6b4a14');const G=c.createLinearGradient(t.x+nx*w,t.y+ny*w,t.x-nx*w,t.y-ny*w);G.addColorStop(0,'#8f6a22');G.addColorStop(.45,'#f7dd98');G.addColorStop(1,'#a87f2f');bar(0,0,G);
     const px=t.x+dx*.6,py=t.y+dy*.6-6*u,r=c.createRadialGradient(px-3*u,py-4*u,0,px,py,10*u);r.addColorStop(0,col[0]);r.addColorStop(.45,col[1]);r.addColorStop(1,col[2]);c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(px+2*u,py+8*u,9*u,5*u,0,0,7);c.fill();c.fillStyle=r;c.beginPath();c.ellipse(px,py,9.5*u,8*u,0,0,7);c.fill();const R=50*k;FT.part(c,'co',CB,[462,572,100,100],t.x-R,t.y-R*SQ-1*u,2*R,2*R*SQ)}
@@ -983,7 +994,7 @@ K7=KIT7({LAB:CFG.LAB,salt:CFG.salt,seed:CFG.seed,repP:CFG.repP,skey:CFG.skey,fil
   initDemo(){if(D)return;D=new Plate($('#cvD'),{show:true,noDrag:true,noLens:true});$('#cvD').scena=D;
     const go=()=>{const a=+$('#dA').value/100,dd=+$('#dD').value;$('#oA').textContent=fmt(a*100,0)+' cm';$('#oD').textContent=fmt(dd,1)+' mm';const x={a,Cst:0},C=CF(x,dd),s=90/CF(x,1);
       D.set({a,Cst:0,d:[dd,dd,dd],C0:100,U:100,C:{'0':[100,100,100],P:[C,C,C]},n:{'0':[100*s,100*s,100*s].map(q=>Math.min(100,q)),P:[C,C,C].map(q=>Math.min(100,q*s))}})};['dA','dD'].forEach(id=>$('#'+id).addEventListener('input',go));go();
-    setInterval(()=>{if(!D||!D.cv.offsetParent)return;D.sw();setTimeout(()=>D&&D.sw(),500)},4000)},
+    setInterval(()=>{if(!D||!D.cv.offsetParent)return;if(D.man!=null&&D.t-D.man<15)return;/* după un clic al profesorului, demonstrația automată așteaptă 15 s */if(D.K===2)D.sw();setTimeout(()=>{if(D&&D.K===1&&!(D.man!=null&&D.t-D.man<15))D.sw()},900)},5000)},
   applyTx(){$$('[data-tx11]').forEach(e=>e.textContent=TB(e.dataset.tx11));btns()}});
 window[CFG.win]={K7,get K(){return K7.K},S,variant,truth,needOk,get seen(){return seen}};
 K7.K.start();
