@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<title>Ghid de utilizare · FizicaLab</title>
+<meta name="description" content="Ghid de utilizare FizicaLab: ce face fiecare buton, pentru elevi și profesori.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1d4a">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="img/favicon-64.png">
+<link rel="apple-touch-icon" href="img/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Math&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('lab-tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;var l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lab-lang');if(l==='ru'||l==='en')document.documentElement.lang=l}catch(e){}</script>
+</head>
+<body>
+<header class="top"><div class="w nav">
+  <a class="brand" href="index.html"><img src="img/logo-simbol.png" alt="" width="42" height="38"><div data-c="brand">Fizica<span>Lab</span></div></a>
+  <nav class="links"><a href="index.html" data-v="acasa" data-c="nav.0">Acasă</a><a href="lucrari/cl6-ll1.html" data-v="model" data-c="nav.1">Lucrarea model</a><a href="cont.html" data-v="cont" data-c="nav.2">Cu conturi</a><a href="https://sergiugod.github.io/manualefizica/" data-v="manuale" data-c="nav.3">Manuale</a></nav>
+  <div class="right"><label class="hs"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21l-4.35-4.35M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z"/></svg><input id="hq" type="search" placeholder="Caută lucrarea (ex. Arhimede)…" aria-label="Caută o lucrare de laborator" data-cph="q" data-cal="qa"></label>
+    <div class="lang" id="langSw" role="group" aria-label="Limba"><button data-l="ro" aria-pressed="true">RO</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div>
+    <button class="tg" id="themeBtn" aria-label="Zi / noapte" title="Zi / noapte" data-cal="theme"><svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button>
+    <a class="accb" id="accB" href="cont.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg><span data-c="acc">Conectare</span></a>
+  </div>
+</div></header>
+<style>
+.gradient{background:linear-gradient(95deg,#7ee0f5,#5aa8ff 55%,#ffb066);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ghd{padding:34px 0 30px!important}.ghd p{margin:12px 0 0;max-width:62ch;font-size:17px}
+.gtools{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.gtools input{flex:1 1 300px;max-width:460px;min-height:46px;font-size:16px}
+.gseg{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.gseg button{border:0;background:none;color:#dbe7ff;font:800 14.5px Inter,sans-serif;padding:9px 16px;border-radius:9px;cursor:pointer}
+.gseg button[aria-pressed=true]{background:#fff;color:#0b1d4a}
+.gseg button:focus-visible{outline:3px solid #7ee0f5}
+.gl{display:grid;grid-template-columns:250px minmax(0,1fr);gap:30px;padding-top:26px;padding-bottom:40px;align-items:start}
+.gtoc{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto}
+.gtoc b{display:block;margin:0 0 8px 12px;font-size:15px}
+.gtoc a{display:block;padding:7px 12px;border-radius:9px;color:var(--mut);font-weight:600;font-size:14.5px;line-height:1.35;text-decoration:none}
+.gtoc a:hover{background:var(--card);color:var(--ink)}
+.gtoc a.on{background:var(--card);color:var(--link);font-weight:800;box-shadow:var(--sh)}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.qs .card h2{margin:0 0 10px;font-size:20px}.qs ol{margin:0;padding-left:22px;display:grid;gap:7px}
+.greal{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:var(--fxt);border:1px solid var(--fxtb)}
+.gs{margin-top:44px;scroll-margin-top:88px}
+.gs h2{margin:0;font-size:clamp(23px,2.6vw,31px);font-weight:900;letter-spacing:-.6px;line-height:1.15}
+.gs>p{margin:7px 0 16px;color:var(--mut);font-size:16.5px;max-width:72ch}
+.gr1{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.gimg{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#edf3fa;box-shadow:var(--sh)}
+.gimg img{display:block;width:100%;height:auto}
+.gimg:focus-visible{outline:3px solid var(--blue)}
+.gi{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 28px}
+.gi li{display:grid;grid-template-columns:32px 1fr;gap:12px;align-items:start}
+.gi .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#c94a06;color:#fff;font-weight:800;font-size:15px}
+.gi .n.z{background:none;color:var(--mut);font-size:24px;line-height:1}
+.gi b{display:block;font-size:16px;line-height:1.35}.gi span.d{color:var(--mut);font-size:15.5px}
+.gi mark,.gs mark{background:var(--sun);color:inherit;border-radius:4px}
+.gfq details{border-top:1px solid var(--line);padding:13px 2px}.gfq details:last-child{border-bottom:1px solid var(--line)}
+.gfq summary{cursor:pointer;font-weight:800;font-size:16.5px}.gfq p{margin:8px 0 2px;color:var(--mut);font-size:16px;max-width:75ch}
+.gno{padding:26px;font-size:17px}
+@media(max-width:980px){.gl{grid-template-columns:minmax(0,1fr);gap:18px}.gtoc{position:static;max-height:none;display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.gtoc b{display:none}.gtoc a{flex:none;background:var(--card);border:1px solid var(--line)}}
+@media(max-width:720px){.gi{grid-template-columns:minmax(0,1fr)}.gseg{width:100%}.gseg button{flex:1;padding:10px 6px}}
+@media print{.top,.gtools,.gtoc,.totop,.gr1 .btn{display:none!important}.gl{display:block}.gs{break-inside:avoid}}
+</style>
+<main>
+  <div class="lhead band ghd"><div class="wrap">
+    <h1 id="gH"></h1><p id="gLead"></p>
+    <div class="gtools"><div class="gseg" id="gRole" role="group"></div><input id="gQ" type="search"></div>
+  </div></div>
+  <div class="wrap gl"><nav class="gtoc" id="gToc"></nav><div id="gB"></div></div>
+</main>
+<footer class="foot"><div class="w">
+  <div class="fl"><img src="img/logo-fizicalab.png" alt="FizicaLab"><span data-c="foot">Fizică pentru fiecare · Autori: Godovaniuc Sergiu, Godovaniuc Ana</span></div>
+  <div class="lic"><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ro" rel="license noopener" target="_blank"><span class="ccb" aria-label="CC BY-NC-SA 4.0"><b>cc</b>BY·NC·SA</span></a><span data-c="lic">© 2026 · <a href="LICENSE.md">Licență CC BY-NC-SA 4.0</a></span></div>
+</div></footer>
+<button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<script src="common.js"></script>
+<script src="ghid_i18n.js?v=1"></script>
+<script>
+/* ===== Ghidul de utilizare: afișarea secțiunilor, filtrul de rol și căutarea ===== */
+(()=>{
+const $=s=>document.querySelector(s),esc=FL.esc;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let role='a';try{role=localStorage.getItem('fl-ghid-rol')||'a'}catch(e){}
+const h0=new URLSearchParams(location.search).get('rol');if(h0==='elev')role='e';if(h0==='profesor')role='p';
+const G=()=>GHID[FL.lang]||GHID.ro;
+const see=r=>role==='a'||r==='a'||r===role;               /* secțiunea se potrivește cu rolul ales? */
+/* evidențiază cuvântul căutat, păstrând diacriticele din text */
+const mk=(t,q)=>{if(!q)return esc(t);const n=[...t].map(c=>norm(c)||'').join('');if(n.length!==t.length)return esc(t);const i=n.indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))};
+function draw(){const g=G(),q=norm($('#gQ').value.trim()),lang=GHID[FL.lang]?FL.lang:'ro';
+  document.title=g.title;$('#gH').innerHTML=g.h1;$('#gLead').textContent=g.lead;$('#gQ').placeholder=g.q;$('#gQ').setAttribute('aria-label',g.q);
+  $('#gRole').innerHTML=['a','e','p'].map((r,i)=>`<button data-r="${r}" aria-pressed="${r===role}">${g.role[i]}</button>`).join('');
+  const S=g.s.filter(s=>see(s.r)).map(s=>{const whole=!q||norm(s.t).includes(q);return{...s,it:whole?s.it:s.it.filter(x=>norm(x[1]+' '+x[2]).includes(q))}}).filter(s=>s.it.length);
+  const F=g.fq.filter(f=>!q||norm(f.join(' ')).includes(q));
+  let h='';
+  if(!q)h+=`<div class="qs">${g.qs.filter(x=>see(x.r)).map(x=>`<div class="card"><h2>${x.h}</h2><ol>${x.l.map(y=>`<li>${y}</li>`).join('')}</ol></div>`).join('')}</div><p class="greal">${g.real}</p>`;
+  h+=S.map(s=>{const src=`img/ghid/${s.img}_${lang}.webp`;return`<section class="gs" id="${s.id}"><div class="gr1"><h2>${mk(s.t,q)}</h2>${s.u?`<a class="btn alt" href="${s.u}">${g.try} ↗</a>`:''}</div><p>${esc(s.p)}</p>
+    <a class="gimg" href="${src}" target="_blank" title="${g.zoom}"><img src="${src}" alt="${esc(s.t)}" loading="lazy" ${DIM[s.img]}></a>
+    <ul class="gi">${s.it.map(x=>`<li><span class="n${x[0]?'':' z'}"${x[0]?'':' aria-hidden="true"'}>${x[0]||'•'}</span><div><b>${mk(x[1],q)}</b><span class="d">${mk(x[2],q)}</span></div></li>`).join('')}</ul></section>`}).join('');
+  if(F.length)h+=`<section class="gs gfq" id="intrebari"><h2>${g.fqH}</h2><p></p>${F.map(f=>`<details${q?' open':''}><summary>${mk(f[0],q)}</summary><p>${mk(f[1],q)}</p></details>`).join('')}</section>`;
+  $('#gB').innerHTML=h&&(S.length||F.length)?h:`<div class="card gno">${g.none}</div>`;
+  $('#gToc').innerHTML=`<b>${g.toc}</b>`+S.map(s=>`<a href="#${s.id}">${s.t}</a>`).join('')+(F.length?`<a href="#intrebari">${g.fqH}</a>`:'');
+  $('#gToc').setAttribute('aria-label',g.toc);spy()}
+/* dimensiunile imaginilor, ca pagina să nu sară la încărcare */
+const DIM={"acasa": "width=\"1300\" height=\"700\"", "catalog": "width=\"1200\" height=\"900\"", "fisa": "width=\"1200\" height=\"1150\"", "virtual": "width=\"1200\" height=\"1000\"", "circuit": "width=\"1200\" height=\"1000\"", "raport": "width=\"1200\" height=\"900\"", "demo": "width=\"1200\" height=\"860\"", "dist": "width=\"1200\" height=\"760\"", "cheie": "width=\"1200\" height=\"760\"", "verif": "width=\"1200\" height=\"760\"", "intrare": "width=\"1200\" height=\"760\"", "profesor": "width=\"1300\" height=\"1010\"", "elev": "width=\"1200\" height=\"840\""};
+function spy(){let c=null;for(const s of document.querySelectorAll('.gs'))if(s.getBoundingClientRect().top<160)c=s.id;for(const a of document.querySelectorAll('#gToc a'))a.classList.toggle('on',a.hash==='#'+c)}
+$('#gRole').onclick=e=>{const b=e.target.closest('button');if(!b)return;role=b.dataset.r;try{localStorage.setItem('fl-ghid-rol',role)}catch(x){}draw()};
+$('#gQ').addEventListener('input',draw);
+addEventListener('scroll',spy,{passive:true});addEventListener('lab-lang',draw);
+/* căutarea din bara de sus duce la catalogul de lucrări */
+$('#hq').addEventListener('keydown',e=>{if(e.key==='Enter'){try{sessionStorage.setItem('lab-q',$('#hq').value)}catch(x){}location.href='index.html'}});
+draw();
+if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}
+})();
+</script>
+</body>
+</html>
