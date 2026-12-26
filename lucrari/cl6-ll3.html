@@ -1112,7 +1112,7 @@ function fillWithInputs(s,fs){const parts=s.split(BL);let h=mk(parts[0]);for(let
 function render(){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i));
   const head=s=>`<div class="sech"><span class="num">${s.n}</span><h3>${secTitle(s,LG())}</h3><span class="pts6">${c.P}: ${s.pts} ${c.p}</span></div>`;
   const sec=k=>st.secs.find(s=>s.k===k);let h='';
-  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)} / 2 = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
+  /* 1 */h+=`<div class="glass card full s6">${head(sec('s1'))}<div class="g2">`+st.ins.map((I,i)=>`<div class="ib"><div><b>${I[LG()]}</b> – ${c.div}</div><div class="eq6">${mk(I.d)} = ${inp(st.s1[2*i])} ${u[i]||''}</div><div style="margin-top:8px"><b>${I[LG()]}</b> – ${c.err}</div><div class="eq6">${mk(I.e)} = ${mk(I.d)}${/τ/.test(I.d)?'':' / 2'} = ${inp(st.s1[2*i+1])} ${u[i]||''}</div></div>`).join('')+`</div></div>`;
   /* 2 */h+=`<div class="glass card full s6">${head(sec('s2'))}<div class="scroll"><table class="t tC">`;
   if(st.S.temp){const tau=['0','2','4','6','8','10','12','14','16','18','20'];h+=`<tr><th>${mk(t.tauL)}</th>${tau.map(x=>`<td class="fix">${x}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`}
   else h+=`<tr>${t.cols.map(x=>`<th>${mk(x)}</th>`).join('')}</tr><tr>${st.s2.map(f=>`<td>${inp(f)}</td>`).join('')}</tr>`;
@@ -1168,7 +1168,7 @@ function detRows(r,sc,T){const E=sc.E||evalM(r,sc.x),st=E.st,l=LG(),c=CS(l),rows
 function sheet(F,x,T){const m=mode,st=ST[m],t=tx(m),c=CS(),u=[0,1,2].map(i=>UU(G.iu,m,i)),g=id=>F?(F[id]!=null?F[id]:(F.s&&F.s[id])||''):'';
   const val=(fd,w)=>SH.v(g(fd.id),w||70),line=(s,fs)=>{const parts=s.split(BL);let h=mk(parts[0]);for(let b=1;b<parts.length;b++)h+=val(fs[b-1])+mk(parts[b]);return h};
   const secs=[];const sec=k=>st.secs.find(s=>s.k===k);const ttl=s=>`${s.n}. ${secTitle(s,LG())}`;
-  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)} / 2 = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
+  secs.push({t:ttl(sec('s1')),pts:sec('s1').pts,h:st.ins.map((I,i)=>`<p><b>${I[LG()]}</b>: ${mk(I.d)} = ${val(st.s1[2*i])} ${u[i]||''}; &nbsp; ${mk(I.e)} = ${mk(I.d)}${/τ/.test(I.d)?'':' / 2'} = ${val(st.s1[2*i+1])} ${u[i]||''}</p>`).join('')});
   let tb='<table>';if(st.S.temp){tb+=`<tr><th>${mk(t.tauL)}</th>${[0,2,4,6,8,10,12,14,16,18,20].map(v=>`<td>${v}</td>`).join('')}</tr><tr><th>${mk(t.tL)}</th>${st.s2.map(fd=>`<td>${g(fd.id)}</td>`).join('')}</tr>`}
   else tb+=`<tr>${t.cols.map(h=>`<th>${mk(h)}</th>`).join('')}</tr><tr>${st.s2.map(fd=>`<td>${FL.esc(String(g(fd.id)))}</td>`).join('')}</tr>`;
   secs.push({t:ttl(sec('s2')),pts:sec('s2').pts,h:tb+'</table>'});
@@ -1348,7 +1348,7 @@ addEventListener('keydown',e=>{if(e.code!=='Space'||st.auto||$('#t-virt').classL
 function setSwMode(auto,quiet){st.auto=auto;$$('#swMode button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.m==='auto')===auto)));$('#swBtns').classList.toggle('hide',auto);$('#swHint').innerHTML=T(auto?'hAuto':'hMan');swReset();if(!quiet&&K6)K6.K.save()}
 $$('#swMode button').forEach(b=>b.onclick=()=>setSwMode(b.dataset.m==='auto'));
 const fin=Number.isFinite;
-function truth(x,f){const o={};o.d0=[.01,1e-4];o.e0=[.005,1e-4];o.d1=[.01,1e-4];o.e1=[.005,1e-4];
+function truth(x,f){const o={};o.d0=[.01,1e-4];o.e0=[.005,1e-4];o.d1=[.01,1e-4];o.e1=[.01,1e-4];
   o.t0=[x.d1,.0101];o.t1=[x.d2,.0101];o.t2=[x.T1,.3];o.t3=[x.TT,.35];
   const t1=fin(f.t2)?f.t2:x.T1,tt=fin(f.t3)?f.t3:x.TT,d1=fin(f.t0)?f.t0:x.d1,d2=fin(f.t1)?f.t1:x.d2;
   o.t4=[tt-t1,.011];const t2=fin(f.t4)&&f.t4>0?f.t4:tt-t1;
