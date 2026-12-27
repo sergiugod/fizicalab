@@ -43,7 +43,7 @@ const F={'cl10-ll1':ramp,'clu10-ll1':ramp,'cl10-ll2':fric,'clu10-ll2':fric,'cl10
  'cl12-ll4':{i:D=>{D._dL=D.L;D.on=false;D.L=.5;D.rz=-5*D.dx()},n:170,f:(i,D)=>{if(i===8)D.on=true;if(i>=18&&i<=110)D.L=.5+(D._dL-.5)*rp(i,18,103);D.rz=-5*D.dx()}},'cl12-ll5':grat,'clu12-ll11':grat,
  'cl12-ll6':{n:170,f:(i,D)=>{if(i<=125)D.th=.3+(D.thOf(D.p.l[2])-.3)*rp(i,8,110)}},
  'cv12-ll1':{i:D=>{D._u=D.u;D.u=0;D.on=false},n:170,f:(i,D)=>{if(i===12)D.on=true;if(i>=30&&i<=115)D.u=D._u*rp(i,30,110)}},
- 'cl7-ll1':dyn,'cv7-ll3':dyn,'cv7-ll2':dyn,'cl7-ll2':arch,'cv7-ll4':arch,'cl7-ll3':incl,'cv7-ll6':incl,'cl7-ll4':pend,'cl8-ll2':pend,'cv8-ll1':pend,'cv8-ll2':pend,
+ 'cl7-ll1':dyn,'cv7-ll3':dyn,'cv7-ll2':dyn,'cl7-ll2':arch,'cv7-ll4':arch,'cl7-ll3':incl,'cv7-ll6':incl,'cl7-ll4':pend,'cl8-ll2':pend,'cv8-ll1':pend,
  'cv7-ll1':{i:D=>{D.st='ready';D.reset()},n:140,f:(i,D)=>{if(i===12)D.start()}},'cv7-ll7':{n:200,f:(i,D)=>{if(i===8)D.start()}},
  'cl8-ll1':calo,'cv8-ll3':calo,'cl8-ll3':circ,'cl8-ll4':circ,'cv8-ll4':circ,'cv8-ll5':circ,
  'cl9-ll1':{i:D=>{D.on=false;D.att=false;D.ext=0;D.Fmax=0;D.fall=1},n:180,f:(i,D)=>{if(i===8)D.toggle();if(i===28)D.attach();if(i>=45&&D.att)D.pullTo((i-45)*.028)}},
