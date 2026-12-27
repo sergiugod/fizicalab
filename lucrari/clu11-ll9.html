@@ -1082,7 +1082,7 @@ K7.K.start();
 /* ===== Fișa pentru laboratorul real: se descarcă în format Word (șablonul unic), în limba paginii ===== */
 (function(){
 const MAP={'cv11-ll4':{pdfReal:'CA_XI_LL4'},'cv11-ll5':{pdfReal:'CA_XI_LL5'},'cl11-ll4':{pdfReal:'CN_XI_LL4'},'cv11-ll6':{pdfReal:'CA_XI_LL6'},'cl11-ll5':{pdfReal:'CN_XI_LL5'},'cl11-ll3':{pdfReal:'CN_XI_LL3'},'cv11-ll7':{pdfReal:'CA_XI_LL7'},'cl11-ll6':{pdfReal:'CN_XI_LL6'},'cv11-ll8':{pdfReal:'CA_XI_LL8'},'cv11-ll1':{pdfReal:'CA_XI_LL1'},'cv11-ll2':{pdfReal:'CA_XI_LL2'},'cv11-ll3':{pdfReal:'CA_XI_LL3'},'cl11-ll1':{pdfReal:'CN_XI_LL1'},'cl11-ll2':{pdfReal:'CN_XI_LL2'},'cvu11-ll1':{pdfReal:'CA_XIU_LL1'},'clu11-ll6':{pdfReal:'CN_XIU_LL1'},'cvu11-ll2':{pdfReal:'CA_XIU_LL2'},'clu11-ll9':{pdfReal:'CN_XIU_LL4'}};
-const pg=(location.pathname.match(/(c[lv]\d{1,2}-ll\d{1,2})\.html/)||[])[1],M=MAP[pg];if(!M)return;
+const pg=(location.pathname.match(/(c[lv]u?\d{1,2}-ll\d{1,2})\.html/)||[])[1],M=MAP[pg];if(!M)return;
 const L=()=>({ro:'RO',ru:'RU',en:'EN'})[(window.FL&&FL.lang)||'ro']||'RO';
 const P={ro:'Fișa elevului în Word (A4, cel mult două pagini), după șablonul unic: valoarea diviziunii și eroarea instrumentală, tabelul, exemplul de calcul, calculul erorilor, rezultatul, concluziile, întrebările și schema de convertire a punctelor în notă.',
  ru:'Лист ученика в формате Word (A4, не более двух страниц) по единому шаблону: цена деления и погрешность, таблица, пример вычисления, расчёт погрешностей, результат, выводы, вопросы и схема перевода баллов в отметку.',
