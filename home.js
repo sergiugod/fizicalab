@@ -22,13 +22,17 @@ const noteOf=l=>{const k=l.g+l.n;if(L()==='ro')return NRO[k]||nfix(fiOf(l).n);re
 const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 let grade='all',prof='all';
 
+/* cifrele de pe prima pagină se calculează din catalog (data.js), ca să corespundă mereu cu lucrările disponibile */
+const gataN=l=>!!(l.href&&l.ready!==false),gataO=l=>!!(l.href||l.rep);
+const CIF={A:LABS.filter(gataN).length,B:LABS.length,C:OLD.filter(gataO).length,D:OLD.length,E:OLD.filter(l=>!l.href&&l.rep).length};CIF.T=CIF.A+OLD.filter(l=>l.href).length;
+const cif=s=>s.replace(/\{([A-ET])\}/g,(m,k)=>CIF[k]);
 function homeTx(){
-  $$('[data-h]').forEach(e=>{if(e.dataset.ro==null)e.dataset.ro=e.innerHTML;const v=L()==='ro'?e.dataset.ro:getp(HT[L()],e.dataset.h);if(v!=null)e.innerHTML=v});
+  $$('[data-h]').forEach(e=>{if(e.dataset.ro==null)e.dataset.ro=e.innerHTML;const v=L()==='ro'?e.dataset.ro:getp(HT[L()],e.dataset.h);if(v!=null)e.innerHTML=cif(v)});
   $('#fX').setAttribute('aria-label',L()==='ro'?'Închide':HT[L()].close);
   document.title=(L()==='ru'?'Лабораторные работы по физике':L()==='en'?'Physics laboratory works':'Lucrări de laborator de fizică')+' · FizicaLab';
 }
 function gsel(){
-  $('#gsel').innerHTML=CLS.map(([k,t])=>`<button class="gc" data-k="${k}" style="background:${CC[k][1]}" aria-pressed="${grade===k}"><small>${L()==='en'?'GRADE':L()==='ru'?'КЛАСС':'CLASA'}</small><strong>${L()==='en'?({VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12})[k]:k}</strong><em>${L()==='ro'?t:HT[L()].CLS[k]}</em><span class="n">${ALLL().filter(l=>clsOf(l)===k).length}</span></button>`).join('');
+  $('#gsel').innerHTML=CLS.map(([k,t])=>`<button class="gc" data-k="${k}" style="background:${CC[k][1]}" aria-pressed="${grade===k}"><small>${L()==='en'?'GRADE':L()==='ru'?'КЛАСС':'CLASA'}</small><strong>${L()==='en'?({VI:6,VII:7,VIII:8,IX:9,X:10,XI:11,XII:12})[k]:k}</strong><em>${L()==='ro'?t:HT[L()].CLS[k]}</em><span class="n">${ALLL().filter(l=>clsOf(l)===k&&(cur==='old'?gataO(l):gataN(l))).length}</span></button>`).join('');
   $$('#gsel .gc').forEach(b=>b.onclick=()=>{grade=grade===b.dataset.k?'all':b.dataset.k;prof='all';gsel();cards()});
   $('#prof').classList.toggle('hide',!['X','XI','XII'].includes(grade));
   $$('#prof button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p===prof)));
@@ -38,7 +42,8 @@ $$('#prof button').forEach(b=>b.onclick=()=>{prof=b.dataset.p;gsel();cards()});
 /* lucrările din curriculumul actual: titlul tradus, ținta din curriculumul nou */
 const olT=l=>L()==='ro'?l.t:OLDT[L()][OLD.indexOf(l)];
 function oldCard(l){const t=l.rep?LABK[l.rep]:null,tt=t?tl(t):null;return{...l,t:olT(l),f:H('oldM'),d:t?H('rep')(gname(t.g)+(t.g==='R'||t.g==='U'?' · '+clsOf(t):''),dnum(t)):H('oldP'),ready:t?!!t.ready:!!l.href,href:t?t.href&&(t.href+(l.note?'?corp='+l.note:'')):l.href,tgt:t}}
-function stats(){const A=ALLL();$('#sn0').textContent=A.filter(l=>['VI','VII','VIII','IX'].includes(l.g)).length;$('#sn1').textContent=A.filter(l=>l.g==='R').length;$('#sn2').textContent=A.filter(l=>l.g==='U').length;$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))}
+function stats(){const A=ALLL(),ok=cur==='old'?gataO:gataN,tx={ro:(n,m)=>`Lucrări disponibile: ${n} din ${m}`,ru:(n,m)=>`Доступно работ: ${n} из ${m}`,en:(n,m)=>`Labs available: ${n} of ${m}`}[L()];
+  [l=>['VI','VII','VIII','IX'].includes(l.g),l=>l.g==='R',l=>l.g==='U'].forEach((f,i)=>{const X=A.filter(f),n=X.filter(ok).length;$('#sn'+i).textContent=n;$('#sm'+i).textContent=tx(n,X.length)});$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===cur))}
 $$('#curs button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('lab-cur',cur)}catch(e){}grade='all';prof='all';stats();gsel();cards()});
 /* lucrările cu laborator fotorealist: imagine și clip scurt, filmate din scena reală a lucrării (img/card/<pagina>.webp, .mp4) */
 const CLIPS=['cv10-ll6','cl6-ll1','cl6-ll2','cl6-ll3','cv6-ll1','cv6-ll2','cv6-ll3','cv6-ll4','cv11-ll4','cv11-ll5','cv11-ll6','cl11-ll4','cl11-ll5','cl7-ll1','cl7-ll2','cl7-ll3','cl7-ll4','cv7-ll1','cv7-ll2','cv7-ll3','cv7-ll4','cv7-ll6','cv7-ll7','cl8-ll2','cv8-ll1','cl8-ll1','cl8-ll3','cl8-ll4','cv8-ll3','cv8-ll4','cv8-ll5','cl9-ll1','cl9-ll2','cl9-ll3','cv9-ll1','cv9-ll2','cl10-ll1','cl10-ll2','cl10-ll3','cl10-ll4','cl10-ll5','cl11-ll1','cl11-ll2','cl11-ll3','cl11-ll6','cv11-ll1','cv11-ll2','cv11-ll3','cv11-ll7','cv11-ll8','cl12-ll1','cl12-ll2','cl12-ll3','cl12-ll4','cl12-ll5','cl12-ll6','cv12-ll1','clu10-ll1','clu10-ll2','clu10-ll3','clu10-ll4','clu10-ll5','clu11-ll6','clu11-ll7','clu11-ll8','clu11-ll9','cvu11-ll1','cvu11-ll2','clu12-ll10','clu12-ll11'],CLV='?v=2';
@@ -71,7 +76,7 @@ function cards(){if(eye)eye.disconnect();if(cur==='old')return cardsOld();
 function cardsOld(){
   const q=norm($('#hq').value.trim());
   const vis=OLD.filter(l=>(grade==='all'||clsOf(l)===grade)&&(prof==='all'||l.g===prof)&&norm([l.t,olT(l),gname(l.g),l.c].join(' ')).includes(q));
-  $('#count').textContent=H('count')(vis.length,OLD.length);
+  $('#count').textContent=H('count')(vis.filter(gataO).length,OLD.length);
   const box=$('#cards');box.innerHTML='';
   if(!vis.length){box.innerHTML='<div class="empty">'+H('empty')+'</div>';$('#rst2').onclick=()=>$('#rstF').click();return}
   const dk=FL.isDark();
@@ -105,7 +110,7 @@ $('#rstF').onclick=()=>{grade='all';prof='all';$('#hq').value='';gsel();cards()}
 let hqT;$('#hq').addEventListener('input',()=>{cards();clearTimeout(hqT);hqT=setTimeout(()=>$('#catalog').scrollIntoView({behavior:'smooth',block:'start'}),450)});
 $('#goCat').onclick=()=>$('#catalog').scrollIntoView({behavior:'smooth'});
 function statics(){$$('[data-tex]').forEach(e=>tex(e,e.dataset.tex));0}
-addEventListener('lab-lang',()=>{homeTx();gsel();cards();statics();if($('#fisa').open&&curF)openFisa(curF.l0)});
+addEventListener('lab-lang',()=>{homeTx();stats();gsel();cards();statics();if($('#fisa').open&&curF)openFisa(curF.l0)});
 addEventListener('lab-theme',()=>{cards();statics()});
 homeTx();stats();gsel();cards();statics();
 $$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.v==='acasa'));

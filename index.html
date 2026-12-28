@@ -163,7 +163,7 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
   <div class="w"><div>
     <div class="tp"><img src="img/logo-simbol-dark.png" alt=""><b>Fizica<span>Lab</span></b><span class="pill"><svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="#7ee0f5" stroke-width="2"><path d="M1 6c2.5-6 5-6 7.5 0s5 6 7.5 0 4-4 5-2"/></svg><span data-h="pill">Fizică. Astronomie · VI–XII</span></span></div>
     <h1 data-h="h1">Lucrări de laborator <span class="gradient">care prind viață.</span></h1>
-    <p class="lead" data-h="lead">Toate cele 42 de lucrări din curriculumul aprobat la 2 decembrie 2026: fișa pentru laboratorul real, experimentul virtual cu 50 de variante și regimul de profesor.</p>
+    <p class="lead" data-h="lead" data-ro="{T} de lucrări interactive: {A} din {B} din curriculumul nou, aprobat la 2 decembrie 2026, și {C} din {D} din curriculumul actual ({E} sunt comune). Fiecare are fișă pentru laboratorul real, experiment virtual cu 50 de variante și regim de profesor.">69 de lucrări interactive: 42 din 42 din curriculumul nou, aprobat la 2 decembrie 2026, și 41 din 44 din curriculumul actual (14 sunt comune). Fiecare are fișă pentru laboratorul real, experiment virtual cu 50 de variante și regim de profesor.</p>
     <div class="uline"></div>
     <div class="btns"><button class="btn primary" id="goCat" data-h="goCat">Explorează lucrările ↗</button><a class="btn ghost" href="lucrari/cl6-ll1.html" data-h="go1">▶ Începe experimentul</a><a class="btn ghost" id="goGuide" href="ghid.html" data-h="goG">Ghid de utilizare</a></div>
     <div class="facts"><span data-h="facts.0">Laborator virtual</span><span data-h="facts.1">50 de variante pe lucrare</span><span data-h="facts.2">Fișă Word pentru laboratorul real</span><span>RO · RU · EN</span></div>
@@ -172,15 +172,15 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
 
 <main class="w">
   <div class="stats">
-    <div class="stat"><strong id="sn0" style="background:linear-gradient(150deg,#16b0d4,#1d5fd0)">14</strong><div><b data-h="st.0.0">Gimnaziu, clasele VI–IX</b><small data-h="st.0.1">Primele lucrări sunt deja disponibile.</small></div></div>
-    <div class="stat"><strong id="sn1" style="background:linear-gradient(150deg,#f59e0b,#f06d1a)">17</strong><div><b data-h="st.1.0">Liceu, profilul real</b><small data-h="st.1.1">Clasele X–XII, după gimnaziu.</small></div></div>
-    <div class="stat"><strong id="sn2" style="background:linear-gradient(150deg,#8b5cf6,#6c4ad6)">11</strong><div><b data-h="st.2.0">Liceu, umanist, arte, sport</b><small data-h="st.2.1">Clasele X–XII.</small></div></div>
+    <div class="stat"><strong id="sn0" style="background:linear-gradient(150deg,#16b0d4,#1d5fd0)">14</strong><div><b data-h="st.0.0">Gimnaziu, clasele VI–IX</b><small id="sm0"></small></div></div>
+    <div class="stat"><strong id="sn1" style="background:linear-gradient(150deg,#f59e0b,#f06d1a)">17</strong><div><b data-h="st.1.0">Liceu, profilul real</b><small id="sm1"></small></div></div>
+    <div class="stat"><strong id="sn2" style="background:linear-gradient(150deg,#8b5cf6,#6c4ad6)">11</strong><div><b data-h="st.2.0">Liceu, umanist, arte, sport</b><small id="sm2"></small></div></div>
   </div>
 
 
   <section class="sec" id="catalog">
     <div class="sh"><div><div class="kick" data-h="kick">Catalog · lucrări de laborator</div><h2 data-h="h2">Alege <span>lucrarea.</span></h2><p data-h="cp">Alege clasa pentru a filtra lucrările. Apasă pe o lucrare marcată „Disponibilă” ca s-o deschizi.</p></div><button class="rst" id="rstF" data-h="rst">Arată toate clasele</button></div>
-    <div class="curs" id="curs" role="group" aria-label="Curriculum"><button data-c="new"><b data-h="cur.0">Curriculumul nou</b><small data-h="cur.1">aprobat în 2026 · 42 de lucrări</small></button><button data-c="old"><b data-h="cur.2">Curriculumul actual</b><small data-h="cur.3">în vigoare · 44 de lucrări; cele care se repetă se deschid din curriculumul nou</small></button></div>
+    <div class="curs" id="curs" role="group" aria-label="Curriculum"><button data-c="new"><b data-h="cur.0">Curriculumul nou</b><small data-h="cur.1" data-ro="aprobat în 2026 · lucrări disponibile: {A} din {B}">aprobat în 2026 · lucrări disponibile: 42 din 42</small></button><button data-c="old"><b data-h="cur.2">Curriculumul actual</b><small data-h="cur.3" data-ro="în vigoare · lucrări disponibile: {C} din {D}; cele care se repetă se deschid din curriculumul nou">în vigoare · lucrări disponibile: 41 din 44; cele care se repetă se deschid din curriculumul nou</small></button></div>
     <div class="gsel" id="gsel" role="group" aria-label="Clasa"></div>
     <div class="fbar"><div class="badge"><b id="gbadge"></b><span id="count" aria-live="polite"></span></div><span class="seg2 hide" id="prof"><button data-p="all" aria-pressed="true" data-h="prof.0">Ambele profiluri</button><button data-p="R" aria-pressed="false" data-h="prof.1">Real</button><button data-p="U" aria-pressed="false" data-h="prof.2">Umanist</button></span></div>
     <div class="grid" id="cards"></div>
@@ -189,7 +189,7 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
   <section class="sec">
     <div class="sh"><div><div class="kick" data-h="gk">Trei moduri de lucru</div><h2 data-h="gh">Din laboratorul real, <span>în cel virtual.</span></h2></div></div>
     <div class="modes">
-      <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">1</span><div><small data-h="gi.0.0">Laborator real</small><h3 data-h="gi.0.1">Fișa elevului în Word</h3></div></div><p data-h="gi.0.2">Măsurări, calcule, tabel, concluzii, întrebări, exerciții și barem, gata de tipar.</p></div>
+      <div class="card md"><div class="h"><span class="num" style="background:var(--orange)">1</span><div><small data-h="gi.0.0">Laborator real</small><h3 data-h="gi.0.1">Fișa elevului în Word</h3></div></div><p data-h="gi.0.2">Măsurări, calcule, tabel, concluzii, întrebări și barem, gata de tipar.</p></div>
       <div class="card md"><div class="h"><span class="num" style="background:var(--teal)">2</span><div><small data-h="gi.1.0">Laborator virtual</small><h3 data-h="gi.1.1">50 de variante cu cod</h3></div></div><p data-h="gi.1.2">Elevul măsoară singur, cu erori ca în realitate, și descarcă fișa completată cu codul raportului.</p></div>
       <div class="card md dark"><div class="h"><span class="num" style="background:var(--blue)">3</span><div><small data-h="gi.2.0">Regim de profesor</small><h3 data-h="gi.2.1">Demonstrații și verificare</h3></div></div><p data-h="gi.2.2">Doar profesorul vede variantele și răspunsurile: demonstrație, distribuire, cheie și verificarea rapoartelor.</p></div>
     </div>
@@ -213,9 +213,9 @@ dialog#fisa::backdrop{background:rgba(5,12,30,.6);backdrop-filter:blur(4px)}
 <button class="totop" id="toTop" aria-label="Înapoi la începutul paginii" title="Sus" data-cal="topA"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="common.js"></script>
-<script src="data.js?v=3"></script>
-<script src="home_i18n.js?v=45"></script>
+<script src="data.js?v=4"></script>
+<script src="home_i18n.js?v=46"></script>
 <script src="cardart.js"></script>
-<script src="home.js?v=clip9"></script>
+<script src="home.js?v=clip10"></script>
 </body>
 </html>

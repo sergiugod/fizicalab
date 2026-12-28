@@ -5,44 +5,44 @@ const LABS=[
  L('VI',2,'Mărimi fizice. Măsurări','Determinarea experimentală a densității unei substanțe','Măsoară masa și volumul, apoi calculează densitatea și recunoaște substanța.','dens',true,'lucrari/cl6-ll2.html'),
  L('VI',3,'Fenomene mecanice','Determinarea vitezei medii a unui corp','Măsoară distanța și timpul mișcării și calculează viteza medie.','speed',true,'lucrari/cl6-ll3.html'),
  L('VII',1,'Interacțiuni','Determinarea constantei elastice a unui resort','Încarcă resortul cu mase diferite, măsoară alungirea și află constanta elastică.','spring',true,'lucrari/cl7-ll1.html'),
- L('VII',2,'Presiuni. Statica fluidelor','Densitatea unei substanțe necunoscute prin legea lui Arhimede','Cântărește corpul în aer și în apă și află densitatea substanței.','arch',true,'lucrari/cl7-ll2.html'),
- L('VII',3,'Lucrul, puterea, energia','Lucrul mecanic: ridicare verticală și pe plan înclinat','Ridică același corp în două moduri și compară lucrul mecanic efectuat.','incline',true,'lucrari/cl7-ll3.html'),
- L('VII',4,'Oscilații și unde mecanice','Perioada și frecvența oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend',true,'lucrari/cl7-ll4.html'),
- L('VIII',1,'Fenomene termice','Compararea cantităților de căldură la încălzire și răcire','Încălzește și răcește apa, măsoară temperaturile și compară cantitățile de căldură.','heat',true,'lucrari/cl8-ll1.html'),
- L('VIII',2,'Câmpul gravitațional','Intensitatea câmpului gravitațional cu pendulul','Determină intensitatea câmpului gravitațional din perioada pendulului.','pend',true,'lucrari/cl8-ll2.html'),
- L('VIII',3,'Electrocinetică','Influența rezistenței asupra intensității curentului','Schimbă rezistența din circuit și urmărește cum variază intensitatea curentului.','circuit',true,'lucrari/cl8-ll3.html'),
+ L('VII',2,'Presiuni. Statica fluidelor','Determinarea densității unei substanțe necunoscute, prin aplicarea legii lui Arhimede','Cântărește corpul în aer și în apă și află densitatea substanței.','arch',true,'lucrari/cl7-ll2.html'),
+ L('VII',3,'Lucrul, puterea, energia','Compararea lucrului mecanic la ridicarea aceluiași corp: vertical și pe plan înclinat','Ridică același corp în două moduri și compară lucrul mecanic efectuat.','incline',true,'lucrari/cl7-ll3.html'),
+ L('VII',4,'Oscilații și unde mecanice','Determinarea perioadei și a frecvenței oscilațiilor unui pendul gravitațional/elastic','Măsoară timpul pentru N oscilații și determină perioada și frecvența pendulului.','pend',true,'lucrari/cl7-ll4.html'),
+ L('VIII',1,'Fenomene termice','Compararea cantităților de căldură în procese de încălzire/răcire','Amestecă apă caldă cu apă rece și compară căldura cedată cu căldura primită.','heat',true,'lucrari/cl8-ll1.html'),
+ L('VIII',2,'Câmpul gravitațional','Determinarea intensității câmpului gravitațional cu ajutorul pendulului gravitațional','Determină intensitatea câmpului gravitațional din perioada pendulului.','pend',true,'lucrari/cl8-ll2.html'),
+ L('VIII',3,'Electrocinetică','Studiul influenței rezistenței asupra intensității curentului electric','Schimbă rezistența din circuit și urmărește cum variază intensitatea curentului.','circuit',true,'lucrari/cl8-ll3.html'),
  L('VIII',4,'Electrocinetică','Determinarea puterii unui bec electric','Măsoară tensiunea și intensitatea și calculează puterea becului.','bulb',true,'lucrari/cl8-ll4.html'),
  L('IX',1,'Câmpul electromagnetic','Investigarea forței de atracție a electromagnetului','Află cum depinde forța electromagnetului de curent și de numărul de spire.','magnet',true,'lucrari/cl9-ll1.html'),
- L('IX',2,'Fenomene optice','Determinarea indicelui de refracție al unei substanțe','Urmărește raza prin sticlă, măsoară unghiurile și calculează indicele de refracție.','refr',true,'lucrari/cl9-ll2.html'),
+ L('IX',2,'Fenomene optice','Determinarea indicelui de refracție al unei substanțe transparente','Urmărește raza laserului prin mediul transparent, măsoară unghiurile și calculează indicele de refracție.','refr',true,'lucrari/cl9-ll2.html'),
  L('IX',3,'Fenomene optice','Determinarea distanței focale a unei lentile convergente','Obține imaginea clară pe ecran și determină distanța focală a lentilei.','lens',true,'lucrari/cl9-ll3.html'),
- L('R',1,'X · Cinematica','Verificarea unei formule a mișcării uniform variate','Verifică experimental o formulă a mișcării rectilinii uniform variate.','speed',true,'lucrari/cl10-ll1.html'),
+ L('R',1,'X · Cinematica','Verificarea experimentală a uneia dintre formulele caracteristice mișcării rectilinii uniform variate','Verifică experimental o formulă a mișcării rectilinii uniform variate.','speed',true,'lucrari/cl10-ll1.html'),
  L('R',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline',true,'lucrari/cl10-ll2.html'),
- L('R',3,'X · Lucrul și energia','Lucrul forței elastice și variația energiei cinetice','Compară lucrul forței de elasticitate cu variația energiei cinetice.','spring',true,'lucrari/cl10-ll3.html'),
+ L('R',3,'X · Lucrul și energia','Compararea lucrului forței de elasticitate cu variația energiei cinetice a corpului','Compară lucrul forței de elasticitate cu variația energiei cinetice.','spring',true,'lucrari/cl10-ll3.html'),
  L('R',4,'X · Statica','Verificarea condiției de echilibru de rotație','Verifică regula momentelor pentru o pârghie în echilibru.','lever',true,'lucrari/cl10-ll4.html'),
- L('R',5,'X · Oscilații','Pendulul elastic și constanta elastică a resortului','Studiază oscilațiile pendulului elastic și află constanta resortului.','spring',true,'lucrari/cl10-ll5.html'),
- L('R',6,'XI · Gazul ideal','Verificarea ecuației de stare a gazului ideal','Măsoară presiunea, volumul și temperatura și verifică ecuația de stare.','gas',true,'lucrari/cl11-ll1.html'),
- L('R',7,'XI · Gazul ideal','Studiul unei transformări simple a gazului ideal','Studiază o transformare izotermă, izobară sau izocoră.','gas',true,'lucrari/cl11-ll2.html'),
- L('R',8,'XI · Termodinamica','Ecuația calorimetrică la amestecarea lichidelor','Amestecă apă caldă și rece și verifică ecuația calorimetrică.','heat',true,'lucrari/cl11-ll3.html'),
- L('R',9,'XI · Lichide și solide','Studiul unui fenomen superficial sau capilar','Observă urcarea lichidului în tuburi capilare de diametre diferite.','capil',true,'lucrari/cl11-ll4.html'),
- L('R',10,'XI · Electrostatica','Capacitatea echivalentă a unei grupări de condensatoare','Grupează condensatoare și determină capacitatea echivalentă.','cap',true,'lucrari/cl11-ll5.html'),
- L('R',11,'XI · Electrocinetica','Rezistența interioară și TEM a unei surse','Determină rezistența interioară și tensiunea electromotoare a sursei.','circuit',true,'lucrari/cl11-ll6.html'),
- L('R',12,'XII · Electromagnetism','Câmpul magnetic al conductorilor parcurși de curent','Investighează câmpul magnetic al conductorilor cu curent.','magnet',true,'lucrari/cl12-ll1.html'),
- L('R',13,'XII · Curent alternativ','Capacitatea unui condensator în curent alternativ','Determină capacitatea condensatorului din măsurări în curent alternativ.','cap',true,'lucrari/cl12-ll2.html'),
+ L('R',5,'X · Oscilații','Studiul pendulului elastic și determinarea constantei elastice a unui resort','Studiază oscilațiile pendulului elastic și află constanta resortului.','spring',true,'lucrari/cl10-ll5.html'),
+ L('R',6,'XI · Gazul ideal','Verificarea experimentală a ecuației de stare a gazului ideal','Măsoară presiunea, volumul și temperatura și verifică ecuația de stare.','gas',true,'lucrari/cl11-ll1.html'),
+ L('R',7,'XI · Gazul ideal','Studiul unei transformări simple a gazului ideal','Comprimă aerul la temperatură constantă și verifică legea transformării izoterme.','gas',true,'lucrari/cl11-ll2.html'),
+ L('R',8,'XI · Termodinamica','Verificarea experimentală a ecuației calorimetrice la amestecarea lichidelor cu temperaturi diferite','Amestecă apă caldă și rece și verifică ecuația calorimetrică.','heat',true,'lucrari/cl11-ll3.html'),
+ L('R',9,'XI · Lichide și solide','Studiul unui fenomen superficial/capilar','Observă urcarea apei în două tuburi capilare și află diametrele lor.','capil',true,'lucrari/cl11-ll4.html'),
+ L('R',10,'XI · Electrostatica','Determinarea capacității electrice echivalente a unei grupări de condensatoare','Grupează condensatoare și determină capacitatea echivalentă.','cap',true,'lucrari/cl11-ll5.html'),
+ L('R',11,'XI · Electrocinetica','Determinarea rezistenței interioare și a TEM a unei surse de curent','Determină rezistența interioară și tensiunea electromotoare a sursei.','circuit',true,'lucrari/cl11-ll6.html'),
+ L('R',12,'XII · Electromagnetism','Investigarea câmpului magnetic al conductorilor parcurși de curent electric','Măsoară inducția câmpului magnetic al unui conductor rectiliniu la trei distanțe.','magnet',true,'lucrari/cl12-ll1.html'),
+ L('R',13,'XII · Curent alternativ','Determinarea capacității electrice a unui condensator prin măsurări în circuit de curent alternativ','Determină capacitatea condensatorului din măsurări în curent alternativ.','cap',true,'lucrari/cl12-ll2.html'),
  L('R',14,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet',true,'lucrari/cl12-ll3.html'),
- L('R',15,'XII · Unde electromagnetice','Diametrul unui fir prin difracția luminii','Determină diametrul firului din tabloul de difracție.','wave',true,'lucrari/cl12-ll4.html'),
- L('R',16,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/cl12-ll5.html'),
- L('R',17,'XII · Fizica nucleului','Studiul urmelor particulelor încărcate','Analizează urmele particulelor încărcate după fotografii.','tracks',true,'lucrari/cl12-ll6.html'),
+ L('R',15,'XII · Unde electromagnetice','Determinarea diametrului unui fir prin difracția luminii','Determină diametrul firului din tabloul de difracție.','wave',true,'lucrari/cl12-ll4.html'),
+ L('R',16,'XII · Unde electromagnetice','Determinarea lungimii de undă a luminii cu ajutorul rețelei de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/cl12-ll5.html'),
+ L('R',17,'XII · Fizica nucleului','Studiul urmelor particulelor elementare încărcate','Analizează urmele particulelor încărcate după fotografii.','tracks',true,'lucrari/cl12-ll6.html'),
  L('U',1,'X · Cinematica','Studiul mișcării rectilinii uniform variate','Studiază mișcarea rectilinie uniform variată a unui corp.','speed',true,'lucrari/clu10-ll1.html'),
  L('U',2,'X · Dinamica','Determinarea coeficientului de frecare la alunecare','Trage corpul uniform și determină coeficientul de frecare.','incline',true,'lucrari/clu10-ll2.html'),
  L('U',3,'X · Statica','Verificarea condiției de echilibru de rotație','Verifică regula momentelor pentru o pârghie în echilibru.','lever',true,'lucrari/clu10-ll3.html'),
- L('U',4,'X · Lucrul și energia','Lucrul forței de greutate și variația energiei cinetice','Compară lucrul forței de greutate cu variația energiei cinetice.','incline',true,'lucrari/clu10-ll4.html'),
- L('U',5,'X · Oscilații','Pendulul elastic și constanta elastică a resortului','Studiază pendulul elastic și află constanta resortului.','spring',true,'lucrari/clu10-ll5.html'),
- L('U',6,'XI · Gazul ideal','Transformările simple ale gazului ideal','Studiază o transformare izotermă, izobară sau izocoră.','gas',true,'lucrari/clu11-ll6.html'),
+ L('U',4,'X · Lucrul și energia','Compararea lucrului forței de greutate cu variația energiei cinetice a corpului','Compară lucrul forței de greutate cu variația energiei cinetice.','incline',true,'lucrari/clu10-ll4.html'),
+ L('U',5,'X · Oscilații','Studiul pendulului elastic și determinarea constantei elastice a unui resort','Studiază pendulul elastic și află constanta resortului.','spring',true,'lucrari/clu10-ll5.html'),
+ L('U',6,'XI · Gazul ideal','Studiul transformărilor simple ale gazului ideal','Comprimă aerul la temperatură constantă și verifică legea transformării izoterme.','gas',true,'lucrari/clu11-ll6.html'),
  L('U',7,'XI · Termodinamica','Determinarea căldurii specifice a unei substanțe','Determină căldura specifică a unei substanțe prin metoda calorimetrică.','heat',true,'lucrari/clu11-ll7.html'),
  L('U',8,'XI · Electrostatica','Studiul experimental al unui condensator plan','Studiază cum depinde capacitatea de distanța dintre armături.','cap',true,'lucrari/clu11-ll8.html'),
- L('U',9,'XI · Electrocinetica','Rezistența internă a unei surse de curent','Determină rezistența internă a unei surse de curent.','circuit',true,'lucrari/clu11-ll9.html'),
+ L('U',9,'XI · Electrocinetica','Determinarea rezistenței interne a unei surse de curent','Determină rezistența interioară și tensiunea electromotoare a sursei.','circuit',true,'lucrari/clu11-ll9.html'),
  L('U',10,'XII · Curent alternativ','Studiul funcționării transformatorului','Studiază raportul de transformare al transformatorului.','magnet',true,'lucrari/clu12-ll10.html'),
- L('U',11,'XII · Unde electromagnetice','Lungimea de undă cu rețeaua de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/clu12-ll11.html')
+ L('U',11,'XII · Unde electromagnetice','Determinarea lungimii de undă a luminii cu ajutorul rețelei de difracție','Determină lungimea de undă a luminii cu rețeaua de difracție.','wave',true,'lucrari/clu12-ll11.html')
 ];
 
 /* ---- fișele rapide: scop, materiale, formulă, pași, dificultate (1 ușor, 2 mediu, 3 avansat) ---- */
@@ -106,24 +106,24 @@ const GNAME={VI:'Clasa a VI-a',VII:'Clasa a VII-a',VIII:'Clasa a VIII-a',IX:'Cla
 const D_=String.raw`{\cdot}`;
 const TEX={
  VI1:String.raw`V = V_2 - V_1`,VI2:String.raw`\rho = \dfrac{m}{V}`,VI3:String.raw`𝓋_{\text{m}} = \dfrac{d_{\text{t}}}{t_{\text{t}}}`,
- VII1:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII2:`F_{\\text{A}} = \\rho_{\\text{f}}${D_}g${D_}V_{\\text{d}}`,VII3:`L = F${D_}d`,VII4:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,
+ VII1:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII2:String.raw`\rho = \rho_{\text{apă}}\dfrac{P}{P - P'}`,VII3:`L = F${D_}d`,VII4:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,
  VIII1:`Q = c${D_}m${D_}\\Delta t`,VIII2:`g = \\dfrac{4\\pi^2${D_}l}{T^2}`,VIII3:String.raw`I = \dfrac{U}{R}`,VIII4:`P = U${D_}I`,
- IX1:String.raw`F\ \text{crește când cresc}\ I\ \text{și}\ N`,IX2:String.raw`n = \dfrac{\sin\alpha}{\sin\beta}`,IX3:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`,
- R1:`d = \\dfrac{a${D_}t^2}{2}`,R2:String.raw`\mu = \dfrac{F_{\text{fr}}}{N}`,R3:`\\dfrac{k${D_}x^2}{2} = \\dfrac{m${D_}𝓋^2}{2}`,R4:`F_1${D_}d_1 = F_2${D_}d_2`,R5:`k = \\dfrac{4\\pi^2${D_}m}{T^2}`,
- R6:`\\dfrac{p${D_}V}{T} = \\text{const}`,R7:`p_1${D_}V_1 = p_2${D_}V_2`,R8:String.raw`Q_{\text{ced}} = Q_{\text{prim}}`,R9:`h = \\dfrac{2\\sigma}{\\rho${D_}g${D_}r}`,R10:String.raw`C_{\text{p}} = C_1 + C_2`,
+ IX1:String.raw`F\ \text{crește când cresc}\ I\ \text{și}\ N`,IX2:String.raw`n = \dfrac{\sin i}{\sin r}`,IX3:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`,
+ R1:`s = \\dfrac{a${D_}t^2}{2}`,R2:String.raw`\mu = \dfrac{F_{\text{fr}}}{N}`,R3:`\\dfrac{k${D_}x^2}{2} = \\dfrac{m${D_}𝓋^2}{2}`,R4:`F_1${D_}d_1 = F_2${D_}d_2`,R5:`k = \\dfrac{4\\pi^2${D_}m}{T^2}`,
+ R6:`\\dfrac{p${D_}V}{T} = \\text{const}`,R7:`p_1${D_}V_1 = p_2${D_}V_2`,R8:String.raw`Q_{\text{ced}} = Q_{\text{prim}}`,R9:`d = \\dfrac{4\\sigma}{\\rho${D_}g${D_}h}`,R10:String.raw`C_{\text{p}} = C_1 + C_2`,
  R11:`U = \\mathcal{E} - I${D_}r`,R12:`B = \\dfrac{\\mu_0${D_}I}{2\\pi${D_}r}`,R13:`C = \\dfrac{I}{2\\pi${D_}\\nu${D_}U}`,R14:String.raw`\dfrac{U_1}{U_2} = \dfrac{N_1}{N_2} = k`,
- R15:`d = \\dfrac{\\lambda${D_}L}{\\Delta x}`,R16:`d${D_}\\sin\\varphi = k${D_}\\lambda`,R17:`r = \\dfrac{m${D_}𝓋}{q${D_}B}`,
- U4:`m${D_}g${D_}h = \\dfrac{m${D_}𝓋^2}{2}`,U7:`c = \\dfrac{Q}{m${D_}\\Delta t}`,U8:`C = \\dfrac{\\varepsilon_0${D_}\\varepsilon${D_}S}{d}`};
+ R15:`d = \\dfrac{\\lambda${D_}L}{\\Delta x}`,R16:`d${D_}\\sin\\varphi = k${D_}\\lambda`,R17:`R = \\dfrac{m${D_}𝓋}{q${D_}B}`,
+ U4:`m${D_}g${D_}h = \\dfrac{m${D_}𝓋^2}{2}`,U7:`c = \\dfrac{c_{\\text{a}}${D_}m_1(\\theta - t_1)}{m_2(t_2 - \\theta)}`,U8:`C = \\dfrac{\\varepsilon_0${D_}S}{d}`};
 ['1:R1','2:R2','3:R4','5:R5','6:R7','9:R11','10:R14','11:R16'].forEach(x=>{const[a,b]=x.split(':');if(!TEX['U'+a])TEX['U'+a]=TEX[b]});
-TEX.U1=String.raw`𝓋 = 𝓋_0 + a${D_}t`;TEX.U6=`p${D_}V = \\text{const}`;
-const TEXL={ru:{IX1:String.raw`F\ \text{растёт с ростом}\ I\ \text{и}\ N`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{IX1:String.raw`F\ \text{increases with}\ I\ \text{and}\ N`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
+TEX.U6=`p${D_}V = \\text{const}`;
+const TEXL={ru:{VII2:String.raw`\rho = \rho_{\text{воды}}\dfrac{P}{P - P'}`,U7:String.raw`c = \dfrac{c_{\text{в}} m_1(\theta - t_1)}{m_2(t_2 - \theta)}`,IX1:String.raw`F\ \text{растёт с ростом}\ I\ \text{и}\ N`,R8:String.raw`Q_{\text{отд}} = Q_{\text{пол}}`},en:{VII2:String.raw`\rho = \rho_{\text{water}}\dfrac{P}{P - P'}`,U7:String.raw`c = \dfrac{c_{\text{w}} m_1(\theta - t_1)}{m_2(t_2 - \theta)}`,IX1:String.raw`F\ \text{increases with}\ I\ \text{and}\ N`,R8:String.raw`Q_{\text{lost}} = Q_{\text{gained}}`}};
 /* formulele cardurilor din curriculumul actual care au pagină proprie (cheie: clasa + numărul) */
 const OTEX={X6:String.raw`\mu = \dfrac{F\,x}{2\,m\,g\,s}`,XII1:String.raw`B = \dfrac{F}{I\,l}`,XI1:String.raw`\dfrac{V}{T} = \text{const}`,XI2:String.raw`p\,V = \text{const}`,UXI1:String.raw`p\,V = \text{const}`,UXI2:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI3:String.raw`\dfrac{p}{T} = \text{const}`,XI4:String.raw`\lambda = c\,\dfrac{m}{m_1}\left[\dfrac{\tau_1 (t_3 - t_2)}{\tau_2} - (t_2 - t_1)\right]`,XI5:String.raw`d = \dfrac{4\sigma}{\rho\, g\, h}`,XI6:String.raw`C = \dfrac{n}{n_0}\,C_0`,XI7:String.raw`r = \dfrac{U_1 - U_2}{I_2 - I_1}`,XI8:String.raw`\rho = \dfrac{R\,S}{l}`,
  VI1:String.raw`V = a\cdot b\cdot c`,VI2:String.raw`V = V_2 - V_1`,VI3:String.raw`\rho = \dfrac{m}{V}`,VI4:String.raw`T = t + 273`,
- VII1:String.raw`v = \dfrac{d}{t}`,VII2:String.raw`F_{\text{el}} = k\,\Delta l`,VII3:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII4:String.raw`\rho = \rho_{\text{apă}}\dfrac{P}{P - P_1}`,VII5:String.raw`L = F\cdot d`,VII7:String.raw`\eta = \dfrac{L_{\text{u}}}{L_{\text{c}}}\cdot 100\,\%`,
- VIII1:String.raw`T = \dfrac{t}{N},\quad \nu = \dfrac{N}{t}`,VIII2:String.raw`c_1 = \dfrac{c_2 m_2 (t_2 - t)}{m_1 (t - t_1)}`,VIII3:String.raw`R = \dfrac{U}{I}`,VIII4:String.raw`P = U\cdot I`,
+ VII1:String.raw`v = \dfrac{d}{t}`,VII2:String.raw`F_{\text{el}} = k\,\Delta l`,VII3:String.raw`k = \dfrac{F_{\text{el}}}{\Delta l}`,VII4:String.raw`\rho = \rho_{\text{apă}}\dfrac{P}{P - P'}`,VII5:String.raw`L = F\cdot d`,VII7:String.raw`\eta = \dfrac{L_{\text{u}}}{L_{\text{c}}}\cdot 100\,\%`,
+ VIII1:String.raw`T = \dfrac{t}{n},\quad \nu = \dfrac{n}{t}`,VIII2:String.raw`c = \dfrac{(c_1 m_1 + c_2 m_2)(t - t_1)}{m\,(t_2 - t)}`,VIII3:String.raw`R = \dfrac{U}{I}`,VIII4:String.raw`P = U\cdot I`,
  IX1:String.raw`n = \dfrac{\sin i}{\sin r}`,IX2:String.raw`\dfrac{1}{F} = \dfrac{1}{d} + \dfrac{1}{f}`};
-const OTEXL={ru:{VII4:String.raw`\rho = \rho_{\text{воды}}\dfrac{P}{P - P_1}`,VII7:String.raw`\eta = \dfrac{A_{\text{п}}}{A_{\text{з}}}\cdot 100\,\%`},en:{VII4:String.raw`\rho = \rho_{\text{water}}\dfrac{P}{P - P_1}`,VII7:String.raw`\eta = \dfrac{W_{\text{u}}}{W_{\text{t}}}\cdot 100\,\%`}};
+const OTEXL={ru:{VII4:String.raw`\rho = \rho_{\text{воды}}\dfrac{P}{P - P'}`,VII7:String.raw`\eta = \dfrac{A_{\text{п}}}{A_{\text{з}}}\cdot 100\,\%`},en:{VII4:String.raw`\rho = \rho_{\text{water}}\dfrac{P}{P - P'}`,VII7:String.raw`\eta = \dfrac{W_{\text{u}}}{W_{\text{t}}}\cdot 100\,\%`}};
 const texOf=(k,L)=>(TEXL[L]&&TEXL[L][k])||TEX[k]||'';
 /* ---- notele fișelor: simbolurile cu indici și semnul „·” fără spații ---- */
 const NRO={
